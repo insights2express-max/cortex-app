@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
 <title>Cortex</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
@@ -17,7 +17,7 @@
   --bg:#f6f5f2; --panel:#ffffff; --side:#fbfaf8; --ink:#1f2328; --muted:#646b73; --line:#dedbd4;
   --accent:#2f6fde; --accent-ink:#ffffff; --hover:#eceae4; --code:#f0eee9; --ok:#1f8a4c; --warn:#b5651d; --bad:#c0392b;
   --sel:#d7e5ff; --green:#39d353; --green-ink:#000; --shadow:0 6px 24px rgba(0,0,0,.18);
-  --page-font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; --page-size:16px; --page-width:860px;
+  --page-font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; --page-size:16px; --page-width:860px; --side-w:270px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -32,13 +32,14 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:14.5px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
-button,select,input{font:inherit;color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
 button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;min-height:32px}
 button:hover{background:var(--hover)}
 button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 button.plain{border-color:transparent;background:transparent}
 button.plain:hover{background:var(--hover)}
-select,input[type=text],input[type=search],input[type=url]{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 7px;min-height:32px}
+select,input[type=text],input[type=search],input[type=url],input[type=number]{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 7px;min-height:32px}
+.small{font-size:12.5px}
 /* top bar */
 #topbar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
 #crumbs{flex:1;min-width:0;display:flex;align-items:center;gap:2px;overflow:hidden;white-space:nowrap;font-size:13.5px}
@@ -52,12 +53,20 @@ select,input[type=text],input[type=search],input[type=url]{background:var(--pane
 #search.active + #searchClear{display:block;color:var(--green-ink)}
 #saveState{font-size:12px;color:var(--muted);white-space:nowrap}
 #installBtn{display:none}
+/* icons (emoji, 3D icons, imported icons; up to 4 side by side) */
+.ic{display:inline-flex;align-items:center;gap:1px;vertical-align:middle;line-height:1}
+.ic img{width:1.2em;height:1.2em;object-fit:contain;display:block}
+.ic.multi img{width:1em;height:1em}
 /* layout */
 #app{flex:1;display:flex;min-height:0;position:relative}
-#sidebar{width:270px;flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-#sideHead{display:flex;align-items:center;gap:6px;padding:10px 10px 6px}
-#sideHead b{flex:1;font-size:15px}
-#sideClose{display:none}
+#sidebar{width:var(--side-w);flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;position:relative}
+#sideGrip{position:absolute;top:0;right:-4px;bottom:0;width:8px;cursor:col-resize;z-index:6;touch-action:none}
+#sideGrip:hover,#sideGrip.drag{background:linear-gradient(90deg,transparent 3px,var(--accent) 3px,var(--accent) 5px,transparent 5px)}
+#sideHead{display:flex;align-items:center;gap:4px;padding:8px 8px 6px 10px}
+#sideHead b{font-size:15px;white-space:nowrap}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer;min-height:0;border:0;line-height:1.5}
+#sideHead .grow{flex:1}
+#sideHead button.plain{min-height:28px;padding:0 6px}
 #tree{flex:1;overflow:auto;padding:2px 6px 30px}
 .trow{display:flex;align-items:center;gap:2px;padding:2px 4px;border-radius:6px;cursor:pointer;min-height:30px;position:relative;user-select:none}
 .trow:hover{background:var(--hover)}
@@ -65,8 +74,12 @@ select,input[type=text],input[type=search],input[type=url]{background:var(--pane
 .trow .chev{width:22px;height:22px;min-height:0;padding:0;border:0;background:transparent;color:var(--muted);font-size:11px;flex:none;border-radius:4px}
 .trow .chev:hover{background:var(--line)}
 .trow .chev.none{visibility:hidden}
-.trow .ticon{width:22px;text-align:center;flex:none}
+.trow .ticon{min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:4px;font-size:15px;padding:0 1px}
+.trow .ticon:hover{background:var(--line)}
+.trow .ticon .ic img{width:19px;height:19px}
+.trow .ticon .ic.multi img{width:15px;height:15px}
 .trow .ttitle{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tree.wrap .ttitle{white-space:normal;overflow-wrap:anywhere;line-height:1.3;padding:3px 0}
 .trow .tact{display:none;gap:1px}
 .trow:hover .tact,.trow.cur .tact{display:flex}
 .trow .tact button{width:24px;height:24px;min-height:0;padding:0;border:0;background:transparent;color:var(--muted);border-radius:4px}
@@ -79,14 +92,15 @@ select,input[type=text],input[type=search],input[type=url]{background:var(--pane
 #sideFoot{border-top:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
 #sideFoot .row{display:flex;gap:6px;flex-wrap:wrap}
 #backupAge.warn{color:var(--warn);font-weight:600}
+#autoDue{display:none;background:var(--warn);color:#000;border-color:var(--warn);font-weight:600}
 #backdrop{display:none}
 #main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 /* toolbar */
 #toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
 #toolbar .sep{width:1px;height:24px;background:var(--line);margin:0 2px;flex:none}
-#toolbar button{min-width:32px;padding:2px 7px;flex:none}
-#toolbar select{flex:none}
+#toolbar button{min-width:32px;padding:2px 7px;flex:none;white-space:nowrap}
 #fontBtn{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#typeBtn{min-width:118px!important;text-align:left}
 .cbtn{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
 .cbtn i{display:block;width:16px;height:3px;margin-top:2px;border-radius:2px}
 #tableTools{display:none;gap:4px}
@@ -95,12 +109,21 @@ select,input[type=text],input[type=search],input[type=url]{background:var(--pane
 .view{flex:1;overflow:auto;display:none;padding:18px 16px 80px}
 .view.show{display:block}
 .paper{max-width:var(--page-width);margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 30px 30px}
-#pageHead{display:flex;align-items:center;gap:8px}
-#pageIcon{font-size:30px;min-height:44px;width:48px;padding:0;border-color:transparent;background:transparent}
+#pathLine{display:flex;flex-wrap:wrap;align-items:center;gap:2px 2px;font-size:13px;color:var(--muted);margin:0 0 6px;line-height:1.35}
+#pathLine.below{margin:2px 0 10px}
+#pathLine.off{display:none}
+#pathLine a,.crumbBlock a{cursor:pointer;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+#pathLine a:hover,.crumbBlock a:hover{background:var(--hover);color:var(--ink)}
+#pathLine b{padding:1px 4px;color:var(--ink);overflow-wrap:anywhere}
+#pathLine .sl,.crumbBlock .sl{opacity:.6}
+#pageHead{display:flex;align-items:flex-start;gap:8px}
+#pageIcon{font-size:30px;min-height:46px;min-width:48px;padding:0 4px;border-color:transparent;background:transparent;flex:none}
 #pageIcon:hover{background:var(--hover)}
-#pageTitle{flex:1;min-width:0;font-size:30px;font-weight:700;border:0;background:transparent;padding:4px 0;outline:none;min-height:auto}
+#pageTitle{flex:1;min-width:0;font-size:30px;font-weight:700;border:0;background:transparent;padding:4px 0;outline:none;resize:none;overflow:hidden;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere;height:auto}
+#pageTitle.clip{white-space:pre;overflow-wrap:normal}
 .pageFoot{margin-top:22px;border-top:1px dashed var(--line);padding-top:10px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .pageFoot a{color:var(--accent);cursor:pointer;margin-right:12px;display:inline-block}
+body.booting #toolbar,body.booting #pageHead,body.booting #pathLine,body.booting .pageFoot{visibility:hidden}
 /* editor content */
 .tiptap{outline:none;min-height:260px;color:var(--ink);font-family:var(--page-font);font-size:var(--page-size)}
 .tiptap p{margin:.35em 0}
@@ -134,9 +157,14 @@ select,input[type=text],input[type=search],input[type=url]{background:var(--pane
 .tableWrapper{overflow-x:auto}
 .resize-cursor{cursor:col-resize}
 .tiptap p.is-editor-empty:first-child::before{content:attr(data-placeholder);color:var(--muted);float:left;height:0;pointer-events:none}
+.crumbBlock{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:.85em;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:4px 6px;margin:.4em 0;user-select:none}
+.crumbBlock.ProseMirror-selectednode{outline:2px solid var(--accent)}
+.tiptap .crumbBlock a{color:var(--muted);text-decoration:none}.tiptap .crumbBlock b{padding:1px 4px;color:var(--ink);overflow-wrap:anywhere}
+.cxFlash{background:var(--green);color:#000;border-radius:3px}
 /* search + trash */
 .list{max-width:var(--page-width);margin:0 auto}
 .list h2{font-size:18px;margin:4px 0 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
 .hit{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:8px;cursor:pointer}
 .hit:hover{border-color:var(--accent)}
 .hit .path{font-size:12px;color:var(--muted)}
@@ -146,7 +174,7 @@ select,input[type=text],input[type=search],input[type=url]{background:var(--pane
 .trashItem .grow{flex:1;min-width:150px}
 .muted{color:var(--muted)}
 /* popovers */
-.pop{position:fixed;z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);display:none;padding:8px}
+.pop{position:fixed;z-index:76;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);display:none;padding:8px}
 .pop.show{display:block}
 #fontPop{width:300px}
 #fontQ{width:100%}
@@ -156,55 +184,110 @@ select,input[type=text],input[type=search],input[type=url]{background:var(--pane
 #fontList .fi:hover,#fontList .fi.cur{background:var(--hover)}
 #fontList .note{font-size:12px;color:var(--muted);padding:4px 8px}
 #colorPop{width:262px}
-#colorPop .sw{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
-#colorPop .sw button{width:21px;height:21px;min-height:0;padding:0;border-radius:4px;border:1px solid rgba(128,128,128,.4)}
+#colorPop .sw,.swr{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+#colorPop .sw button,.swr button{width:21px;height:21px;min-height:0;padding:0;border-radius:4px;border:1px solid rgba(128,128,128,.4)}
 #colorPop .row{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
 #colorPop h4{margin:0 0 6px;font-size:12px;color:var(--muted);font-weight:600}
-#menuPop{min-width:220px;padding:5px}
-#menuPop button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px}
-#menuPop button:hover{background:var(--hover)}
+#menuPop{z-index:79;min-width:220px;max-width:min(340px,94vw);max-height:72vh;overflow:auto;padding:5px}
+#menuPop>button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px}
+#menuPop>button:hover{background:var(--hover)}
+#menuPop>button.cur{background:var(--sel);font-weight:700}
+#menuPop .mh{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px 2px}
+#menuPop .chips{display:flex;flex-wrap:wrap;gap:3px;padding:3px 6px}
+#menuPop .chips button{min-width:40px;min-height:30px;padding:0 7px}
+#menuPop .chips button.cur{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 #menuPop hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+#linkCard{width:min(330px,92vw)}
+#lcUrl{font-size:13px;overflow-wrap:anywhere;padding:2px 4px 8px;color:var(--muted)}
+#linkCard .row{display:flex;gap:5px;flex-wrap:wrap}
 #bubble{position:fixed;z-index:55;display:none;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:3px}
 #bubble.show{display:flex}
-#bubble button{min-height:30px;min-width:30px;padding:0 6px;border:0;background:transparent}
+#bubble button{min-height:30px;min-width:30px;padding:0 6px;border:0;background:transparent;white-space:nowrap;flex:none}
 #bubble button:hover{background:var(--hover)}
+#bubble.dock{left:0!important;right:0;border-radius:0;border-width:1px 0 0;overflow-x:auto;padding:4px 6px;box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+#bubble.dock button{min-height:38px;min-width:38px}
 /* modal + toast */
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:70;padding:16px}
 #modal.show{display:flex}
-#modalBox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;width:100%;max-width:460px;max-height:86vh;overflow:auto}
+#modalBox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;width:100%;max-width:460px;max-height:88vh;overflow:auto}
+#modalBox.wide{max-width:620px}
 #modalBox h3{margin:0 0 10px;font-size:16px}
+#modalBox h4{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 #modalBox .f{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+#modalBox .fr{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+#modalBox .fr label{min-width:150px}
 #modalBox .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
 .pickList{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:6px}
 .pickList div{padding:6px 10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pickList div:hover,.pickList div.cur{background:var(--sel)}
-.emojis{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
-.emojis button{font-size:20px;padding:0;min-height:38px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:80;display:none;max-width:90vw;font-size:13.5px}
+.dragList .dr{display:flex;align-items:center;gap:6px;padding:4px;border:1px solid var(--line);border-radius:6px;margin-bottom:4px;background:var(--panel)}
+.dragList .dr.dragging{opacity:.6;outline:2px solid var(--accent)}
+.dragList .hd{cursor:grab;touch-action:none;padding:4px 6px;color:var(--muted);user-select:none;font-size:18px;line-height:1}
+.dragList .dr input{flex:1;min-width:0}
+.bpick{display:flex;flex-wrap:wrap;gap:3px}
+.bpick button{min-width:30px;min-height:30px;padding:0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:90;display:none;max-width:90vw;font-size:13.5px}
 #toast.show{display:block}
 #boot{padding:40px;text-align:center;color:var(--muted)}
+#boot button{margin-top:12px}
 details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
+/* icon picker */
+#icModal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:65;padding:12px}
+#icModal.show{display:flex}
+#icBox{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:100%;max-width:780px;height:min(88vh,740px);display:flex;flex-direction:column;padding:12px;gap:8px}
+#icBox .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#icBox .top h3{margin:0;font-size:16px;flex:1;min-width:140px;overflow-wrap:anywhere}
+#icBox .tog{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap;cursor:pointer}
+#icQ{flex:1;min-width:150px}
+#icQ.active{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
+#icGroup{max-width:220px}
+#icGroup.active{background:var(--green);color:#000;font-weight:700}
+#icGrid{flex:1;overflow:auto;display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:3px;align-content:start;border:1px solid var(--line);border-radius:8px;padding:4px}
+#icGrid.names{grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}
+.icCell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5px 2px;min-height:54px;border:1px solid transparent;border-radius:8px;background:transparent;-webkit-touch-callout:none;user-select:none}
+.icCell:hover{background:var(--hover)}
+.icCell img{width:36px;height:36px;object-fit:contain;pointer-events:none}
+.icCell .em{font-size:29px;line-height:36px;height:36px}
+.icCell .cap{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.15;margin-top:3px;overflow-wrap:anywhere;display:none}
+#icGrid.names .cap{display:block}
+.icCell.sel{border-color:var(--accent);background:var(--sel)}
+.icCell .num{position:absolute;top:2px;right:2px;background:var(--accent);color:var(--accent-ink);border-radius:50%;width:18px;height:18px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#icBox .foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#icBox .foot .grow{flex:1}
+#icCount{font-size:12px;color:var(--muted)}
+#icFly{position:fixed;z-index:78;display:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px;text-align:center;pointer-events:none;max-width:260px}
+#icFly.show{display:block}
+#icFly.touch{pointer-events:auto}
+#icFly .big img{width:108px;height:108px;object-fit:contain}
+#icFly .big .em{font-size:88px;line-height:108px}
+#icFly .nm{font-size:13px;font-weight:600;margin-top:4px;overflow-wrap:anywhere}
+#icFly .row{display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap}
 /* phones and narrow windows */
 @media (max-width:820px){
-  #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:50;width:min(300px,86vw);transform:translateX(-105%);transition:transform .2s;box-shadow:var(--shadow)}
+  #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:50;width:min(var(--side-w),88vw);transform:translateX(-105%);transition:transform .2s;box-shadow:var(--shadow)}
   #sidebar.open{transform:none}
-  #sideClose{display:inline-block}
+  #sideGrip{display:none}
   #backdrop.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:45}
-  #search{width:130px}
-  #crumbs a{max-width:110px}
+  #crumbs{display:none}
+  .searchBox{flex:1;min-width:0}
+  #search{width:100%}
   #toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:5px 8px}
   .view{padding:10px 8px 80px}
   .paper{padding:14px 14px 22px}
-  #pageTitle{font-size:24px}
+  #pageTitle,#pageIcon{font-size:24px}
   #saveState{display:none}
 }
-@media (min-width:821px){ #menuBtn{display:none} }
+@media (min-width:821px){
+  body:not(.sideHidden) #menuBtn{display:none}
+  body.sideHidden #sidebar{display:none}
+}
 @media (hover:none){ .trow .tact{display:flex} }
 </style>
+<style id="listCss"></style>
 </head>
-<body>
+<body class="booting">
 <header id="topbar">
-  <button id="menuBtn" class="plain" title="Pages">☰</button>
+  <button id="menuBtn" class="plain" title="Show the side panel">☰</button>
   <nav id="crumbs"></nav>
   <span id="saveState"></span>
   <div class="searchBox">
@@ -217,34 +300,38 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
 </header>
 <div id="app">
   <aside id="sidebar">
-    <div id="sideHead"><b>🧠 Cortex</b><button id="newRootBtn" title="New page at the top level">＋ Page</button><button id="sideClose" class="plain" title="Close">✕</button></div>
+    <div id="sideHead">
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W02</button><span class="grow"></span>
+      <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
+      <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
+      <button id="sideHide" class="plain" title="Hide the side panel">«</button>
+    </div>
     <div id="tree"></div>
     <div id="sideFoot">
-      <div class="row"><button id="trashBtn" class="plain">🗑 Trash <span id="trashCount" class="muted"></span></button></div>
+      <button id="autoDue" title="Automatic backup is waiting for your OK to write into the backup folder">⏱ Auto backup due — tap to save</button>
+      <div class="row"><button id="trashBtn" class="plain">🗑 Trash <span id="trashCount" class="muted"></span></button><button id="settingsBtn" class="plain">⚙ Settings</button></div>
       <div class="row"><button id="saveBackupBtn">💾 Save backup</button><button id="openBackupBtn">📂 Open</button></div>
       <div id="backupAge"></div>
       <input type="file" id="backupFile" accept=".json,application/json" hidden>
     </div>
+    <div id="sideGrip" title="Drag to change the width"></div>
   </aside>
   <div id="backdrop"></div>
   <div id="main">
     <div id="toolbar">
-      <select id="blockSel" title="Block type">
-        <option value="p">Text</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option>
-        <option value="ul">• Bullet list</option><option value="ol">1. Numbered list</option><option value="todo">☑ To-do list</option>
-        <option value="toggle">▸ Toggle list</option><option value="quote">❝ Quote</option><option value="code">{ } Code</option>
-      </select>
+      <button id="typeBtn" data-menu="type" title="Turn into: text, heading, list, toggle, quote…">Text ▾</button>
       <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
       <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
       <button data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
       <button data-cmd="strike" title="Strikethrough"><s>S</s></button>
       <span class="sep"></span>
       <button id="fontBtn" data-pop="font" title="Font">Default font ▾</button>
-      <select id="sizeSel" title="Font size"></select>
+      <button id="sizeBtn" data-menu="size" title="Font size">Size ▾</button>
       <button class="cbtn" data-pop="fg" title="Text color">A<i id="fgBar" style="background:#c0392b"></i></button>
       <button class="cbtn" data-pop="bg" title="Background color">🖍<i id="bgBar" style="background:#fff2cc"></i></button>
-      <select id="lineSel" title="Line spacing"><option value="">↕ Spacing</option><option value="1">1.0</option><option value="1.15">1.15</option><option value="1.5">1.5</option><option value="2">2.0</option></select>
-      <select id="alignSel" title="Alignment"><option value="left">⯇ Left</option><option value="center">≡ Center</option><option value="right">⯈ Right</option><option value="justify">☰ Justify</option></select>
+      <button id="spaceBtn" data-menu="space" title="Line spacing and space between paragraphs">↕ ▾</button>
+      <button id="alignBtn" data-menu="align" title="Alignment">⯇ ▾</button>
+      <button id="listBtn" data-menu="list" title="List style: numbering and bullets">1.1 ▾</button>
       <span class="sep"></span>
       <button data-cmd="sink" title="Indent list item (Tab)">⇥</button>
       <button data-cmd="lift" title="Outdent list item (Shift+Tab)">⇤</button>
@@ -259,13 +346,14 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
       <button data-cmd="undo" title="Undo (Ctrl+Z)">↶</button>
       <button data-cmd="redo" title="Redo (Ctrl+Y)">↷</button>
       <span class="sep"></span>
-      <button data-cmd="pageStyle" title="Page style: default font, size and width">Aa</button>
+      <button data-cmd="pageStyle" title="Page style: default font, size, width and title look">Aa</button>
     </div>
     <section id="pageView" class="view show">
       <div class="paper" id="paper">
+        <nav id="pathLine" aria-label="Page path"></nav>
         <div id="pageHead">
           <button id="pageIcon" title="Change icon">📄</button>
-          <input id="pageTitle" type="text" placeholder="Untitled" aria-label="Page title">
+          <textarea id="pageTitle" rows="1" placeholder="Untitled" aria-label="Page title" spellcheck="true"></textarea>
         </div>
         <div id="editorHost"><div id="boot">Starting Cortex… (the first start needs internet)</div></div>
         <div class="pageFoot">
@@ -279,10 +367,12 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
   </div>
 </div>
 <div id="bubble">
+  <button data-menu="type" title="Turn into">¶ ▾</button>
   <button data-cmd="bold" title="Bold"><b>B</b></button>
   <button data-cmd="italic" title="Italic"><i>I</i></button>
   <button data-cmd="underline" title="Underline"><u>U</u></button>
   <button data-cmd="strike" title="Strikethrough"><s>S</s></button>
+  <button data-menu="size" title="Font size" id="bSize">16 ▾</button>
   <button data-pop="font" title="Font">Aa</button>
   <button data-pop="fg" title="Text color">A</button>
   <button data-pop="bg" title="Background color">🖍</button>
@@ -294,16 +384,33 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
 </div>
 <div id="colorPop" class="pop"></div>
 <div id="menuPop" class="pop"></div>
+<div id="linkCard" class="pop">
+  <div id="lcUrl"></div>
+  <div class="row"><button id="lcOpen" class="on">↗ Open</button><button id="lcCopy">⧉ Copy</button><button id="lcEdit">✎ Edit</button><button id="lcRemove">✕ Remove</button></div>
+  <div class="muted small" style="margin-top:6px">DT: Ctrl+click a link (or click with the mouse wheel) to open it in a background tab.</div>
+</div>
+<div id="icModal"><div id="icBox"></div></div>
+<div id="icFly"></div>
 <div id="modal"><div id="modalBox"></div></div>
 <div id="toast"></div>
 
-<script type="module">
-import { Editor, Extension } from 'https://esm.sh/@tiptap/core@3.34.0';
+<script>
+/* If the building blocks cannot load (no internet on the very first start), say so instead of showing a half-working page. */
+window.cxFail = function(){
+  if (window.cxStarted) return;
+  var b = document.getElementById('boot');
+  if (b) b.innerHTML = '⚠ Cortex needs the internet once to finish setting up.<br>Connect to the internet, then reload. After that it also works offline.<br><button onclick="location.reload()">↻ Reload</button>';
+};
+setTimeout(function(){ if (!window.cxStarted && !navigator.onLine) window.cxFail(); }, 4000);
+setTimeout(function(){ if (!window.cxStarted) window.cxFail(); }, 20000);
+</script>
+<script type="module" onerror="cxFail()">
+import { Editor, Extension, Node as TNode } from 'https://esm.sh/@tiptap/core@3.34.0';
 import { Plugin, PluginKey } from 'https://esm.sh/@tiptap/pm@3.34.0/state';
 import { Decoration, DecorationSet } from 'https://esm.sh/@tiptap/pm@3.34.0/view';
 import { StarterKit } from 'https://esm.sh/@tiptap/starter-kit@3.34.0';
 import { TextStyleKit } from 'https://esm.sh/@tiptap/extension-text-style@3.34.0';
-import { TaskList, TaskItem } from 'https://esm.sh/@tiptap/extension-list@3.34.0';
+import { TaskList, TaskItem, OrderedList, BulletList } from 'https://esm.sh/@tiptap/extension-list@3.34.0';
 import { Details, DetailsSummary, DetailsContent } from 'https://esm.sh/@tiptap/extension-details@3.34.0';
 import { TableKit } from 'https://esm.sh/@tiptap/extension-table@3.34.0';
 import { TextAlign } from 'https://esm.sh/@tiptap/extension-text-align@3.34.0';
@@ -311,7 +418,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W01';
+const BUILD = 'W02';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -320,6 +427,20 @@ const ls = {
 };
 const isNarrow = () => matchMedia('(max-width:820px)').matches;
 const isTouch = matchMedia('(hover:none)').matches;
+const isMobileUA = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+const isMac = /Mac/i.test(navigator.platform || '');
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+/* ================= settings (kept on this device) ================= */
+const SETTINGS_DEF = {
+  titleWrap: true, treeWrap: false, pathPos: 'above', linkClick: 'card',
+  numDefault: 'outline', bulletDefault: 'classic', bulletSchemes: [],
+  sideW: 270, sideHidden: false,
+  bk: { auto: isMobileUA ? '24h' : 'change', threshold: 2000, keep: 20, prefix: 'Cortex backup', dateFmt: 'ymd', timeFmt: '24', tz: 'local' }
+};
+const saved = ls.get('cx-settings', {});
+const settings = { ...SETTINGS_DEF, ...saved, bk: { ...SETTINGS_DEF.bk, ...(saved.bk || {}) } };
+const saveSettings = () => ls.set('cx-settings', settings);
 
 /* ================= theme ================= */
 const THEMES = [['auto', '◐', 'Screen: Auto (follows the device)'], ['light', '☀', 'Screen: Light'], ['dark', '☾', 'Screen: Dark']];
@@ -332,6 +453,7 @@ function applyTheme(){
 }
 $('#themeBtn').onclick = () => { themeIdx = (themeIdx + 1) % THEMES.length; applyTheme(); };
 applyTheme();
+const isDarkNow = () => { const k = THEMES[themeIdx][0]; return k === 'dark' || (k === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); };
 
 /* ================= toast ================= */
 let toastT;
@@ -339,8 +461,14 @@ function toast(m, ms = 3500){ const t = $('#toast'); t.textContent = m; t.classL
 
 /* ================= database ================= */
 const dbp = new Promise((res, rej) => {
-  const r = indexedDB.open('cortex', 1);
-  r.onupgradeneeded = () => { const db = r.result; db.createObjectStore('pages', { keyPath: 'id' }); db.createObjectStore('docs'); db.createObjectStore('meta'); };
+  const r = indexedDB.open('cortex', 2);
+  r.onupgradeneeded = () => {
+    const db = r.result;
+    if (!db.objectStoreNames.contains('pages')) db.createObjectStore('pages', { keyPath: 'id' });
+    if (!db.objectStoreNames.contains('docs')) db.createObjectStore('docs');
+    if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
+    if (!db.objectStoreNames.contains('icons')) db.createObjectStore('icons', { keyPath: 'id' });
+  };
   r.onsuccess = () => res(r.result);
   r.onerror = () => rej(r.error);
 });
@@ -363,12 +491,15 @@ const db = {
   delDoc: (id) => idb('docs', 'readwrite', s => s.delete(id)),
   meta: (k) => idb('meta', 'readonly', s => s.get(k)),
   putMeta: (k, v) => idb('meta', 'readwrite', s => s.put(v, k)),
+  delMeta: (k) => idb('meta', 'readwrite', s => s.delete(k)),
+  icons: () => idb('icons', 'readonly', s => s.getAll()),
+  putIcon: (ic) => idb('icons', 'readwrite', s => s.put(ic)),
+  delIcon: (id) => idb('icons', 'readwrite', s => s.delete(id)),
   clearAll: async () => { for (const s of ['pages', 'docs']) await idb(s, 'readwrite', st => st.clear()); }
 };
 
 /* ================= pages model ================= */
 let pages = new Map();
-const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const live = (p) => p && !p.trashed;
 const kids = (pid) => [...pages.values()].filter(p => live(p) && (p.parentId || null) === (pid || null)).sort((a, b) => a.order - b.order);
 function ancestors(id){ const out = []; let p = pages.get(id); const seen = new Set(); while (p && p.parentId && !seen.has(p.parentId)) { seen.add(p.parentId); p = pages.get(p.parentId); if (p) out.unshift(p); } return out; }
@@ -378,11 +509,40 @@ const titleOf = (p) => (p && p.title && p.title.trim()) || 'Untitled';
 const pathOf = (p) => [...ancestors(p.id).map(titleOf), titleOf(p)].join(' / ');
 function makePage(parentId, title = ''){
   const sib = kids(parentId);
-  return { id: newId(), parentId: parentId || null, order: sib.length ? sib[sib.length - 1].order + 1 : 0, title, icon: '📄', created: Date.now(), updated: Date.now(), trashed: 0, open: false, links: [], text: '', style: {} };
+  return { id: newId(), parentId: parentId || null, order: sib.length ? sib[sib.length - 1].order + 1 : 0, title, icon: '📄', icons: null, created: Date.now(), updated: Date.now(), trashed: 0, open: false, links: [], text: '', style: {} };
 }
-async function savePages(list){ list.forEach(p => pages.set(p.id, p)); await db.putPages(list); }
+async function savePages(list, change = 10){ list.forEach(p => pages.set(p.id, p)); await db.putPages(list); noteChange(change); }
 
-/* ================= editor ================= */
+/* ================= icons: emoji, Fluent Emoji 3D, imported ================= */
+const FL_VER = '1.1.0';
+const flUrl = (h) => `https://cdn.jsdelivr.net/npm/@lobehub/fluent-emoji-3d@${FL_VER}/assets/${h}.webp`;
+let FL = [], FL_BY_H = new Map();
+let flLoad = null;
+function loadFluent(){
+  if (!flLoad) flLoad = fetch('icons/fluent3d.json').then(r => r.json()).then(list => { FL = list; FL_BY_H = new Map(list.map(x => [x.h, x])); }).catch(() => { flLoad = null; });
+  return flLoad;
+}
+const customIcons = new Map();
+const iconRefs = (p) => (p && p.icons && p.icons.length) ? p.icons : [(p && p.icon) || '📄'];
+function refName(r){
+  if (r.startsWith('f:')) { const x = FL_BY_H.get(r.slice(2)); return x ? x.n : '3D icon'; }
+  if (r.startsWith('c:')) { const c = customIcons.get(r.slice(2)); return c ? c.name : 'Imported icon'; }
+  return r;
+}
+function refText(r){
+  if (r.startsWith('f:')) { const x = FL_BY_H.get(r.slice(2)); return x ? x.e : '🙂'; }
+  if (r.startsWith('c:')) return '🖼';
+  return r;
+}
+function refHTML(r){
+  if (r.startsWith('f:')) return `<img src="${flUrl(esc(r.slice(2)))}" alt="" draggable="false" loading="lazy">`;
+  if (r.startsWith('c:')) { const c = customIcons.get(r.slice(2)); return c ? `<img src="${c.data}" alt="" draggable="false">` : '<span>🖼</span>'; }
+  return `<span>${esc(r)}</span>`;
+}
+function iconHTML(p){ const refs = iconRefs(p); return `<span class="ic${refs.length > 1 ? ' multi' : ''}">${refs.map(refHTML).join('')}</span>`; }
+const iconText = (p) => iconRefs(p).map(refText).join('');
+
+/* ================= editor extensions ================= */
 function lum(c){
   let r, g, b, m;
   if ((m = /^#([0-9a-f]{6})$/i.exec(c))) { const n = parseInt(m[1], 16); r = n >> 16; g = (n >> 8) & 255; b = n & 255; }
@@ -391,7 +551,7 @@ function lum(c){
   else return null;
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 }
-/* Text on a background color gets dark or light ink automatically (unless it has its own text color). Display only: the page data is not changed. */
+/* Text on a background color gets dark or light ink automatically (display only). */
 const AutoContrast = Extension.create({
   name: 'autoContrast',
   addProseMirrorPlugins(){
@@ -413,24 +573,155 @@ const AutoContrast = Extension.create({
     })];
   }
 });
+/* Paragraph spacing: line spacing + space before/after, for whole paragraphs and headings (like Word). */
+const BlockSpacing = Extension.create({
+  name: 'blockSpacing',
+  addGlobalAttributes(){
+    return [{ types: ['paragraph', 'heading'], attributes: {
+      lineHeight: { default: null, parseHTML: el => el.style.lineHeight || null, renderHTML: a => a.lineHeight ? { style: `line-height:${a.lineHeight}` } : {} },
+      spaceBefore: { default: null, parseHTML: el => el.getAttribute('data-sb'), renderHTML: a => a.spaceBefore != null && a.spaceBefore !== '' ? { 'data-sb': a.spaceBefore, style: `margin-top:${a.spaceBefore}pt` } : {} },
+      spaceAfter: { default: null, parseHTML: el => el.getAttribute('data-sa'), renderHTML: a => a.spaceAfter != null && a.spaceAfter !== '' ? { 'data-sa': a.spaceAfter, style: `margin-bottom:${a.spaceAfter}pt` } : {} }
+    } }];
+  }
+});
+/* List formats: the outermost list decides the style; nested lists follow it. */
+const NUM_FORMATS = [
+  ['outline', '1 · 1.1 · 1.1.1 — Outline (no indents)'],
+  ['outline-ind', '1 · 1.1 · 1.1.1 — Outline, indented'],
+  ['decimal', '1. · a. · i.'],
+  ['upper', 'A. · 1. · a.'],
+  ['roman', 'I. · A. · 1.'],
+  ['paren', '(1) · (a) · (i)'],
+  ['half', '1) · a) · i)']
+];
+const NUM_TYPES = {
+  decimal: ['decimal', 'lower-alpha', 'lower-roman'], upper: ['upper-alpha', 'decimal', 'lower-alpha'], roman: ['upper-roman', 'upper-alpha', 'decimal'],
+  paren: ['cx-paren-d', 'cx-paren-a', 'cx-paren-r'], half: ['cx-half-d', 'cx-half-a', 'cx-half-r']
+};
+const BULLET_SCHEMES = [
+  { id: 'classic', name: 'Classic', levels: ['●', '○', '■'] },
+  { id: 'squares', name: 'Squares', levels: ['■', '□', '▪'] },
+  { id: 'diamonds', name: 'Diamonds', levels: ['◆', '◇', '⬩'] },
+  { id: 'arrows', name: 'Arrows', levels: ['➤', '▸', '›'] },
+  { id: 'stars', name: 'Stars', levels: ['★', '☆', '✦'] },
+  { id: 'dashes', name: 'Dashes', levels: ['–', '—', '·'] }
+];
+const allSchemes = () => [...BULLET_SCHEMES, ...settings.bulletSchemes];
+const schemeOf = (id) => allSchemes().find(s => s.id === id) || BULLET_SCHEMES[0];
+function listStyleFor(kind, fmt, lv, start){
+  if (kind === 'ol') {
+    if (fmt === 'outline' || fmt === 'outline-ind') return { 'data-f': fmt, 'data-lv': String(lv), style: lv === 1 ? `counter-reset:cx ${(+start || 1) - 1}` : 'counter-reset:cx' };
+    const types = NUM_TYPES[fmt] || NUM_TYPES.decimal;
+    return { 'data-f': fmt, 'data-lv': String(lv), style: `list-style-type:${types[(lv - 1) % types.length]}` };
+  }
+  const levels = schemeOf(fmt).levels;
+  const ch = levels[(lv - 1) % levels.length] || '●';
+  return { 'data-b': fmt, 'data-lv': String(lv), style: `list-style-type:"${ch.replace(/"/g, '')}  "` };
+}
+function listDecos(doc){
+  const decos = [];
+  const walk = (node, pos, ctx) => {
+    node.forEach((child, offset) => {
+      const cpos = pos + 1 + offset;
+      const n = child.type.name;
+      if (n === 'orderedList' || n === 'bulletList') {
+        const kind = n === 'orderedList' ? 'ol' : 'ul';
+        const up = ctx[kind];
+        const lv = up ? up.lv + 1 : 1;
+        const fmt = up ? up.fmt : (kind === 'ol' ? (child.attrs.fmt || settings.numDefault) : (child.attrs.scheme || settings.bulletDefault));
+        decos.push(Decoration.node(cpos, cpos + child.nodeSize, listStyleFor(kind, fmt, lv, child.attrs.start)));
+        walk(child, cpos, { ...ctx, [kind]: { lv, fmt } });
+      } else if (!child.isLeaf && child.childCount) walk(child, cpos, ctx);
+    });
+  };
+  walk(doc, -1, {});
+  return DecorationSet.create(doc, decos);
+}
+const ListFormats = Extension.create({
+  name: 'listFormats',
+  addProseMirrorPlugins(){ return [new Plugin({ key: new PluginKey('listFormats'), props: { decorations: (state) => listDecos(state.doc) } })]; }
+});
+const LIST_CSS = `
+@counter-style cx-paren-d{system:extends decimal;prefix:"(";suffix:") "}
+@counter-style cx-paren-a{system:extends lower-alpha;prefix:"(";suffix:") "}
+@counter-style cx-paren-r{system:extends lower-roman;prefix:"(";suffix:") "}
+@counter-style cx-half-d{system:extends decimal;suffix:") "}
+@counter-style cx-half-a{system:extends lower-alpha;suffix:") "}
+@counter-style cx-half-r{system:extends lower-roman;suffix:") "}
+ol[data-f^="outline"]{list-style:none;padding-left:0}
+ol[data-f^="outline"]>li{counter-increment:cx}
+ol[data-f^="outline"]>li>:first-child::before{content:counters(cx,".") "\\00a0\\00a0";font-variant-numeric:tabular-nums;font-weight:600}
+ol[data-f="outline-ind"]:not([data-lv="1"]):not([data-lv="2"]){padding-left:.84em}
+`;
+$('#listCss').textContent = LIST_CSS;
+const CxOrderedList = OrderedList.extend({
+  addAttributes(){ return { ...this.parent?.(), fmt: { default: null, parseHTML: el => el.getAttribute('data-fmt'), renderHTML: a => a.fmt ? { 'data-fmt': a.fmt } : {} } }; }
+});
+const CxBulletList = BulletList.extend({
+  addAttributes(){ return { ...this.parent?.(), scheme: { default: null, parseHTML: el => el.getAttribute('data-scheme'), renderHTML: a => a.scheme ? { 'data-scheme': a.scheme } : {} } }; }
+});
+/* Breadcrumb block: shows the page's path anywhere in the page; tap a part to open it. */
+function fillCrumbs(dom){
+  const p = pages.get(currentId);
+  dom.innerHTML = '';
+  if (!p) return;
+  const lead = document.createElement('span'); lead.textContent = '⤷ '; lead.className = 'sl'; dom.appendChild(lead);
+  [...ancestors(p.id), p].forEach((a, i, arr) => {
+    if (i === arr.length - 1) { const b = document.createElement('b'); b.innerHTML = iconHTML(a) + ' ' + esc(titleOf(a)); dom.appendChild(b); return; }
+    const el = document.createElement('a'); el.innerHTML = iconHTML(a) + ' ' + esc(titleOf(a));
+    el.onmousedown = (e) => e.preventDefault();
+    el.onclick = (e) => { e.preventDefault(); e.stopPropagation(); if (a.id !== currentId) openPage(a.id); };
+    dom.appendChild(el);
+    if (i < arr.length - 1) { const s = document.createElement('span'); s.className = 'sl'; s.textContent = '›'; dom.appendChild(s); }
+  });
+}
+const refreshCrumbBlocks = () => document.querySelectorAll('.tiptap .crumbBlock').forEach(fillCrumbs);
+const Breadcrumb = TNode.create({
+  name: 'breadcrumb', group: 'block', atom: true, selectable: true, draggable: true,
+  parseHTML(){ return [{ tag: 'div[data-type="breadcrumb"]' }]; },
+  renderHTML(){ return ['div', { 'data-type': 'breadcrumb' }]; },
+  addNodeView(){ return () => { const dom = document.createElement('div'); dom.className = 'crumbBlock'; dom.dataset.type = 'breadcrumb'; dom.contentEditable = 'false'; fillCrumbs(dom); return { dom, ignoreMutation: () => true, stopEvent: (e) => !!(e.target && e.target.closest && e.target.closest('a')) }; }; }
+});
+/* Short green flash on a search hit. */
+const flashKey = new PluginKey('cxFlash');
+const Flash = Extension.create({
+  name: 'cxFlash',
+  addProseMirrorPlugins(){
+    return [new Plugin({
+      key: flashKey,
+      state: {
+        init: () => DecorationSet.empty,
+        apply(tr, set){ const m = tr.getMeta(flashKey); if (m === null) return DecorationSet.empty; if (m) return DecorationSet.create(tr.doc, [Decoration.inline(m.from, m.to, { class: 'cxFlash' })]); return set.map(tr.mapping, tr.doc); }
+      },
+      props: { decorations(state){ return flashKey.getState(state); } }
+    })];
+  }
+});
 function makeEditor(el, ydoc){
   return new Editor({
     element: el,
     extensions: [
-      StarterKit.configure({ undoRedo: false, link: { openOnClick: false, autolink: true, defaultProtocol: 'https', isAllowedUri: (url, ctx) => url.startsWith('#page:') || ctx.defaultValidate(url) } }),
-      TextStyleKit,
+      StarterKit.configure({ undoRedo: false, orderedList: false, bulletList: false, link: { openOnClick: false, autolink: true, defaultProtocol: 'https', isAllowedUri: (url, ctx) => url.startsWith('#page:') || ctx.defaultValidate(url) } }),
+      CxOrderedList, CxBulletList,
+      TextStyleKit.configure({ lineHeight: false }),
       TaskList, TaskItem.configure({ nested: true }),
       Details.configure({ persist: true, HTMLAttributes: { class: 'details' } }), DetailsSummary, DetailsContent,
       TableKit.configure({ table: { resizable: true } }),
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
       Placeholder.configure({ placeholder: 'Write here…' }),
-      AutoContrast,
+      BlockSpacing, ListFormats, Breadcrumb, Flash, AutoContrast,
       Collaboration.configure({ document: ydoc, field: 'default' })
     ],
     onFocus: () => syncToolbar(),
     onBlur: () => setTimeout(hideBubbleIfIdle, 150),
     onSelectionUpdate: () => { syncToolbar(); placeBubble(); },
-    onTransaction: () => syncToolbar()
+    onTransaction: ({ transaction: tr }) => {
+      syncToolbar();
+      if (tr.docChanged && !tr.getMeta('y-sync$')) {
+        let n = 0; for (const s of tr.steps) { if (s.slice) n += Math.max(1, (s.to - s.from) + s.slice.size); else n += 1; }
+        noteChange(n);
+      }
+    }
   });
 }
 
@@ -467,40 +758,57 @@ async function openPage(id, seedHtml){
     if (seedHtml) editor.commands.setContent(seedHtml);
     ydoc.on('update', scheduleSave);
     $('#pageTitle').value = p.title || '';
-    $('#pageIcon').textContent = p.icon || '📄';
+    renderHeadIcon();
     applyPageStyle(p);
     let changed = false;
     for (const a of ancestors(id)) if (!a.open) { a.open = true; changed = true; }
-    if (changed) await savePages(ancestors(id));
+    if (changed) await savePages(ancestors(id), 0);
     showView('pageView');
     renderTree(); renderCrumbs(); renderFoot(); syncToolbar();
+    fitTitle();
     db.putMeta('lastPage', id);
     if (seedHtml) await flushSave();
     if (isNarrow()) closeSidebar();
     $('#pageView').scrollTop = 0;
   } finally { opening = false; }
 }
+function renderHeadIcon(){ const p = pages.get(currentId); if (p) $('#pageIcon').innerHTML = iconHTML(p); }
 function applyPageStyle(p){
-  const st = p.style || {}, paper = $('#paper');
-  paper.style.setProperty('--page-font', st.font ? `"${st.font}", "Segoe UI", system-ui, sans-serif` : '');
-  paper.style.setProperty('--page-size', st.size || '');
-  paper.style.setProperty('--page-width', { wide: '1200px', full: '100%' }[st.width] || '');
-  if (!st.font) paper.style.removeProperty('--page-font');
-  if (!st.size) paper.style.removeProperty('--page-size');
-  if (!st.width || st.width === 'normal') paper.style.removeProperty('--page-width');
+  const st = p.style || {}, paper = $('#paper'), t = $('#pageTitle');
+  if (st.font) paper.style.setProperty('--page-font', `"${st.font}", "Segoe UI", system-ui, sans-serif`); else paper.style.removeProperty('--page-font');
+  if (st.size) paper.style.setProperty('--page-size', st.size); else paper.style.removeProperty('--page-size');
+  if (st.width === 'wide' || st.width === 'full') paper.style.setProperty('--page-width', st.width === 'wide' ? '1200px' : '100%'); else paper.style.removeProperty('--page-width');
+  t.style.fontFamily = st.titleFont ? `"${st.titleFont}", "Segoe UI", system-ui, sans-serif` : '';
+  t.style.fontSize = st.titleSize || '';
+  t.style.color = st.titleColor || '';
+  $('#pageIcon').style.fontSize = st.titleSize || '';
+  fitTitle();
+}
+/* Title: wraps onto more lines by default; Settings can make it one clipped line. */
+function fitTitle(){
+  const t = $('#pageTitle');
+  t.classList.toggle('clip', !settings.titleWrap);
+  t.setAttribute('wrap', settings.titleWrap ? 'soft' : 'off');
+  t.style.height = 'auto';
+  t.style.height = t.scrollHeight + 'px';
 }
 $('#pageTitle').addEventListener('input', (e) => {
   const p = pages.get(currentId); if (!p) return;
+  if (/\n/.test(e.target.value)) e.target.value = e.target.value.replace(/\s*\n\s*/g, ' ');
   p.title = e.target.value;
   const row = document.querySelector(`.trow[data-id="${p.id}"] .ttitle`); if (row) row.textContent = titleOf(p);
-  renderCrumbs(); scheduleSave();
+  renderCrumbs(); scheduleSave(); fitTitle(); noteChange(1);
 });
 $('#pageTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); editor && editor.commands.focus('start'); } });
+window.addEventListener('resize', fitTitle);
 
 /* ================= page tree ================= */
 let dragId = null;
 function renderTree(){
   const box = $('#tree'); box.innerHTML = '';
+  box.classList.toggle('wrap', !!settings.treeWrap);
+  $('#treeWrapBtn').classList.toggle('on', !!settings.treeWrap);
+  $('#treeWrapBtn').title = settings.treeWrap ? 'Page names wrap — tap to clip them to one line' : 'Page names are clipped — tap to wrap them';
   const add = (pid, depth) => {
     for (const p of kids(pid)) {
       const hasKids = kids(p.id).length > 0;
@@ -508,13 +816,14 @@ function renderTree(){
       row.className = 'trow' + (p.id === currentId ? ' cur' : '');
       row.dataset.id = p.id;
       row.style.paddingLeft = (4 + depth * 16) + 'px';
-      row.innerHTML = `<button class="chev ${hasKids ? '' : 'none'}" title="${p.open ? 'Fold' : 'Unfold'}">${p.open ? '▾' : '▸'}</button><span class="ticon">${esc(p.icon || '📄')}</span><span class="ttitle">${esc(titleOf(p))}</span><span class="tact"><button data-a="add" title="Add a page inside">＋</button><button data-a="menu" title="More">⋯</button></span>`;
+      row.innerHTML = `<button class="chev ${hasKids ? '' : 'none'}" title="${p.open ? 'Fold' : 'Unfold'}">${p.open ? '▾' : '▸'}</button><span class="ticon" title="Change icon">${iconHTML(p)}</span><span class="ttitle">${esc(titleOf(p))}</span><span class="tact"><button data-a="add" title="Add a page inside">＋</button><button data-a="menu" title="More">⋯</button></span>`;
       row.draggable = !isTouch;
       row.onclick = (e) => {
         const a = e.target.closest('button');
         if (a && a.classList.contains('chev')) { toggleOpen(p.id); return; }
         if (a && a.dataset.a === 'add') { addPage(p.id); return; }
         if (a && a.dataset.a === 'menu') { pageMenu(p.id, a); return; }
+        if (e.target.closest('.ticon')) { openIconPicker(p.id); return; }
         openPage(p.id);
       };
       row.addEventListener('dragstart', (e) => { dragId = p.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', p.id); });
@@ -542,7 +851,7 @@ function renderTree(){
   $('#trashCount').textContent = tc ? `(${tc})` : '';
 }
 function clearDrop(){ document.querySelectorAll('.drop-before,.drop-after,.drop-inside').forEach(el => el.classList.remove('drop-before', 'drop-after', 'drop-inside')); }
-async function toggleOpen(id){ const p = pages.get(id); p.open = !p.open; await savePages([p]); renderTree(); }
+async function toggleOpen(id){ const p = pages.get(id); p.open = !p.open; await savePages([p], 0); renderTree(); }
 async function addPage(parentId){
   const p = makePage(parentId);
   const changed = [p];
@@ -564,7 +873,7 @@ async function movePage(id, targetId, zone){
   sib.forEach((s, i) => { s.order = i; });
   const changed = [...sib];
   if (parentId) { const par = pages.get(parentId); par.open = true; changed.push(par); }
-  await savePages(changed);
+  await savePages(changed, 30);
   renderTree(); renderCrumbs(); renderFoot();
 }
 function pageMenu(id, anchor){
@@ -572,6 +881,7 @@ function pageMenu(id, anchor){
   openMenu(anchor, [
     ['📄 Open', () => openPage(id)],
     ['＋ Add a page inside', () => addPage(id)],
+    ['🙂 Change icon…', () => openIconPicker(id)],
     ['↪ Move to…', () => moveDialog(id)],
     ['⧉ Duplicate', () => duplicatePage(id)],
     null,
@@ -581,7 +891,7 @@ function pageMenu(id, anchor){
 function moveDialog(id){
   const p = pages.get(id);
   const options = [['', '⬆ Top level (no parent)']];
-  const walk = (pid, depth) => { for (const k of kids(pid)) { if (k.id === id) continue; options.push([k.id, '  '.repeat(depth) + (k.icon || '📄') + ' ' + titleOf(k)]); walk(k.id, depth + 1); } };
+  const walk = (pid, depth) => { for (const k of kids(pid)) { if (k.id === id) continue; options.push([k.id, '  '.repeat(depth) + iconText(k) + ' ' + titleOf(k)]); walk(k.id, depth + 1); } };
   walk(null, 0);
   modal(`<h3>↪ Move “${esc(titleOf(p))}” into…</h3>
     <input type="text" id="mvQ" placeholder="Filter pages" style="width:100%">
@@ -594,7 +904,7 @@ function moveDialog(id){
 async function duplicatePage(id){
   if (id === currentId) await flushSave();
   const src = pages.get(id);
-  const copy = { ...makePage(src.parentId, titleOf(src) + ' (copy)'), icon: src.icon, style: { ...(src.style || {}) }, text: src.text, links: [...(src.links || [])] };
+  const copy = { ...makePage(src.parentId, titleOf(src) + ' (copy)'), icon: src.icon, icons: src.icons ? [...src.icons] : null, style: { ...(src.style || {}) }, text: src.text, links: [...(src.links || [])] };
   const sib = kids(src.parentId);
   const at = sib.findIndex(s => s.id === id);
   sib.splice(at + 1, 0, copy); sib.forEach((s, i) => { s.order = i; });
@@ -636,7 +946,7 @@ function renderTrash(){
   $('#trashList').innerHTML = `<h2>🗑 Trash</h2>
     <p class="muted">Pages here are kept until you delete them forever. Restoring brings back their sub-pages too.</p>
     ${roots.length ? `<p><button id="emptyTrash">Delete everything in the Trash forever…</button></p>` : '<p class="muted">The Trash is empty.</p>'}
-    ${roots.map(p => { const n = descendants(p.id).filter(d => d.trashed === p.trashed).length; return `<div class="trashItem" data-id="${p.id}"><span>${esc(p.icon || '📄')}</span><span class="grow"><b>${esc(titleOf(p))}</b>${n ? ` <span class="muted">+ ${n} sub-page(s)</span>` : ''}<br><span class="muted" style="font-size:12px">Trashed ${new Date(p.trashed).toLocaleString()}</span></span><button data-a="restore">↺ Restore</button><button data-a="del">Delete forever</button></div>`; }).join('')}`;
+    ${roots.map(p => { const n = descendants(p.id).filter(d => d.trashed === p.trashed).length; return `<div class="trashItem" data-id="${p.id}"><span>${iconHTML(p)}</span><span class="grow"><b>${esc(titleOf(p))}</b>${n ? ` <span class="muted">+ ${n} sub-page(s)</span>` : ''}<br><span class="muted" style="font-size:12px">Trashed ${new Date(p.trashed).toLocaleString()}</span></span><button data-a="restore">↺ Restore</button><button data-a="del">Delete forever</button></div>`; }).join('')}`;
   const et = $('#emptyTrash');
   if (et) et.onclick = async () => {
     const all = [...pages.values()].filter(p => p.trashed);
@@ -656,40 +966,76 @@ function renderTrash(){
 }
 $('#trashBtn').onclick = () => { clearSearch(false); renderTrash(); showView('trashView'); renderCrumbs('🗑 Trash'); if (isNarrow()) closeSidebar(); };
 
-/* ================= crumbs, sub-pages, backlinks ================= */
+/* ================= path line, top bar, sub-pages, backlinks ================= */
 function renderCrumbs(label){
   const c = $('#crumbs'); c.innerHTML = '';
   if (label) { c.innerHTML = `<a>${esc(label)}</a>`; return; }
   const p = pages.get(currentId); if (!p) return;
   [...ancestors(p.id), p].forEach((a, i, arr) => {
-    const el = document.createElement('a'); el.textContent = (a.icon || '📄') + ' ' + titleOf(a); el.title = titleOf(a);
+    const el = document.createElement('a'); el.innerHTML = iconHTML(a) + ' ' + esc(titleOf(a)); el.title = titleOf(a);
     el.onclick = () => openPage(a.id); c.appendChild(el);
     if (i < arr.length - 1) { const s = document.createElement('span'); s.className = 'slash'; s.textContent = '/'; c.appendChild(s); }
+  });
+  renderPathLine();
+  refreshCrumbBlocks();
+}
+function renderPathLine(){
+  const pl = $('#pathLine'), p = pages.get(currentId);
+  pl.className = settings.pathPos === 'off' ? 'off' : settings.pathPos === 'below' ? 'below' : '';
+  const head = $('#pageHead');
+  if (settings.pathPos === 'below') head.after(pl); else head.before(pl);
+  pl.innerHTML = '';
+  if (!p) return;
+  const arr = [...ancestors(p.id), p];
+  arr.forEach((a, i) => {
+    if (i === arr.length - 1) { const b = document.createElement('b'); b.innerHTML = iconHTML(a) + ' ' + esc(titleOf(a)); pl.appendChild(b); return; }
+    const el = document.createElement('a'); el.innerHTML = iconHTML(a) + ' ' + esc(titleOf(a)); el.onclick = () => openPage(a.id); pl.appendChild(el);
+    const s = document.createElement('span'); s.className = 'sl'; s.textContent = '›'; pl.appendChild(s);
   });
 }
 function renderFoot(){
   const p = pages.get(currentId); if (!p) return;
   const sub = kids(p.id), sp = $('#subpages');
   sp.innerHTML = `<span>Pages inside: </span>`;
-  sub.forEach(k => { const a = document.createElement('a'); a.textContent = (k.icon || '📄') + ' ' + titleOf(k); a.onclick = () => openPage(k.id); sp.appendChild(a); });
+  sub.forEach(k => { const a = document.createElement('a'); a.innerHTML = iconHTML(k) + ' ' + esc(titleOf(k)); a.onclick = () => openPage(k.id); sp.appendChild(a); });
   const add = document.createElement('a'); add.textContent = '＋ Add a page inside'; add.onclick = () => addPage(p.id); sp.appendChild(add);
   const from = [...pages.values()].filter(x => live(x) && x.id !== p.id && (x.links || []).includes(p.id));
   const bl = $('#backlinks');
   bl.innerHTML = `<span>Linked from: </span>${from.length ? '' : '<span>(no other page links here yet)</span>'}`;
-  from.forEach(x => { const a = document.createElement('a'); a.textContent = (x.icon || '📄') + ' ' + titleOf(x); a.onclick = () => openPage(x.id); bl.appendChild(a); });
+  from.forEach(x => { const a = document.createElement('a'); a.innerHTML = iconHTML(x) + ' ' + esc(titleOf(x)); a.onclick = () => openPage(x.id); bl.appendChild(a); });
 }
 
-/* ================= views + sidebar ================= */
+/* ================= views + side panel ================= */
 function showView(id){ document.querySelectorAll('.view').forEach(v => v.classList.toggle('show', v.id === id)); $('#toolbar').style.display = id === 'pageView' ? '' : 'none'; hideBubble(); }
 function openSidebar(){ $('#sidebar').classList.add('open'); $('#backdrop').classList.add('show'); }
 function closeSidebar(){ $('#sidebar').classList.remove('open'); $('#backdrop').classList.remove('show'); }
-$('#menuBtn').onclick = () => $('#sidebar').classList.contains('open') ? closeSidebar() : openSidebar();
-$('#sideClose').onclick = closeSidebar;
+function applySide(){
+  document.documentElement.style.setProperty('--side-w', settings.sideW + 'px');
+  document.body.classList.toggle('sideHidden', !!settings.sideHidden);
+  $('#menuBtn').title = isNarrow() ? 'Pages' : 'Show the side panel';
+  setTimeout(fitTitle, 0);
+}
+$('#menuBtn').onclick = () => {
+  if (isNarrow()) { $('#sidebar').classList.contains('open') ? closeSidebar() : openSidebar(); return; }
+  settings.sideHidden = false; saveSettings(); applySide();
+};
+$('#sideHide').onclick = () => { if (isNarrow()) { closeSidebar(); return; } settings.sideHidden = true; saveSettings(); applySide(); };
 $('#backdrop').onclick = closeSidebar;
 $('#newRootBtn').onclick = () => addPage(null);
-window.addEventListener('resize', () => { if (!isNarrow()) closeSidebar(); });
+$('#treeWrapBtn').onclick = () => { settings.treeWrap = !settings.treeWrap; saveSettings(); renderTree(); };
+$('#verPill').onclick = () => aboutDialog();
+$('#settingsBtn').onclick = () => { if (isNarrow()) closeSidebar(); settingsDialog(); };
+window.addEventListener('resize', () => { if (!isNarrow()) closeSidebar(); applySide(); });
+(() => {  /* drag the side panel's right edge to change its width */
+  const g = $('#sideGrip'); let startX = 0, startW = 0;
+  g.addEventListener('pointerdown', (e) => { e.preventDefault(); g.setPointerCapture(e.pointerId); g.classList.add('drag'); startX = e.clientX; startW = settings.sideW; });
+  g.addEventListener('pointermove', (e) => { if (!g.classList.contains('drag')) return; settings.sideW = Math.round(Math.min(620, Math.max(190, startW + e.clientX - startX))); document.documentElement.style.setProperty('--side-w', settings.sideW + 'px'); });
+  const end = () => { if (!g.classList.contains('drag')) return; g.classList.remove('drag'); saveSettings(); fitTitle(); };
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  g.addEventListener('dblclick', () => { settings.sideW = 270; saveSettings(); applySide(); });
+})();
 
-/* ================= search ================= */
+/* ================= search: pages found + instances found ================= */
 function toRegex(q){
   const parts = [];
   const re = /"([^"]+)"|(\S+)/g; let m;
@@ -701,7 +1047,12 @@ function toRegex(q){
   }
   return parts.map(p => new RegExp(p, 'i'));
 }
-let searchT;
+function blockHits(text, res){
+  const hits = [];
+  for (const r of res) { const g = new RegExp(r.source, 'gi'); let m; while ((m = g.exec(text))) { if (!m[0].length) { g.lastIndex++; continue; } hits.push([m.index, m[0].length]); } }
+  return hits.sort((a, b) => a[0] - b[0]);
+}
+let searchT, searchTab = 'pages', lastSearch = null;
 $('#search').addEventListener('input', () => { clearTimeout(searchT); searchT = setTimeout(runSearch, 180); });
 $('#search').addEventListener('keydown', (e) => { if (e.key === 'Escape') clearSearch(true); });
 $('#searchClear').onclick = () => clearSearch(true);
@@ -712,7 +1063,7 @@ async function runSearch(){
   if (!q) { clearSearch(true); return; }
   if (saveTimer) await flushSave();
   const res = toRegex(q);
-  const hits = [];
+  const hits = [], inst = [];
   for (const p of pages.values()) {
     if (!live(p)) continue;
     const hay = titleOf(p) + '\n' + (p.text || '');
@@ -722,13 +1073,53 @@ async function runSearch(){
     let snip = '';
     if (m) { const a = Math.max(0, m.index - 50); snip = (a ? '…' : '') + (p.text || '').slice(a, m.index + m[0].length + 80).replace(/\s+/g, ' ') + '…'; }
     hits.push({ p, inTitle, snip });
+    if (inTitle) inst.push({ p, k: -1, sentence: titleOf(p), where: 'title' });
+    let k = 0;
+    for (const line of (p.text || '').split('\n')) {
+      for (const [i, len] of blockHits(line, res)) {
+        let a = Math.max(0, line.lastIndexOf('. ', i) + 1, i - 90), b = line.indexOf('. ', i + len); b = b < 0 ? Math.min(line.length, i + len + 110) : Math.min(b + 1, i + len + 110);
+        inst.push({ p, k, sentence: (a > 0 ? '…' : '') + line.slice(a, b).trim() + (b < line.length ? '…' : '') });
+        k++;
+      }
+    }
   }
   hits.sort((a, b) => (b.inTitle - a.inTitle) || (b.p.updated - a.p.updated));
-  const mark = (s) => { let h = esc(s); for (const r of res) h = h.replace(new RegExp(r.source, 'gi'), x => `<mark>${x}</mark>`); return h; };
-  $('#searchList').innerHTML = `<h2>${hits.length} page${hits.length === 1 ? '' : 's'} found</h2><p class="muted" style="font-size:12.5px">? = one letter · * = any letters · "quotes" = whole word · several words = pages containing all of them</p>` +
-    hits.map(h => `<div class="hit" data-id="${h.p.id}"><div><b>${esc(h.p.icon || '📄')} ${mark(titleOf(h.p))}</b></div><div class="path">${esc(pathOf(h.p))}</div>${h.snip ? `<div class="snip">${mark(h.snip)}</div>` : ''}</div>`).join('');
-  $('#searchList').querySelectorAll('.hit').forEach(el => el.onclick = () => { openPage(el.dataset.id); });
+  lastSearch = { q, res, hits, inst };
+  renderSearch();
   showView('searchView'); renderCrumbs('🔍 Search');
+}
+function renderSearch(){
+  const { res, hits, inst } = lastSearch;
+  const mark = (s) => { let h = esc(s); for (const r of res) h = h.replace(new RegExp(r.source, 'gi'), x => `<mark>${x}</mark>`); return h; };
+  const MAX = 500;
+  let body;
+  if (searchTab === 'pages') body = hits.map(h => `<div class="hit" data-id="${h.p.id}"><div><b>${iconHTML(h.p)} ${mark(titleOf(h.p))}</b></div><div class="path">${esc(pathOf(h.p))}</div>${h.snip ? `<div class="snip">${mark(h.snip)}</div>` : ''}</div>`).join('');
+  else body = inst.slice(0, MAX).map((x, i) => `<div class="hit" data-i="${i}"><div class="path">${iconHTML(x.p)} ${esc(pathOf(x.p))}${x.where === 'title' ? ' · <i>title</i>' : ''}</div><div style="margin-top:2px">${mark(x.sentence)}</div></div>`).join('') + (inst.length > MAX ? `<p class="muted">Showing the first ${MAX}. Add words to narrow the search.</p>` : '');
+  $('#searchList').innerHTML = `<div class="tabs"><button data-t="pages" class="${searchTab === 'pages' ? 'on' : ''}">📄 Pages found (${hits.length})</button><button data-t="inst" class="${searchTab === 'inst' ? 'on' : ''}">🔎 Instances found (${inst.length})</button></div>
+    <p class="muted" style="font-size:12.5px">? = one letter · * = any letters · "quotes" = whole word · several words = pages containing all of them</p>` + body;
+  $('#searchList').querySelectorAll('.tabs button').forEach(b => b.onclick = () => { searchTab = b.dataset.t; renderSearch(); });
+  $('#searchList').querySelectorAll('.hit').forEach(el => el.onclick = async () => {
+    if (el.dataset.id) { await openPage(el.dataset.id); return; }
+    const x = inst[+el.dataset.i]; await openPage(x.p.id);
+    if (x.k >= 0) jumpToMatch(res, x.k); else $('#pageTitle').focus();
+  });
+}
+function jumpToMatch(res, k){
+  if (!editor) return;
+  let n = 0, found = null;
+  editor.state.doc.descendants((node, pos) => {
+    if (found) return false;
+    if (!node.isTextblock) return true;
+    for (const [i, len] of blockHits(node.textContent, res)) { if (n++ === k) { found = { from: pos + 1 + i, to: pos + 1 + i + len }; break; } }
+    return false;
+  });
+  if (!found) return;
+  try {
+    const tr = editor.state.tr.setMeta(flashKey, found); editor.view.dispatch(tr);
+    const { node } = editor.view.domAtPos(found.from); const el = node.nodeType === 3 ? node.parentElement : node;
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    setTimeout(() => { if (editor && !editor.isDestroyed) editor.view.dispatch(editor.state.tr.setMeta(flashKey, null)); }, 3000);
+  } catch {}
 }
 
 /* ================= menus, modal, popovers ================= */
@@ -736,22 +1127,26 @@ let popOpen = null;
 function placePop(pop, anchor){
   pop.classList.add('show');
   const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  const vh = window.visualViewport ? visualViewport.height : innerHeight;
   let x = Math.min(Math.max(8, r.left), innerWidth - w - 8), y = r.bottom + 6;
-  if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 6);
+  if (y + h > vh - 8) y = Math.max(8, r.top - h - 6);
   pop.style.left = x + 'px'; pop.style.top = y + 'px';
   popOpen = pop;
 }
 function closePops(){ document.querySelectorAll('.pop.show').forEach(p => p.classList.remove('show')); popOpen = null; }
-document.addEventListener('mousedown', (e) => { if (popOpen && !e.target.closest('.pop') && !e.target.closest('[data-pop]') && !e.target.closest('#moreBtn') && !e.target.closest('.tact')) closePops(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePops(); closeModal(); } });
+document.addEventListener('mousedown', (e) => { if (popOpen && !e.target.closest('.pop') && !e.target.closest('[data-pop]') && !e.target.closest('[data-menu]') && !e.target.closest('#moreBtn') && !e.target.closest('.tact') && !e.target.closest('.tiptap a[href]')) closePops(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePops(); if ($('#modal').classList.contains('show')) closeModal(); else closeIconPicker(); } });
+/* items: [label, fn, isCurrent] · null = line · {h} = heading · {chips:[[label, fn, isCurrent]…]} = row of small buttons */
 function openMenu(anchor, items, heading){
-  const m = $('#menuPop');
-  m.innerHTML = (heading ? `<div class="muted" style="padding:4px 10px;font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(heading)}</div>` : '') +
-    items.map((it, i) => it ? `<button data-i="${i}">${esc(it[0])}</button>` : '<hr>').join('');
-  m.querySelectorAll('button').forEach(b => b.onclick = () => { closePops(); items[+b.dataset.i][1](); });
+  const m = $('#menuPop'); const fns = [];
+  const btn = (it, cls = '') => { fns.push(it[1]); return `<button data-i="${fns.length - 1}" class="${it[2] ? 'cur' : ''} ${cls}">${esc(it[0])}</button>`; };
+  m.innerHTML = (heading ? `<div class="muted" style="padding:4px 10px;font-size:12px;max-width:300px;overflow-wrap:anywhere">${esc(heading)}</div>` : '') +
+    items.map(it => !it ? '<hr>' : it.h ? `<div class="mh">${esc(it.h)}</div>` : it.chips ? `<div class="chips">${it.chips.map(c => btn(c)).join('')}</div>` : btn(it)).join('');
+  m.querySelectorAll('button').forEach(b => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { closePops(); fns[+b.dataset.i](); }; });
+  m.dataset.for = anchor.id || '';
   placePop(m, anchor);
 }
-function modal(html){ $('#modalBox').innerHTML = html; $('#modal').classList.add('show'); closePops(); }
+function modal(html, wide){ $('#modalBox').innerHTML = html; $('#modalBox').classList.toggle('wide', !!wide); $('#modal').classList.add('show'); closePops(); }
 function closeModal(){ $('#modal').classList.remove('show'); }
 $('#modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal') closeModal(); });
 
@@ -761,45 +1156,146 @@ $('#moreBtn').onclick = (e) => openMenu(e.currentTarget, [
   ['⤓ Export this page (HTML)', exportPage],
   null,
   ['Aa Page style…', pageStyleDialog],
+  ['🙂 Change page icon…', () => openIconPicker(currentId)],
   ['🗑 Trash', () => $('#trashBtn').click()],
+  ['⚙ Settings', settingsDialog],
   null,
   ['ℹ About Cortex ' + BUILD, aboutDialog]
 ]);
 
-/* ================= icon picker ================= */
-const EMOJIS = '📄 📁 📂 🗂 📒 📓 📔 📕 📗 📘 📙 📚 📝 ✏️ 🖊 📌 📍 📎 🔖 🏷 💡 🧠 ⭐ ✅ ☑️ ❗ ❓ 🔥 🎯 🚀 🛠 ⚙️ 🔬 🧪 🎵 🎨 🎮 🧩 💼 💰 📈 📊 🗓 ⏰ 🏠 🌍 ✈️ 🍽 ❤️ 👤 👥 🐶 🌱 ☕ 📷 🎬 🔒'.split(' ');
-$('#pageIcon').onclick = () => {
-  const p = pages.get(currentId); if (!p) return;
-  modal(`<h3>Page icon</h3><div class="emojis">${EMOJIS.map(e => `<button>${e}</button>`).join('')}</div>
-    <div class="f"><label>Or type / paste any emoji or symbol:</label><input type="text" id="icIn" maxlength="8" value="${esc(p.icon || '')}"></div>
-    <div class="btns"><button id="icCancel">Cancel</button><button id="icOk" class="on">Use typed icon</button></div>`);
-  const set = async (ic) => { p.icon = ic || '📄'; closeModal(); $('#pageIcon').textContent = p.icon; await savePages([p]); renderTree(); renderCrumbs(); };
-  $('#modalBox').querySelectorAll('.emojis button').forEach(b => b.onclick = () => set(b.textContent));
-  $('#icOk').onclick = () => set($('#icIn').value.trim());
-  $('#icCancel').onclick = closeModal;
-};
-
 /* ================= toolbar ================= */
 const SIZES = [8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28, 32, 36, 42, 48, 60, 72, 96];
-$('#sizeSel').innerHTML = '<option value="">Size</option>' + SIZES.map(s => `<option value="${s}px">${s}</option>`).join('') + '<option value="__custom">Custom…</option>';
 const chain = () => editor.chain().focus();
 const ready = () => { if (!editor || editor.isDestroyed) { toast('Open a page first.'); return false; } return true; };
-
-$('#blockSel').onchange = (e) => {
+const TYPES = [['p', 'Text'], ['h1', 'Heading 1'], ['h2', 'Heading 2'], ['h3', 'Heading 3'], ['ul', '• Bullet list'], ['ol', '1. Numbered list'], ['todo', '☑ To-do list'], ['toggle', '▸ Toggle list'], ['quote', '❝ Quote'], ['code', '{ } Code']];
+const LIST_TYPES = { ul: 'bulletList', ol: 'orderedList', todo: 'taskList' };
+function findUp(names, outermost){
+  const $f = editor.state.selection.$from; let hit = null;
+  for (let d = $f.depth; d > 0; d--) { const n = $f.node(d); if (names.includes(n.type.name)) { hit = { node: n, pos: $f.before(d), depth: d }; if (!outermost) break; } }
+  return hit;
+}
+function currentType(){
+  const e = editor; if (!e) return 'p';
+  if (e.isActive('heading', { level: 1 })) return 'h1'; if (e.isActive('heading', { level: 2 })) return 'h2'; if (e.isActive('heading', { level: 3 })) return 'h3';
+  if (e.isActive('codeBlock')) return 'code';
+  const l = findUp(['bulletList', 'orderedList', 'taskList']);
+  if (l) return { bulletList: 'ul', orderedList: 'ol', taskList: 'todo' }[l.node.type.name];
+  if (e.isActive('detailsSummary')) return 'toggle';
+  if (e.isActive('blockquote')) return 'quote';
+  return 'p';
+}
+function leaveLists(){ for (let i = 0; i < 12; i++) { const t = editor.isActive('taskItem') ? 'taskItem' : editor.isActive('listItem') ? 'listItem' : null; if (!t) break; if (!chain().liftListItem(t).run()) break; } }
+function leaveQuote(){ for (let i = 0; i < 5 && editor.isActive('blockquote'); i++) if (!chain().lift('blockquote').run()) break; }
+function leaveToggle(){ if (editor.isActive('detailsSummary')) chain().unsetDetails().run(); }
+function leaveCode(){ if (editor.isActive('codeBlock')) chain().setParagraph().run(); }
+/* "Turn into": every type converts from every other type, also out of lists. */
+function setBlock(kind){
   if (!ready()) return;
-  const c = chain();
-  ({ p: () => c.setParagraph(), h1: () => c.setHeading({ level: 1 }), h2: () => c.setHeading({ level: 2 }), h3: () => c.setHeading({ level: 3 }),
-     ul: () => c.toggleBulletList(), ol: () => c.toggleOrderedList(), todo: () => c.toggleTaskList(), toggle: () => c.setDetails(),
-     quote: () => c.toggleBlockquote(), code: () => c.toggleCodeBlock() })[e.target.value]().run();
-};
-$('#sizeSel').onchange = (e) => {
+  if (kind === 'crumb') { chain().insertContent({ type: 'breadcrumb' }).run(); return; }
+  if (LIST_TYPES[kind]) {
+    leaveCode(); leaveToggle();
+    if (editor.isActive('heading')) chain().setParagraph().run();
+    const inner = findUp(['bulletList', 'orderedList', 'taskList']);
+    if (inner && inner.node.type.name === LIST_TYPES[kind]) return;
+    if (inner) {
+      const want = LIST_TYPES[kind], have = inner.node.type.name;
+      if (want !== 'taskList' && have !== 'taskList') {   /* bullet <-> numbered: change the list in place */
+        const t = editor.state.schema.nodes[want];
+        editor.view.dispatch(editor.state.tr.setNodeMarkup(inner.pos, t, { ...(t.spec.attrs ? Object.fromEntries(Object.keys(t.spec.attrs).map(k => [k, inner.node.attrs[k] ?? t.spec.attrs[k].default])) : {}) }));
+        editor.commands.focus(); return;
+      }
+      leaveLists();
+    }
+    ({ ul: () => chain().toggleBulletList().run(), ol: () => chain().toggleOrderedList().run(), todo: () => chain().toggleTaskList().run() })[kind]();
+    return;
+  }
+  leaveCode();
+  if (kind === 'p' || kind[0] === 'h') {
+    leaveLists(); leaveQuote(); leaveToggle();
+    kind === 'p' ? chain().setParagraph().run() : chain().setHeading({ level: +kind[1] }).run();
+  } else if (kind === 'toggle') {
+    leaveLists(); leaveQuote();
+    if (editor.isActive('detailsSummary')) return;
+    const { $from } = editor.state.selection, blk = $from.parent;
+    if (!blk.isTextblock) { chain().setDetails().run(); return; }
+    /* the line itself becomes the toggle's heading line; an empty line goes inside, ready for the hidden content */
+    const from = $from.before(), to = $from.after(), inline = blk.content.size ? blk.content.toJSON() : undefined;
+    chain().insertContentAt({ from, to }, { type: 'details', content: [{ type: 'detailsSummary', content: inline }, { type: 'detailsContent', content: [{ type: 'paragraph' }] }] })
+      .setTextSelection(from + 2 + blk.content.size).run();
+  } else if (kind === 'quote') {
+    leaveLists(); leaveToggle();
+    if (!editor.isActive('blockquote')) chain().setBlockquote().run();
+  } else if (kind === 'code') {
+    leaveLists(); leaveQuote(); leaveToggle();
+    chain().setCodeBlock().run();
+  }
+}
+function typeMenu(anchor){
   if (!ready()) return;
-  let v = e.target.value;
-  if (v === '__custom') { const n = parseFloat(prompt('Font size in px (for example 17 or 120):') || ''); if (!n || n <= 0) { syncToolbar(); return; } v = n + 'px'; }
-  v ? chain().setFontSize(v).run() : chain().unsetFontSize().run();
-};
-$('#lineSel').onchange = (e) => { if (!ready()) return; e.target.value ? chain().setLineHeight(e.target.value).run() : chain().unsetLineHeight().run(); };
-$('#alignSel').onchange = (e) => { if (ready()) chain().setTextAlign(e.target.value).run(); };
+  const cur = currentType();
+  openMenu(anchor, [...TYPES.map(([k, l]) => [l, () => setBlock(k), k === cur]), null, ['⤷ Breadcrumb (page path)', () => setBlock('crumb')]], 'Turn into');
+}
+function sizeMenu(anchor){
+  if (!ready()) return;
+  const cur = editor.getAttributes('textStyle').fontSize || '';
+  openMenu(anchor, [{ h: 'Font size' }, { chips: [['Default', () => chain().unsetFontSize().run(), !cur], ...SIZES.map(s => [String(s), () => chain().setFontSize(s + 'px').run(), cur === s + 'px'])] },
+    ['Custom…', () => { const n = parseFloat(prompt('Font size in px (for example 17 or 120):') || ''); if (n > 0) chain().setFontSize(n + 'px').run(); }]]);
+}
+/* paragraph spacing */
+const LINE_OPTS = ['0.5', '0.7', '0.8', '0.9', '1', '1.15', '1.5', '2', '2.5', '3'];
+const SPACE_OPTS = ['0', '6', '12', '18', '24'];
+function blockAttrs(){ const n = editor.state.selection.$from.parent; return (n.type.name === 'paragraph' || n.type.name === 'heading') ? n.attrs : {}; }
+function setBlockAttr(key, val){
+  if (!ready()) return;
+  chain().command(({ tr, state }) => {
+    const { from, to, $from } = state.selection; let n = 0;
+    state.doc.nodesBetween(from, to, (node, pos) => { if (node.type.name === 'paragraph' || node.type.name === 'heading') { tr.setNodeMarkup(pos, undefined, { ...node.attrs, [key]: val }); n++; } });
+    if (!n && ($from.parent.type.name === 'paragraph' || $from.parent.type.name === 'heading')) tr.setNodeMarkup($from.before(), undefined, { ...$from.parent.attrs, [key]: val });
+    return true;
+  }).run();
+}
+function spaceMenu(anchor){
+  if (!ready()) return;
+  const a = blockAttrs(), lh = String(a.lineHeight || ''), sb = a.spaceBefore ?? '', sa = a.spaceAfter ?? '';
+  openMenu(anchor, [
+    { h: 'Line spacing (whole paragraph)' },
+    { chips: [['Default', () => setBlockAttr('lineHeight', null), !lh], ...LINE_OPTS.map(v => [v === '1' ? '1.0' : v === '2' ? '2.0' : v === '3' ? '3.0' : v, () => setBlockAttr('lineHeight', v), lh === v])] },
+    ['Custom line spacing…', () => { const n = parseFloat(prompt('Line spacing (for example 0.6 or 1.8):', lh || '1.15') || ''); if (n > 0) setBlockAttr('lineHeight', String(n)); }],
+    { h: 'Space before paragraph (pt)' },
+    { chips: [['Default', () => setBlockAttr('spaceBefore', null), sb === '' || sb === null], ...SPACE_OPTS.map(v => [v, () => setBlockAttr('spaceBefore', v), String(sb) === v])] },
+    { h: 'Space after paragraph (pt)' },
+    { chips: [['Default', () => setBlockAttr('spaceAfter', null), sa === '' || sa === null], ...SPACE_OPTS.map(v => [v, () => setBlockAttr('spaceAfter', v), String(sa) === v])] }
+  ]);
+}
+const ALIGNS = [['left', '⯇ Left'], ['center', '≡ Center'], ['right', '⯈ Right'], ['justify', '☰ Justify']];
+const curAlign = () => ['center', 'right', 'justify'].find(a => editor.isActive({ textAlign: a })) || 'left';
+function alignMenu(anchor){ if (!ready()) return; const c = curAlign(); openMenu(anchor, ALIGNS.map(([k, l]) => [l, () => chain().setTextAlign(k).run(), k === c])); }
+/* list styles */
+function setListAttr(kind, attrs){
+  if (findUp([LIST_TYPES[kind]]) === null) setBlock(kind);
+  const top = findUp([LIST_TYPES[kind]], true); if (!top) return;
+  editor.view.dispatch(editor.state.tr.setNodeMarkup(top.pos, undefined, { ...top.node.attrs, ...attrs }));
+  editor.commands.focus();
+}
+function listMenu(anchor){
+  if (!ready()) return;
+  const ol = findUp(['orderedList'], true), ul = findUp(['bulletList'], true);
+  const curF = ol ? (ol.node.attrs.fmt || settings.numDefault) : null, curS = ul ? (ul.node.attrs.scheme || settings.bulletDefault) : null;
+  openMenu(anchor, [
+    { h: 'Numbered list style' },
+    ...NUM_FORMATS.map(([k, l]) => [l + (k === settings.numDefault ? '  (default)' : ''), () => setListAttr('ol', { fmt: k }), k === curF]),
+    ['Start at…', () => { const n = parseInt(prompt('Start numbering at (for example 7):', ol ? ol.node.attrs.start || 1 : 1) || '', 10); if (n > 0) setListAttr('ol', { start: n }); }],
+    null,
+    { h: 'Bullet style' },
+    ...allSchemes().map(s => [`${s.levels.join(' ')}   ${s.name}` + (s.id === settings.bulletDefault ? '  (default)' : ''), () => setListAttr('ul', { scheme: s.id }), s.id === curS]),
+    ['✎ Custom bullets…', () => bulletSchemeDialog()]
+  ], 'Applies to the whole list (all levels)');
+}
+const MENUS = { type: typeMenu, size: sizeMenu, space: spaceMenu, align: alignMenu, list: listMenu };
+document.querySelectorAll('[data-menu]').forEach(b => {
+  b.addEventListener('mousedown', e => e.preventDefault());
+  b.addEventListener('click', () => { if ($('#menuPop').classList.contains('show') && $('#menuPop').dataset.for === b.id && b.id) { closePops(); return; } closePops(); MENUS[b.dataset.menu](b); });
+});
 const CMDS = {
   bold: () => chain().toggleBold().run(), italic: () => chain().toggleItalic().run(),
   underline: () => chain().toggleUnderline().run(), strike: () => chain().toggleStrike().run(),
@@ -824,29 +1320,35 @@ document.querySelectorAll('[data-pop]').forEach(b => {
 function syncToolbar(){
   if (!editor || editor.isDestroyed) return;
   const e = editor;
-  let blk = 'p';
-  if (e.isActive('heading', { level: 1 })) blk = 'h1'; else if (e.isActive('heading', { level: 2 })) blk = 'h2'; else if (e.isActive('heading', { level: 3 })) blk = 'h3';
-  else if (e.isActive('taskList')) blk = 'todo'; else if (e.isActive('orderedList')) blk = 'ol'; else if (e.isActive('bulletList')) blk = 'ul';
-  else if (e.isActive('details')) blk = 'toggle'; else if (e.isActive('blockquote')) blk = 'quote'; else if (e.isActive('codeBlock')) blk = 'code';
-  $('#blockSel').value = blk;
+  const t = currentType();
+  $('#typeBtn').textContent = (TYPES.find(x => x[0] === t) || TYPES[0])[1] + ' ▾';
   for (const k of ['bold', 'italic', 'underline', 'strike']) document.querySelectorAll(`[data-cmd="${k}"]`).forEach(b => b.classList.toggle('on', e.isActive(k)));
   const ts = e.getAttributes('textStyle');
   const fam = (ts.fontFamily || '').split(',')[0].replace(/["']/g, '').trim();
   $('#fontBtn').textContent = (fam || 'Default font') + ' ▾';
-  $('#sizeSel').value = SIZES.map(s => s + 'px').includes(ts.fontSize) ? ts.fontSize : '';
-  $('#lineSel').value = ts.lineHeight || '';
-  $('#alignSel').value = ['center', 'right', 'justify'].find(a => e.isActive({ textAlign: a })) || 'left';
+  const sz = ts.fontSize ? String(Math.round(parseFloat(ts.fontSize) * 10) / 10) : '';
+  $('#sizeBtn').textContent = (sz || 'Size') + ' ▾';
+  $('#bSize').textContent = (sz || 'Size') + ' ▾';
+  const lh = blockAttrs().lineHeight; $('#spaceBtn').textContent = '↕' + (lh ? ' ' + lh : '') + ' ▾';
+  $('#alignBtn').textContent = { left: '⯇', center: '≡', right: '⯈', justify: '☰' }[curAlign()] + ' ▾';
   if (ts.color) $('#fgBar').style.background = ts.color;
   if (ts.backgroundColor) $('#bgBar').style.background = ts.backgroundColor;
   $('#tableTools').classList.toggle('show', e.isActive('table'));
 }
 
-/* ---------- bubble toolbar on selected text ---------- */
+/* ---------- quick bar on selected text (MB: docked at the bottom, above the keyboard) ---------- */
 function placeBubble(){
   const b = $('#bubble');
   if (!editor || editor.isDestroyed || !editor.isFocused) { hideBubble(); return; }
   const { from, to, empty } = editor.state.selection;
   if (empty || editor.isActive('codeBlock')) { hideBubble(); return; }
+  if (isTouch) {
+    b.classList.add('show', 'dock');
+    const vv = window.visualViewport;
+    const bottom = vv ? Math.max(0, innerHeight - (vv.height + vv.offsetTop)) : 0;
+    b.style.top = 'auto'; b.style.bottom = bottom + 'px';
+    return;
+  }
   let s, e2;
   try { s = editor.view.coordsAtPos(from); e2 = editor.view.coordsAtPos(to); } catch { hideBubble(); return; }
   b.classList.add('show');
@@ -854,12 +1356,12 @@ function placeBubble(){
   const x = Math.min(Math.max(8, (s.left + e2.right) / 2 - w / 2), innerWidth - w - 8);
   let y = s.top - h - 8;
   if (y < 8) y = e2.bottom + 8;
-  if (isTouch) y = Math.min(e2.bottom + 30, innerHeight - h - 8);
-  b.style.left = x + 'px'; b.style.top = y + 'px';
+  b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.bottom = 'auto';
 }
 function hideBubble(){ $('#bubble').classList.remove('show'); }
 function hideBubbleIfIdle(){ if (!editor || !editor.isFocused) { if (!popOpen && !document.activeElement?.closest?.('#bubble')) hideBubble(); } }
 $('#pageView').addEventListener('scroll', () => { if ($('#bubble').classList.contains('show')) placeBubble(); });
+if (window.visualViewport) { visualViewport.addEventListener('resize', () => { if ($('#bubble').classList.contains('show')) placeBubble(); }); visualViewport.addEventListener('scroll', () => { if ($('#bubble').classList.contains('show')) placeBubble(); }); }
 
 /* ---------- font picker (fast: never builds hundreds of previews at once) ---------- */
 const WEB_FONTS = ['Inter', 'Roboto', 'Open Sans', 'Lato', 'Montserrat', 'Poppins', 'Nunito', 'Raleway', 'Oswald', 'Bebas Neue', 'Lora', 'Merriweather', 'Playfair Display', 'EB Garamond', 'Libre Baskerville', 'Source Code Pro', 'JetBrains Mono', 'Caveat', 'Dancing Script', 'Pacifico'];
@@ -919,7 +1421,7 @@ $('#fontList').addEventListener('mousedown', (e) => { if (e.target.closest('.fi'
 $('#fontList').addEventListener('click', (e) => { const it = e.target.closest('.fi'); if (it) applyFont(it.dataset.f); });
 function applyFont(name){
   closePops();
-  if (fontTarget === 'page') { const inp = $('#psFont'); if (inp) inp.value = name; return; }
+  if (fontTarget === 'page' || fontTarget === 'title') { const inp = $(fontTarget === 'page' ? '#psFont' : '#psTFont'); if (inp) inp.value = name; return; }
   if (!ready()) return;
   if (name) {
     recentFonts = [name, ...recentFonts.filter(n => n !== name)].slice(0, 8); ls.set('cx-recent-fonts', recentFonts);
@@ -952,7 +1454,7 @@ function openColorPop(anchor, mode){
   placePop(pop, anchor);
 }
 
-/* ---------- link dialog ---------- */
+/* ---------- links: dialog, link card, background tabs ---------- */
 function linkDialog(){
   const ed = editor;
   const cur = ed.getAttributes('link').href || '';
@@ -960,7 +1462,7 @@ function linkDialog(){
   modal(`<h3>🔗 Link</h3>
     <div class="f"><label><input type="radio" name="lk" value="page" ${!cur || cur.startsWith('#page:') ? 'checked' : ''}> A page in Cortex</label>
       <input type="text" id="lkQ" placeholder="Find a page…">
-      <div class="pickList" id="lkList">${list.map(p => `<div data-id="${p.id}" class="${cur === '#page:' + p.id ? 'cur' : ''}" title="${esc(pathOf(p))}">${esc(p.icon || '📄')} ${esc(titleOf(p))} <span class="muted" style="font-size:12px">${esc(ancestors(p.id).map(titleOf).join(' / '))}</span></div>`).join('') || '<div class="muted">No other pages yet</div>'}</div></div>
+      <div class="pickList" id="lkList">${list.map(p => `<div data-id="${p.id}" class="${cur === '#page:' + p.id ? 'cur' : ''}" title="${esc(pathOf(p))}">${iconHTML(p)} ${esc(titleOf(p))} <span class="muted" style="font-size:12px">${esc(ancestors(p.id).map(titleOf).join(' / '))}</span></div>`).join('') || '<div class="muted">No other pages yet</div>'}</div></div>
     <div class="f"><label><input type="radio" name="lk" value="url" ${cur && !cur.startsWith('#page:') ? 'checked' : ''}> A web address</label>
       <input type="url" id="lkUrl" placeholder="https://…" value="${cur.startsWith('#page:') ? '' : esc(cur)}"></div>
     <div class="btns"><button id="lkRemove">Remove link</button><span style="flex:1"></span><button id="lkCancel">Cancel</button><button id="lkOk" class="on">Apply</button></div>`);
@@ -982,96 +1484,630 @@ function linkDialog(){
     else ed.chain().focus().extendMarkRange('link').setLink({ href }).run();
   };
 }
+function openBackground(href){
+  const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, ctrlKey: !isMac, metaKey: isMac }));
+  a.remove();
+  toast('Opened in a background tab.', 1800);
+}
+let cardLink = null;
+function selectLink(a){ try { const pos = editor.view.posAtDOM(a, 0); editor.chain().focus().setTextSelection(pos + 1).extendMarkRange('link').run(); } catch {} }
+function showLinkCard(a, href){
+  cardLink = a;
+  $('#lcUrl').textContent = '🌐 ' + href;
+  placePop($('#linkCard'), a);
+}
+$('#lcOpen').onclick = () => { const h = cardLink && cardLink.getAttribute('href'); closePops(); if (h) window.open(h, '_blank', 'noopener'); };
+$('#lcCopy').onclick = async () => { const h = cardLink && cardLink.getAttribute('href'); closePops(); try { await navigator.clipboard.writeText(h); toast('Link copied.'); } catch { prompt('Copy the link:', h); } };
+$('#lcEdit').onclick = () => { const a = cardLink; closePops(); if (a) { selectLink(a); linkDialog(); } };
+$('#lcRemove').onclick = () => { const a = cardLink; closePops(); if (a) { selectLink(a); editor.chain().focus().extendMarkRange('link').unsetLink().run(); } };
 document.addEventListener('click', (e) => {
   const a = e.target.closest('.tiptap a[href]'); if (!a) return;
   e.preventDefault();
   const href = a.getAttribute('href');
-  if (href.startsWith('#page:')) { const id = href.slice(6); if (live(pages.get(id))) openPage(id); else toast('That page is in the Trash or was deleted.'); }
-  else window.open(href, '_blank', 'noopener');
+  if (href.startsWith('#page:')) { const id = href.slice(6); if (live(pages.get(id))) openPage(id); else toast('That page is in the Trash or was deleted.'); return; }
+  if (e.ctrlKey || e.metaKey) { openBackground(href); return; }
+  if (settings.linkClick === 'open') { window.open(href, '_blank', 'noopener'); return; }
+  showLinkCard(a, href);
+});
+document.addEventListener('auxclick', (e) => {
+  if (e.button !== 1) return;
+  const a = e.target.closest('.tiptap a[href]'); if (!a) return;
+  const href = a.getAttribute('href'); if (href.startsWith('#page:')) return;
+  e.preventDefault(); openBackground(href);
 });
 
-/* ---------- page style ---------- */
+/* ---------- page style (incl. the title's look) ---------- */
 function pageStyleDialog(){
   const p = pages.get(currentId); if (!p) return;
   const st = p.style || {};
   modal(`<h3>Aa Page style · ${esc(titleOf(p))}</h3>
     <p class="muted" style="font-size:12.5px;margin-top:0">Defaults for this page. Text you formatted yourself keeps its own font and size.</p>
+    <h4>Page text</h4>
     <div class="f"><label>Default font</label><div style="display:flex;gap:6px"><input type="text" id="psFont" value="${esc(st.font || '')}" placeholder="Default font" style="flex:1"><button id="psPick">Choose…</button></div></div>
     <div class="f"><label>Default size</label><select id="psSize"><option value="">Default (16)</option>${[12, 13, 14, 15, 16, 17, 18, 20, 22, 24].map(s => `<option value="${s}px" ${st.size === s + 'px' ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
     <div class="f"><label>Page width</label><select id="psWidth"><option value="normal">Normal</option><option value="wide" ${st.width === 'wide' ? 'selected' : ''}>Wide</option><option value="full" ${st.width === 'full' ? 'selected' : ''}>Full width</option></select></div>
+    <h4>Title</h4>
+    <div class="f"><label>Title font</label><div style="display:flex;gap:6px"><input type="text" id="psTFont" value="${esc(st.titleFont || '')}" placeholder="Default (same as the app)" style="flex:1"><button id="psTPick">Choose…</button></div></div>
+    <div class="f"><label>Title size</label><select id="psTSize"><option value="">Default (30)</option>${[18, 20, 22, 24, 26, 28, 32, 36, 40, 44, 48, 56, 64].map(s => `<option value="${s}px" ${st.titleSize === s + 'px' ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+    <div class="f"><label>Title color</label><div class="swr" id="psTCol">${PALETTE.slice(10, 20).concat(PALETTE.slice(40, 50)).map(c => `<button data-c="${c}" style="background:${c}" title="${c}"></button>`).join('')}</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="color" id="psTColor" value="${/^#[0-9a-f]{6}$/i.test(st.titleColor || '') ? st.titleColor : '#1f2328'}"><span id="psTColShow" class="small">${st.titleColor ? esc(st.titleColor) : 'Default'}</span><button id="psTColNone">✕ Default</button></div></div>
     <div class="btns"><button id="psCancel">Cancel</button><button id="psOk" class="on">Apply</button></div>`);
+  let tColor = st.titleColor || '';
+  const showCol = () => { $('#psTColShow').textContent = tColor || 'Default'; $('#psTColShow').style.color = tColor || ''; };
+  showCol();
   $('#psPick').onclick = (e) => openFontPop(e.currentTarget, 'page');
+  $('#psTPick').onclick = (e) => openFontPop(e.currentTarget, 'title');
+  $('#psTCol').onclick = (e) => { const b = e.target.closest('button[data-c]'); if (b) { tColor = b.dataset.c; showCol(); } };
+  $('#psTColor').oninput = (e) => { tColor = e.target.value; showCol(); };
+  $('#psTColNone').onclick = () => { tColor = ''; showCol(); };
   $('#psCancel').onclick = closeModal;
   $('#psOk').onclick = async () => {
-    p.style = { font: $('#psFont').value.trim(), size: $('#psSize').value, width: $('#psWidth').value };
+    p.style = { font: $('#psFont').value.trim(), size: $('#psSize').value, width: $('#psWidth').value, titleFont: $('#psTFont').value.trim(), titleSize: $('#psTSize').value, titleColor: tColor };
     closeModal(); applyPageStyle(p); await savePages([p]); toast('Page style applied.');
   };
 }
 
-/* ================= backup ================= */
+/* ---------- custom bullet schemes ---------- */
+const STOCK_BULLETS = '● ○ ■ □ ▪ ▫ ◆ ◇ ⬩ ◈ ❖ ➤ ▸ ▹ › » ➔ ⇒ ☛ ★ ☆ ✦ ✧ ✱ – — · • ◦ ✓ ✔ ♦ ♥ ✿ ❀ ◉ ◎ ○ ⦿ ⁃'.split(' ');
+function bulletSchemeDialog(editId){
+  const ex = settings.bulletSchemes.find(s => s.id === editId);
+  const levels = ex ? [...ex.levels] : ['●', '○', '■', '●', '○', '■'];
+  while (levels.length < 6) levels.push(levels[levels.length % 3]);
+  modal(`<h3>✎ ${ex ? 'Edit' : 'New'} bullet scheme</h3>
+    <div class="f"><label>Name</label><input type="text" id="bsName" value="${esc(ex ? ex.name : 'My bullets')}"></div>
+    <div id="bsLevels">${levels.map((c, i) => `<div class="f"><label>Level ${i + 1}: <b class="bsCur" data-l="${i}" style="font-size:18px">${esc(c)}</b></label><div class="bpick" data-l="${i}">${STOCK_BULLETS.map(b => `<button data-b="${esc(b)}" class="${b === c ? 'on' : ''}">${esc(b)}</button>`).join('')}</div></div>`).join('')}</div>
+    <div class="btns">${ex ? '<button id="bsDel">🗑 Delete scheme</button><span style="flex:1"></span>' : ''}<button id="bsCancel">Cancel</button><button id="bsOk" class="on">Save${editor && findUp(['bulletList']) ? ' + use here' : ''}</button></div>`, true);
+  $('#bsLevels').onclick = (e) => {
+    const b = e.target.closest('button[data-b]'); if (!b) return;
+    const row = b.closest('.bpick'), l = +row.dataset.l;
+    levels[l] = b.dataset.b;
+    row.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelector(`.bsCur[data-l="${l}"]`).textContent = b.dataset.b;
+  };
+  $('#bsCancel').onclick = closeModal;
+  if (ex) $('#bsDel').onclick = () => { settings.bulletSchemes = settings.bulletSchemes.filter(s => s.id !== ex.id); if (settings.bulletDefault === ex.id) settings.bulletDefault = 'classic'; saveSettings(); closeModal(); redrawLists(); toast('Scheme deleted.'); };
+  $('#bsOk').onclick = () => {
+    const name = $('#bsName').value.trim() || 'My bullets';
+    let id;
+    if (ex) { ex.name = name; ex.levels = levels; id = ex.id; } else { id = 'u' + newId(); settings.bulletSchemes.push({ id, name, levels }); }
+    saveSettings(); closeModal();
+    if (editor && findUp(['bulletList'])) setListAttr('ul', { scheme: id }); else redrawLists();
+    toast(`Bullet scheme “${name}” saved.`);
+  };
+}
+const redrawLists = () => { if (editor && !editor.isDestroyed) editor.view.dispatch(editor.state.tr.setMeta('cxRedraw', true)); };
+
+/* ================= icon picker ================= */
+const STD_GROUPS = [[0, 'Smileys & Emotion'], [1, 'People & Body'], [3, 'Animals & Nature'], [4, 'Food & Drink'], [5, 'Travel & Places'], [6, 'Activities'], [7, 'Objects'], [8, 'Symbols'], [9, 'Flags']];
+const stdGroups = () => STD_GROUPS.map(([g, name]) => ({ id: 'std' + g, name, cat: g, add: [], rem: [] }));
+let iconGroups = null;
+async function loadGroups(){ if (!iconGroups) iconGroups = (await db.meta('iconGroups')) || stdGroups(); return iconGroups; }
+const saveGroups = () => db.putMeta('iconGroups', iconGroups);
+function groupMembers(g){
+  const base = g.cat != null ? FL.filter(x => x.g === g.cat).map(x => 'f:' + x.h) : [];
+  const rem = new Set(g.rem || []);
+  return [...new Set([...base.filter(r => !rem.has(r)), ...(g.add || [])])];
+}
+const inGroup = (g, ref) => (g.add || []).includes(ref) || (g.cat != null && ref.startsWith('f:') && FL_BY_H.get(ref.slice(2))?.g === g.cat && !(g.rem || []).includes(ref));
+function toggleInGroup(g, ref){
+  g.add = g.add || []; g.rem = g.rem || [];
+  if (inGroup(g, ref)) { g.add = g.add.filter(r => r !== ref); if (g.cat != null && ref.startsWith('f:') && FL_BY_H.get(ref.slice(2))?.g === g.cat) g.rem.push(ref); return false; }
+  g.rem = g.rem.filter(r => r !== ref); if (!(g.cat != null && ref.startsWith('f:') && FL_BY_H.get(ref.slice(2))?.g === g.cat)) g.add.push(ref); return true;
+}
+let IC = null;  /* picker state */
+async function openIconPicker(pid){
+  const p = pages.get(pid); if (!p) return;
+  closePops(); if (isNarrow()) closeSidebar();
+  await loadFluent(); await loadGroups();
+  const cur = (p.icons && p.icons.length) ? [...p.icons] : [];
+  IC = { pid, multi: cur.length > 1, sel: cur.length > 1 ? cur : [], names: ls.get('cx-ic-names', false), group: ls.get('cx-ic-group', 'all'), q: '' };
+  $('#icBox').innerHTML = `
+    <div class="top"><h3>${iconHTML(p)} Page icon · ${esc(titleOf(p))}</h3>
+      <label class="tog" title="Pick up to 4 icons that show side by side"><input type="checkbox" id="icMulti" ${IC.multi ? 'checked' : ''}> Multi</label>
+      <label class="tog" title="Show each icon's name under it"><input type="checkbox" id="icNames" ${IC.names ? 'checked' : ''}> Names</label>
+      <button id="icClose" class="plain" title="Close">✕</button></div>
+    <div class="top"><button id="icImport" title="Add your own icons (PNG, JPG, WebP, SVG, GIF)">⤒ Import icon</button><input type="file" id="icFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" multiple hidden>
+      <input type="search" id="icQ" placeholder="🔍 Search icons by name">
+      <select id="icGroup" title="Icon group"></select><button id="icManage" title="Add, rename, reorder or delete groups">⚙ Groups</button></div>
+    <div id="icGrid"></div>
+    <div class="foot"><span id="icCount"></span><span class="grow"></span>
+      <input type="text" id="icType" placeholder="or type/paste an emoji" style="width:150px"><button id="icUseTyped">Use typed</button>
+      <button id="icNone" title="Back to the plain page icon">Reset to 📄</button><button id="icUse" class="on" style="display:none">Use selected</button></div>`;
+  $('#icModal').classList.add('show');
+  fillGroupSelect();
+  $('#icClose').onclick = closeIconPicker;
+  $('#icMulti').onchange = (e) => { IC.multi = e.target.checked; if (!IC.multi) IC.sel = []; renderIconGrid(); };
+  $('#icNames').onchange = (e) => { IC.names = e.target.checked; ls.set('cx-ic-names', IC.names); $('#icGrid').classList.toggle('names', IC.names); };
+  $('#icQ').oninput = (e) => { IC.q = e.target.value.trim().toLowerCase(); $('#icQ').classList.toggle('active', !!IC.q); renderIconGrid(); };
+  $('#icGroup').onchange = (e) => { IC.group = e.target.value; ls.set('cx-ic-group', IC.group); renderIconGrid(); };
+  $('#icManage').onclick = manageGroupsDialog;
+  $('#icImport').onclick = () => $('#icFile').click();
+  $('#icFile').onchange = (e) => importIcons([...e.target.files]).finally(() => { e.target.value = ''; });
+  $('#icNone').onclick = () => { setIcons(IC.pid, []); closeIconPicker(); };
+  $('#icUseTyped').onclick = () => { const v = $('#icType').value.trim(); if (!v) return; if (IC.multi) toggleSel(v); else { setIcons(IC.pid, [v]); closeIconPicker(); } };
+  $('#icUse').onclick = () => { setIcons(IC.pid, IC.sel); closeIconPicker(); };
+  $('#icModal').onmousedown = (e) => { if (e.target.id === 'icModal') closeIconPicker(); };
+  renderIconGrid();
+  if (!isTouch) setTimeout(() => $('#icQ').focus(), 0);
+}
+function closeIconPicker(){ $('#icModal').classList.remove('show'); hideFly(); IC = null; }
+function fillGroupSelect(){
+  const s = $('#icGroup');
+  const opts = [['all', 'ALL ICONS'], ['recent', 'Recent'], ['imported', `My imported icons (${customIcons.size})`], ...iconGroups.map(g => [g.id, g.name])];
+  if (!opts.some(o => o[0] === IC.group)) IC.group = 'all';
+  s.innerHTML = opts.map(([v, l]) => `<option value="${esc(v)}" ${v === 'all' ? 'style="font-weight:700"' : ''} ${v === IC.group ? 'selected' : ''}>${esc(l)}</option>`).join('');
+  s.classList.toggle('active', IC.group !== 'all');
+}
+function iconList(){
+  let refs;
+  if (IC.group === 'all') refs = [...[...customIcons.keys()].map(id => 'c:' + id), ...FL.map(x => 'f:' + x.h)];
+  else if (IC.group === 'recent') refs = ls.get('cx-recent-icons', []);
+  else if (IC.group === 'imported') refs = [...customIcons.keys()].map(id => 'c:' + id);
+  else { const g = iconGroups.find(x => x.id === IC.group); refs = g ? groupMembers(g) : []; }
+  if (IC.q) {
+    const words = IC.q.split(/\s+/);
+    refs = refs.filter(r => { let hay = refName(r).toLowerCase(); if (r.startsWith('f:')) hay += ' ' + (FL_BY_H.get(r.slice(2))?.t || ''); hay += ' ' + iconGroups.filter(g => inGroup(g, r)).map(g => g.name.toLowerCase()).join(' '); return words.every(w => hay.includes(w)); });
+  }
+  return refs;
+}
+let icObserver = null;
+function renderIconGrid(){
+  const grid = $('#icGrid'); grid.classList.toggle('names', IC.names);
+  $('#icGroup').classList.toggle('active', IC.group !== 'all');
+  const refs = iconList();
+  grid.innerHTML = refs.map(r => {
+    const isImg = !r.startsWith('f:') && !r.startsWith('c:');
+    const inner = r.startsWith('f:') ? `<img data-src="${flUrl(esc(r.slice(2)))}" alt="">` : r.startsWith('c:') ? (customIcons.get(r.slice(2)) ? `<img src="${customIcons.get(r.slice(2)).data}" alt="">` : '<span class="em">🖼</span>') : `<span class="em">${esc(r)}</span>`;
+    const n = IC.sel.indexOf(r);
+    return `<button class="icCell${n >= 0 ? ' sel' : ''}" data-r="${esc(r)}" title="${isImg ? esc(r) : ''}">${inner}<span class="cap">${esc(refName(r))}</span>${n >= 0 ? `<span class="num">${n + 1}</span>` : ''}</button>`;
+  }).join('') || '<p class="muted" style="grid-column:1/-1;padding:10px">No icons here yet.' + (IC.group === 'imported' ? ' Use ⤒ Import icon to add your own.' : '') + '</p>';
+  $('#icCount').textContent = `${refs.length} icon${refs.length === 1 ? '' : 's'}` + (IC.multi ? ` · ${IC.sel.length}/4 picked` : '');
+  $('#icUse').style.display = IC.multi ? '' : 'none';
+  if (icObserver) icObserver.disconnect();
+  icObserver = new IntersectionObserver((ents) => { for (const en of ents) if (en.isIntersecting) { const img = en.target; img.src = img.dataset.src; icObserver.unobserve(img); } }, { root: grid, rootMargin: '300px' });
+  grid.querySelectorAll('img[data-src]').forEach(img => icObserver.observe(img));
+}
+function toggleSel(r){
+  const i = IC.sel.indexOf(r);
+  if (i >= 0) IC.sel.splice(i, 1); else { if (IC.sel.length >= 4) { toast('Up to 4 icons. Untick one first.'); return; } IC.sel.push(r); }
+  renderIconGrid();
+}
+async function setIcons(pid, refs){
+  const p = pages.get(pid); if (!p) return;
+  p.icons = refs.length ? refs.slice(0, 4) : null;
+  p.icon = refs.length ? refText(refs[0]) : '📄';
+  for (const r of refs) { const rec = ls.get('cx-recent-icons', []); ls.set('cx-recent-icons', [r, ...rec.filter(x => x !== r)].slice(0, 40)); }
+  await savePages([p]);
+  renderTree(); renderCrumbs(); renderFoot(); if (pid === currentId) renderHeadIcon();
+}
+/* click = pick; DT hover = 300% preview with name; DT right-click / MB long-press = preview + group actions */
+let flyTimer = null, longPressed = false;
+function showFly(cell, touch){
+  const r = cell.dataset.r, fly = $('#icFly');
+  const big = r.startsWith('f:') ? `<img src="${flUrl(esc(r.slice(2)))}" alt="">` : r.startsWith('c:') ? `<img src="${customIcons.get(r.slice(2))?.data || ''}" alt="">` : `<span class="em">${esc(r)}</span>`;
+  const groups = iconGroups.filter(g => inGroup(g, r)).map(g => g.name);
+  fly.innerHTML = `<div class="big">${big}</div><div class="nm">${esc(refName(r))}</div>${groups.length ? `<div class="small muted">${esc(groups.join(' · '))}</div>` : ''}` +
+    (touch ? `<div class="row"><button id="flyUse" class="on">Use</button><button id="flyGroup">＋ Groups…</button>${r.startsWith('c:') ? '<button id="flyDel">🗑</button>' : ''}<button id="flyX">✕</button></div>` : '');
+  fly.classList.toggle('touch', !!touch);
+  fly.classList.add('show');
+  const cr = cell.getBoundingClientRect(), w = fly.offsetWidth, h = fly.offsetHeight;
+  let x = cr.left + cr.width / 2 - w / 2, y = cr.top - h - 8;
+  if (y < 8) y = cr.bottom + 8;
+  fly.style.left = Math.min(Math.max(8, x), innerWidth - w - 8) + 'px'; fly.style.top = Math.min(y, innerHeight - h - 8) + 'px';
+  if (touch) {
+    $('#flyUse').onclick = () => { hideFly(); pickCell(r); };
+    $('#flyGroup').onclick = (e) => iconGroupMenu(e.currentTarget, r);
+    $('#flyX').onclick = hideFly;
+    if ($('#flyDel')) $('#flyDel').onclick = () => deleteCustomIcon(r);
+  }
+}
+function hideFly(){ $('#icFly').classList.remove('show', 'touch'); }
+function pickCell(r){
+  if (IC.multi) { toggleSel(r); return; }
+  setIcons(IC.pid, [r]); closeIconPicker();
+}
+function iconGroupMenu(anchor, r){
+  const items = iconGroups.map(g => [`${inGroup(g, r) ? '✓ ' : '　'}${g.name}`, async () => { const on = toggleInGroup(g, r); await saveGroups(); toast(on ? `Added to “${g.name}”.` : `Removed from “${g.name}”.`); hideFly(); renderIconGrid(); }]);
+  items.push(null, ['＋ New group with this icon…', async () => { const n = (prompt('Name of the new group:') || '').trim(); if (!n) return; iconGroups.push({ id: 'g' + newId(), name: n, cat: null, add: [r], rem: [] }); await saveGroups(); fillGroupSelect(); hideFly(); toast(`Group “${n}” created.`); }]);
+  if (r.startsWith('c:')) items.push(null, ['🗑 Delete this imported icon', () => deleteCustomIcon(r)]);
+  openMenu(anchor, items, refName(r) + ' · groups');
+}
+async function deleteCustomIcon(r){
+  const used = [...pages.values()].filter(p => (p.icons || []).includes(r)).length;
+  if (!confirm(`Delete the imported icon “${refName(r)}”?${used ? `\n${used} page(s) use it and will show 🖼 instead.` : ''}`)) return;
+  await db.delIcon(r.slice(2)); customIcons.delete(r.slice(2)); hideFly(); fillGroupSelect(); renderIconGrid(); renderTree();
+}
+$('#icBox').addEventListener('click', (e) => {
+  const c = e.target.closest('.icCell'); if (!c) return;
+  if (longPressed) { longPressed = false; return; }
+  hideFly(); pickCell(c.dataset.r);
+});
+$('#icBox').addEventListener('mouseover', (e) => { if (isTouch) return; const c = e.target.closest('.icCell'); if (!c) return; clearTimeout(flyTimer); flyTimer = setTimeout(() => showFly(c, false), 180); });
+$('#icBox').addEventListener('mouseout', (e) => { if (isTouch) return; const c = e.target.closest('.icCell'); if (c && !c.contains(e.relatedTarget)) { clearTimeout(flyTimer); if (!$('#icFly').classList.contains('touch')) hideFly(); } });
+$('#icBox').addEventListener('contextmenu', (e) => { const c = e.target.closest('.icCell'); if (!c) return; e.preventDefault(); if (isTouch) return; showFly(c, true); });
+$('#icBox').addEventListener('pointerdown', (e) => {
+  const c = e.target.closest('.icCell'); if (!c || e.pointerType === 'mouse') return;
+  longPressed = false; clearTimeout(flyTimer);
+  flyTimer = setTimeout(() => { longPressed = true; showFly(c, true); }, 500);
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => $('#icBox').addEventListener(t, () => clearTimeout(flyTimer)));
+$('#icBox').addEventListener('scroll', hideFly, true);
+document.addEventListener('pointerdown', (e) => { if ($('#icFly').classList.contains('touch') && !e.target.closest('#icFly') && !e.target.closest('#menuPop')) hideFly(); });
+async function importIcons(files){
+  let n = 0;
+  for (const f of files) {
+    try {
+      const url = URL.createObjectURL(f);
+      const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
+      const S = 256, w = img.naturalWidth || S, h = img.naturalHeight || S, k = Math.min(1, S / Math.max(w, h));
+      const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      let data = cv.toDataURL('image/webp', 0.9); if (!data.startsWith('data:image/webp')) data = cv.toDataURL('image/png');
+      const ic = { id: newId(), name: f.name.replace(/\.[^.]+$/, ''), data, added: Date.now() };
+      await db.putIcon(ic); customIcons.set(ic.id, ic); n++;
+    } catch { toast(`Could not read “${f.name}”.`); }
+  }
+  if (n) { IC.group = 'imported'; fillGroupSelect(); renderIconGrid(); toast(`${n} icon(s) imported. They are saved in Cortex and in backups.`); noteChange(100); }
+}
+function manageGroupsDialog(){
+  const list = iconGroups.map(g => ({ ...g }));
+  const draw = () => {
+    $('#mgList').innerHTML = list.map((g, i) => `<div class="dr" data-i="${i}"><span class="hd" title="Drag to reorder">⠿</span><input type="text" value="${esc(g.name)}" data-i="${i}"><span class="small muted">${groupMembers(g).length}</span><button data-del="${i}" class="plain" title="Delete group">🗑</button></div>`).join('');
+  };
+  modal(`<h3>⚙ Icon groups</h3><p class="muted small" style="margin-top:0">Groups work like tags: one icon can be in many groups. Drag ⠿ to reorder; type to rename. Add icons to a group from an icon's preview (DT: right-click · MB: long-press).</p>
+    <div class="dragList" id="mgList"></div>
+    <div class="btns"><button id="mgStd">Restore standard groups</button><button id="mgNew">＋ New group</button><span style="flex:1"></span><button id="mgCancel">Cancel</button><button id="mgOk" class="on">Save</button></div>`);
+  draw();
+  $('#mgList').oninput = (e) => { const i = e.target.dataset.i; if (i != null) list[+i].name = e.target.value; };
+  $('#mgList').onclick = (e) => { const d = e.target.closest('[data-del]'); if (!d) return; const g = list[+d.dataset.del]; if (confirm(`Delete the group “${g.name}”? The icons themselves stay.`)) { list.splice(+d.dataset.del, 1); draw(); } };
+  $('#mgNew').onclick = () => { list.push({ id: 'g' + newId(), name: 'New group', cat: null, add: [], rem: [] }); draw(); };
+  $('#mgStd').onclick = () => { for (const s of stdGroups()) if (!list.some(g => g.id === s.id)) list.push(s); draw(); };
+  $('#mgCancel').onclick = closeModal;
+  $('#mgOk').onclick = async () => { iconGroups = list.map(g => ({ ...g, name: g.name.trim() || 'Group' })); await saveGroups(); closeModal(); fillGroupSelect(); renderIconGrid(); toast('Groups saved.'); };
+  enableDragList($('#mgList'), (from, to) => { const [g] = list.splice(from, 1); list.splice(to, 0, g); draw(); });
+}
+/* vertical drag-and-drop with a ⠿ handle (mouse and touch) */
+function enableDragList(box, onMove){
+  let drag = null;
+  box.addEventListener('pointerdown', (e) => {
+    const h = e.target.closest('.hd'); if (!h) return;
+    e.preventDefault(); const row = h.closest('.dr'); drag = { row, from: +row.dataset.i }; row.classList.add('dragging'); h.setPointerCapture(e.pointerId);
+  });
+  box.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const rows = [...box.querySelectorAll('.dr')];
+    const over = rows.find(r => { const b = r.getBoundingClientRect(); return e.clientY >= b.top && e.clientY <= b.bottom; });
+    if (over && over !== drag.row) { const b = over.getBoundingClientRect(); if (e.clientY < b.top + b.height / 2) over.before(drag.row); else over.after(drag.row); }
+  });
+  const end = () => { if (!drag) return; const to = [...box.querySelectorAll('.dr')].indexOf(drag.row); const from = drag.from; drag.row.classList.remove('dragging'); drag = null; if (to !== from && to >= 0) onMove(from, to); };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+}
+async function saveIconsOffline(){
+  if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) { toast('Install or reload Cortex once first, then try again.'); return; }
+  await loadFluent();
+  const urls = FL.map(x => flUrl(x.h)); let done = 0, failed = 0, i = 0;
+  toast(`Saving ${urls.length} icons for offline use…`, 60000);
+  const worker = async () => { while (i < urls.length) { const u = urls[i++]; try { const r = await fetch(u); if (!r.ok) failed++; } catch { failed++; } done++; if (done % 100 === 0) toast(`Saving icons for offline use… ${done}/${urls.length}`, 60000); } };
+  await Promise.all(Array.from({ length: 8 }, worker));
+  toast(failed ? `${urls.length - failed} icons saved; ${failed} could not load (try again online).` : `All ${urls.length} icons are saved for offline use.`, 6000);
+}
+$('#pageIcon').onclick = () => openIconPicker(currentId);
+
+/* ================= backups ================= */
 const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
 const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-function stamp(){ const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getUTCFullYear()}-${z(d.getUTCMonth() + 1)}-${z(d.getUTCDate())} ¦ ${z(d.getUTCHours())}.${z(d.getUTCMinutes())} UT`; }
+/* file-name date/time, in the time zone chosen in Settings (default: this device's local time) */
+function stamp(d = new Date()){
+  const b = settings.bk, tz = b.tz === 'local' ? undefined : b.tz;
+  let parts;
+  try { parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: b.timeFmt === '12', timeZoneName: 'short' }).formatToParts(d).map(x => [x.type, x.value])); }
+  catch { parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, timeZoneName: 'short' }).formatToParts(d).map(x => [x.type, x.value])); }
+  const date = b.dateFmt === 'dmy' ? `${parts.day}-${parts.month}-${parts.year}` : b.dateFmt === 'mdy' ? `${parts.month}-${parts.day}-${parts.year}` : `${parts.year}-${parts.month}-${parts.day}`;
+  const hour = parts.hour === '24' ? '00' : parts.hour;
+  let zone = (parts.timeZoneName || '').replace(/:/g, '.'); if (tz === 'UTC' || zone === 'UTC') zone = 'UT';
+  if (b.timeFmt === 'none') return `${date} ${zone}`.trim();
+  return `${date} ¦ ${hour}.${parts.minute}${b.timeFmt === '12' ? ' ' + (parts.dayPeriod || '') : ''} ${zone}`.replace(/\s+/g, ' ').trim();
+}
+const safeName = (s) => s.replace(/[\\/:*?"<>|]/g, '¦');
+const backupName = (auto) => safeName(`${settings.bk.prefix || 'Cortex backup'}${auto ? ' AUTO' : ''} (${stamp()}).json`);
 function download(name, text, type){
   const blob = new Blob([text], { type });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 8000);
 }
-async function saveBackup(){
+async function backupText(){
   if (saveTimer) await flushSave();
-  const out = { app: 'Cortex', kind: 'backup', format: 1, build: BUILD, made: new Date().toISOString(), pages: [], docs: {} };
+  const out = { app: 'Cortex', kind: 'backup', format: 2, build: BUILD, made: new Date().toISOString(), pages: [], docs: {}, icons: [...customIcons.values()], iconGroups: await db.meta('iconGroups') || null };
   for (const p of pages.values()) { out.pages.push(p); const u = await db.doc(p.id); if (u) out.docs[p.id] = b64(u); }
-  download(`Cortex backup (${stamp()}).json`, JSON.stringify(out), 'application/json');
-  await db.putMeta('lastBackup', Date.now()); renderBackupAge();
-  toast(`Backup saved: ${out.pages.length} pages. Keep it somewhere safe (e.g. Google Drive).`, 5000);
+  return { text: JSON.stringify(out), count: out.pages.length };
 }
+/* backup folder (DT): chosen once; the browser may ask "Allow" once per session */
+const canFolder = 'showDirectoryPicker' in window;
+async function getDir(){ try { return await db.meta('backupDir'); } catch { return null; } }
+async function dirReady(dir, ask){
+  try {
+    let p = await dir.queryPermission({ mode: 'readwrite' });
+    if (p !== 'granted' && ask) p = await dir.requestPermission({ mode: 'readwrite' });
+    return p === 'granted';
+  } catch { return false; }
+}
+async function writeToDir(dir, name, text){
+  const fh = await dir.getFileHandle(name, { create: true });
+  const w = await fh.createWritable(); await w.write(text); await w.close();
+  const f = await fh.getFile();
+  if (f.size !== new Blob([text]).size) throw new Error('the saved file did not match (please try again)');
+}
+async function saveBackup(){
+  try {
+    const { text, count } = await backupText();
+    const dir = canFolder ? await getDir() : null;
+    if (dir && await dirReady(dir, true)) {
+      const name = backupName(false);
+      await writeToDir(dir, name, text);
+      toast(`Backup saved in “${dir.name}”: ${count} pages.`, 5000);
+    } else {
+      download(backupName(false), text, 'application/json');
+      toast(`Backup saved: ${count} pages${canFolder ? ' (to Downloads — choose a backup folder in ⚙ Settings)' : ' (to Downloads)'}.`, 5000);
+    }
+    await db.putMeta('lastBackup', Date.now()); bk.dirty = false; saveBk(); renderBackupAge();
+  } catch (err) { toast('⚠ Backup not saved: ' + err.message, 7000); }
+}
+/* automatic backup */
+const bk = { dirty: false, sinceKept: 0, autoName: '', lastAuto: 0, ...ls.get('cx-bk-state', {}) };
+const saveBk = () => ls.set('cx-bk-state', bk);
+let autoT = null, bkSaveT = null;
+function noteChange(n){
+  if (!n) return;
+  bk.dirty = true; bk.sinceKept += n;
+  clearTimeout(bkSaveT); bkSaveT = setTimeout(saveBk, 1500);
+  if (settings.bk.auto === 'change') { clearTimeout(autoT); autoT = setTimeout(() => autoBackup(false), 60000); }
+}
+const AUTO_IV = { '10m': 6e5, '30m': 18e5, '1h': 36e5, '2h': 72e5, '6h': 216e5, '12h': 432e5, '24h': 864e5, '168h': 6048e5, change: 0 };
+let autoBusy = false;
+async function autoBackup(fromUser){
+  const mode = settings.bk.auto;
+  if (autoBusy || mode === 'off' || !bk.dirty) { if (fromUser && !bk.dirty) toast('Nothing new to back up.'); $('#autoDue').style.display = 'none'; return; }
+  const dir = canFolder ? await getDir() : null;
+  const iv = AUTO_IV[mode] ?? 864e5;
+  const minIv = dir ? iv : Math.max(iv, 864e5);   /* without a folder each backup is a new download: at most once a day */
+  if (!fromUser && Date.now() - (bk.lastAuto || 0) < minIv) return;
+  autoBusy = true;
+  try {
+    if (dir && !(await dirReady(dir, fromUser))) { $('#autoDue').style.display = 'block'; return; }
+    $('#autoDue').style.display = 'none';
+    const { text } = await backupText();
+    if (dir) {
+      let name = bk.autoName, exists = false;
+      if (name) { try { await dir.getFileHandle(name); exists = true; } catch {} }
+      if (!exists || bk.sinceKept >= (+settings.bk.threshold || 2000)) { name = backupName(true); bk.sinceKept = 0; }
+      await writeToDir(dir, name, text);
+      bk.autoName = name;
+      await pruneAuto(dir);
+    } else download(backupName(true), text, 'application/json');
+    bk.dirty = false; bk.lastAuto = Date.now(); saveBk();
+    await db.putMeta('lastBackup', Date.now()); renderBackupAge();
+    if (fromUser) toast('Automatic backup saved.');
+  } catch (err) { toast('⚠ Automatic backup failed: ' + err.message, 6000); }
+  finally { autoBusy = false; }
+}
+async function pruneAuto(dir){
+  const keep = Math.max(1, +settings.bk.keep || 20), pre = safeName((settings.bk.prefix || 'Cortex backup') + ' AUTO (');
+  const files = [];
+  for await (const [name, h] of dir.entries()) if (h.kind === 'file' && name.startsWith(pre) && name.endsWith('.json')) files.push({ name, t: (await h.getFile()).lastModified });
+  files.sort((a, b) => b.t - a.t);
+  for (const f of files.slice(keep)) { try { await dir.removeEntry(f.name); } catch {} }
+}
+$('#autoDue').onclick = () => autoBackup(true);
+setInterval(() => { if (settings.bk.auto !== 'off' && settings.bk.auto !== 'change') autoBackup(false); }, 60000);
+setTimeout(() => { if (settings.bk.auto !== 'off') autoBackup(false); }, 15000);
 $('#saveBackupBtn').onclick = saveBackup;
 $('#openBackupBtn').onclick = () => $('#backupFile').click();
+/* opening a backup: Replace all · Add as copies · Merge */
 $('#backupFile').onchange = async (e) => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   let data; try { data = JSON.parse(await f.text()); } catch { toast('That file is not a Cortex backup.'); return; }
   let list, docs;
+  const t01 = data.app === 'Cortex T01';
   if (data.app === 'Cortex' && Array.isArray(data.pages)) { list = data.pages; docs = data.docs || {}; }
-  else if (data.app === 'Cortex T01' && Array.isArray(data.pages)) {
+  else if (t01 && Array.isArray(data.pages)) {
     docs = {}; list = data.pages.map((p, i) => { if (p.state) docs[p.id] = p.state; return { id: p.id, parentId: null, order: i, title: p.title || '', icon: '📄', created: p.created || Date.now(), updated: p.updated || Date.now(), trashed: 0, open: false, links: p.links || [], text: '', style: {} }; });
   } else { toast('That file is not a Cortex backup.'); return; }
-  const now = [...pages.values()].filter(live).length;
-  if (!confirm(`Replace everything here (${now} pages) with the ${list.length} pages in “${f.name}”?\n\nTip: save a backup of the current pages first if you may want them back.`)) return;
-  clearTimeout(saveTimer); saveTimer = null;
-  if (editor) { editor.destroy(); editor = null; } if (ydoc) { ydoc.destroy(); ydoc = null; }
-  currentId = null;
-  await db.clearAll(); pages = new Map();
-  await savePages(list);
-  for (const [id, s] of Object.entries(docs)) await db.putDoc(id, unb64(s));
-  for (const p of list) if (data.app === 'Cortex T01') await fillTextFromDoc(p);
-  const first = kids(null)[0];
-  if (first) await openPage(first.id); else await addFirstPage();
-  toast(`Backup opened: ${list.length} pages restored.`, 5000);
+  const now = [...pages.values()].filter(live).length, inFile = list.filter(live).length;
+  const both = list.filter(p => pages.has(p.id)).length;
+  modal(`<h3>📂 Open backup</h3><p><b>${esc(f.name)}</b><br>${inFile} pages in the file · ${now} pages here now${both ? ` · ${both} are in both` : ''}.</p>
+    <div class="f"><button id="rsMerge" class="on">⇄ Merge</button><span class="small muted">Pages in both are combined (nothing is lost); pages only in the backup are added. Best for bringing a phone and a computer together.</span></div>
+    <div class="f"><button id="rsAdd">＋ Add as copies</button><span class="small muted">Every page in the backup is added as a copy inside a new page “Imported …”. Nothing here changes.</span></div>
+    <div class="f"><button id="rsReplace">⟲ Replace all</button><span class="small muted">Everything here is replaced by the backup. Save a backup first if you may want the current pages back.</span></div>
+    <div class="btns"><button id="rsCancel">Cancel</button></div>`);
+  $('#rsCancel').onclick = closeModal;
+  const go = async (mode) => {
+    closeModal();
+    if (mode === 'replace' && !confirm(`Replace all ${now} pages here with the ${inFile} pages in the backup?`)) return;
+    try { await restoreBackup(mode, list, docs, data, t01); } catch (err) { toast('⚠ Could not open the backup: ' + err.message, 7000); }
+  };
+  $('#rsMerge').onclick = () => go('merge'); $('#rsAdd').onclick = () => go('add'); $('#rsReplace').onclick = () => go('replace');
 };
+function remapDocLinks(update, map){
+  const d = new Y.Doc(); Y.applyUpdate(d, update);
+  const walk = (node) => {
+    if (node instanceof Y.XmlText) {
+      let idx = 0;
+      for (const op of node.toDelta()) {
+        const len = typeof op.insert === 'string' ? op.insert.length : 1;
+        const l = op.attributes && op.attributes.link;
+        if (l && typeof l.href === 'string' && l.href.startsWith('#page:') && map[l.href.slice(6)]) node.format(idx, len, { link: { ...l, href: '#page:' + map[l.href.slice(6)] } });
+        idx += len;
+      }
+    } else if (node.toArray) node.toArray().forEach(walk);
+  };
+  d.getXmlFragment('default').toArray().forEach(walk);
+  const out = Y.encodeStateAsUpdate(d); d.destroy(); return out;
+}
+async function restoreBackup(mode, list, docs, data, t01){
+  clearTimeout(saveTimer); if (saveTimer) await flushSave(); saveTimer = null;
+  if (editor) { editor.destroy(); editor = null; } if (ydoc) { ydoc.destroy(); ydoc = null; }
+  const keepId = currentId; currentId = null;
+  for (const ic of (data.icons || [])) if (ic && ic.id && !customIcons.has(ic.id)) { await db.putIcon(ic); customIcons.set(ic.id, ic); }
+  if (data.iconGroups && (mode === 'replace' || !(await db.meta('iconGroups')))) { iconGroups = data.iconGroups; await db.putMeta('iconGroups', iconGroups); }
+  let msg, openId = null;
+  if (mode === 'replace') {
+    await db.clearAll(); pages = new Map();
+    await savePages(list);
+    for (const [id, s] of Object.entries(docs)) await db.putDoc(id, unb64(s));
+    if (t01) for (const p of list) await fillTextFromDoc(p);
+    msg = `Backup opened: ${list.length} pages restored.`;
+  } else if (mode === 'add') {
+    const src = list.filter(live), map = {};
+    src.forEach(p => { map[p.id] = newId(); });
+    const top = { ...makePage(null, 'Imported ' + stamp()), icon: '📥', open: true };
+    const copies = src.map(p => ({ ...p, id: map[p.id], parentId: map[p.parentId] || top.id, links: (p.links || []).map(l => map[l] || l), open: false, trashed: 0, trashRoot: false }));
+    await savePages([top, ...copies]);
+    for (const p of src) if (docs[p.id]) await db.putDoc(map[p.id], remapDocLinks(unb64(docs[p.id]), map));
+    if (t01) for (const p of copies) await fillTextFromDoc(p);
+    msg = `${copies.length} pages added inside “${titleOf(top)}”.`; openId = top.id;
+  } else {
+    let added = 0, merged = 0;
+    for (const bp of list) {
+      const lp = pages.get(bp.id);
+      const bu = docs[bp.id] ? unb64(docs[bp.id]) : null;
+      if (!lp) { await savePages([bp]); if (bu) await db.putDoc(bp.id, bu); added++; continue; }
+      const lu = await db.doc(bp.id);
+      if (bu) await db.putDoc(bp.id, lu ? Y.mergeUpdates([lu, bu]) : bu);
+      const newer = (bp.updated || 0) > (lp.updated || 0) ? bp : lp;
+      const m = { ...lp, ...newer, links: [...new Set([...(lp.links || []), ...(bp.links || [])])], updated: Math.max(bp.updated || 0, lp.updated || 0) };
+      await savePages([m]); await fillTextFromDoc(m); merged++;
+    }
+    msg = `Merged: ${merged} pages combined, ${added} added.`;
+  }
+  renderTree();
+  const target = openId || (live(pages.get(keepId)) ? keepId : (kids(null)[0] || {}).id);
+  if (target) await openPage(target); else await addFirstPage();
+  toast(msg, 6000);
+}
 async function fillTextFromDoc(p){
   const u = await db.doc(p.id); if (!u) return;
   const d = new Y.Doc(); Y.applyUpdate(d, u);
-  p.text = d.getXmlFragment('default').toString().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 50000);
+  p.text = d.getXmlFragment('default').toString().replace(/<\/(paragraph|heading|listItem|taskItem|blockquote|codeBlock|tableCell|tableHeader|detailsSummary)>/g, '\n').replace(/<[^>]+>/g, '').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim().slice(0, 50000);
   d.destroy(); await db.putPage(p);
 }
 async function renderBackupAge(){
   const t = await db.meta('lastBackup'), el = $('#backupAge');
-  if (!t) { el.textContent = '⚠ No backup saved yet'; el.className = 'warn'; return; }
+  const dir = canFolder ? await getDir() : null;
+  const autoTxt = settings.bk.auto === 'off' ? 'Automatic backup: off' : `Automatic backup: ${AUTO_LABELS[settings.bk.auto]}${dir ? ` → 📁 ${dir.name}` : ''}`;
+  if (!t) { el.innerHTML = '⚠ No backup saved yet<br><span class="muted">' + esc(autoTxt) + '</span>'; el.className = 'warn'; return; }
   const days = (Date.now() - t) / 864e5;
-  el.textContent = 'Last backup: ' + (days < 1 / 24 ? 'just now' : days < 1 ? Math.round(days * 24) + ' h ago' : Math.round(days) + ' day(s) ago');
+  el.innerHTML = esc('Last backup: ' + (days < 1 / 24 ? 'just now' : days < 1 ? Math.round(days * 24) + ' h ago' : Math.round(days) + ' day(s) ago')) + '<br><span class="muted">' + esc(autoTxt) + '</span>';
   el.className = days > 7 ? 'warn' : '';
+}
+
+/* ================= export one page (view-only HTML, with ◐ light/dark) ================= */
+function applyListStylesDom(root){
+  const walk = (el, ctx) => {
+    for (const c of el.children) {
+      const tag = c.tagName, isTask = c.getAttribute('data-type') === 'taskList';
+      if ((tag === 'OL' || tag === 'UL') && !isTask) {
+        const kind = tag === 'OL' ? 'ol' : 'ul', up = ctx[kind];
+        const lv = up ? up.lv + 1 : 1;
+        const fmt = up ? up.fmt : (kind === 'ol' ? (c.getAttribute('data-fmt') || settings.numDefault) : (c.getAttribute('data-scheme') || settings.bulletDefault));
+        const a = listStyleFor(kind, fmt, lv, c.getAttribute('start'));
+        for (const [k, v] of Object.entries(a)) c.setAttribute(k, v);
+        walk(c, { ...ctx, [kind]: { lv, fmt } });
+      } else walk(c, ctx);
+    }
+  };
+  walk(root, {});
 }
 function exportPage(){
   const p = pages.get(currentId); if (!p || !editor) return;
   const st = p.style || {};
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(titleOf(p))}</title>
-<style>body{font-family:${st.font ? `"${st.font}",` : ''}"Segoe UI",system-ui,sans-serif;font-size:${st.size || '16px'};line-height:1.5;max-width:860px;margin:30px auto;padding:0 16px;color:#1f2328}
-table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:5px 8px;vertical-align:top}th{background:#f0f0f0}
-blockquote{border-left:3px solid #ccc;margin:.5em 0;padding-left:12px;color:#555}pre{background:#f3f3f3;padding:10px;border-radius:6px}
-ul[data-type=taskList]{list-style:none;padding-left:.2em}ul[data-type=taskList] li{display:flex;gap:.5em}</style></head>
-<body><h1>${esc(p.icon || '')} ${esc(titleOf(p))}</h1>${editor.getHTML()}</body></html>`;
-  download(`${titleOf(p).replace(/[\\/:*?"<>|]/g, '¦')} (${stamp()}).html`, html, 'text/html');
+  const box = document.createElement('div'); box.innerHTML = editor.getHTML();
+  applyListStylesDom(box);
+  box.querySelectorAll('div[data-type="breadcrumb"]').forEach(d => { d.className = 'crumbBlock'; d.innerHTML = '⤷ ' + [...ancestors(p.id), p].map(a => esc(iconText(a) + ' ' + titleOf(a))).join(' › '); });
+  const startMode = isDarkNow() ? 'dark' : 'light';
+  const html = `<!DOCTYPE html><html lang="en" data-theme="${startMode}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(titleOf(p))}</title>
+<style>
+:root{--bg:#fff;--ink:#1f2328;--muted:#646b73;--line:#d0d0d0;--code:#f3f3f3;--th:#f0f0f0;--accent:#2f6fde}
+:root[data-theme="dark"]{--bg:#16181b;--ink:#e7e9ec;--muted:#9aa2ab;--line:#3a3f46;--code:#262a30;--th:#262a30;--accent:#6b9cff}
+@media (prefers-color-scheme: dark){:root[data-theme="auto"]{--bg:#16181b;--ink:#e7e9ec;--muted:#9aa2ab;--line:#3a3f46;--code:#262a30;--th:#262a30;--accent:#6b9cff}}
+body{background:var(--bg);color:var(--ink);font-family:${st.font ? `"${st.font}",` : ''}"Segoe UI",system-ui,sans-serif;font-size:${st.size || '16px'};line-height:1.5;max-width:${st.width === 'full' ? 'none' : st.width === 'wide' ? '1200px' : '860px'};margin:30px auto;padding:0 16px}
+h1.t{${st.titleFont ? `font-family:"${st.titleFont}",sans-serif;` : ''}${st.titleSize ? `font-size:${st.titleSize};` : ''}${st.titleColor ? `color:${st.titleColor};` : ''}}
+h1.t img{width:1.1em;height:1.1em;vertical-align:-.15em}
+a{color:var(--accent)}p{margin:.35em 0}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px 8px;vertical-align:top}th{background:var(--th)}
+blockquote{border-left:3px solid var(--line);margin:.5em 0;padding-left:12px;color:var(--muted)}pre,code{background:var(--code);border-radius:6px}pre{padding:10px}
+ul[data-type=taskList]{list-style:none;padding-left:.2em}ul[data-type=taskList] li{display:flex;gap:.5em}
+.crumbBlock{font-size:.85em;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:4px 6px;margin:.4em 0}
+details{border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem;margin:.6rem 0}summary{font-weight:700;cursor:pointer}
+#mode{position:fixed;top:10px;right:10px;font-size:18px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
+${LIST_CSS}
+</style></head>
+<body><button id="mode" title="Screen: tap to change"></button><h1 class="t">${iconRefs(p).map(r => r.startsWith('f:') ? `<img src="${flUrl(r.slice(2))}" alt="${esc(refText(r))}">` : r.startsWith('c:') ? (customIcons.get(r.slice(2)) ? `<img src="${customIcons.get(r.slice(2)).data}" alt="">` : '') : esc(r)).join('')} ${esc(titleOf(p))}</h1>${box.innerHTML}
+<script>(function(){var m=['auto','light','dark'],ic={auto:'◐',light:'☀',dark:'☾'},r=document.documentElement,b=document.getElementById('mode');function show(){b.textContent=ic[r.dataset.theme];}b.onclick=function(){r.dataset.theme=m[(m.indexOf(r.dataset.theme)+1)%3];show();};show();})();<\/script>
+</body></html>`;
+  download(safeName(`${titleOf(p)} (${stamp()}).html`), html, 'text/html');
+}
+
+/* ================= settings ================= */
+const AUTO_LABELS = { off: 'off', change: 'after each change', '10m': 'every 10 minutes', '30m': 'every 30 minutes', '1h': 'every hour', '2h': 'every 2 hours', '6h': 'every 6 hours', '12h': 'every 12 hours', '24h': 'every 24 hours', '168h': 'once a week' };
+async function settingsDialog(){
+  const s = settings, b = s.bk;
+  const dir = canFolder ? await getDir() : null;
+  let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch {}
+  const opt = (v, l, cur) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`;
+  modal(`<h3>⚙ Settings <span class="small muted">(this device)</span></h3>
+    <h4>Display</h4>
+    <div class="fr"><label>Page titles</label><select id="stTitle">${opt('wrap', 'Wrap onto more lines', s.titleWrap ? 'wrap' : 'clip')}${opt('clip', 'Clip to one line', s.titleWrap ? 'wrap' : 'clip')}</select></div>
+    <div class="fr"><label>Page names in the side panel</label><select id="stTree">${opt('wrap', 'Wrap', s.treeWrap ? 'wrap' : 'clip')}${opt('clip', 'Clip to one line', s.treeWrap ? 'wrap' : 'clip')}</select></div>
+    <div class="fr"><label>Path line</label><select id="stPath">${opt('above', 'Above the title', s.pathPos)}${opt('below', 'Below the title', s.pathPos)}${opt('off', 'Off', s.pathPos)}</select></div>
+    <div class="fr"><label>Clicking a web link</label><select id="stLink">${opt('card', 'Shows a link card first', s.linkClick)}${opt('open', 'Opens it at once', s.linkClick)}</select></div>
+    <h4>Lists</h4>
+    <div class="fr"><label>Default numbered style</label><select id="stNum">${NUM_FORMATS.map(([k, l]) => opt(k, l, s.numDefault)).join('')}</select></div>
+    <div class="fr"><label>Default bullet style</label><select id="stBul">${allSchemes().map(x => opt(x.id, `${x.levels.join(' ')}  ${x.name}`, s.bulletDefault)).join('')}</select></div>
+    ${s.bulletSchemes.length ? `<div class="fr"><label>Your bullet schemes</label>${s.bulletSchemes.map(x => `<button data-edit="${x.id}">✎ ${esc(x.name)}</button>`).join('')}</div>` : ''}
+    <div class="fr"><label></label><button id="stNewBul">＋ New bullet scheme…</button></div>
+    <h4>Backups</h4>
+    ${canFolder ? `<div class="fr"><label>Backup folder</label><span id="stDir"><b>${dir ? '📁 ' + esc(dir.name) : 'Downloads (no folder chosen)'}</b></span><button id="stDirPick">📁 Choose folder…</button>${dir ? '<button id="stDirForget">Forget</button>' : ''}</div>`
+      : `<p class="small muted">Backups go to Downloads: this browser can't choose a folder (phones never can).</p>`}
+    <div class="fr"><label>Automatic backup</label><select id="stAuto">${Object.entries(AUTO_LABELS).map(([k, l]) => opt(k, l, b.auto)).join('')}</select></div>
+    <p class="small muted" style="margin:0 0 4px">${canFolder ? 'With a folder: small edits overwrite the current AUTO file; a new AUTO file starts after the amount of change below. ' : ''}Without a folder, each automatic backup is a new download, so it happens at most once a day.</p>
+    ${canFolder ? `<div class="fr"><label>New AUTO file after</label><input type="number" id="stThr" min="100" step="100" value="${esc(b.threshold)}" style="width:110px"><span class="small">characters changed</span></div>
+    <div class="fr"><label>Keep the newest</label><input type="number" id="stKeep" min="1" max="999" value="${esc(b.keep)}" style="width:80px"><span class="small">AUTO files (older AUTO files in the folder are deleted; your 💾 backups never are)</span></div>` : ''}
+    <div class="fr"><label>File name starts with</label><input type="text" id="stPre" value="${esc(b.prefix)}"></div>
+    <div class="fr"><label>Date</label><select id="stDate">${opt('ymd', 'Year-month-day (2026-12-08)', b.dateFmt)}${opt('mdy', 'Month-day-year (12-08-2026)', b.dateFmt)}${opt('dmy', 'Day-month-year (08-12-2026)', b.dateFmt)}</select></div>
+    <div class="fr"><label>Time</label><select id="stTime">${opt('24', '24-hour (14.05)', b.timeFmt)}${opt('12', '12-hour (2.05 PM)', b.timeFmt)}${opt('none', 'No time', b.timeFmt)}</select></div>
+    <div class="fr"><label>Time zone</label><select id="stTz">${opt('local', 'This device\'s local time (default)', b.tz)}${opt('UTC', 'UT (universal time)', b.tz)}${zones.map(z => opt(z, z.replace(/_/g, ' '), b.tz)).join('')}</select></div>
+    <div class="fr"><label>Preview</label><code id="stPrev" class="small" style="overflow-wrap:anywhere"></code></div>
+    <h4>Icons</h4>
+    <div class="fr"><label>3D icons offline</label><button id="stIcons">💾 Save all icons for offline (about 10 MB)</button></div>
+    <div class="btns"><button id="stCancel">Cancel</button><button id="stOk" class="on">Save</button></div>`, true);
+  const read = () => ({
+    titleWrap: $('#stTitle').value === 'wrap', treeWrap: $('#stTree').value === 'wrap', pathPos: $('#stPath').value, linkClick: $('#stLink').value,
+    numDefault: $('#stNum').value, bulletDefault: $('#stBul').value,
+    bk: { ...b, auto: $('#stAuto').value, threshold: $('#stThr') ? Math.max(100, +$('#stThr').value || 2000) : b.threshold, keep: $('#stKeep') ? Math.max(1, +$('#stKeep').value || 20) : b.keep,
+      prefix: $('#stPre').value.trim() || 'Cortex backup', dateFmt: $('#stDate').value, timeFmt: $('#stTime').value, tz: $('#stTz').value }
+  });
+  const prev = () => { const keep = settings.bk; settings.bk = read().bk; $('#stPrev').textContent = backupName(false) + '\n' + backupName(true); settings.bk = keep; };
+  ['#stPre', '#stDate', '#stTime', '#stTz'].forEach(id => $(id).addEventListener('input', prev));
+  prev();
+  if ($('#stDirPick')) $('#stDirPick').onclick = async () => {
+    try { const d = await window.showDirectoryPicker({ id: 'cortex-backups', mode: 'readwrite' }); await db.putMeta('backupDir', d); $('#stDir').innerHTML = '<b>📁 ' + esc(d.name) + '</b>'; renderBackupAge(); toast(`Backups will be saved in “${d.name}”.`); }
+    catch (err) { if (err.name !== 'AbortError') toast('The folder could not be chosen: ' + err.message, 6000); }
+  };
+  if ($('#stDirForget')) $('#stDirForget').onclick = async () => { await db.delMeta('backupDir'); $('#stDir').innerHTML = '<b>Downloads (no folder chosen)</b>'; renderBackupAge(); };
+  $('#stNewBul').onclick = () => bulletSchemeDialog();
+  $('#modalBox').querySelectorAll('[data-edit]').forEach(x => x.onclick = () => bulletSchemeDialog(x.dataset.edit));
+  $('#stIcons').onclick = saveIconsOffline;
+  $('#stCancel').onclick = closeModal;
+  $('#stOk').onclick = () => {
+    Object.assign(settings, read()); saveSettings(); closeModal();
+    renderTree(); renderCrumbs(); fitTitle(); redrawLists(); renderBackupAge();
+    if (settings.bk.auto === 'change' && bk.dirty) noteChange(0.0001);
+    toast('Settings saved.');
+  };
 }
 
 /* ================= about ================= */
@@ -1080,16 +2116,17 @@ async function aboutDialog(){
   let est = '';
   try { const e = await navigator.storage.estimate(); est = `${(e.usage / 1048576).toFixed(1)} MB used`; } catch {}
   const live_ = [...pages.values()].filter(live).length;
-  modal(`<h3>🧠 Cortex ${BUILD}</h3>
+  modal(`<h3>🧠 Cortex <span class="pill">${BUILD}</span></h3>
     <p>${live_} pages · ${est}<br>Storage: ${persisted ? '<b style="color:var(--ok)">kept (the browser will not clear it)</b>' : '<b style="color:var(--warn)">not protected yet</b> — installing Cortex as an app usually fixes this. Backups protect you either way.'}</p>
     <details class="about"><summary>▸ How Cortex keeps your data</summary>
-      <p>Your pages live only in this browser (or installed app) on this device, never on a server. Each device has its own copy until syncing arrives (Phase 4). 💾 Save backup makes one file with everything; 📂 Open restores it on any device.</p></details>
+      <p>Your pages live only in this browser (or installed app) on this device, never on a server. Each device has its own copy until syncing arrives (Phase 4). 💾 Save backup makes one file with everything; 📂 Open brings it into any device (Merge, Add as copies or Replace).</p></details>
     <details class="about"><summary>▸ Tips</summary>
-      <ul><li>Drag pages in the side panel to reorder them, or drop one onto another to put it inside (computer). On a phone use ⋯ → Move to…</li>
-      <li>Select text for the quick formatting bar.</li>
-      <li>Search: ? = one letter, * = any letters, "quotes" = whole word.</li>
-      <li>Aa sets a page's default font, size and width.</li></ul></details>
-    <details class="about"><summary>▸ Building blocks</summary><p>TipTap 3.34 editor (MIT), Yjs 13.6 (MIT), Google Fonts (open licenses).</p></details>
+      <ul><li>Drag pages in the side panel to reorder them, or drop one onto another to put it inside (DT). MB: ⋯ → Move to…</li>
+      <li>Tap a page's icon (side panel or title) to change it. « hides the side panel; drag its edge to resize it.</li>
+      <li>Select text for the quick bar (MB: it sits at the bottom of the screen).</li>
+      <li>Search: ? = one letter, * = any letters, "quotes" = whole word. See Pages found and Instances found.</li>
+      <li>DT: Ctrl+click a web link to open it in a background tab.</li></ul></details>
+    <details class="about"><summary>▸ Building blocks and credits</summary><p>TipTap 3.34 editor (MIT), Yjs 13.6 (MIT), Google Fonts (open licenses). 3D icons: Fluent Emoji 3D © Microsoft (MIT license), served from the @lobehub/fluent-emoji-3d package. Icon names: Emojibase (MIT).</p></details>
     <div class="btns"><button id="abClose" class="on">Close</button></div>`);
   $('#abClose').onclick = closeModal;
 }
@@ -1104,8 +2141,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); flushSave(); toast('Saved.'); }
 });
-window.addEventListener('beforeunload', () => { if (saveTimer) flushSave(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && saveTimer) flushSave(); });
+window.addEventListener('beforeunload', () => { if (saveTimer) flushSave(); saveBk(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { if (saveTimer) flushSave(); saveBk(); } });
 
 /* ================= start ================= */
 async function addFirstPage(){
@@ -1113,15 +2150,15 @@ async function addFirstPage(){
   await savePages([welcome]);
   const inside = { ...makePage(welcome.id, 'A page inside a page'), icon: '📁' };
   await savePages([inside]);
-  await openPage(inside.id, `<p>Pages can hold other pages, like folders, as deep as you like. Drag pages in the side panel to reorder or nest them (on a phone: ⋯ → Move to…).</p><p>Go back: <a href="#page:${welcome.id}">Welcome to Cortex</a></p>`);
+  await openPage(inside.id, `<div data-type="breadcrumb"></div><p>Pages can hold other pages, like folders, as deep as you like. Drag pages in the side panel to reorder or nest them (MB: ⋯ → Move to…).</p><p>Go back: <a href="#page:${welcome.id}">Welcome to Cortex</a></p>`);
   await openPage(welcome.id, `
     <h2>Your second brain, on your devices</h2>
-    <p>Everything here is saved on this device as you type. Nothing goes to a server. Use <b>💾 Save backup</b> (side panel) now and then.</p>
+    <p>Everything here is saved on this device as you type. Nothing goes to a server. Use <b>💾 Save backup</b> (side panel) now and then, or turn on automatic backups in ⚙ Settings.</p>
     <h3>Write with real typography</h3>
     <p>Any <span style="font-family: &quot;Lora&quot;; font-size: 22px">font and size</span>, any <span style="color: #cc0000">text color</span>, any <span style="background-color: #fff2cc">background color</span>, <span style="font-family: &quot;Caveat&quot;; font-size: 28px; color: #3c78d8">mixed freely</span>. Select text for the quick bar.</p>
     <h3>Lists of every kind</h3>
     <ul><li><p>Bullets</p><ul><li><p>nested as deep as you like</p></li></ul></li></ul>
-    <ol><li><p>Numbered</p></li></ol>
+    <ol><li><p>Numbered, outline style</p><ol><li><p>like 1.1</p></li></ol></li></ol>
     <ul data-type="taskList"><li data-type="taskItem" data-checked="true"><p>To-do (done)</p></li><li data-type="taskItem" data-checked="false"><p>To-do (open)</p></li></ul>
     <details open><summary>Toggle list: tap ▸ to fold</summary><div data-type="detailsContent"><p>Hidden content.</p></div></details>
     <h3>Links</h3>
@@ -1130,7 +2167,11 @@ async function addFirstPage(){
     <table><tbody><tr><th><p>What</p></th><th><p>Where</p></th></tr><tr><td><p>Pages + tree</p></td><td><p>Side panel</p></td></tr><tr><td><p>Search</p></td><td><p>Top bar</p></td></tr></tbody></table>`);
 }
 async function start(){
+  window.cxStarted = true;
+  applySide();
   try { if (navigator.storage && navigator.storage.persist) persisted = (await navigator.storage.persisted()) || await navigator.storage.persist(); } catch { persisted = false; }
+  try { for (const ic of await db.icons()) customIcons.set(ic.id, ic); } catch {}
+  loadFluent();
   const all = await db.pages();
   pages = new Map(all.map(p => [p.id, p]));
   renderBackupAge();
@@ -1139,9 +2180,10 @@ async function start(){
     const last = await db.meta('lastPage');
     await openPage(live(pages.get(last)) ? last : kids(null)[0].id);
   }
+  document.body.classList.remove('booting');
   setSaveState('');
 }
-start().catch(err => { console.error(err); $('#editorHost').innerHTML = `<div id="boot">⚠ Cortex could not start: ${esc(err.message)}<br>The first start needs internet. Check the connection and reload.</div>`; });
+start().catch(err => { console.error(err); document.body.classList.remove('booting'); $('#editorHost').innerHTML = `<div id="boot">⚠ Cortex could not start: ${esc(err.message)}<br>The first start needs internet. Check the connection and reload.</div>`; });
 </script>
 </body>
 </html>
