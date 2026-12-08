@@ -469,7 +469,20 @@ const dbp = new Promise((res, rej) => {
     if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
     if (!db.objectStoreNames.contains('icons')) db.createObjectStore('icons', { keyPath: 'id' });
   };
-  r.onsuccess = () => res(r.result);
+  /* an older Cortex window still holds the data: ask JM to close it; the upgrade continues by itself */
+  r.onblocked = () => {
+    const b = document.getElementById('boot');
+    if (b) b.innerHTML = '⏳ Cortex was updated.<br><b>Close every other Cortex tab or app window</b> (they still run the older version).<br>This page will continue by itself.';
+  };
+  r.onsuccess = () => {
+    const db = r.result;
+    /* a newer Cortex opened in another window: let it upgrade, then ask for a reload here */
+    db.onversionchange = () => {
+      db.close();
+      document.body.insertAdjacentHTML('beforeend', '<div id="cxUpd" style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:rgba(0,0,0,.6)"><div style="background:var(--panel);color:var(--ink);padding:22px 26px;border-radius:12px;max-width:340px;text-align:center;line-height:1.5">A newer Cortex opened in another window.<br><button onclick="location.reload()" style="margin-top:12px">↻ Reload</button></div></div>');
+    };
+    res(db);
+  };
   r.onerror = () => rej(r.error);
 });
 async function idb(store, mode, fn){
