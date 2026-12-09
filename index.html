@@ -35,7 +35,7 @@ body{background:var(--bg);color:var(--ink);font:14.5px/1.5 "Segoe UI",system-ui,
 button,select,input,textarea{font:inherit;color:inherit}
 button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;min-height:32px}
 button:hover{background:var(--hover)}
-button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.on{background:var(--green);color:var(--green-ink);border-color:var(--green);font-weight:700}   /* W04 (CX-8 additional 2.1): active = bright green, bold black */
 button.plain{border-color:transparent;background:transparent}
 button.plain:hover{background:var(--hover)}
 select,input[type=text],input[type=search],input[type=url],input[type=number]{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 7px;min-height:32px}
@@ -70,7 +70,7 @@ select,input[type=text],input[type=search],input[type=url],input[type=number]{ba
 #tree{flex:1;overflow:auto;padding:2px 6px 30px}
 .trow{display:flex;align-items:center;gap:2px;padding:2px 4px;border-radius:6px;cursor:pointer;min-height:30px;position:relative;user-select:none}
 .trow:hover{background:var(--hover)}
-.trow.cur{background:var(--sel);font-weight:600}
+.trow.cur{background:var(--green);color:#000;font-weight:700}
 .trow .chev{width:22px;height:22px;min-height:0;padding:0;border:0;background:transparent;color:var(--muted);font-size:11px;flex:none;border-radius:4px}
 .trow .chev:hover{background:var(--line)}
 .trow .chev.none{visibility:hidden}
@@ -108,7 +108,7 @@ select,input[type=text],input[type=search],input[type=url],input[type=number]{ba
 /* views */
 .view{flex:1;overflow:auto;display:none;padding:18px 16px 80px}
 .view.show{display:block}
-.paper{max-width:var(--page-width);margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 30px 30px}
+.paper{max-width:var(--page-width);margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 30px 30px 58px;position:relative}   /* W04: a left margin for the block handle */
 #pathLine{display:flex;flex-wrap:wrap;align-items:center;gap:2px 2px;font-size:13px;color:var(--muted);margin:0 0 6px;line-height:1.35}
 #pathLine.below{margin:2px 0 10px}
 #pathLine.off{display:none}
@@ -207,15 +207,15 @@ body.touch #bhAdd{display:none}
 .dbt tfoot td{position:sticky;bottom:0;background:var(--side);font-size:12.5px;color:var(--muted);z-index:1}
 .dbt td.wrap{white-space:normal;overflow-wrap:anywhere}
 .dbt tbody tr:hover td{background:var(--hover)}
-.dbt tr.sel td{background:var(--sel)}
+.dbt tr.sel td{background:var(--green);color:#000;font-weight:700}
 .dbt tr.dim td{opacity:.5}
 .dbt td.cell{cursor:pointer}
 .dbt td.ck,.dbt th.ck{text-align:center;padding:5px 2px}
 .thIn{display:flex;align-items:center;gap:3px}
 .thName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.sortMk{color:var(--accent);font-size:11px}
+.sortMk{color:#000;background:var(--green);font-size:11px;font-weight:700;border-radius:4px;padding:0 3px;flex:none}
 .wrapT{min-height:20px!important;height:20px;padding:0 4px!important;font-size:11px;border:0!important;background:transparent!important;color:var(--muted)}
-.wrapT.on{background:var(--accent)!important;color:var(--accent-ink)}
+.wrapT.on{background:var(--green)!important;color:#000;font-weight:700}
 .grip{position:absolute;right:-1px;top:0;bottom:0;width:8px;cursor:col-resize;z-index:3}
 .grip:hover{background:var(--accent);opacity:.5}
 .dbt th.dropL{box-shadow:inset 3px 0 0 var(--accent)}
@@ -225,17 +225,17 @@ body.touch #bhAdd{display:none}
 .tcell .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 td.wrap .tcell .tt{white-space:normal}
 .tcell .ricon{flex:none}
-.cec{min-height:22px!important;height:22px;width:22px;padding:0!important;border:0!important;background:transparent!important;color:var(--muted);font-size:11px;flex:none}
+.cec{min-height:34px!important;height:34px;width:34px;padding:0!important;border:0!important;background:transparent!important;color:var(--muted);font-size:33px;line-height:1;flex:none}   /* W04: 3× */
 .cec:hover{color:var(--ink)}
-.cec0{width:22px;flex:none}
-.kn{font-size:11px;color:var(--muted);background:var(--hover);border-radius:8px;padding:0 5px}
+.cec0{width:34px;flex:none}
+.kn{font-size:22px;line-height:1.25;font-weight:800;color:#ff7a00;background:var(--hover);border-radius:16px;padding:0 10px;flex:none}   /* W04: 2×, bold bright orange */
 .openRow,.rowAct button{min-height:22px!important;height:22px;padding:0 6px!important;font-size:12px;visibility:hidden;flex:none}
 .rowAct button{border:0;background:transparent}
 .dbt tr:hover .openRow,.dbt tr:hover .rowAct button{visibility:visible}
 @media (hover:none){ .openRow,.rowAct button{visibility:visible} }
 .chip{display:inline-block;padding:0 8px;border-radius:10px;color:#1f2328;font-size:12.5px;line-height:1.65;margin:1px 3px 1px 0;white-space:nowrap}
-.cbx{font-size:17px;line-height:1;color:var(--muted)}
-.cbx.on{color:var(--ok)}
+.cbx{display:inline-block;width:18px;height:18px;border:2px solid var(--muted);border-radius:4px;vertical-align:middle;background:var(--panel)}
+.cbx.on{background:var(--green) var(--tick) center/80% no-repeat;border-color:#1a7f37}
 .num{display:block;text-align:right;font-variant-numeric:tabular-nums}
 .relChip{cursor:pointer;color:var(--accent);margin-right:8px;white-space:nowrap}
 .cellLink{color:var(--accent)}
@@ -283,11 +283,11 @@ td.wrap .tcell .tt{white-space:normal}
 #menuPop{z-index:79;min-width:220px;max-width:min(340px,94vw);max-height:72vh;overflow:auto;padding:5px}
 #menuPop>button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px}
 #menuPop>button:hover{background:var(--hover)}
-#menuPop>button.cur{background:var(--sel);font-weight:700}
+#menuPop>button.cur{background:var(--green);color:#000;font-weight:700}
 #menuPop .mh{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px 2px}
 #menuPop .chips{display:flex;flex-wrap:wrap;gap:3px;padding:3px 6px}
 #menuPop .chips button{min-width:40px;min-height:30px;padding:0 7px}
-#menuPop .chips button.cur{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#menuPop .chips button.cur{background:var(--green);color:#000;border-color:var(--green);font-weight:700}
 #menuPop hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 #linkCard{width:min(330px,92vw)}
 #lcUrl{font-size:13px;overflow-wrap:anywhere;padding:2px 4px 8px;color:var(--muted)}
@@ -365,7 +365,7 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
   #search{width:100%}
   #toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:5px 8px}
   .view{padding:10px 8px 80px}
-  .paper{padding:14px 14px 22px}
+  .paper{padding:14px 14px 22px 34px}
   #pageTitle,#pageIcon{font-size:24px}
   #saveState{display:none}
 }
@@ -374,6 +374,83 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
   body.sideHidden #sidebar{display:none}
 }
 @media (hover:none){ .trow .tact{display:flex} }
+/* ===== W04 ===== */
+:root{--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--dash:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8h9' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* every checkbox (CX-7: 3.3.1): ticked = bright green with a bold black tick */
+:where(input[type=checkbox]){-webkit-appearance:none;appearance:none;width:18px;height:18px;min-height:0;border:2px solid var(--muted);border-radius:4px;background:var(--panel);cursor:pointer;margin:0;flex:none;vertical-align:middle;display:inline-block}
+input[type=checkbox]{-webkit-appearance:none;appearance:none}
+input[type=checkbox]:checked{background:var(--green) var(--tick) center/80% no-repeat;border-color:#1a7f37}
+input[type=checkbox]:indeterminate{background:var(--green) var(--dash) center/80% no-repeat;border-color:#1a7f37}
+input[type=checkbox]:disabled{opacity:.55;cursor:default}
+/* database: column menu chevron, search-in-field, groups, frozen columns, totals */
+.thMenu{min-height:22px!important;height:22px;padding:0 4px!important;font-size:12px;border:0!important;background:transparent!important;color:var(--muted);flex:none}
+.thMenu:hover{color:var(--ink);background:var(--line)!important}
+.foldAll{min-height:24px!important;height:24px;padding:0 4px!important;font-size:14px;border:0!important;background:transparent!important;color:var(--muted);font-weight:700;letter-spacing:-3px;flex:none}
+.dbQf{display:inline-flex;align-items:stretch}
+.dbQf select{max-width:170px;font-weight:700;font-size:13px}
+.dbQf select option{font-weight:400}.dbQf select option:first-child{font-weight:700}
+.dbQf select.on{background:var(--green);color:#000;border-color:var(--green);border-radius:6px 0 0 6px}
+.dbQf .x,.fchip .x{border-radius:0 6px 6px 0;border:1px solid var(--green);border-left:0;background:var(--green);color:#000;font-weight:700;padding:0 8px}
+.fchip{display:inline-flex;align-items:stretch}
+.fchip span{background:var(--green);color:#000;font-weight:700;border-radius:6px 0 0 6px;padding:4px 8px;font-size:13px;cursor:pointer}
+.dbt tr.grp td{background:var(--side);font-weight:700}
+.dbt tr.grp button{min-height:26px;height:26px;border:0;background:transparent;padding:0 4px;font-size:18px}
+.dbt th.frz,.dbt td.frz{position:sticky;z-index:1;background:var(--panel)}
+.dbt thead th.frz{z-index:4;background:var(--hover)}
+.dbt tfoot td.frz{z-index:2;background:var(--side)}
+.dbt th.frzEdge,.dbt td.frzEdge{box-shadow:inset -2px 0 0 var(--accent)}
+.dbt tfoot td{cursor:pointer}
+.dbt tfoot td:hover{color:var(--ink)}
+.fdHead{display:flex;gap:6px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 4px 2px}
+.dragList .dr.off{opacity:.6}
+.dragList .dr .tg{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--muted);gap:1px;min-width:46px;flex:none}
+.bkRow{display:grid;grid-template-columns:24px minmax(90px,150px) 1fr;gap:6px;align-items:center;margin:4px 0;padding:2px 4px;border-radius:6px}
+.bkRow.on{background:color-mix(in srgb,var(--green) 22%,transparent)}
+.bkRow .v{display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-width:0}
+.bkRow .v>*{max-width:100%}
+.prevT{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.prevT td{border-bottom:1px solid var(--line);padding:3px 6px;vertical-align:top;overflow-wrap:anywhere}
+.prevT del{color:var(--bad)}.prevT ins{color:var(--ok);text-decoration:none;font-weight:700}
+#cpPresets{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+#cpPresets button{width:21px;height:21px;min-height:0;padding:0;border-radius:50%;border:2px solid rgba(0,0,0,.25)}
+/* block handle: click = menu, hold = drag (CX-7 additional 2.1) */
+#bhDrag{touch-action:none}
+#bhLine{position:fixed;height:3px;background:var(--green);z-index:41;display:none;pointer-events:none;border-radius:2px;box-shadow:0 0 0 1px #000}
+body.bhDragging{user-select:none;-webkit-user-select:none}
+#menuPop .rmQ{width:100%;margin-bottom:4px}
+#menuPop .rmBody>button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px}
+#menuPop .rmBody>button:hover{background:var(--hover)}
+#menuPop .rmBody>button.cur{background:var(--green);color:#000;font-weight:700}
+#menuPop .rmFoot{border-top:1px solid var(--line);margin-top:4px;padding:6px 10px 2px;font-size:12px;color:var(--muted);line-height:1.45}
+#menuPop .rmFoot b{color:var(--ink);font-weight:600}
+#menuPop button .kbd{float:right;color:var(--muted);font-size:12px;margin-left:12px;font-weight:400}
+#menuPop button .sub{float:right;color:var(--muted);margin-left:12px}
+.cxBlockFlash{background:color-mix(in srgb,var(--green) 45%,transparent)!important;border-radius:4px}
+.cmMark{position:absolute;right:6px;min-height:24px!important;height:24px;padding:0 5px!important;font-size:13px;border-radius:12px;z-index:3}
+@media (max-width:820px){ .cmMark{right:2px} }
+/* page tabs (CX-8: 5.2.1.1) */
+#tabBar{display:none;gap:2px;align-items:flex-end;padding:4px 8px 0;background:var(--side);border-bottom:1px solid var(--line);overflow-x:auto;flex:none;scrollbar-width:thin}
+#tabBar.show{display:flex}
+.ptab{display:flex;align-items:center;gap:4px;padding:2px 3px 2px 8px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--bg);cursor:pointer;font-size:13px;flex:none;user-select:none;min-height:30px}
+.ptab .tt{display:inline-block;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:max-width .25s;vertical-align:middle}
+.ptab:hover .tt{max-width:420px}
+.ptab.cur{background:var(--green);color:#000;font-weight:700;border-color:var(--green)}
+.ptab .x{min-height:22px;height:22px;width:22px;padding:0;border:0;background:transparent;font-size:12px;border-radius:4px;color:inherit}
+.ptab .x:hover{background:var(--line)}
+.ptab.dropL{box-shadow:inset 3px 0 0 var(--accent)}.ptab.dropR{box-shadow:inset -3px 0 0 var(--accent)}
+/* favorites + color tags in the side panel */
+.favHead{display:flex;align-items:center;gap:4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 4px 2px;cursor:pointer;user-select:none;border-radius:6px}
+.favHead.drop-inside{outline:2px dashed var(--accent);outline-offset:-2px}
+.favSep{border-top:1px solid var(--line);margin:6px 4px}
+.trow .tag{width:5px;align-self:stretch;border-radius:3px;flex:none;margin-right:2px}
+/* avatar in the top bar (CX-8: 5.3.1) */
+#avatarBtn{border:0;background:transparent;padding:0;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;flex:none;line-height:1}
+#avatarBtn img{width:100%;height:100%;object-fit:cover}
+#avatarBtn .ini{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#000;background:var(--green)}
+.avPick{display:flex;flex-wrap:wrap;gap:4px}
+.avPick button{width:40px;height:40px;min-height:0;padding:0;font-size:22px;border-radius:50%;overflow:hidden}
+.avPick button img{width:100%;height:100%;object-fit:cover}
+.avPick button.cur{outline:3px solid var(--green);outline-offset:1px}
 </style>
 <style id="listCss"></style>
 </head>
@@ -389,11 +466,12 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
   <button id="installBtn" title="Install Cortex as an app">⤓ Install</button>
   <button id="themeBtn" class="plain" title="Screen: Auto / Light / Dark">◐</button>
   <button id="moreBtn" class="plain" title="More">⋯</button>
+  <button id="avatarBtn" title="You (⚙ Settings → You)"></button>
 </header>
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W03</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W04</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -410,6 +488,7 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
   </aside>
   <div id="backdrop"></div>
   <div id="main">
+    <div id="tabBar" role="tablist" aria-label="Open pages"></div>
     <div id="toolbar">
       <button id="typeBtn" data-menu="type" title="Turn into: text, heading, list, toggle, quote…">Text ▾</button>
       <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
@@ -483,7 +562,8 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
   <div class="row"><button id="lcOpen" class="on">↗ Open</button><button id="lcCopy">⧉ Copy</button><button id="lcEdit">✎ Edit</button><button id="lcRemove">✕ Remove</button></div>
   <div class="muted small" style="margin-top:6px">DT: Ctrl+click a link (or click with the mouse wheel) to open it in a background tab.</div>
 </div>
-<div id="blockHandle"><button id="bhAdd" title="Add a line below (Alt+click: above)">＋</button><button id="bhDrag" draggable="true" title="Drag to move this block · point here or tap for its menu">⠿</button></div>
+<div id="blockHandle"><button id="bhAdd" title="Add a line below (Alt+click: above)">＋</button><button id="bhDrag" draggable="true" title="Click: menu · press and drag: move this block (MB: tap = menu · touch and hold, then slide = move)">⠿</button></div>
+<div id="bhLine"></div>
 <input type="file" id="fileIn" multiple hidden>
 <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
 <div id="icModal"><div id="icBox"></div></div>
@@ -504,6 +584,8 @@ setTimeout(function(){ if (!window.cxStarted) window.cxFail(); }, 20000);
 <script type="module" onerror="cxFail()">
 import { Editor, Extension, Node as TNode } from 'https://esm.sh/@tiptap/core@3.34.0';
 import { Plugin, PluginKey, NodeSelection, TextSelection } from 'https://esm.sh/@tiptap/pm@3.34.0/state';
+import { Mapping } from 'https://esm.sh/@tiptap/pm@3.34.0/transform';
+import { Slice, Fragment } from 'https://esm.sh/@tiptap/pm@3.34.0/model';
 import { Decoration, DecorationSet } from 'https://esm.sh/@tiptap/pm@3.34.0/view';
 import { StarterKit } from 'https://esm.sh/@tiptap/starter-kit@3.34.0';
 import { TextStyleKit } from 'https://esm.sh/@tiptap/extension-text-style@3.34.0';
@@ -515,7 +597,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W03';
+const BUILD = 'W04';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -550,6 +632,32 @@ function applyDefaults(){
   r.setProperty('--cx-sa', (D.spaceAfter ?? 4) + 'pt');
 }
 applyDefaults();
+
+/* ================= you: name, device and avatar (CX-8: 5.3) — kept on this device ================= */
+function guessDevice(){
+  const u = navigator.userAgent;
+  const br = /OPR\/|Opera/.test(u) ? 'Opera' : /Edg\//.test(u) ? 'Edge' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'a browser';
+  const os = /iPhone/.test(u) ? 'iPhone' : (/iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) ? 'iPad' : /Android/.test(u) ? (/Mobile/.test(u) ? 'Android phone' : 'Android tablet') : /Windows/.test(u) ? 'PC' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'this device';
+  return `${br} on ${os}`;
+}
+const profile = { name: '', device: '', avatar: { t: 'ini' }, size: 1, ...ls.get('cx-profile', {}) };
+const saveProfile = () => ls.set('cx-profile', profile);
+const myName = () => (profile.name || '').trim() || 'Me';
+const me = () => `${myName()} · ${(profile.device || '').trim() || guessDevice()}`;
+const initials = () => myName().split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 3).toUpperCase();
+const utStamp = (ms) => { if (!ms) return ''; const s = new Date(ms).toISOString(); return `${s.slice(0, 10)} [${s.slice(11, 16)} UT]`; };
+function avatarHTML(px){
+  const a = profile.avatar || {};
+  if (a.t === 'img' && a.v) return `<img src="${a.v}" alt="">`;
+  if (a.t === 'emoji' && a.v) return `<span style="font-size:${Math.round(px * 0.72)}px">${esc(a.v)}</span>`;
+  return `<span class="ini" style="font-size:${Math.round(px * 0.4)}px">${esc(initials())}</span>`;
+}
+function renderAvatar(){
+  const b = $('#avatarBtn'), px = Math.round(28 * Math.min(3, Math.max(1, +profile.size || 1)));
+  b.style.width = b.style.height = px + 'px'; b.innerHTML = avatarHTML(px);
+  b.title = `${me()} — tap to change (⚙ Settings → You)`;
+}
+renderAvatar();
 
 /* ================= theme ================= */
 const THEMES = [['auto', '◐', 'Screen: Auto (follows the device)'], ['light', '☀', 'Screen: Light'], ['dark', '☾', 'Screen: Dark']];
@@ -637,7 +745,7 @@ const titleOf = (p) => (p && p.title && p.title.trim()) || 'Untitled';
 const pathOf = (p) => [...ancestors(p.id).map(titleOf), titleOf(p)].join(' / ');
 function makePage(parentId, title = ''){
   const sib = kids(parentId);
-  return { id: newId(), parentId: parentId || null, order: sib.length ? sib[sib.length - 1].order + 1 : 0, title, icon: '📄', icons: null, created: Date.now(), updated: Date.now(), trashed: 0, open: false, links: [], text: '', style: {} };
+  return { id: newId(), parentId: parentId || null, order: sib.length ? sib[sib.length - 1].order + 1 : 0, title, icon: '📄', icons: null, created: Date.now(), updated: Date.now(), cby: me(), eby: me(), trashed: 0, open: false, links: [], text: '', style: {} };
 }
 async function savePages(list, change = 10){ list.forEach(p => pages.set(p.id, p)); await db.putPages(list); noteChange(change); }
 
@@ -746,9 +854,14 @@ function listStyleFor(kind, fmt, lv, start){
   const ch = levels[(lv - 1) % levels.length] || '●';
   return { 'data-b': fmt, 'data-lv': String(lv), style: `list-style-type:"${ch.replace(/"/g, '')}  "` };
 }
-/* Outline, indented (CX-6: 2.3.1.1): a sub-list starts under the parent's virtual ".0", so it moves in by the width of the
-   parent's number (wider under 10 than under 1). Digits are 1ch wide (tabular numbers); a dot is about 0.46ch. */
-const labelIndent = (label) => { const d = (label.match(/\d/g) || []).length, dots = (label.match(/\./g) || []).length; return `${(d + dots * 0.46).toFixed(2)}ch`; };
+/* Outline, indented (CX-7: 4.3.1): a child's NUMBER starts under the parent's implied trailing zero — "1" reads as "1.0",
+   so "1.1" starts just right of (and below) that decimal point. The indent = the width of the parent's number plus one dot.
+   Digits are 1ch wide (tabular numbers); the dot's width is measured in the page font. */
+let dotRatio = null;
+function measureDot(){
+  try { const c = document.createElement('canvas').getContext('2d'); const f = getComputedStyle(document.documentElement).getPropertyValue('--page-font') || 'sans-serif'; c.font = `600 100px ${f}`; const r = c.measureText('.').width / c.measureText('0').width; return r > 0.1 && r < 1 ? r : 0.46; } catch { return 0.46; }
+}
+const labelIndent = (label) => { if (dotRatio == null) dotRatio = measureDot(); const d = (label.match(/\d/g) || []).length, dots = (label.match(/\./g) || []).length + 1; return `${(d + dots * dotRatio).toFixed(2)}ch`; };
 /* size of the first letters of a list item: the bullet/number follows it (CX-6: 2.3.2) */
 function firstSize(li){
   let s = null, done = false;
@@ -903,6 +1016,76 @@ const FileBlock = TNode.create({
   renderText({ node }){ return '📎 ' + node.attrs.name; },
   addNodeView(){ return ({ node }) => { const dom = document.createElement('div'); dom.className = 'fileBlock'; dom.contentEditable = 'false'; fillFileBlock(dom, node.attrs); return { dom, ignoreMutation: () => true, stopEvent: (e) => !!(e.target && e.target.closest && e.target.closest('button')) }; }; }
 });
+/* ---------- block times (CX-8: 5.4): every block keeps an id, when it was made and last edited, and by whom ----------
+   bid = id · bc = created (0 = before W04) · bcb = created by · bu = last edited · be = edited by. Blocks from before W04
+   get an id the first time they are edited. Edit times are refreshed at most once a minute per block. */
+const META_TYPES = ['paragraph', 'heading', 'listItem', 'taskItem', 'blockquote', 'codeBlock', 'details', 'table', 'fileBlock', 'breadcrumb', 'horizontalRule'];
+const metaKey = new PluginKey('cxBlockMeta');
+const numAttr = (k) => ({ default: null, keepOnSplit: false, parseHTML: el => el.hasAttribute('data-' + k) ? +el.getAttribute('data-' + k) || 0 : null, renderHTML: a => a[k] != null ? { ['data-' + k]: a[k] } : {} });
+const strAttr = (k) => ({ default: null, keepOnSplit: false, parseHTML: el => el.getAttribute('data-' + k), renderHTML: a => a[k] ? { ['data-' + k]: a[k] } : {} });
+function hasBlockSlice(trs){
+  for (const tr of trs) for (const st of tr.steps) { const c = st.slice && st.slice.content; if (c && c.childCount) { let blk = false; c.forEach(n => { if (n.isBlock) blk = true; }); if (blk) return true; } }
+  return false;
+}
+const BlockMeta = Extension.create({
+  name: 'blockMeta',
+  addGlobalAttributes(){ return [{ types: META_TYPES, attributes: { bid: strAttr('bid'), bc: numAttr('bc'), bcb: strAttr('bcb'), bu: numAttr('bu'), be: strAttr('be') } }]; },
+  addProseMirrorPlugins(){
+    return [new Plugin({
+      key: metaKey,
+      appendTransaction(trs, oldS, newS){
+        const mine = trs.filter(t => t.docChanged && !t.getMeta('y-sync$') && !t.getMeta(metaKey));
+        if (!mine.length || trs.some(t => t.getMeta('y-sync$'))) return null;
+        const full = new Mapping(); trs.forEach(t => full.appendMapping(t.mapping));
+        const inv = full.invert(), size = newS.doc.content.size;
+        let ranges = [];
+        for (const t of trs) {
+          ranges = ranges.map(([a, b]) => [t.mapping.map(a, -1), t.mapping.map(b, 1)]);
+          if (!mine.includes(t)) continue;
+          t.mapping.maps.forEach((m, i) => { const rest = t.mapping.slice(i + 1); m.forEach((os, oe, ns, ne) => ranges.push([rest.map(ns, -1), rest.map(ne, 1)])); });
+        }
+        const now = Date.now(), who = me(), want = new Map();
+        for (let [a, b] of ranges) {
+          a = Math.max(0, Math.min(a, size)); b = Math.max(a + 1, Math.min(b, size)); if (a >= size) continue;
+          newS.doc.nodesBetween(a, b, (node, pos) => { if (META_TYPES.includes(node.type.name)) want.set(pos, node); });
+        }
+        const tr = newS.tr; let n = 0;
+        const put = (pos, node, attrs) => { tr.setNodeMarkup(pos, undefined, { ...node.attrs, ...attrs }); n++; };
+        for (const [pos, node] of want) {
+          const A = node.attrs;
+          if (!A.bid) {
+            const isNew = inv.mapResult(pos).deleted || inv.mapResult(Math.min(pos + 1, size)).deleted;
+            if (isNew) put(pos, node, { bid: newId(), bc: now, bcb: who, bu: now, be: who });
+            else {
+              let old = null; try { old = oldS.doc.nodeAt(inv.map(pos)); } catch {}
+              const o = old && old.attrs && old.attrs.bid ? old.attrs : null;
+              put(pos, node, o ? { bid: o.bid, bc: o.bc, bcb: o.bcb, bu: now, be: who } : { bid: newId(), bc: 0, bcb: null, bu: now, be: who });
+            }
+          } else if (now - (A.bu || 0) > 60000 || A.be !== who) put(pos, node, { bu: now, be: who });
+        }
+        if (hasBlockSlice(mine)) {   /* pasted, duplicated or moved blocks: every id stays unique */
+          const seen = new Set();
+          tr.doc.descendants((node, pos) => {
+            const id = node.attrs && node.attrs.bid; if (!id) return true;
+            if (seen.has(id)) { tr.setNodeMarkup(pos, undefined, { ...node.attrs, bid: newId(), bc: now, bcb: who, bu: now, be: who }); n++; }
+            else seen.add(id);
+            return true;
+          });
+        }
+        return n ? tr.setMeta(metaKey, true).setMeta('addToHistory', false) : null;
+      }
+    })];
+  }
+});
+/* make sure a block has an id now (a link to it, a comment on it) */
+function ensureBid(pos){
+  const node = editor.state.doc.nodeAt(pos); if (!node) return null;
+  if (node.attrs.bid) return node.attrs.bid;
+  const bid = newId();
+  editor.view.dispatch(editor.state.tr.setNodeMarkup(pos, undefined, { ...node.attrs, bid, bc: 0 }).setMeta(metaKey, true));
+  return bid;
+}
+
 async function addFiles(files, pos){
   if (!ready()) return;
   const nodes = [];
@@ -930,7 +1113,7 @@ function makeEditor(el, ydoc){
       TableKit.configure({ table: { resizable: true } }),
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
       Placeholder.configure({ placeholder: 'Write here…' }),
-      BlockSpacing, ListFormats, Breadcrumb, Flash, AutoContrast, FileBlock,
+      BlockSpacing, ListFormats, Breadcrumb, Flash, AutoContrast, FileBlock, BlockMeta,
       Collaboration.configure({ document: ydoc, field: 'default' })
     ],
     editorProps: {
@@ -955,6 +1138,7 @@ function makeEditor(el, ydoc){
     onSelectionUpdate: () => { syncToolbar(); placeBubble(); handleForCursor(); },
     onTransaction: ({ transaction: tr }) => {
       syncToolbar();
+      if (tr.docChanged) { clearTimeout(cmT); cmT = setTimeout(renderCommentMarks, 300); }
       if (tr.docChanged && !tr.getMeta('y-sync$')) {
         let n = 0; for (const s of tr.steps) { if (s.slice) n += Math.max(1, (s.to - s.from) + s.slice.size); else n += 1; }
         noteChange(n);
@@ -974,14 +1158,14 @@ async function flushSave(){
   p.links = [...new Set([...html.matchAll(/href="#page:([a-z0-9]+)"/g)].map(m => m[1]))];
   p.files = [...new Set([...html.matchAll(/data-fid="([a-z0-9]+)"/g)].map(m => m[1]))];
   p.text = editor.getText({ blockSeparator: '\n' }).slice(0, 50000);
-  p.updated = Date.now();
+  p.updated = Date.now(); p.eby = me();
   await db.putDoc(p.id, Y.encodeStateAsUpdate(ydoc));
   await db.putPage(p);
   setSaveState('Saved ✓');
 }
 function scheduleSave(){ setSaveState('Saving…'); clearTimeout(saveTimer); saveTimer = setTimeout(() => flushSave().catch(e => toast('⚠ Not saved: ' + e.message)), 500); }
 
-async function openPage(id, seedHtml){
+async function openPage(id, seedHtml, o = {}){
   if (opening) return; opening = true;
   try {
     if (saveTimer) await flushSave();
@@ -1006,8 +1190,10 @@ async function openPage(id, seedHtml){
     for (const a of ancestors(id)) if (!a.open) { a.open = true; changed = true; }
     if (changed) await savePages(ancestors(id), 0);
     showView('pageView');
+    tabsOnOpen(id, o);
     renderTree(); renderCrumbs(); renderFoot(); syncToolbar();
     renderProps(); renderDb();
+    setTimeout(renderCommentMarks, 120);
     fitTitle();
     db.putMeta('lastPage', id);
     if (seedHtml) await flushSave();
@@ -1045,8 +1231,8 @@ function fitTitle(){
 $('#pageTitle').addEventListener('input', (e) => {
   const p = pages.get(currentId); if (!p) return;
   if (/\n/.test(e.target.value)) e.target.value = e.target.value.replace(/\s*\n\s*/g, ' ');
-  p.title = e.target.value;
-  const row = document.querySelector(`.trow[data-id="${p.id}"] .ttitle`); if (row) row.textContent = titleOf(p);
+  p.title = e.target.value; p.eby = me();
+  document.querySelectorAll(`.trow[data-id="${p.id}"] .ttitle, .ptab.cur .tt`).forEach(x => { x.textContent = titleOf(p); });
   renderCrumbs(); scheduleSave(); fitTitle(); noteChange(1);
 });
 $('#pageTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); editor && editor.commands.focus('start'); } });
@@ -1059,6 +1245,33 @@ function renderTree(){
   box.classList.toggle('wrap', !!settings.treeWrap);
   $('#treeWrapBtn').classList.toggle('on', !!settings.treeWrap);
   $('#treeWrapBtn').title = settings.treeWrap ? 'Page names wrap — tap to clip them to one line' : 'Page names are clipped — tap to wrap them';
+  /* ★ Favorites (CX-8: 5.2.1.1): drag a page onto the heading to add it; drag favorites to reorder them (DT) */
+  const favs = favList();
+  if (favs.length) {
+    const head = document.createElement('div'); head.className = 'favHead';
+    head.innerHTML = `<span>${settings.favOpen === false ? '▸' : '▾'}</span><span style="flex:1">★ Favorites (${favs.length})</span>`;
+    head.title = 'Fold or unfold · drop a page here to add it';
+    head.onclick = () => { settings.favOpen = settings.favOpen === false; saveSettings(); renderTree(); };
+    head.addEventListener('dragover', (e) => { if (!dragId) return; e.preventDefault(); head.classList.add('drop-inside'); });
+    head.addEventListener('dragleave', () => head.classList.remove('drop-inside'));
+    head.addEventListener('drop', (e) => { e.preventDefault(); head.classList.remove('drop-inside'); if (dragId && !pages.get(dragId).fav) toggleFav(dragId); });
+    box.appendChild(head);
+    if (settings.favOpen !== false) favs.forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'trow fav' + (p.id === currentId ? ' cur' : ''); row.dataset.id = p.id; row.style.paddingLeft = '4px';
+      row.innerHTML = `${p.tag ? `<span class="tag" style="background:${esc(p.tag)}"></span>` : ''}<span class="ticon">${iconHTML(p)}</span><span class="ttitle">${esc(titleOf(p))}</span><span class="tact"><button data-a="menu" title="More">⋯</button></span>`;
+      row.draggable = !isTouch;
+      row.onclick = (e) => { const a = e.target.closest('button'); if (a && a.dataset.a === 'menu') { pageMenu(p.id, a, true); return; } if (e.ctrlKey || e.metaKey) openInNewTab(p.id); else openPage(p.id); };
+      row.addEventListener('auxclick', (e) => { if (e.button === 1) { e.preventDefault(); openInNewTab(p.id); } });
+      row.addEventListener('dragstart', (e) => { favDrag = p.id; dragId = null; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', p.id); });
+      row.addEventListener('dragend', () => { favDrag = null; clearDrop(); });
+      row.addEventListener('dragover', (e) => { if (!favDrag || favDrag === p.id) return; e.preventDefault(); const r = row.getBoundingClientRect(); clearDrop(); row.classList.add((e.clientY - r.top) < r.height / 2 ? 'drop-before' : 'drop-after'); });
+      row.addEventListener('dragleave', () => row.classList.remove('drop-before', 'drop-after'));
+      row.addEventListener('drop', (e) => { e.preventDefault(); const after = row.classList.contains('drop-after'); clearDrop(); if (favDrag) moveFav(favDrag, p.id, after); });
+      box.appendChild(row);
+    });
+    const sep = document.createElement('div'); sep.className = 'favSep'; box.appendChild(sep);
+  }
   const add = (pid, depth) => {
     for (const p of kids(pid)) {
       const hasKids = kids(p.id).length > 0;
@@ -1066,7 +1279,7 @@ function renderTree(){
       row.className = 'trow' + (p.id === currentId ? ' cur' : '');
       row.dataset.id = p.id;
       row.style.paddingLeft = (4 + depth * 16) + 'px';
-      row.innerHTML = `<button class="chev ${hasKids ? '' : 'none'}" title="${p.open ? 'Fold' : 'Unfold'}">${p.open ? '▾' : '▸'}</button><span class="ticon" title="Change icon">${iconHTML(p)}</span><span class="ttitle">${esc(titleOf(p))}</span><span class="tact"><button data-a="add" title="Add a page inside">＋</button><button data-a="menu" title="More">⋯</button></span>`;
+      row.innerHTML = `<button class="chev ${hasKids ? '' : 'none'}" title="${p.open ? 'Fold' : 'Unfold'}">${p.open ? '▾' : '▸'}</button>${p.tag ? `<span class="tag" style="background:${esc(p.tag)}" title="Color tag"></span>` : ''}<span class="ticon" title="Change icon">${iconHTML(p)}</span><span class="ttitle">${esc(titleOf(p))}</span><span class="tact"><button data-a="add" title="Add a page inside">＋</button><button data-a="menu" title="More">⋯</button></span>`;
       row.draggable = !isTouch;
       row.onclick = (e) => {
         const a = e.target.closest('button');
@@ -1074,8 +1287,10 @@ function renderTree(){
         if (a && a.dataset.a === 'add') { addPage(p.id); return; }
         if (a && a.dataset.a === 'menu') { pageMenu(p.id, a); return; }
         if (e.target.closest('.ticon')) { openIconPicker(p.id); return; }
+        if (e.ctrlKey || e.metaKey) { openInNewTab(p.id); return; }
         openPage(p.id);
       };
+      row.addEventListener('auxclick', (e) => { if (e.button === 1 && !e.target.closest('button')) { e.preventDefault(); openInNewTab(p.id); } });
       row.addEventListener('dragstart', (e) => { dragId = p.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', p.id); });
       row.addEventListener('dragend', () => { dragId = null; clearDrop(); });
       row.addEventListener('dragover', (e) => {
@@ -1099,7 +1314,76 @@ function renderTree(){
   box.appendChild(end);
   const tc = [...pages.values()].filter(p => p.trashed && p.trashRoot).length;
   $('#trashCount').textContent = tc ? `(${tc})` : '';
+  renderTabs();
 }
+/* ---------- favorites and color tags (CX-8: 5.2.1.1) ---------- */
+let favDrag = null;
+const favList = () => [...pages.values()].filter(p => live(p) && p.fav).sort((a, b) => a.fav - b.fav);
+async function toggleFav(id){
+  const p = pages.get(id); if (!p) return;
+  if (p.fav) { delete p.fav; toast(`“${titleOf(p)}” removed from Favorites.`); }
+  else { p.fav = Math.max(0, ...favList().map(x => x.fav)) + 1; settings.favOpen = true; saveSettings(); toast(`“${titleOf(p)}” added to ★ Favorites (top of the side panel).`); }
+  await savePages([p], 0); renderTree();
+}
+async function moveFav(id, targetId, after){
+  const list = favList().filter(x => x.id !== id), p = pages.get(id);
+  const at = targetId ? list.findIndex(x => x.id === targetId) + (after ? 1 : 0) : list.length;
+  list.splice(Math.max(0, at), 0, p); list.forEach((x, i) => { x.fav = i + 1; });
+  await savePages(list, 0); renderTree();
+}
+const TAG_COLORS = [['Red', '#e53935'], ['Orange', '#fb8c00'], ['Yellow', '#fdd835'], ['Green', '#43a047'], ['Teal', '#00897b'], ['Blue', '#1e88e5'], ['Indigo', '#3949ab'], ['Purple', '#8e24aa'], ['Pink', '#d81b60'], ['Gray', '#757575']];
+const dot = (c) => `<span style="display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-1px;background:${c};border:1px solid rgba(0,0,0,.25)"></span>`;
+function tagEntries(id){
+  const p = pages.get(id);
+  const set = async (c) => { if (c) p.tag = c; else delete p.tag; await savePages([p], 0); renderTree(); };
+  return [{ t: 'No color tag', ic: '○', cur: !p.tag, fn: () => set(null) }, ...TAG_COLORS.map(([n, c]) => ({ t: n, icHtml: dot(c), cur: p.tag === c, fn: () => set(c) }))];
+}
+/* ---------- page tabs (CX-8: 5.2.1.1): each open page shows as a tab above the toolbar (when 2 or more are open) ---------- */
+const tabs = { list: [], cur: 0, ...ls.get('cx-tabs', {}) };
+const saveTabs = () => ls.set('cx-tabs', { list: tabs.list, cur: tabs.cur });
+let tabDrag = null;
+function cleanTabs(){
+  const cur = tabs.list[tabs.cur];
+  tabs.list = tabs.list.filter((x, i, a) => live(pages.get(x)) && a.indexOf(x) === i);
+  const i = tabs.list.indexOf(cur); tabs.cur = i >= 0 ? i : Math.min(Math.max(0, tabs.cur), Math.max(0, tabs.list.length - 1));
+}
+function tabsOnOpen(id, o = {}){
+  cleanTabs();
+  if (o.tab && tabs.list.includes(id)) tabs.cur = tabs.list.indexOf(id);
+  else if (!tabs.list.length) { tabs.list = [id]; tabs.cur = 0; }
+  else if (o.newTab) { tabs.cur = Math.min(tabs.cur, tabs.list.length - 1) + 1; tabs.list.splice(tabs.cur, 0, id); }
+  else tabs.list[tabs.cur] = id;
+  saveTabs(); renderTabs();
+}
+const openInNewTab = (id) => openPage(id, null, { newTab: true });
+function closeTab(i){
+  if (tabs.list.length < 2) return;
+  const wasCur = i === tabs.cur; tabs.list.splice(i, 1);
+  if (i < tabs.cur) tabs.cur--;
+  if (wasCur) { tabs.cur = Math.min(i, tabs.list.length - 1); saveTabs(); openPage(tabs.list[tabs.cur], null, { tab: true }); }
+  else { saveTabs(); renderTabs(); }
+}
+function renderTabs(){
+  const bar = $('#tabBar'); if (!bar) return;
+  const list = tabs.list.filter(x => live(pages.get(x)));
+  bar.classList.toggle('show', list.length > 1);
+  bar.innerHTML = tabs.list.map((id, i) => { const p = pages.get(id); if (!live(p)) return ''; return `<div class="ptab${i === tabs.cur ? ' cur' : ''}" data-i="${i}" draggable="${!isTouch}" title="${esc(titleOf(p))}" role="tab"><span>${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span><button class="x" data-x="${i}" title="Close this tab (or click it with the mouse wheel)">✕</button></div>`; }).join('');
+  const cur = bar.querySelector('.ptab.cur'); if (cur && bar.classList.contains('show')) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+(() => {
+  const bar = $('#tabBar');
+  bar.onclick = (e) => { const x = e.target.closest('[data-x]'); if (x) { closeTab(+x.dataset.x); return; } const t = e.target.closest('.ptab'); if (t && +t.dataset.i !== tabs.cur) openPage(tabs.list[+t.dataset.i], null, { tab: true }); };
+  bar.addEventListener('auxclick', (e) => { const t = e.target.closest('.ptab'); if (t && e.button === 1) { e.preventDefault(); closeTab(+t.dataset.i); } });
+  bar.addEventListener('dragstart', (e) => { const t = e.target.closest('.ptab'); if (!t) return; tabDrag = +t.dataset.i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'tab'); });
+  bar.addEventListener('dragover', (e) => { if (tabDrag == null) return; const t = e.target.closest('.ptab'); if (!t) return; e.preventDefault(); bar.querySelectorAll('.ptab').forEach(x => x.classList.remove('dropL', 'dropR')); const r = t.getBoundingClientRect(); t.classList.add(e.clientX < r.left + r.width / 2 ? 'dropL' : 'dropR'); });
+  bar.addEventListener('drop', (e) => {
+    e.preventDefault(); const t = e.target.closest('.ptab'); if (tabDrag == null || !t) return;
+    const right = t.classList.contains('dropR'), curId = tabs.list[tabs.cur];
+    let to = +t.dataset.i + (right ? 1 : 0); const [m] = tabs.list.splice(tabDrag, 1); if (to > tabDrag) to--; tabs.list.splice(to, 0, m);
+    tabs.cur = tabs.list.indexOf(curId); tabDrag = null; saveTabs(); renderTabs();
+  });
+  bar.addEventListener('dragend', () => { tabDrag = null; bar.querySelectorAll('.ptab').forEach(x => x.classList.remove('dropL', 'dropR')); });
+})();
 function clearDrop(){ document.querySelectorAll('.drop-before,.drop-after,.drop-inside').forEach(el => el.classList.remove('drop-before', 'drop-after', 'drop-inside')); }
 async function toggleOpen(id){ const p = pages.get(id); p.open = !p.open; await savePages([p], 0); renderTree(); }
 async function addPage(parentId){
@@ -1126,18 +1410,20 @@ async function movePage(id, targetId, zone){
   await savePages(changed, 30);
   renderTree(); renderCrumbs(); renderFoot();
 }
-function pageMenu(id, anchor){
-  const p = pages.get(id);
-  openMenu(anchor, [
-    ['📄 Open', () => openPage(id)],
-    ['＋ Add a page inside', () => addPage(id)],
-    ['🗃️ Add a database inside', () => addDatabase(id)],
-    ['🙂 Change icon…', () => openIconPicker(id)],
-    ['↪ Move to…', () => moveDialog(id)],
-    ['⧉ Duplicate', () => duplicatePage(id)],
+function pageMenu(id, anchor, fromFav){
+  const p = pages.get(id), fl = favList(), fi = fl.findIndex(x => x.id === id);
+  richMenu(anchor, [
+    ...pageActions(id, true),
+    { t: 'Color tag', ic: '🏷', sub: () => tagEntries(id) },
+    ...(fromFav ? [null, ...(fi > 0 ? [{ t: 'Move up in Favorites', ic: '↑', fn: () => moveFav(id, fl[fi - 1].id, false) }] : []), ...(fi < fl.length - 1 ? [{ t: 'Move down in Favorites', ic: '↓', fn: () => moveFav(id, fl[fi + 1].id, true) }] : [])] : []),
     null,
-    ['🗑 Move to Trash', () => trashPage(id)]
-  ], titleOf(p));
+    { t: 'Add a page inside', ic: '＋', fn: () => addPage(id) },
+    { t: 'Add a database inside', ic: '🗃️', fn: () => addDatabase(id) },
+    { t: 'Move to…', ic: '↪', fn: () => moveDialog(id) },
+    { t: 'Duplicate', ic: '⧉', fn: () => duplicatePage(id) },
+    null,
+    { t: 'Move to Trash', ic: '🗑', fn: () => trashPage(id) }
+  ], { title: titleOf(p), foot: pageInfo(p) });
 }
 function moveDialog(id){
   const p = pages.get(id);
@@ -1323,7 +1609,7 @@ async function runSearch(){
     const pt = propsText(p);
     const hay = titleOf(p) + '\n' + (p.text || '') + '\n' + pt;
     if (!res.every(r => r.test(hay))) continue;
-    if (pt && blockHits(pt, res).length) inst.push({ p, k: -1, sentence: pt.length > 220 ? pt.slice(0, 220) + '…' : pt, where: 'properties' });
+    if (pt && blockHits(pt, res).length) inst.push({ p, k: -1, sentence: pt.length > 220 ? pt.slice(0, 220) + '…' : pt, where: 'fields' });
     const inTitle = res.some(r => r.test(titleOf(p)));
     const m = res[0].exec(p.text || '');
     let snip = '';
@@ -1408,26 +1694,160 @@ function openMenu(anchor, items, heading){
   m.dataset.for = anchor.id || '';
   placePop(m, anchor);
 }
+/* W04: a menu with a 🔍 Search actions box, sub-menus (›) and an information footer (block and page menus).
+   entries: null = line · {h} = heading · {t, ic|icHtml, fn} = action · {t, ic, sub: () => entries} = sub-menu */
+function richMenu(anchor, entries, opt = {}){
+  const m = $('#menuPop'); const stack = [];
+  m.innerHTML = (opt.title ? `<div class="muted" style="padding:4px 10px;font-size:12px;overflow-wrap:anywhere">${esc(opt.title)}</div>` : '') +
+    `<input type="search" class="rmQ" placeholder="🔍 Search actions…" aria-label="Search actions"><div class="rmBody"></div>` + (opt.foot ? `<div class="rmFoot">${opt.foot}</div>` : '');
+  const body = m.querySelector('.rmBody'), q = m.querySelector('.rmQ'), foot = m.querySelector('.rmFoot');
+  const flat = () => { const out = []; const walk = (list, pre) => { for (const e of list) { if (!e || e.h) continue; if (e.sub) walk(e.sub(), pre + e.t + ' › '); else out.push({ ...e, t: pre + e.t }); } }; walk(entries, ''); return out; };
+  let fns = [];
+  const btn = (e) => { fns.push(e); return `<button data-i="${fns.length - 1}" class="${e.cur ? 'cur' : ''}">${e.icHtml || (e.ic ? esc(e.ic) : '')} ${esc(e.t)}${e.sub ? '<span class="sub">›</span>' : ''}${e.kbd ? `<span class="kbd">${esc(e.kbd)}</span>` : ''}</button>`; };
+  const draw = () => {
+    fns = [];
+    const s = q.value.trim().toLowerCase();
+    if (s) { const w = s.split(/\s+/); const hits = flat().filter(e => w.every(x => e.t.toLowerCase().includes(x))).slice(0, 40); body.innerHTML = hits.map(btn).join('') || '<div class="muted small" style="padding:6px 10px">No action matches.</div>'; }
+    else { const list = stack.length ? stack[stack.length - 1].sub() : entries; body.innerHTML = (stack.length ? `<button data-back>‹ Back</button><div class="mh">${esc(stack[stack.length - 1].t)}</div>` : '') + list.map(e => !e ? '<hr>' : e.h ? `<div class="mh">${esc(e.h)}</div>` : btn(e)).join(''); }
+    if (foot) foot.style.display = s || stack.length ? 'none' : '';
+    body.querySelectorAll('button').forEach(b => {
+      b.onmousedown = (ev) => ev.preventDefault();
+      b.onclick = () => { if (b.hasAttribute('data-back')) { stack.pop(); draw(); return; } const e = fns[+b.dataset.i]; if (e.sub) { stack.push(e); q.value = ''; draw(); return; } closePops(); e.fn(); };
+    });
+  };
+  q.oninput = draw;
+  q.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); const b = body.querySelector('button:not([data-back])'); if (b) b.click(); } };
+  draw();
+  m.dataset.for = anchor.id || '';
+  placePop(m, anchor);
+  if (!isTouch) setTimeout(() => q.focus({ preventScroll: true }), 0);
+}
+/* links into Cortex: …/cortex-app/#p=<page>&b=<block> (CX-8: 5.2) */
+const appLink = (pid, bid) => `${location.origin}${location.pathname}#p=${pid}${bid ? '&b=' + bid : ''}`;
+async function copyText(t, msg){ try { await navigator.clipboard.writeText(t); toast(msg); } catch { prompt('Copy this:', t); } }
+function flashBlock(bid){
+  const el = document.querySelector(`#editorHost [data-bid="${bid}"]`);
+  if (!el) { toast('That block is no longer on this page.'); return; }
+  el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('cxBlockFlash'); setTimeout(() => el.classList.remove('cxBlockFlash'), 2600);
+}
+async function followHash(){
+  const m = /#p=([a-z0-9]+)(?:&b=([a-z0-9]+))?/i.exec(location.hash); if (!m) return false;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!live(pages.get(m[1]))) { toast('That page is not on this device (or it is in the Trash).'); return false; }
+  await openPage(m[1]); if (m[2]) setTimeout(() => flashBlock(m[2]), 200);
+  return true;
+}
+window.addEventListener('hashchange', () => { if (/#p=/.test(location.hash)) followHash(); });
+/* page actions, shared by the block menu (a line that links to a page), the side panel ⋯ and the top ⋯ (CX-8: 5.2.1.1) */
+function pageInfo(p){
+  return `Last edited${p.eby ? ` by <b>${esc(p.eby)}</b>` : ''}: ${utStamp(p.updated)}<br>Created${p.cby ? ` by <b>${esc(p.cby)}</b>` : ''}: ${utStamp(p.created)}<br>${words(p.text)} word${words(p.text) === 1 ? '' : 's'} · ${(p.text || '').length} characters`;
+}
+function pageActions(id, short){
+  const p = pages.get(id);
+  return [
+    ...(short ? [{ t: 'Open', ic: '📄', fn: () => openPage(id) }] : []),
+    { t: 'Edit icon', ic: '🙂', fn: () => openIconPicker(id) },
+    { t: p.fav ? 'Remove from Favorites' : 'Add to Favorites', ic: p.fav ? '★' : '☆', fn: () => toggleFav(id) },
+    { t: 'Rename', ic: '✎', fn: () => renamePage(id) },
+    { t: 'Open in new tab', ic: '↗', fn: () => openInNewTab(id) },
+    { t: 'Copy link', ic: '🔗', fn: () => copyText(appLink(id), 'Link to “' + titleOf(p) + '” copied.') }
+  ];
+}
+async function renamePage(id){
+  if (id === currentId) { const t = $('#pageTitle'); t.focus(); t.select(); return; }
+  const p = pages.get(id); const n = prompt('New name:', p.title || ''); if (n === null) return;
+  p.title = n.trim(); p.updated = Date.now(); p.eby = me(); await savePages([p], n.length); renderTree(); renderTabs(); if (isDb(pages.get(currentId)) || pages.get(currentId)?.rowOf) { renderDb(); renderProps(); }
+}
+/* move a block to the end of another page (CX-8: 5.2) */
+function moveBlockDialog(pos){
+  const node = editor.state.doc.nodeAt(pos); if (!node) return;
+  const opts = [...pages.values()].filter(p => live(p) && p.id !== currentId).map(p => [p.id, pathOf(p)]).sort((a, b) => a[1].localeCompare(b[1]));
+  modal(`<h3>↪ Move this block to…</h3><input type="search" id="mbQ" placeholder="Filter pages" style="width:100%">
+    <div class="pickList" id="mbList">${opts.map(([id, l]) => `<div data-v="${id}">${iconHTML(pages.get(id))} ${esc(l)}</div>`).join('')}</div>
+    <p class="small muted">The block goes to the end of that page.</p><div class="btns"><button id="mbCancel">Cancel</button></div>`);
+  $('#mbCancel').onclick = closeModal;
+  $('#mbQ').oninput = (e) => { const q = e.target.value.toLowerCase(); document.querySelectorAll('#mbList div').forEach(d => { d.style.display = d.textContent.toLowerCase().includes(q) ? '' : 'none'; }); };
+  $('#mbList').onclick = async (e) => {
+    const d = e.target.closest('div[data-v]'); if (!d) return; closeModal();
+    const $p = editor.state.doc.resolve(pos), isLi = node.type.name === 'listItem' || node.type.name === 'taskItem';
+    const content = isLi ? { type: $p.parent.type.name, attrs: { ...$p.parent.attrs }, content: [node.toJSON()] } : node.toJSON();
+    if (!(await appendToPage(d.dataset.v, [content]))) return;
+    const now = blockPosOf(bhEl); const at = now != null && editor.state.doc.nodeAt(now) === node ? now : pos;
+    editor.chain().deleteRange({ from: at, to: at + node.nodeSize }).run(); hideHandle();
+    toast(`Moved to “${titleOf(pages.get(d.dataset.v))}”.`);
+  };
+}
+async function appendToPage(pid, content){
+  const p = pages.get(pid); if (!p) return false;
+  if (pid === currentId) { editor.chain().insertContentAt(editor.state.doc.content.size, content).run(); return true; }
+  const host = document.createElement('div'); host.style.display = 'none'; document.body.appendChild(host);
+  const yd = new Y.Doc(); const u = await db.doc(pid); if (u) Y.applyUpdate(yd, u);
+  const frag = yd.getXmlFragment('default');
+  const ed = makeEditor(host, yd);
+  try {
+    for (let i = 0; i < 40; i++) { await new Promise(r => setTimeout(r, 25)); if (!frag.length || ed.state.doc.childCount >= frag.length) break; }
+    await new Promise(r => setTimeout(r, 25));
+    const before = (p.text || '').trim().slice(0, 40), text0 = ed.getText({ blockSeparator: '\n' });
+    if (before && !text0.includes(before.slice(0, 20))) { toast('⚠ Not moved: that page could not be opened safely. Try again.'); return false; }
+    ed.commands.insertContentAt(ed.state.doc.content.size, content);
+    const html = ed.getHTML();
+    p.links = [...new Set([...html.matchAll(/href="#page:([a-z0-9]+)"/g)].map(m => m[1]))];
+    p.files = [...new Set([...html.matchAll(/data-fid="([a-z0-9]+)"/g)].map(m => m[1]))];
+    p.text = ed.getText({ blockSeparator: '\n' }).slice(0, 50000); p.updated = Date.now(); p.eby = me();
+    await db.putDoc(pid, Y.encodeStateAsUpdate(yd)); await savePages([p], 20);
+    return true;
+  } finally { ed.destroy(); yd.destroy(); host.remove(); }
+}
+/* comments on a block (CX-8: 5.2): kept with the page (and in backups); 💬 n marks the block */
+function commentDialog(bid){
+  const p = pages.get(currentId); if (!p || !bid) return;
+  const draw = () => {
+    const list = (p.comments || {})[bid] || [];
+    modal(`<h3>💬 Comments on this block</h3>
+      ${list.map((c, i) => `<div class="hit" style="cursor:default"><div class="path">${esc(c.by || '')} · ${utStamp(c.at)}</div><div style="white-space:pre-wrap;margin-top:3px">${esc(c.t)}</div><div style="text-align:right"><button data-del="${i}" class="plain small">🗑 Delete</button></div></div>`).join('') || '<p class="muted">No comments yet.</p>'}
+      <textarea id="cmT" rows="3" style="width:100%;font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel)" placeholder="Write a comment"></textarea>
+      <div class="btns"><button id="cmClose">Close</button><button id="cmAdd" class="on">＋ Add comment</button></div>`);
+    const save = async (arr) => { p.comments = { ...(p.comments || {}) }; if (arr.length) p.comments[bid] = arr; else delete p.comments[bid]; await savePages([p], 5); renderCommentMarks(); draw(); };
+    $('#cmClose').onclick = closeModal;
+    $('#cmAdd').onclick = () => { const t = $('#cmT').value.trim(); if (!t) { $('#cmT').focus(); return; } save([...list, { t, at: Date.now(), by: me() }]); };
+    $('#modalBox').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('Delete this comment?')) save(list.filter((_, i) => i !== +b.dataset.del)); });
+    if (!isTouch) $('#cmT').focus();
+  };
+  draw();
+}
+let cmT = null;
+function renderCommentMarks(){
+  document.querySelectorAll('#paper .cmMark').forEach(x => x.remove());
+  const p = pages.get(currentId); if (!p || !p.comments || !editor || editor.isDestroyed) return;
+  const paper = $('#paper'), pr = paper.getBoundingClientRect();
+  for (const [bid, arr] of Object.entries(p.comments)) {
+    if (!arr || !arr.length) continue;
+    const el = document.querySelector(`#editorHost [data-bid="${bid}"]`); if (!el) continue;
+    const b = document.createElement('button'); b.className = 'cmMark'; b.textContent = '💬 ' + arr.length; b.title = 'Comments on this block';
+    b.style.top = (el.getBoundingClientRect().top - pr.top) + 'px'; b.onclick = () => commentDialog(bid); paper.appendChild(b);
+  }
+}
+window.addEventListener('resize', () => { clearTimeout(cmT); cmT = setTimeout(renderCommentMarks, 200); });
 function modal(html, wide){ $('#modalBox').innerHTML = html; $('#modalBox').classList.toggle('wide', !!wide); $('#modal').classList.add('show'); closePops(); }
 function closeModal(){ $('#modal').classList.remove('show'); }
 $('#modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal') closeModal(); });
 
-$('#moreBtn').onclick = (e) => openMenu(e.currentTarget, [
-  ['💾 Save backup', saveBackup],
-  ['📂 Open backup…', () => $('#backupFile').click()],
-  ['⤓ Export this page (HTML)', exportPage],
-  null,
-  ['🗃️ New database (top level)', () => addDatabase(null)],
-  ['⤒ Import a CSV as a database…', () => { csvParent = null; $('#csvFile').click(); }],
-  ['📎 Add a file or image to this page…', pickFiles],
-  null,
-  ['Aa Page style…', pageStyleDialog],
-  ['🙂 Change page icon…', () => openIconPicker(currentId)],
-  ['🗑 Trash', () => $('#trashBtn').click()],
-  ['⚙ Settings', settingsDialog],
-  null,
-  ['ℹ About Cortex ' + BUILD, aboutDialog]
-]);
+$('#moreBtn').onclick = (e) => {
+  const p = pages.get(currentId);
+  richMenu(e.currentTarget, [
+    ...(p && live(p) ? [{ h: 'This page' }, ...pageActions(currentId), { t: 'Color tag', ic: '🏷', sub: () => tagEntries(currentId) }, { t: 'Page style…', ic: 'Aa', fn: pageStyleDialog }, { t: 'Add a file or image to this page…', ic: '📎', fn: pickFiles }, { t: 'Export this page (HTML)', ic: '⤓', fn: exportPage }, null] : []),
+    { t: 'Save backup', ic: '💾', fn: saveBackup },
+    { t: 'Open backup…', ic: '📂', fn: () => $('#backupFile').click() },
+    null,
+    { t: 'New database (top level)', ic: '🗃️', fn: () => addDatabase(null) },
+    { t: 'Import a CSV as a database…', ic: '⤒', fn: () => { csvParent = null; $('#csvFile').click(); } },
+    null,
+    { t: 'Trash', ic: '🗑', fn: () => $('#trashBtn').click() },
+    { t: 'Settings', ic: '⚙', fn: settingsDialog },
+    { t: 'About Cortex ' + BUILD, ic: 'ℹ', fn: aboutDialog }
+  ], { foot: p && live(p) ? pageInfo(p) : '' });
+};
+$('#avatarBtn').onclick = () => settingsDialog('you');
 
 /* ================= toolbar ================= */
 const SIZES = [8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28, 32, 36, 42, 48, 60, 72, 96];
@@ -1748,8 +2168,15 @@ function showHandle(el){
   if (!el) { h.classList.remove('show'); bhEl = null; return; }
   bhEl = el;
   const r = el.getBoundingClientRect();
+  /* CX-7: 3.3.2 — the handle sits left of everything on the block's first line: checkbox, bullet, number or text */
   let left = r.left;
-  if (el.tagName === 'LI' && !el.parentElement.matches('[data-f^="outline"]:not([data-cks])')) left = el.parentElement.getBoundingClientRect().left;
+  if (el.tagName === 'LI') {
+    const list = el.parentElement, fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+    left = Math.min(left, list.getBoundingClientRect().left);
+    if (list.tagName === 'OL' && !list.matches('[data-f^="outline"]')) left = Math.min(left, r.left - 2.6 * fs);   /* wide numbers like "(viii)" */
+    const ck = el.querySelector(':scope > .cxCk, :scope > label input'); if (ck) left = Math.min(left, ck.getBoundingClientRect().left);
+  }
+  left -= 4;
   const first = el.tagName === 'LI' ? (el.querySelector(':scope > :not(.cxCk)') || el) : el;
   const lh = Math.min(parseFloat(getComputedStyle(first).lineHeight) || 24, r.height || 24);
   h.classList.add('show');
@@ -1788,29 +2215,98 @@ function moveBlock(dir){
   else { if (idx >= parent.childCount - 1) return; const next = parent.child(idx + 1); to = pos + next.nodeSize; tr = tr.delete(pos, pos + node.nodeSize).insert(to, node); }
   editor.view.dispatch(tr); caretInto(to + 1);
 }
+/* ---------- the block menu (CX-8: 5.2): search box, Turn into ›, Color ›, page actions, links, comments, "Last edited" ---------- */
+const BLOCK_KIND = { listItem: 'List item', taskItem: 'To-do item', paragraph: 'Text', heading: 'Heading', details: 'Toggle', table: 'Table', fileBlock: 'File', breadcrumb: 'Breadcrumb', blockquote: 'Quote', codeBlock: 'Code', horizontalRule: 'Line' };
+const BLOCK_COLORS = [['Gray', '#787774'], ['Brown', '#9f6b53'], ['Orange', '#d9730d'], ['Yellow', '#cb912f'], ['Green', '#448361'], ['Blue', '#337ea9'], ['Purple', '#9065b0'], ['Pink', '#c14c8a'], ['Red', '#d44c47']];
+const BLOCK_BGS = [['Gray', '#f1f1ef'], ['Brown', '#f4eeee'], ['Orange', '#fbecdd'], ['Yellow', '#fbf3db'], ['Green', '#edf3ec'], ['Blue', '#e7f3f8'], ['Purple', '#f6f3f9'], ['Pink', '#faf1f5'], ['Red', '#fdebec']];
+const words = (t) => (String(t || '').match(/\S+/g) || []).length;
+function blockInfo(A, text){
+  return `Last edited${A.be ? ` by <b>${esc(A.be)}</b>` : ''}: ${A.bu ? utStamp(A.bu) : 'before W04'}<br>Created${A.bcb ? ` by <b>${esc(A.bcb)}</b>` : ''}: ${A.bc ? utStamp(A.bc) : 'before W04'}<br>${words(text)} word${words(text) === 1 ? '' : 's'} · ${String(text || '').length} characters`;
+}
 function blockMenu(){
   clearTimeout(bhMenuT);
-  const pos = blockPosOf(bhEl); if (pos == null) return;
-  const node = editor.state.doc.nodeAt(pos); if (!node) return;
-  const into = (k) => { caretInto(pos + (node.type.name === 'listItem' || node.type.name === 'taskItem' ? 2 : 1)); setBlock(k); };
-  openMenu($('#bhDrag'), [
-    { h: 'Turn into' }, { chips: TYPES.map(([k, l]) => [l, () => into(k), false]) },
+  const el = bhEl, pos0 = blockPosOf(el); if (pos0 == null) return;
+  const P = () => { const p = blockPosOf(el); return p == null ? pos0 : p; };
+  const N = () => editor.state.doc.nodeAt(P());
+  const node = N(); if (!node) return;
+  const isLi = node.type.name === 'listItem' || node.type.name === 'taskItem';
+  const atom = node.isAtom || node.type.name === 'table';
+  const into = (k) => { caretInto(P() + (isLi ? 2 : 1)); setBlock(k); };
+  const range = () => { const p = P(), n = N(); return { from: p + 1, to: p + n.nodeSize - 1 }; };
+  const paint = (mode, c) => {
+    const ch = editor.chain().focus().setTextSelection(range());
+    if (mode === 'fg') (c ? ch.setColor(c) : ch.unsetColor()).run(); else (c ? ch.setBackgroundColor(c) : ch.unsetBackgroundColor()).run();
+  };
+  const sw = (c, bg) => `<span style="display:inline-block;width:18px;text-align:center;border-radius:4px;${bg ? `background:${c};color:#1f2328` : `color:${c};font-weight:700`}">A</span>`;
+  const link = !atom && el.querySelector && el.querySelector('a[href^="#page:"]'), lpid = link ? link.getAttribute('href').slice(6) : null;
+  const entries = [];
+  if (!atom) {
+    entries.push({ t: 'Turn into', ic: '⟳', sub: () => TYPES.map(([k, l]) => ({ t: l, fn: () => into(k) })) });
+    entries.push({ t: 'Color', ic: '🎨', sub: () => [{ h: 'Text color' }, { t: 'Default', icHtml: sw('var(--ink)'), fn: () => paint('fg', null) }, ...BLOCK_COLORS.map(([n, c]) => ({ t: n + ' text', icHtml: sw(c), fn: () => paint('fg', c) })),
+      { h: 'Background' }, { t: 'Default background', icHtml: sw('transparent', true), fn: () => paint('bg', null) }, ...BLOCK_BGS.map(([n, c]) => ({ t: n + ' background', icHtml: sw(c, true), fn: () => paint('bg', c) })),
+      null, { t: 'More colors…', ic: '🖌', fn: () => { editor.chain().focus().setTextSelection(range()).run(); openColorPop($('#bhDrag'), 'fg'); } }] });
+  }
+  if (lpid && live(pages.get(lpid))) entries.push({ h: 'Page: ' + titleOf(pages.get(lpid)) }, ...pageActions(lpid, true));
+  entries.push(null,
+    { t: 'Copy link to block', ic: '🔗', fn: () => copyText(appLink(currentId, ensureBid(P())), 'Link to this block copied.') },
+    { t: 'Duplicate', ic: '⧉', fn: () => { const p = P(), n = N(); editor.chain().insertContentAt(p + n.nodeSize, n.toJSON()).run(); } },
+    { t: 'Move to page…', ic: '↪', fn: () => moveBlockDialog(P()) },
+    { t: 'Comment', ic: '💬', fn: () => commentDialog(ensureBid(P())) },
     null,
-    ['＋ Add a line below', () => addBlockNear(false)],
-    ['＋ Add a line above', () => addBlockNear(true)],
-    ['↑ Move up', () => moveBlock(-1)],
-    ['↓ Move down', () => moveBlock(1)],
-    ['⧉ Duplicate', () => editor.chain().insertContentAt(pos + node.nodeSize, node.toJSON()).run()],
+    { t: 'Add a line below', ic: '＋', fn: () => addBlockNear(false) },
+    { t: 'Add a line above', ic: '＋', fn: () => addBlockNear(true) },
+    { t: 'Move up', ic: '↑', fn: () => moveBlock(-1) },
+    { t: 'Move down', ic: '↓', fn: () => moveBlock(1) },
     null,
-    ['🗑 Delete', () => { editor.chain().deleteRange({ from: pos, to: pos + node.nodeSize }).run(); hideHandle(); }]
-  ], { listItem: 'List item', taskItem: 'To-do item', paragraph: 'Text', heading: 'Heading', details: 'Toggle', table: 'Table', fileBlock: 'File', breadcrumb: 'Breadcrumb', blockquote: 'Quote', codeBlock: 'Code' }[node.type.name] || 'Block');
+    { t: 'Delete', ic: '🗑', fn: () => { const p = P(), n = N(); editor.chain().deleteRange({ from: p, to: p + n.nodeSize }).run(); hideHandle(); } });
+  richMenu($('#bhDrag'), entries, { title: BLOCK_KIND[node.type.name] || 'Block', foot: blockInfo(node.attrs, node.textContent) });
 }
+/* ⠿: DT click = menu · press and drag = move (the browser's own drag) · MB tap = menu · touch and hold ½ s, then slide = move */
 $('#bhAdd').addEventListener('mousedown', (e) => e.preventDefault());
 $('#bhAdd').onclick = (e) => addBlockNear(e.altKey);
-$('#bhDrag').addEventListener('mousedown', (e) => e.preventDefault());
-$('#bhDrag').onclick = () => blockMenu();
-$('#bhDrag').addEventListener('mouseenter', () => { if (!isTouch) { clearTimeout(bhMenuT); bhMenuT = setTimeout(blockMenu, 450); } });
-$('#bhDrag').addEventListener('mouseleave', () => clearTimeout(bhMenuT));
+$('#bhDrag').onclick = () => { if (!isTouch) blockMenu(); };
+let tdrag = null;
+function tdragTarget(y){
+  const tip = $('#editorHost .tiptap'); if (!tip) return null;
+  const tr = tip.getBoundingClientRect();
+  const el = blockElAt(tr.left + 30, Math.min(Math.max(y, tr.top + 2), tr.bottom - 2)); if (!el || el === tdrag.el || tdrag.el.contains(el)) return null;
+  const r = el.getBoundingClientRect(), before = y < r.top + r.height / 2;
+  const line = $('#bhLine'); line.style.display = 'block'; line.style.left = r.left + 'px'; line.style.width = Math.max(60, r.width) + 'px'; line.style.top = (before ? r.top - 2 : r.bottom) + 'px';
+  return { el, before };
+}
+function tdragDrop(t){
+  const from = blockPosOf(tdrag.el), to = blockPosOf(t.el); if (from == null || to == null) return;
+  const st = editor.state, node = st.doc.nodeAt(from), tn = st.doc.nodeAt(to); if (!node || !tn) return;
+  let at = t.before ? to : to + tn.nodeSize;
+  try {
+    const tr = st.tr.delete(from, from + node.nodeSize); at = tr.mapping.map(at);
+    tr.replace(at, at, new Slice(Fragment.from(node), 0, 0));
+    editor.view.dispatch(tr.scrollIntoView());
+  } catch (err) { toast('That block cannot go there.'); }
+}
+$('#bhDrag').addEventListener('touchstart', (e) => {
+  if (!bhEl) return; e.preventDefault();
+  const t = e.touches[0];
+  tdrag = { x: t.clientX, y: t.clientY, el: bhEl, on: false, moved: false, target: null };
+  tdrag.timer = setTimeout(() => { if (!tdrag || tdrag.moved) return; tdrag.on = true; document.body.classList.add('bhDragging'); if (navigator.vibrate) navigator.vibrate(15); tdrag.el.classList.add('cxBlockFlash'); }, 450);
+}, { passive: false });
+$('#bhDrag').addEventListener('touchmove', (e) => {
+  if (!tdrag) return; e.preventDefault();
+  const t = e.touches[0];
+  if (!tdrag.on) { if (Math.hypot(t.clientX - tdrag.x, t.clientY - tdrag.y) > 10) tdrag.moved = true; return; }
+  tdrag.target = tdragTarget(t.clientY);
+  const pv = $('#pageView'), r = pv.getBoundingClientRect();   /* scroll by itself near the top or bottom edge */
+  if (t.clientY < r.top + 60) pv.scrollTop -= 14; else if (t.clientY > r.bottom - 60) pv.scrollTop += 14;
+}, { passive: false });
+const tdragEnd = (cancel) => {
+  if (!tdrag) return; clearTimeout(tdrag.timer);
+  const d = tdrag; tdrag = null;
+  $('#bhLine').style.display = 'none'; document.body.classList.remove('bhDragging'); d.el.classList.remove('cxBlockFlash');
+  if (d.on) { if (!cancel && d.target) { tdrag = d; tdragDrop(d.target); tdrag = null; } return; }
+  if (!d.moved && !cancel) blockMenu();
+};
+$('#bhDrag').addEventListener('touchend', () => tdragEnd(false));
+$('#bhDrag').addEventListener('touchcancel', () => tdragEnd(true));
 $('#bhDrag').addEventListener('dragstart', (e) => {
   clearTimeout(bhMenuT); closePops();
   const pos = blockPosOf(bhEl); if (pos == null) { e.preventDefault(); return; }
@@ -2569,7 +3065,7 @@ const curView = (d) => d.db.views.find(v => v.id === d.db.view) || d.db.views[0]
 const isEmpty = (v) => v == null || v === '' || (Array.isArray(v) && !v.length);
 const isoDate = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
 const toIso = (s) => { s = String(s).trim(); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10); const t = Date.parse(s); return isNaN(t) ? null : isoDate(new Date(t)); };
-const dbState = { sel: new Set(), q: '', showFilters: false };
+const dbState = { sel: new Set(), q: '', qf: '', showFilters: false };
 let dbQT = null, csvParent = null;
 const fmtNum = (prop, v) => { const n = +v; if (v === '' || v == null || !isFinite(n)) return ''; return prop.fmt === 'usd' ? n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : n.toLocaleString('en-US', { maximumFractionDigits: 4 }); };
 function valText(prop, v){
@@ -2583,7 +3079,10 @@ function valText(prop, v){
   }
 }
 function addOpt(prop, n){ prop.opts = prop.opts || []; if (!prop.opts.some(o => o.n === n)) prop.opts.push({ n, c: OPT_COLORS[prop.opts.length % OPT_COLORS.length] }); }
-const chip = (prop, n) => `<span class="chip" style="background:${((prop.opts || []).find(o => o.n === n) || {}).c || OPT_COLORS[0]}">${esc(n)}</span>`;
+const inkOn = (bg) => { const L = lum(bg); return L != null && L < 0.5 ? '#ffffff' : '#1f2328'; };   /* choice text stays readable on any color (CX-8: 4.4) */
+const chip = (prop, n) => { const c = ((prop.opts || []).find(o => o.n === n) || {}).c || OPT_COLORS[0]; return `<span class="chip" style="background:${c};color:${inkOn(c)}">${esc(n)}</span>`; };
+const fieldVal = (prop, r) => prop.type === 'title' ? (r.title || '') : (r.props || {})[prop.id];
+const fieldText = (prop, r) => prop.type === 'title' ? titleOf(r) : valText(prop, (r.props || {})[prop.id]);
 function valHTML(prop, v){
   if (prop.type === 'check') return v ? '<span class="cbx on">☑</span>' : '<span class="cbx">☐</span>';
   if (isEmpty(v)) return '';
@@ -2621,22 +3120,46 @@ async function addDatabase(parentId){
   const ch = [p]; if (parentId) { const par = pages.get(parentId); par.open = true; ch.push(par); }
   await savePages(ch); await openPage(p.id);
   $('#pageTitle').focus(); $('#pageTitle').select();
-  toast('New database: name it, then add rows with ＋ New. ⚙ Properties changes the columns.', 6000);
+  toast('New database: name it, then add rows with ＋ New. ⚙ DB Fields changes the columns (fields).', 6000);
 }
 async function saveDb(d, change = 0){ d.updated = Date.now(); await savePages([d], change); }
 
 /* ---------- which rows show: search + filters + sort; a sub-item that matches keeps its parents visible (dimmed) ---------- */
+/* condition filters (W04): {op, v} for text, number, date and web-link fields; choice fields keep a plain value */
+const COND_OPS = {
+  text: [['has', 'contains'], ['not', 'does not contain'], ['is', 'is exactly'], ['starts', 'starts with'], ['ends', 'ends with'], ['empty', 'is empty'], ['filled', 'is not empty']],
+  number: [['eq', '='], ['ne', '≠'], ['gt', '>'], ['lt', '<'], ['ge', '≥'], ['le', '≤'], ['empty', 'is empty'], ['filled', 'is not empty']],
+  date: [['on', 'is on'], ['before', 'is before'], ['after', 'is after'], ['empty', 'is empty'], ['filled', 'is not empty']]
+};
+const opsFor = (p) => COND_OPS[p.type === 'number' ? 'number' : p.type === 'date' ? 'date' : 'text'];
+const isChoiceType = (p) => ['select', 'multi', 'check', 'relation'].includes(p.type);
+function condMatch(prop, val, f){
+  const op = f.op, w = f.v, empty = isEmpty(val) || (prop.type === 'check' && !val);
+  if (op === 'empty') return empty;
+  if (op === 'filled') return !empty;
+  if (prop.type === 'number') { if (empty) return false; const a = +val, b = +w; return { eq: a === b, ne: a !== b, gt: a > b, lt: a < b, ge: a >= b, le: a <= b }[op] ?? true; }
+  if (prop.type === 'date') { if (empty) return false; return { on: val === w, before: val < w, after: val > w }[op] ?? true; }
+  const t = String(prop.type === 'title' ? (val || '') : valText(prop, val)).toLowerCase(), x = String(w || '').toLowerCase();
+  return { has: t.includes(x), not: !t.includes(x), is: t === x, starts: t.startsWith(x), ends: t.endsWith(x) }[op] ?? true;
+}
+const filterLabel = (p, f) => `${p.name} ${(opsFor(p).find(o => o[0] === f.op) || ['', f.op])[1]}${['empty', 'filled'].includes(f.op) ? '' : ` “${f.v}”`}`;
+const activeFilters = (d, v) => Object.entries(v.filters || {}).filter(([pid, f]) => !isEmpty(f) && propOf(d, pid));
 function rowMatch(d, v, r, res){
   for (const [pid, want] of Object.entries(v.filters || {})) {
     if (isEmpty(want)) continue;
     const prop = propOf(d, pid); if (!prop) continue;
-    const val = (r.props || {})[pid];
+    const val = fieldVal(prop, r);
+    if (typeof want === 'object') { if (!condMatch(prop, val, want)) return false; continue; }
     if (want === '__empty') { if (!isEmpty(val) && !(prop.type === 'check' && !val)) return false; continue; }
     if (prop.type === 'check') { if ((want === 'yes') !== !!val) return false; continue; }
     if (Array.isArray(val)) { if (!val.includes(want)) return false; continue; }
     if (String(val ?? '') !== want) return false;
   }
-  if (res && res.length) { const hay = titleOf(r) + ' ' + propsText(r); if (!res.every(x => x.test(hay))) return false; }
+  if (res && res.length) {
+    const qp = dbState.qf && propOf(d, dbState.qf);   /* CX-8: 4.3 — search one field, or all of them */
+    const hay = qp ? fieldText(qp, r) : titleOf(r) + ' ' + propsText(r);
+    if (!res.every(x => x.test(hay))) return false;
+  }
   return true;
 }
 function sortKey(prop, r){
@@ -2650,10 +3173,10 @@ function dbList(d, v){
   const all = [...pages.values()].filter(r => live(r) && r.rowOf === d.id);
   const by = new Map(); all.forEach(r => { if (!by.has(r.parentId)) by.set(r.parentId, []); by.get(r.parentId).push(r); });
   const res = dbState.q ? toRegex(dbState.q) : null;
-  const filtering = !!(res || Object.values(v.filters || {}).some(x => !isEmpty(x)));
-  const s = (v.sort || [])[0], sp = s && propOf(d, s.p);
+  const filtering = !!(res || activeFilters(d, v).length);
+  const sorts = (v.sort || []).map(s => ({ s, p: propOf(d, s.p) })).filter(x => x.p);   /* CX-8: 4.1.1 — sort levels */
   const cmp = (a, b) => {
-    if (sp) { const x = sortKey(sp, a), y = sortKey(sp, b); if (x !== y) { if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : 1) * (s.d === 'desc' ? -1 : 1); } }
+    for (const { s, p } of sorts) { const x = sortKey(p, a), y = sortKey(p, b); if (x !== y) { if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : 1) * (s.d === 'desc' ? -1 : 1); } }
     return a.order - b.order;
   };
   const memo = new Map();
@@ -2677,9 +3200,62 @@ function cellHTML(x, r, depth, kidsN, filtering){
   const wrap = x.c.wrap ? ' wrap' : '';
   if (x.p.type === 'title') {
     const open = r.open || filtering;
-    return `<td class="cell t${wrap}" data-p="${x.p.id}"><div class="tcell" style="padding-left:${depth * 18}px">${kidsN ? `<button class="cec" data-act="fold" title="${open ? 'Fold' : 'Show'} the sub-items">${open ? '▾' : '▸'}</button>` : '<span class="cec0"></span>'}<span class="ricon">${iconHTML(r)}</span><span class="tt${r.title ? '' : ' muted'}">${esc(titleOf(r))}</span>${kidsN ? `<span class="kn" title="${kidsN} sub-item(s)">${kidsN}</span>` : ''}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
+    return `<td class="cell t${wrap}" data-p="${x.p.id}"><div class="tcell" style="padding-left:${depth * 22}px">${kidsN ? `<button class="cec" data-act="fold" title="${open ? 'Fold' : 'Show'} the sub-items">${open ? '▾' : '▸'}</button>` : '<span class="cec0"></span>'}<span class="ricon">${iconHTML(r)}</span><span class="tt${r.title ? '' : ' muted'}">${esc(titleOf(r))}</span>${kidsN ? `<span class="kn" title="${kidsN} sub-item(s)">${kidsN}</span>` : ''}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
   }
   return `<td class="cell ${x.p.type}${wrap}" data-p="${x.p.id}">${valHTML(x.p, (r.props || {})[x.p.id])}</td>`;
+}
+/* totals in the footer (CX-8: 4.1 Calculate): tap a footer cell to choose */
+const CALCS = { none: 'None', count: 'Count all', filled: 'Count filled', empty: 'Count empty', pct: 'Percent filled', uniq: 'Count unique', sum: 'Sum', avg: 'Average', med: 'Median', min: 'Smallest', max: 'Largest', range: 'Range', early: 'Earliest date', late: 'Latest date', ticked: 'Ticked', unticked: 'Not ticked', pctT: 'Percent ticked' };
+const calcOpts = (p) => p.type === 'number' ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'sum', 'avg', 'med', 'min', 'max', 'range'] : p.type === 'date' ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'early', 'late'] : p.type === 'check' ? ['none', 'count', 'ticked', 'unticked', 'pctT'] : ['none', 'count', 'filled', 'empty', 'pct', 'uniq'];
+const calcOf = (v, p) => (v.calc || {})[p.id] || (p.type === 'title' ? 'count' : p.type === 'number' ? 'sum' : p.type === 'check' ? 'ticked' : 'none');
+function calcText(p, rows, fn){
+  const vals = rows.map(r => fieldVal(p, r)), isE = (x) => isEmpty(x) || (p.type === 'check' && !x), filled = vals.filter(x => !isE(x)), n = rows.length;
+  const nums = filled.map(Number).filter(isFinite).sort((a, b) => a - b), f = (x) => fmtNum(p, x), pc = (k) => n ? Math.round(k / n * 100) + '%' : '—';
+  switch (fn) {
+    case 'count': return p.type === 'title' ? `${n} row${n === 1 ? '' : 's'} shown` : `Count ${n}`;
+    case 'filled': return `Filled ${filled.length}`;
+    case 'empty': return `Empty ${n - filled.length}`;
+    case 'pct': return `Filled ${pc(filled.length)}`;
+    case 'uniq': return `Unique ${new Set(filled.map(x => JSON.stringify(x))).size}`;
+    case 'sum': return `Σ ${f(nums.reduce((a, x) => a + x, 0))}`;
+    case 'avg': return nums.length ? `Avg ${f(nums.reduce((a, x) => a + x, 0) / nums.length)}` : 'Avg —';
+    case 'med': { if (!nums.length) return 'Median —'; const m = nums.length >> 1; return `Median ${f(nums.length % 2 ? nums[m] : (nums[m - 1] + nums[m]) / 2)}`; }
+    case 'min': return nums.length ? `Min ${f(nums[0])}` : 'Min —';
+    case 'max': return nums.length ? `Max ${f(nums[nums.length - 1])}` : 'Max —';
+    case 'range': return nums.length ? `Range ${f(nums[nums.length - 1] - nums[0])}` : 'Range —';
+    case 'early': return filled.length ? `Earliest ${[...filled].sort()[0]}` : 'Earliest —';
+    case 'late': return filled.length ? `Latest ${[...filled].sort().pop()}` : 'Latest —';
+    case 'ticked': return `☑ ${filled.length}`;
+    case 'unticked': return `☐ ${n - filled.length}`;
+    case 'pctT': return `☑ ${pc(filled.length)}`;
+    default: return '';
+  }
+}
+/* group by a field (CX-8: 4.1.2.1): every top-level row (with its sub-items) goes under its value */
+function groupKey(p, r){
+  const v = fieldVal(p, r);
+  if (p.type === 'check') return v ? 'yes' : 'no';
+  if (isEmpty(v)) return '';
+  return String(Array.isArray(v) ? v[0] : v);
+}
+function groupLabel(p, k){
+  if (p.type === 'check') return k === 'yes' ? '☑ Ticked' : '☐ Not ticked';
+  if (k === '') return '<span class="muted">(empty)</span>';
+  if (p.type === 'select' || p.type === 'multi') return chip(p, k);
+  if (p.type === 'relation') { const x = pages.get(k); return x ? `${iconHTML(x)} ${esc(titleOf(x))}` : esc(k); }
+  if (p.type === 'number') return esc(fmtNum(p, k));
+  return esc(k);
+}
+function groupOut(d, v, out){
+  const p = propOf(d, v.group); if (!p) return null;
+  const units = []; for (const o of out) { if (o.depth === 0 || !units.length) units.push([o]); else units[units.length - 1].push(o); }
+  const map = new Map(); for (const u of units) { const k = groupKey(p, u[0].r); if (!map.has(k)) map.set(k, []); map.get(k).push(u); }
+  let keys = [...map.keys()];
+  if (p.type === 'select' || p.type === 'multi') { const ord = (p.opts || []).map(o => o.n); keys.sort((a, b) => (a === '') - (b === '') || ord.indexOf(a) - ord.indexOf(b)); }
+  else if (p.type === 'check') keys.sort((a, b) => (a === 'yes' ? 0 : 1) - (b === 'yes' ? 0 : 1));
+  else if (p.type === 'number') keys.sort((a, b) => (a === '') - (b === '') || (+a) - (+b));
+  else keys.sort((a, b) => (a === '') - (b === '') || String(p.type === 'relation' ? titleOf(pages.get(a)) : a).localeCompare(String(p.type === 'relation' ? titleOf(pages.get(b)) : b)));
+  return { p, groups: keys.map(k => ({ k, units: map.get(k) })) };
 }
 function renderDb(){
   const host = $('#dbHost'); const d = pages.get(currentId);
@@ -2688,53 +3264,75 @@ function renderDb(){
   const oldWrap = host.querySelector('.dbWrap'), sl = oldWrap ? oldWrap.scrollLeft : 0, st = oldWrap ? oldWrap.scrollTop : 0;
   const qFocus = document.activeElement && document.activeElement.id === 'dbQ';
   const v = curView(d); ensureCols(v, d);
-  const cols = v.cols.filter(c => !c.hide).map(c => ({ c, p: propOf(d, c.id) })).filter(x => x.p);
+  if (dbState.qf && !propOf(d, dbState.qf)) dbState.qf = '';
+  const cols = v.cols.filter(c => !c.hide).map(c => ({ c, p: propOf(d, c.id) })).filter(x => x.p && !x.p.hidden);
   const cw = (x) => x.p.type === 'title' && innerWidth < 600 ? Math.min(x.c.w || 150, 170) : (x.c.w || 150);   /* MB: a narrower title column */
   const { out, total, matched, filtering } = dbList(d, v);
   const sel = dbState.sel; [...sel].forEach(id => { if (!live(pages.get(id))) sel.delete(id); });
-  const fprops = d.db.props.filter(p => ['select', 'multi', 'check', 'relation'].includes(p.type));
-  const nAct = fprops.filter(p => !isEmpty(v.filters[p.id])).length;
-  const s0 = v.sort[0], shown = out.filter(x => !x.dim);
+  const fprops = d.db.props.filter(p => isChoiceType(p) && !p.hidden);
+  const conds = activeFilters(d, v).filter(([, f]) => typeof f === 'object');
+  const nAct = activeFilters(d, v).length;
+  const shown = out.filter(x => !x.dim);
+  const allRows = [...pages.values()].filter(r => live(r) && r.rowOf === d.id);
+  const parents = allRows.filter(r => allRows.some(k => k.parentId === r.id));
+  const anyClosed = parents.some(r => !r.open);
   const ff = fprops.map(p => {
-    const val = v.filters[p.id] ?? '';
+    const val = typeof v.filters[p.id] === 'string' ? v.filters[p.id] : '';
     let opts = p.type === 'check' ? [['yes', '☑ Ticked'], ['no', '☐ Not ticked']]
       : p.type === 'relation' ? relRows(p.target).map(r => [r.id, titleOf(r)]).sort((a, b) => a[1].localeCompare(b[1]))
       : (p.opts || []).map(o => [o.n, o.n]).sort((a, b) => a[1].localeCompare(b[1]));
     if (p.type !== 'check') opts.push(['__empty', '(empty)']);
     return `<span class="ff"><select data-filter="${p.id}" class="${val ? 'on' : ''}" title="Filter: ${esc(p.name)}"><option value="">${esc(('Any ' + p.name).toUpperCase())}</option>${opts.map(([k, l]) => `<option value="${esc(k)}" ${k === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${val ? `<button class="x" data-unfilter="${p.id}" title="Back to ${esc(('Any ' + p.name).toUpperCase())}">✕</button>` : ''}</span>`;
+  }).join('') + conds.map(([pid, f]) => `<span class="fchip"><span data-fedit="${pid}" title="Change this filter">${esc(filterLabel(propOf(d, pid), f))}</span><button class="x" data-unfilter="${pid}" title="Remove this filter">✕</button></span>`).join('');
+  const sorts = (v.sort || []).filter(s => propOf(d, s.p));
+  const th = cols.map((x, i) => {
+    const si = sorts.findIndex(s => s.p === x.p.id), s = sorts[si];
+    return `<th data-i="${i}"><div class="thIn">${x.p.type === 'title' && parents.length ? `<button class="foldAll" data-act="foldAll" title="${anyClosed ? 'Expand all sub-items' : 'Collapse all sub-items'}">${anyClosed ? '▾▾' : '▸▸'}</button>` : ''}<span class="thName" title="${esc(x.p.name)} · click to sort · drag to move · ▾ for more">${PICON[x.p.type] || ''} ${esc(x.p.name)}</span>${s ? `<span class="sortMk" title="Sort level ${si + 1}">${s.d === 'desc' ? '▼' : '▲'}${sorts.length > 1 ? si + 1 : ''}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button><button class="thMenu" data-colmenu="${i}" title="Sort, filter, group, hide, freeze, insert… (shortcut menu)">▾</button></div><span class="grip" title="Drag to change the width"></span></th>`;
   }).join('');
-  const th = cols.map((x, i) => `<th data-i="${i}"><div class="thIn"><span class="thName" title="${esc(x.p.name)} · click to sort · drag to move">${PICON[x.p.type] || ''} ${esc(x.p.name)}</span>${s0 && s0.p === x.p.id ? `<span class="sortMk">${s0.d === 'desc' ? '▼' : '▲'}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button></div><span class="grip" title="Drag to change the width"></span></th>`).join('');
-  const rowsHtml = out.map(({ r, depth, dim, kidsN }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"><td class="ck"><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`).join('');
-  const foot = cols.map(x => {
-    if (x.p.type === 'title') return `<td>${shown.length} row${shown.length === 1 ? '' : 's'} shown</td>`;
-    if (x.p.type === 'number') { const sum = shown.reduce((a, o) => a + (+((o.r.props || {})[x.p.id]) || 0), 0); return `<td title="Sum of the rows shown"><span class="num">Σ ${esc(fmtNum(x.p, sum))}</span></td>`; }
-    if (x.p.type === 'check') return `<td title="Ticked among the rows shown">☑ ${shown.filter(o => (o.r.props || {})[x.p.id]).length}</td>`;
-    return '<td></td>';
-  }).join('');
+  const rowHTML = ({ r, depth, dim, kidsN }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"><td class="ck"><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
+  const G = v.group ? groupOut(d, v, out) : null;
+  const gfold = new Set(v.gfold || []);
+  const rowsHtml = G ? G.groups.map(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); return `<tr class="grp"><td colspan="${cols.length + 2}"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></td></tr>` + (f ? '' : g.units.flat().map(rowHTML).join('')); }).join('') : out.map(rowHTML).join('');
+  const foot = cols.map(x => { const fn = calcOf(v, x.p); return `<td data-calc="${x.p.id}" title="Tap to choose a calculation (${esc(CALCS[fn])})">${fn === 'none' ? '<span style="opacity:.45">Calculate ▾</span>' : esc(calcText(x.p, shown.map(o => o.r), fn))}</td>`; }).join('');
   const tw = 34 + 44 + cols.reduce((a, x) => a + cw(x), 0);
+  const qp = dbState.qf && propOf(d, dbState.qf);
+  const qfOpts = d.db.props.filter(p => !p.hidden).sort((a, b) => a.name.localeCompare(b.name));
   host.innerHTML = `<div class="dbBar">
-    <div class="dbViews">${d.db.views.map(x => `<button data-view="${x.id}" class="${x.id === v.id ? 'on' : ''}">${esc(x.name)}</button>`).join('')}<button data-act="newView" class="plain" title="Add a view: its own filters, sort and columns">＋ View</button><button data-act="viewMenu" class="plain" title="Rename, copy or delete this view">⋯</button></div>
+    <div class="dbViews">${d.db.views.map(x => `<button data-view="${x.id}" class="${x.id === v.id ? 'on' : ''}">${esc(x.name)}</button>`).join('')}<button data-act="newView" class="plain" title="Add a view: its own filters, sort and columns">＋ View</button><button data-act="viewMenu" class="plain" title="Edit, rename, copy or delete this view">⋯</button></div>
     <div class="dbTools">
-      <span class="dbSearch"><input type="search" id="dbQ" placeholder="🔍 Search this table" value="${esc(dbState.q)}" class="${dbState.q ? 'active' : ''}" title="? = one letter · * = any letters · &quot;quotes&quot; = whole word"><button id="dbQx" class="${dbState.q ? 'show' : ''}" title="Clear the search">✕</button></span>
-      ${ff ? `<button data-act="filters" id="dbFiltBtn" class="${nAct ? 'green' : ''}">${dbState.showFilters ? '▾' : '▸'} Filters${nAct ? ' (' + nAct + ')' : ''}</button>` : ''}
+      <span class="dbQf"><select id="dbQf" class="${qp ? 'on' : ''}" title="Search in one field, or in all of them"><option value="">ALL FIELDS</option>${qfOpts.map(p => `<option value="${p.id}" ${qp && qp.id === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>${qp ? '<button class="x" id="dbQfx" title="Back to ALL FIELDS">✕</button>' : ''}</span>
+      <span class="dbSearch"><input type="search" id="dbQ" placeholder="🔍 Search ${qp ? 'in ' + esc(qp.name) : 'this table'}" value="${esc(dbState.q)}" class="${dbState.q ? 'active' : ''}" title="? = one letter · * = any letters · &quot;quotes&quot; = whole word"><button id="dbQx" class="${dbState.q ? 'show' : ''}" title="Clear the search">✕</button></span>
+      <button data-act="filters" id="dbFiltBtn" class="${nAct ? 'green' : ''}">${dbState.showFilters ? '▾' : '▸'} Filters${nAct ? ' (' + nAct + ')' : ''}</button>
+      ${parents.length ? `<button data-act="foldAll" title="Show or hide every sub-item">${anyClosed ? '▾▾ Expand all' : '▸▸ Collapse all'}</button>` : ''}
       <button data-act="newRow" class="on">＋ New</button>
-      <button data-act="props" title="Properties (columns): add, rename, change type, edit choices">⚙ Properties</button>
-      <button data-act="more" title="Columns, layout, CSV">⋯</button>
+      <button data-act="props" title="DB Fields: add, rename, reorder, show or hide, change type, edit choices">⚙ DB Fields</button>
+      <button data-act="more" title="Edit view, sort levels, layout, CSV">⋯</button>
       <span class="dbCount">${filtering ? `${matched} of ${total} rows` : `${total} row${total === 1 ? '' : 's'}`}</span>
     </div>
-    ${ff ? `<div class="dbFilters${dbState.showFilters ? ' open' : ''}">${ff}${nAct > 1 ? '<button data-act="clearFilters" class="plain">✕ Clear all</button>' : ''}</div>` : ''}
+    <div class="dbFilters${dbState.showFilters ? ' open' : ''}">${ff}<button data-act="addFilter" class="plain" title="Filter any field: contains, starts with, is empty, greater than…">＋ Filter…</button>${nAct > 1 ? '<button data-act="clearFilters" class="plain">✕ Clear all</button>' : ''}</div>
   </div>
-  <div class="dbSelBar${sel.size ? ' show' : ''}"><button data-act="selClear" class="on" title="Clear the selection (Esc)">✕ ${sel.size} selected</button><button data-act="selSet">✎ Set a property…</button><button data-act="selTrash">🗑 Move to Trash</button></div>
+  <div class="dbSelBar${sel.size ? ' show' : ''}"><button data-act="selClear" class="on" title="Clear the selection (Esc)">✕ ${sel.size} selected</button><button data-act="bulk" title="Change several fields in every selected row">✏️ Bulk edit…</button><button data-act="btext" title="Replace, add or remove text in one field of every selected row, like a file renamer">✂ Change text…</button><button data-act="selSet">✎ Set a field…</button><button data-act="selDup">⧉ Duplicate</button><button data-act="selTrash">🗑 Move to Trash</button>${lastBulk && lastBulk.dbId === d.id ? `<button data-act="undoBulk" title="${esc(lastBulk.label)}">↶ Undo bulk edit</button>` : ''}</div>
   <div class="dbWrap"><table class="dbt" style="width:${tw}px"><colgroup><col style="width:34px">${cols.map(x => `<col style="width:${cw(x)}px">`).join('')}<col style="width:44px"></colgroup>
-  <thead><tr><th class="ck"><input type="checkbox" id="dbAll" title="Select every row shown · tap again to clear"></th>${th}<th class="addCol"><button data-act="addProp" title="Add a property (column)">＋</button></th></tr></thead>
+  <thead><tr><th class="ck"><input type="checkbox" id="dbAll" title="Select every row shown · tap again to clear"></th>${th}<th class="addCol"><button data-act="addProp" title="Add a field (column)">＋</button></th></tr></thead>
   <tbody>${rowsHtml || `<tr><td></td><td colspan="${cols.length + 1}" class="muted">${filtering ? 'No rows match the search or filters.' : 'No rows yet — tap ＋ New.'}</td></tr>`}</tbody>
   <tfoot><tr><td></td>${foot}<td></td></tr></tfoot></table></div>
   <button class="newRowLine" data-act="newRow">＋ New row</button>`;
   const wrapEl = host.querySelector('.dbWrap'); wrapEl.scrollLeft = sl; wrapEl.scrollTop = st;
-  const all = $('#dbAll'); all.checked = sel.size > 0 && shown.every(o => sel.has(o.r.id)); all.indeterminate = sel.size > 0 && !all.checked;
-  if (sel.size && !all.checked) all.checked = false;
+  const all = $('#dbAll'); all.checked = sel.size > 0 && shown.length > 0 && shown.every(o => sel.has(o.r.id)); all.indeterminate = sel.size > 0 && !all.checked;
+  /* freeze (CX-8: 4.1.2.1): the tick column and every column up to the chosen one stay put while the table scrolls sideways */
+  const fi = v.freeze ? cols.findIndex(x => x.c.id === v.freeze) : -1;
+  if (fi >= 0) {
+    const lefts = [0]; let acc = 34; cols.forEach((x, j) => { lefts.push(acc); acc += cw(x); });
+    host.querySelectorAll('.dbt tr').forEach(tr => {
+      if (tr.classList.contains('grp') || tr.children.length !== cols.length + 2) return;
+      for (let j = 0; j <= fi + 1; j++) { const c = tr.children[j]; c.classList.add('frz'); c.style.left = lefts[j] + 'px'; if (j === fi + 1) c.classList.add('frzEdge'); }
+    });
+  }
   host.onclick = (e) => dbClick(e, d, v, cols, out);
-  host.onchange = async (e) => { const f = e.target.closest('[data-filter]'); if (!f) return; if (f.value) v.filters[f.dataset.filter] = f.value; else delete v.filters[f.dataset.filter]; await saveDb(d); renderDb(); };
+  host.onchange = async (e) => {
+    if (e.target.id === 'dbQf') { dbState.qf = e.target.value; renderDb(); $('#dbQ').focus(); return; }
+    const f = e.target.closest('[data-filter]'); if (!f) return; if (f.value) v.filters[f.dataset.filter] = f.value; else delete v.filters[f.dataset.filter]; await saveDb(d); renderDb();
+  };
   const q = $('#dbQ');
   q.oninput = () => { q.classList.toggle('active', !!q.value.trim()); clearTimeout(dbQT); dbQT = setTimeout(() => { dbState.q = q.value.trim(); renderDb(); }, 220); };
   q.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); dbState.q = ''; renderDb(); } };
@@ -2748,23 +3346,34 @@ async function dbClick(e, d, v, cols, out){
   if (t.closest('[data-open]')) { e.preventDefault(); openPage(t.closest('[data-open]').dataset.open); return; }
   if (t.closest('a.cellLink') || t.closest('select')) return;
   if (t.id === 'dbQx') { dbState.q = ''; renderDb(); return; }
+  if (t.id === 'dbQfx') { dbState.qf = ''; renderDb(); return; }
   if (t.matches('input[data-ck]') && r) { t.checked ? dbState.sel.add(r.id) : dbState.sel.delete(r.id); renderDb(); return; }
   if (t.id === 'dbAll') { if (dbState.sel.size) dbState.sel.clear(); else out.filter(o => !o.dim).forEach(o => dbState.sel.add(o.r.id)); renderDb(); return; }
-  const vb = t.closest('[data-view]'); if (vb) { d.db.view = vb.dataset.view; dbState.sel.clear(); await saveDb(d); renderDb(); return; }
+  const vb = t.closest('[data-view]'); if (vb) { if (vb.dataset.view === v.id) { viewDialog(d, v); return; } d.db.view = vb.dataset.view; dbState.sel.clear(); await saveDb(d); renderDb(); return; }
   const wb = t.closest('[data-wrap]'); if (wb) { const c = v.cols.find(c => c.id === wb.dataset.wrap); c.wrap = !c.wrap; await saveDb(d); renderDb(); return; }
   const uf = t.closest('[data-unfilter]'); if (uf) { delete v.filters[uf.dataset.unfilter]; await saveDb(d); renderDb(); return; }
+  const fe = t.closest('[data-fedit]'); if (fe) { filterDialog(d, v, propOf(d, fe.dataset.fedit)); return; }
+  const cm = t.closest('[data-colmenu]'); if (cm) { colMenu(cm, d, v, cols, +cm.dataset.colmenu); return; }
+  const gf = t.closest('[data-gfold]'); if (gf) { const k = gf.dataset.gfold, s = new Set(v.gfold || []); s.has(k) ? s.delete(k) : s.add(k); v.gfold = [...s]; await saveDb(d); renderDb(); return; }
+  const cc = t.closest('[data-calc]'); if (cc) { const p = propOf(d, cc.dataset.calc); openMenu(cc, calcOpts(p).map(k => [CALCS[k], async () => { v.calc = { ...(v.calc || {}), [p.id]: k }; await saveDb(d); renderDb(); }, calcOf(v, p) === k]), 'Calculate · ' + p.name); return; }
   switch (act) {
     case 'filters': dbState.showFilters = !dbState.showFilters; renderDb(); return;
     case 'clearFilters': v.filters = {}; await saveDb(d); renderDb(); return;
+    case 'addFilter': openMenu(actEl, d.db.props.filter(p => !p.hidden).map(p => [`${PICON[p.type]} ${p.name}`, () => filterDialog(d, v, p)]), 'Filter which field?'); return;
+    case 'foldAll': foldAll(d); return;
     case 'newRow': dbState.q = ''; addRow(d, null); return;
-    case 'props': propsDialog(d); return;
-    case 'addProp': propsDialog(d, true); return;
+    case 'props': fieldsDialog(d); return;
+    case 'addProp': fieldsDialog(d, { addNew: true }); return;
     case 'more': dbMoreMenu(actEl, d, v, cols, out); return;
     case 'newView': newView(d, v); return;
     case 'viewMenu': viewMenu(actEl, d, v); return;
     case 'selClear': dbState.sel.clear(); renderDb(); return;
     case 'selTrash': trashRows([...dbState.sel]); return;
     case 'selSet': selSetMenu(actEl, d); return;
+    case 'selDup': { for (const id of [...dbState.sel]) { const x = pages.get(id); if (x) await dupRow(d, x, true); } toast('Selected rows duplicated (their sub-items are not copied).'); renderDb(); return; }
+    case 'bulk': bulkDialog(d, [...dbState.sel]); return;
+    case 'btext': textDialog(d, [...dbState.sel]); return;
+    case 'undoBulk': undoBulk(); return;
   }
   if (!r) return;
   if (act === 'fold') { r.open = !r.open; await savePages([r], 0); renderDb(); return; }
@@ -2772,6 +3381,86 @@ async function dbClick(e, d, v, cols, out){
   if (act === 'rowMenu') { rowMenu(actEl, d, r, out); return; }
   const td = t.closest('td.cell');
   if (td) { const p = propOf(d, td.dataset.p); if (p) editValue(d, p, r, td, renderDb); }
+}
+async function foldAll(d){
+  const rows = [...pages.values()].filter(r => live(r) && r.rowOf === d.id), par = rows.filter(r => rows.some(k => k.parentId === r.id));
+  const open = par.some(r => !r.open); par.forEach(r => { r.open = open; });
+  await savePages(par, 0); renderDb(); toast(open ? 'Every sub-item is shown.' : 'Every sub-item is folded.');
+}
+/* the ▾ shortcut menu on each column heading (CX-7 additional 1.4, CX-8: 4.1) */
+function colMenu(anchor, d, v, cols, i){
+  const x = cols[i], p = x.p, c = x.c, isT = p.type === 'title', inSort = (v.sort || []).some(s => s.p === p.id), f = v.filters[p.id];
+  const save = async () => { await saveDb(d); renderDb(); };
+  const setSort = (dir) => { v.sort = [{ p: p.id, d: dir }]; save(); };
+  richMenu(anchor, [
+    { t: 'Sort A → Z, 1 → 9', ic: '▲', fn: () => setSort('asc') },
+    { t: 'Sort Z → A, 9 → 1', ic: '▼', fn: () => setSort('desc') },
+    ...((v.sort || []).length && !(v.sort.length === 1 && inSort) ? [{ t: 'Add as next sort level', ic: '＋', fn: () => { v.sort = v.sort.filter(s => s.p !== p.id); v.sort.push({ p: p.id, d: 'asc' }); save(); } }] : []),
+    ...(inSort ? [{ t: 'Remove sort', ic: '✕', fn: () => { v.sort = v.sort.filter(s => s.p !== p.id); save(); } }] : []),
+    { t: 'Sort levels…', ic: '⇅', fn: () => viewDialog(d, v, 'sort') },
+    null,
+    { t: 'Filter…', ic: '⚲', fn: () => filterDialog(d, v, p) },
+    ...(!isEmpty(f) ? [{ t: 'Clear filter', ic: '✕', fn: () => { delete v.filters[p.id]; save(); } }] : []),
+    { t: 'Search in this field', ic: '🔍', fn: () => { dbState.qf = p.id; renderDb(); $('#dbQ').focus(); } },
+    { t: v.group === p.id ? 'Stop grouping' : 'Group by this', ic: '▤', fn: () => { v.group = v.group === p.id ? null : p.id; v.gfold = []; save(); } },
+    null,
+    { t: c.wrap ? 'Clip' : 'Wrap', ic: '↵', fn: () => { c.wrap = !c.wrap; save(); } },
+    { t: v.freeze === c.id ? 'Unfreeze' : 'Freeze up to here', ic: '❄', fn: () => { v.freeze = v.freeze === c.id ? null : c.id; save(); } },
+    ...(isT ? [] : [{ t: 'Hide in this view', ic: '👁', fn: () => { c.hide = true; save(); toast(`“${p.name}” hidden in this view. ⚙ DB Fields → View brings it back.`, 5000); } },
+      { t: 'Hide in this database', ic: '🚫', fn: () => { p.hidden = true; save(); toast(`“${p.name}” hidden in every view of this database. ⚙ DB Fields → Database brings it back.`, 6000); } }]),
+    null,
+    { t: 'Insert field left', ic: '⇤', fn: () => insertField(d, c.id, false) },
+    { t: 'Insert field right', ic: '⇥', fn: () => insertField(d, c.id, true) },
+    ...(isT ? [] : [{ t: 'Duplicate field', ic: '⧉', fn: () => dupField(d, p) }]),
+    { t: 'Edit field…', ic: '✎', fn: () => fieldsDialog(d, { focus: p.id }) },
+    ...(p.type === 'select' || p.type === 'multi' ? [{ t: 'Edit choices…', ic: '▾', fn: () => choicesOnly(d, p.id) }] : []),
+    { t: 'Calculate', ic: 'Σ', sub: () => calcOpts(p).map(k => ({ t: CALCS[k], cur: calcOf(v, p) === k, fn: async () => { v.calc = { ...(v.calc || {}), [p.id]: k }; save(); } })) },
+    ...(isT ? [] : [null, { t: 'Delete field', ic: '🗑', fn: () => { if (!confirm(`Delete the field “${p.name}” and its values in every row?`)) return; saveProps(d, workProps(d).filter(w => w.id !== p.id)); } }])
+  ], { title: p.name });
+}
+/* filter any field (CX-8: 4.1): choice fields pick a value, other fields get a condition */
+function filterDialog(d, v, p){
+  if (!p) return;
+  const save = async (val) => { if (isEmpty(val)) delete v.filters[p.id]; else v.filters[p.id] = val; dbState.showFilters = true; closeModal(); await saveDb(d); renderDb(); };
+  if (isChoiceType(p)) {
+    const cur = typeof v.filters[p.id] === 'string' ? v.filters[p.id] : '';
+    let opts = p.type === 'check' ? [['yes', '☑ Ticked'], ['no', '☐ Not ticked']] : p.type === 'relation' ? relRows(p.target).map(r => [r.id, titleOf(r)]).sort((a, b) => a[1].localeCompare(b[1])) : (p.opts || []).map(o => [o.n, o.n]).sort((a, b) => a[1].localeCompare(b[1]));
+    if (p.type !== 'check') opts.push(['__empty', '(empty)']);
+    modal(`<h3>⚲ Filter · ${esc(p.name)}</h3><div class="pickList" id="fdList"><div data-v="" class="${cur ? '' : 'cur'}"><b>${esc(('Any ' + p.name).toUpperCase())}</b></div>${opts.map(([k, l]) => `<div data-v="${esc(k)}" class="${k === cur ? 'cur' : ''}">${esc(l)}</div>`).join('')}</div><div class="btns"><button id="fdCancel">Cancel</button></div>`);
+    $('#fdCancel').onclick = closeModal;
+    $('#fdList').onclick = (e) => { const x = e.target.closest('[data-v]'); if (x) save(x.dataset.v || null); };
+    return;
+  }
+  const cur = typeof v.filters[p.id] === 'object' ? v.filters[p.id] : { op: opsFor(p)[0][0], v: '' };
+  const inType = p.type === 'number' ? 'number' : p.type === 'date' ? 'date' : 'text';
+  modal(`<h3>⚲ Filter · ${esc(p.name)}</h3>
+    <div class="fr"><select id="fdOp">${opsFor(p).map(([k, l]) => `<option value="${k}" ${k === cur.op ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select><input type="${inType}" id="fdV" value="${esc(cur.v ?? '')}" style="flex:1;min-width:120px" ${inType === 'number' ? 'step="any"' : ''}></div>
+    <p class="small muted">Text filters ignore capitals.</p>
+    <div class="btns"><button id="fdClear">Remove filter</button><span style="flex:1"></span><button id="fdCancel">Cancel</button><button id="fdOk" class="on">Apply</button></div>`);
+  const sync = () => { $('#fdV').style.display = ['empty', 'filled'].includes($('#fdOp').value) ? 'none' : ''; };
+  $('#fdOp').onchange = sync; sync();
+  $('#fdCancel').onclick = closeModal; $('#fdClear').onclick = () => save(null);
+  const ok = () => { const op = $('#fdOp').value, val = $('#fdV').value.trim(); if (!['empty', 'filled'].includes(op) && !val) { $('#fdV').focus(); return; } save({ op, v: p.type === 'number' ? val : val }); };
+  $('#fdOk').onclick = ok; $('#fdV').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); ok(); } };
+  if (!isTouch) $('#fdV').focus();
+}
+/* insert, duplicate fields (CX-8: 4.1) */
+const uniqueName = (d, base) => { let n = base, i = 2; while (d.db.props.some(p => p.name === n)) n = `${base} ${i++}`; return n; };
+async function insertField(d, refId, right, src){
+  const np = src || { id: newId(), name: uniqueName(d, 'New field'), type: 'text' };
+  const at = d.db.props.findIndex(p => p.id === refId); d.db.props.splice(at < 0 ? d.db.props.length : at + (right ? 1 : 0), 0, np);
+  d.db.views.forEach(w => { ensureCols(w, d); const k = w.cols.findIndex(c => c.id === np.id), [m] = w.cols.splice(k, 1); const r = w.cols.findIndex(c => c.id === refId); w.cols.splice(r < 0 ? w.cols.length : r + (right ? 1 : 0), 0, m); });
+  await saveDb(d, 5); renderDb();
+  if (!src) fieldsDialog(d, { focus: np.id });
+  return np;
+}
+async function dupField(d, p){
+  const np = JSON.parse(JSON.stringify(p)); np.id = newId(); np.name = uniqueName(d, p.name + ' copy'); delete np.hidden;
+  await insertField(d, p.id, true, np);
+  const rows = [...pages.values()].filter(r => r.rowOf === d.id && !isEmpty((r.props || {})[p.id]));
+  rows.forEach(r => { r.props = { ...r.props, [np.id]: JSON.parse(JSON.stringify(r.props[p.id])) }; });
+  if (rows.length) await savePages(rows, rows.length);
+  renderDb(); toast(`“${np.name}” added with a copy of every value.`);
 }
 /* column headers: click = sort · drag = move (the table scrolls by itself near its edges) · drag the right edge = width */
 function wireHeader(d, v, cols){
@@ -2803,18 +3492,20 @@ function wireHeader(d, v, cols){
     const mv = (ev) => { lastX = ev.clientX; if (!moving && Math.abs(ev.clientX - sx) > 6) { moving = true; th.classList.add('dragging'); raf = requestAnimationFrame(loop); } if (moving) mark(); };
     const up = async () => {
       off(mv, up); cancelAnimationFrame(raf); th.classList.remove('dragging'); ths.forEach(t => t.classList.remove('dropL', 'dropR'));
-      if (!moving) { sortBy(d, v, cols[i].p.id); return; }
+      if (!moving) { sortBy(d, v, cols[i].p.id, e.shiftKey); return; }
       const ids = cols.map(x => x.c.id); let to = target; if (to > i) to--; if (to === i) return;
       const [m] = ids.splice(i, 1); ids.splice(to, 0, m);
-      v.cols = [...ids.map(id => v.cols.find(c => c.id === id)), ...v.cols.filter(c => c.hide)];
+      v.cols = [...ids.map(id => v.cols.find(c => c.id === id)), ...v.cols.filter(c => !ids.includes(c.id))];
       await saveDb(d); renderDb();
     };
     th.addEventListener('pointermove', mv); th.addEventListener('pointerup', up); th.addEventListener('pointercancel', up);
   }));
 }
-async function sortBy(d, v, pid){
-  const s = v.sort[0];
-  v.sort = !s || s.p !== pid ? [{ p: pid, d: 'asc' }] : s.d === 'asc' ? [{ p: pid, d: 'desc' }] : [];
+async function sortBy(d, v, pid, add){
+  const sorts = v.sort || [], k = sorts.findIndex(s => s.p === pid);
+  if (add) { if (k < 0) sorts.push({ p: pid, d: 'asc' }); else sorts[k].d = sorts[k].d === 'asc' ? 'desc' : 'asc'; v.sort = sorts; }   /* Shift-click: add a sort level (DT) */
+  else if (sorts.length > 1 && k >= 0) sorts[k].d = sorts[k].d === 'asc' ? 'desc' : 'asc';   /* several levels: flip this one, keep the rest */
+  else { const s = sorts[0]; v.sort = !s || s.p !== pid ? [{ p: pid, d: 'asc' }] : s.d === 'asc' ? [{ p: pid, d: 'desc' }] : []; }
   await saveDb(d); renderDb();
 }
 
@@ -2831,13 +3522,14 @@ function editValue(d, prop, r, anchor, done){
   if (prop.type === 'select') {
     openMenu(anchor, [...(prop.opts || []).map(o => [o.n, () => set(o.n), o.n === cur]), null,
       ['＋ New choice…', async () => { const n = (prompt(`New choice for “${prop.name}”:`) || '').trim(); if (!n) return; addOpt(prop, n); await saveDb(d); set(n); }],
-      ...(cur ? [['✕ Clear', () => set(null)]] : [])], prop.name);
+      ...(cur ? [['✕ Clear', () => set(null)]] : []), null,
+      ['✎ Edit this field… (choices, colors, name)', () => choicesOnly(d, prop.id)]], prop.name);
     return;
   }
-  if (prop.type === 'multi') { checkModal(`☰ ${prop.name}`, (prop.opts || []).map(o => ({ v: o.n, html: chip(prop, o.n) })), cur || [], async (vals, added) => { added.forEach(n => addOpt(prop, n)); if (added.length) await saveDb(d); set(vals); }, prop); return; }
+  if (prop.type === 'multi') { checkModal(`☰ ${prop.name}`, (prop.opts || []).map(o => ({ v: o.n, html: chip(prop, o.n) })), cur || [], async (vals, added) => { added.forEach(n => addOpt(prop, n)); if (added.length) await saveDb(d); set(vals); }, prop, () => choicesOnly(d, prop.id)); return; }
   if (prop.type === 'relation') {
     const tgt = pages.get(prop.target);
-    if (!isDb(tgt) || !live(tgt)) { toast('This relation points to a database that is gone. Pick another one in ⚙ Properties.'); return; }
+    if (!isDb(tgt) || !live(tgt)) { toast('This relation points to a database that is gone. Pick another one in ⚙ DB Fields.'); return; }
     checkModal(`⇄ ${prop.name} → ${titleOf(tgt)}`, relTree(tgt).map(({ r: x, depth }) => ({ v: x.id, html: `<span style="padding-left:${depth * 16}px">${iconHTML(x)} ${esc(titleOf(x))}</span>` })), cur || [], (vals) => set(vals));
     return;
   }
@@ -2861,16 +3553,17 @@ function editValue(d, prop, r, anchor, done){
   inp.onclick = (e) => e.stopPropagation();
 }
 /* a list of tick boxes (multi-select choices, relations); prop = allow new choices */
-function checkModal(title, items, selected, onSave, prop){
+function checkModal(title, items, selected, onSave, prop, onEdit){
   const sel = new Set(selected), added = [];
   const draw = () => {
     modal(`<h3>${esc(title)}</h3><input type="search" id="ckQ" placeholder="Filter the list" style="width:100%">
       <div class="pickList ckList" id="ckList">${items.map((it, i) => `<label data-i="${i}"><input type="checkbox" ${sel.has(it.v) ? 'checked' : ''}> ${it.html}</label>`).join('') || '<div class="muted">Nothing to pick yet.</div>'}</div>
       ${prop ? '<div class="fr"><input type="text" id="ckNew" placeholder="New choice" style="flex:1"><button id="ckAdd">＋ Add</button></div>' : ''}
-      <div class="btns"><button id="ckNone">Clear all</button><span style="flex:1"></span><button id="ckCancel">Cancel</button><button id="ckOk" class="on">Save</button></div>`);
+      <div class="btns"><button id="ckNone">Clear all</button>${onEdit ? '<button id="ckEdit" title="Rename, recolor, reorder or delete the choices">✎ Edit this field…</button>' : ''}<span style="flex:1"></span><button id="ckCancel">Cancel</button><button id="ckOk" class="on">Save</button></div>`);
+    if (onEdit) $('#ckEdit').onclick = onEdit;
     $('#ckList').onchange = (e) => { const l = e.target.closest('label'); if (!l) return; const it = items[+l.dataset.i]; e.target.checked ? sel.add(it.v) : sel.delete(it.v); };
     $('#ckQ').oninput = (e) => { const q = e.target.value.toLowerCase(); $('#ckList').querySelectorAll('label').forEach(l => { l.style.display = l.textContent.toLowerCase().includes(q) ? '' : 'none'; }); };
-    if (prop) { const add = () => { const n = $('#ckNew').value.trim(); if (!n) return; if (!items.some(it => it.v === n)) { items.push({ v: n, html: `<span class="chip" style="background:${OPT_COLORS[(prop.opts || []).length % OPT_COLORS.length]}">${esc(n)}</span>` }); added.push(n); } sel.add(n); draw(); }; $('#ckAdd').onclick = add; $('#ckNew').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } }; }
+    if (prop) { const add = () => { const n = $('#ckNew').value.trim(); if (!n) return; if (!items.some(it => it.v === n)) { items.push({ v: n, html: `<span class="chip" style="background:${OPT_COLORS[(prop.opts || []).length % OPT_COLORS.length]};color:#1f2328">${esc(n)}</span>` }); added.push(n); } sel.add(n); draw(); }; $('#ckAdd').onclick = add; $('#ckNew').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } }; }
     $('#ckNone').onclick = () => { sel.clear(); $('#ckList').querySelectorAll('input').forEach(x => { x.checked = false; }); };
     $('#ckCancel').onclick = closeModal;
     $('#ckOk').onclick = () => { closeModal(); onSave(items.filter(it => sel.has(it.v)).map(it => it.v), added); };
@@ -2883,7 +3576,7 @@ async function addRow(d, parentId, startEdit = true){
   const pid = parentId || d.id, v = curView(d);
   const r = { ...makePage(null, ''), parentId: pid, rowOf: d.id, order: rowKids(pid).length, icon: '📄', props: {} };
   for (const [k, val] of Object.entries(v.filters || {})) {   /* a new row starts with the view's filter values, so it stays visible */
-    const p = propOf(d, k); if (!p || isEmpty(val) || val === '__empty') continue;
+    const p = propOf(d, k); if (!p || isEmpty(val) || val === '__empty' || typeof val === 'object') continue;
     if (p.type === 'check') { if (val === 'yes') r.props[k] = true; } else r.props[k] = (p.type === 'multi' || p.type === 'relation') ? [val] : val;
   }
   const ch = [r]; if (parentId) { const par = pages.get(parentId); par.open = true; ch.push(par); }
@@ -2948,7 +3641,7 @@ function selSetMenu(anchor, d){
     else if (p.type === 'multi') checkModal(`☰ ${p.name} · ${ids.length} row(s)`, (p.opts || []).map(o => ({ v: o.n, html: chip(p, o.n) })), [], (vals) => apply(p, vals));
     else if (p.type === 'relation') checkModal(`⇄ ${p.name} · ${ids.length} row(s)`, relRows(p.target).map(x => ({ v: x.id, html: `${iconHTML(x)} ${esc(titleOf(x))}` })), [], (vals) => apply(p, vals));
     else { const x = prompt(`${p.name} for ${ids.length} row(s) (leave empty to clear):`, ''); if (x === null) return; apply(p, p.type === 'number' ? (x.trim() === '' ? null : +x) : p.type === 'date' ? toIso(x) : (x.trim() || null)); }
-  }]), `Set a property on ${ids.length} selected row(s)`);
+  }]), `Set a field on ${ids.length} selected row(s)`);
 }
 
 /* ---------- views, columns, properties ---------- */
@@ -2961,6 +3654,7 @@ function viewMenu(anchor, d, v){
   const i = d.db.views.indexOf(v);
   const move = async (k) => { const [m] = d.db.views.splice(i, 1); d.db.views.splice(i + k, 0, m); await saveDb(d); renderDb(); };
   openMenu(anchor, [
+    ['👁 Edit this view… (fields, order, sort, group, freeze)', () => viewDialog(d, v)],
     ['✎ Rename this view…', async () => { const n = (prompt('View name:', v.name) || '').trim(); if (!n) return; v.name = n; await saveDb(d); renderDb(); }],
     ['⧉ Duplicate this view', async () => { const nv = JSON.parse(JSON.stringify(v)); nv.id = newId(); nv.name = v.name + ' (copy)'; d.db.views.splice(i + 1, 0, nv); d.db.view = nv.id; await saveDb(d); renderDb(); }],
     ...(i > 0 ? [['← Move it left', () => move(-1)]] : []),
@@ -2969,82 +3663,273 @@ function viewMenu(anchor, d, v){
   ], 'View: ' + v.name);
 }
 function dbMoreMenu(anchor, d, v, cols, out){
-  openMenu(anchor, [
-    ['☰ Columns: show, hide, order…', () => columnsDialog(d, v)],
-    ['↵ Wrap all columns', async () => { v.cols.forEach(c => { c.wrap = true; }); await saveDb(d); renderDb(); }],
-    ['⇥ Clip all columns', async () => { v.cols.forEach(c => { c.wrap = false; }); await saveDb(d); renderDb(); }],
-    ['⟲ Reset layout (widths, order, wrap)', async () => { v.cols = []; ensureCols(v, d); await saveDb(d); renderDb(); }],
+  richMenu(anchor, [
+    { t: 'Edit this view… (fields, order, sort, group, freeze)', ic: '👁', fn: () => viewDialog(d, v) },
+    { t: 'Sort levels…', ic: '⇅', fn: () => viewDialog(d, v, 'sort') },
+    { t: 'DB Fields…', ic: '⚙', fn: () => fieldsDialog(d) },
     null,
-    ['⤓ Export this view as CSV', () => exportCsv(d, cols, out)],
-    ['⤒ Import a CSV as a new database…', () => { csvParent = d.parentId || null; $('#csvFile').click(); }]
-  ], titleOf(d));
+    { t: 'Wrap all columns', ic: '↵', fn: async () => { v.cols.forEach(c => { c.wrap = true; }); await saveDb(d); renderDb(); } },
+    { t: 'Clip all columns', ic: '⇥', fn: async () => { v.cols.forEach(c => { c.wrap = false; }); await saveDb(d); renderDb(); } },
+    { t: 'Reset layout (widths, order, wrap, freeze)', ic: '⟲', fn: async () => { v.cols = []; v.freeze = null; ensureCols(v, d); await saveDb(d); renderDb(); } },
+    ...(lastBulk && lastBulk.dbId === d.id ? [{ t: 'Undo last bulk edit', ic: '↶', fn: undoBulk }] : []),
+    null,
+    { t: 'Export this view as CSV', ic: '⤓', fn: () => exportCsv(d, cols, out) },
+    { t: 'Import a CSV as a new database…', ic: '⤒', fn: () => { csvParent = d.parentId || null; $('#csvFile').click(); } }
+  ], { title: titleOf(d) });
 }
-function columnsDialog(d, v){
-  const cols = v.cols.map(c => ({ ...c }));
+/* Edit this view (CX-7 additional 1.7.1, CX-8: 4.1.1): name, fields shown + order, sort levels, group, freeze */
+function viewDialog(d, v, focus){
+  ensureCols(v, d);
+  const cols = v.cols.map(c => ({ ...c })); let sorts = (v.sort || []).filter(s => propOf(d, s.p)).map(s => ({ ...s }));
+  let name = v.name, group = v.group || '', freeze = v.freeze || '';
+  const props = d.db.props;
   const draw = () => {
-    modal(`<h3>☰ Columns · view “${esc(v.name)}”</h3><p class="small muted">Tick to show. Drag ⠿ to change the order.</p>
-      <div class="dragList" id="cdList">${cols.map((c, i) => { const p = propOf(d, c.id); return `<div class="dr" data-i="${i}"><span class="hd">⠿</span><label style="flex:1;display:flex;gap:8px;align-items:center"><input type="checkbox" data-i="${i}" ${c.hide ? '' : 'checked'} ${p.type === 'title' ? 'disabled' : ''}> ${PICON[p.type]} ${esc(p.name)}</label></div>`; }).join('')}</div>
-      <div class="btns"><button id="cdCancel">Cancel</button><button id="cdOk" class="on">Save</button></div>`);
-    enableDragList($('#cdList'), (from, to) => { const [m] = cols.splice(from, 1); cols.splice(to, 0, m); draw(); });
-    $('#cdList').onchange = (e) => { if (e.target.dataset.i != null) cols[+e.target.dataset.i].hide = !e.target.checked; };
-    $('#cdCancel').onclick = closeModal;
-    $('#cdOk').onclick = async () => { v.cols = cols; closeModal(); await saveDb(d); renderDb(); };
+    modal(`<h3>👁 Edit view</h3>
+      <div class="fr"><label style="min-width:90px">View name</label><input type="text" id="vdName" value="${esc(name)}" style="flex:1"></div>
+      <h4>Fields</h4><p class="small muted" style="margin:0 0 4px">Tick to show. Top to bottom = left to right. Drag ⠿ to change the order.</p>
+      <div class="dragList" id="vdCols">${cols.map((c, i) => { const p = propOf(d, c.id); if (!p) return ''; const dbh = !!p.hidden; return `<div class="dr${c.hide || dbh ? ' off' : ''}" data-i="${i}"><span class="hd">⠿</span><label style="flex:1;display:flex;gap:8px;align-items:center"><input type="checkbox" data-i="${i}" ${c.hide || dbh ? '' : 'checked'} ${p.type === 'title' || dbh ? 'disabled' : ''}> ${PICON[p.type]} ${esc(p.name)}${dbh ? ' <span class="small muted">(hidden in the database: ⚙ DB Fields)</span>' : ''}</label></div>`; }).join('')}</div>
+      <h4 id="vdSortH">Sort levels</h4>
+      <div class="dragList" id="vdSort">${sorts.map((s, i) => `<div class="dr" data-i="${i}" style="flex-wrap:wrap"><span class="hd">⠿</span><b style="min-width:16px">${i + 1}</b><select data-sp="${i}" style="flex:1;min-width:110px">${props.map(p => `<option value="${p.id}" ${p.id === s.p ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select><select data-sd="${i}"><option value="asc">▲ A → Z, 1 → 9</option><option value="desc" ${s.d === 'desc' ? 'selected' : ''}>▼ Z → A, 9 → 1</option></select><button data-sdel="${i}" title="Remove this level">🗑</button></div>`).join('') || '<p class="small muted">No sort: rows keep their own order.</p>'}</div>
+      <div class="fr"><button id="vdAddSort">＋ Add a sort level</button>${sorts.length ? '<button id="vdClrSort">✕ Clear sort</button>' : ''}</div>
+      <h4>Group and freeze</h4>
+      <div class="fr"><label>Group rows by</label><select id="vdGroup"><option value="">(no grouping)</option>${props.filter(p => !p.hidden).map(p => `<option value="${p.id}" ${p.id === group ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
+      <div class="fr"><label>Freeze columns up to</label><select id="vdFreeze"><option value="">(none)</option>${cols.filter(c => !c.hide && propOf(d, c.id) && !propOf(d, c.id).hidden).map(c => `<option value="${c.id}" ${c.id === freeze ? 'selected' : ''}>${esc(propOf(d, c.id).name)}</option>`).join('')}</select></div>
+      <div class="btns"><button id="vdCancel">Cancel</button><button id="vdOk" class="on">Save</button></div>`, true);
+    $('#vdName').oninput = (e) => { name = e.target.value; };
+    enableDragList($('#vdCols'), (f, t) => { const [m] = cols.splice(f, 1); cols.splice(t, 0, m); draw(); });
+    $('#vdCols').onchange = (e) => { const i = e.target.dataset.i; if (i == null) return; cols[+i].hide = !e.target.checked; e.target.closest('.dr').classList.toggle('off', !e.target.checked); };
+    if (sorts.length) enableDragList($('#vdSort'), (f, t) => { const [m] = sorts.splice(f, 1); sorts.splice(t, 0, m); draw(); });
+    $('#vdSort').onchange = (e) => { const a = e.target.dataset; if (a.sp != null) sorts[+a.sp].p = e.target.value; if (a.sd != null) sorts[+a.sd].d = e.target.value; };
+    $('#vdSort').onclick = (e) => { const b = e.target.closest('[data-sdel]'); if (b) { sorts.splice(+b.dataset.sdel, 1); draw(); } };
+    $('#vdAddSort').onclick = () => { const p = props.find(p => !sorts.some(s => s.p === p.id)) || props[0]; sorts.push({ p: p.id, d: 'asc' }); draw(); };
+    if ($('#vdClrSort')) $('#vdClrSort').onclick = () => { sorts = []; draw(); };
+    $('#vdGroup').onchange = (e) => { group = e.target.value; };
+    $('#vdFreeze').onchange = (e) => { freeze = e.target.value; };
+    $('#vdCancel').onclick = closeModal;
+    $('#vdOk').onclick = async () => {
+      const seen = new Set();
+      v.name = name.trim() || v.name; v.cols = cols; v.sort = sorts.filter(s => !seen.has(s.p) && seen.add(s.p));
+      if ((v.group || '') !== group) v.gfold = [];
+      v.group = group || null; v.freeze = freeze || null;
+      closeModal(); await saveDb(d); renderDb();
+    };
   };
   draw();
+  if (focus === 'sort') setTimeout(() => { const h = $('#vdSortH'); if (h) h.scrollIntoView({ block: 'start' }); }, 30);
 }
-function propsDialog(d, addNew){
-  const work = d.db.props.map(p => ({ ...p, opts: p.opts ? p.opts.map(o => ({ ...o, _o: o.n })) : undefined }));
-  if (addNew) work.push({ id: newId(), name: 'New property', type: 'text', _new: true });
+/* DB Fields (renamed from Properties, CX-8 additional 1): order = the view's left-to-right order; View / Database show-hide toggles */
+const workProps = (d) => d.db.props.map(p => ({ ...p, opts: p.opts ? p.opts.map(o => ({ ...o, _o: o.n })) : undefined }));
+function fieldsDialog(d, o = {}){
+  const v = curView(d); ensureCols(v, d);
+  const work = workProps(d), ord = v.cols.map(c => c.id);
+  work.sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id));
+  work.forEach(w => { const c = v.cols.find(c => c.id === w.id); w._vhide = !!(c && c.hide); });
+  let focusId = o.focus || null;
+  if (o.addNew) { const np = { id: newId(), name: uniqueName(d, 'New field'), type: 'text', _new: true, _vhide: false }; work.push(np); focusId = np.id; }
   const dbs = [...pages.values()].filter(x => live(x) && isDb(x));
-  const draw = (focusLast) => {
-    const t = work.find(p => p.type === 'title'), rest = work.filter(p => p.type !== 'title');
+  const draw = () => {
     const extra = (p) => (p.type === 'select' || p.type === 'multi') ? `<button data-choices>Choices (${(p.opts || []).length})…</button>`
       : p.type === 'number' ? `<select data-k="fmt"><option value="">1,234.5</option><option value="usd" ${p.fmt === 'usd' ? 'selected' : ''}>$1,234.50</option></select>`
       : p.type === 'relation' ? `<select data-k="target"><option value="">→ pick a database</option>${dbs.map(x => `<option value="${x.id}" ${p.target === x.id ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}</select>` : '';
-    modal(`<h3>⚙ Properties · ${esc(titleOf(d))}</h3>
-      <p class="small muted" style="margin-top:0">Properties are the columns. Drag ⠿ to change their order. A new type converts the values where it can.</p>
-      <div class="dr" style="display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:4px;margin-bottom:4px"><span class="muted" style="padding:0 8px">Aa</span><input type="text" id="pdTitle" value="${esc(t.name)}" style="flex:1;min-width:0"><span class="small muted">each row's title</span></div>
-      <div class="dragList" id="pdList">${rest.map((p, i) => `<div class="dr" data-i="${i}" style="flex-wrap:wrap"><span class="hd">⠿</span><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:120px"><select data-k="type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${extra(p)}<button data-del title="Delete this property">🗑</button></div>`).join('')}</div>
-      <div class="fr"><button id="pdAdd">＋ Add a property</button></div>
+    const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? '<span class="small muted" style="padding:0 6px">Aa each row\'s name</span>' : `<select data-k="type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${extra(p)}<button data-del title="Delete this field">🗑</button>`}</div>`; };
+    modal(`<h3>⚙ DB Fields · ${esc(titleOf(d))}</h3>
+      <p class="small muted" style="margin-top:0">Top to bottom = left to right in the view “${esc(v.name)}”. Drag ⠿ to change the order. <b>View</b>: shown in this view. <b>Database</b>: untick to hide a field in every view (tick it again to bring it back). A new type converts the values where it can.</p>
+      <div class="dragList" id="pdList">${work.map(row).join('')}</div>
+      <div class="fr"><button id="pdAdd">＋ Add a field</button></div>
       <div class="btns"><button id="pdCancel">Cancel</button><button id="pdOk" class="on">Save</button></div>`, true);
     const box = $('#pdList');
-    enableDragList(box, (from, to) => { const r2 = [...rest]; const [m] = r2.splice(from, 1); r2.splice(to, 0, m); work.splice(0, work.length, t, ...r2); draw(); });
-    $('#pdTitle').oninput = (e) => { t.name = e.target.value; };
-    box.oninput = (e) => { if (e.target.tagName !== 'INPUT') return; const row = e.target.closest('.dr'); rest[+row.dataset.i].name = e.target.value; };
+    enableDragList(box, (from, to) => { const [m] = work.splice(from, 1); work.splice(to, 0, m); draw(); });
+    box.oninput = (e) => { if (e.target.dataset.k !== 'name') return; work[+e.target.closest('.dr').dataset.i].name = e.target.value; };
     box.onchange = (e) => {
-      if (e.target.tagName !== 'SELECT') return;
-      const p = rest[+e.target.closest('.dr').dataset.i], k = e.target.dataset.k; p[k] = e.target.value;
-      if (k === 'type') { if ((p.type === 'select' || p.type === 'multi') && !p.opts) p.opts = []; draw(); }
+      const rowEl = e.target.closest('.dr'); if (!rowEl) return; const p = work[+rowEl.dataset.i];
+      if (e.target.hasAttribute('data-vis')) p._vhide = !e.target.checked;
+      else if (e.target.hasAttribute('data-dbv')) p.hidden = !e.target.checked;
+      else if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; p[k] = e.target.value; if (k === 'type') { if ((p.type === 'select' || p.type === 'multi') && !p.opts) p.opts = []; draw(); return; } }
+      rowEl.classList.toggle('off', !!(p.hidden || p._vhide));
     };
     box.onclick = (e) => {
-      const row = e.target.closest('.dr'); if (!row) return; const p = rest[+row.dataset.i];
-      if (e.target.closest('[data-del]')) { if (!p._new && !confirm(`Delete the property “${p.name}” and its values in every row?`)) return; work.splice(work.indexOf(p), 1); draw(); }
+      const rowEl = e.target.closest('.dr'); if (!rowEl) return; const p = work[+rowEl.dataset.i];
+      if (e.target.closest('[data-del]')) { if (!p._new && !confirm(`Delete the field “${p.name}” and its values in every row?`)) return; work.splice(work.indexOf(p), 1); draw(); }
       else if (e.target.closest('[data-choices]')) choicesDialog(p, () => draw());
     };
-    $('#pdAdd').onclick = () => { work.push({ id: newId(), name: 'New property', type: 'text', _new: true }); draw(true); };
+    $('#pdAdd').onclick = () => { const np = { id: newId(), name: 'New field', type: 'text', _new: true, _vhide: false }; work.push(np); focusId = np.id; draw(); };
     $('#pdCancel').onclick = closeModal;
-    $('#pdOk').onclick = () => saveProps(d, work);
-    if (focusLast) { const ins = box.querySelectorAll('input[data-k="name"]'); const last = ins[ins.length - 1]; if (last) { last.focus(); last.select(); } }
+    $('#pdOk').onclick = () => saveProps(d, work, v);
+    if (focusId) { const r = box.querySelector(`.dr[data-id="${focusId}"]`); if (r) { r.style.outline = '2px solid var(--green)'; r.scrollIntoView({ block: 'center' }); const inp = r.querySelector('input[data-k="name"]'); if (inp && !isTouch) { inp.focus(); inp.select(); } } focusId = null; }
   };
-  draw(!!addNew);
+  draw();
 }
-function choicesDialog(p, back){
+const propsDialog = (d, addNew) => fieldsDialog(d, { addNew });
+function choicesDialog(p, back, saveLabel){
   p.opts = p.opts || [];
   const draw = () => {
-    modal(`<h3>Choices · ${esc(p.name)}</h3><p class="small muted" style="margin-top:0">Drag ⠿ to reorder (this is also the sort order). Tap a color dot to change it. A renamed choice is renamed in every row.</p>
-      <div class="dragList" id="chList">${p.opts.map((o, i) => `<div class="dr" data-i="${i}"><span class="hd">⠿</span><button class="cdot" data-col style="background:${o.c}" title="Change the color"></button><input type="text" value="${esc(o.n)}"><button data-del title="Delete this choice">🗑</button></div>`).join('') || '<p class="muted">No choices yet.</p>'}</div>
+    modal(`<h3>Choices · ${esc(p.name)}</h3><p class="small muted" style="margin-top:0">Drag ⠿ to reorder (this is also the sort order). Tap a color dot to pick its color. A renamed choice is renamed in every row.</p>
+      <div class="dragList" id="chList">${p.opts.map((o, i) => `<div class="dr" data-i="${i}"><span class="hd">⠿</span><button class="cdot" data-col style="background:${o.c}" title="Pick a color"></button><input type="text" value="${esc(o.n)}"><span class="chip" style="background:${o.c};color:${inkOn(o.c)}">${esc(o.n)}</span><button data-del title="Delete this choice">🗑</button></div>`).join('') || '<p class="muted">No choices yet.</p>'}</div>
       <div class="fr"><input type="text" id="chNew" placeholder="New choice" style="flex:1"><button id="chAdd">＋ Add</button></div>
-      <div class="btns"><button id="chSort">Sort A–Z</button><span style="flex:1"></span><button id="chDone" class="on">Done</button></div>`, true);
+      <div class="btns"><button id="chSort">Sort A–Z</button><span style="flex:1"></span><button id="chDone" class="on">${saveLabel || 'Done'}</button></div>`, true);
     const box = $('#chList');
     enableDragList(box, (f, t) => { const [m] = p.opts.splice(f, 1); p.opts.splice(t, 0, m); draw(); });
-    box.oninput = (e) => { const row = e.target.closest('.dr'); if (row && e.target.tagName === 'INPUT') { const v = e.target.value.trim(); if (v) p.opts[+row.dataset.i].n = v; } };
-    box.onclick = (e) => { const row = e.target.closest('.dr'); if (!row) return; const o = p.opts[+row.dataset.i]; if (e.target.closest('[data-del]')) { p.opts.splice(+row.dataset.i, 1); draw(); } else if (e.target.closest('[data-col]')) { o.c = OPT_COLORS[(OPT_COLORS.indexOf(o.c) + 1) % OPT_COLORS.length]; draw(); } };
+    box.oninput = (e) => { const row = e.target.closest('.dr'); if (row && e.target.tagName === 'INPUT') { const v = e.target.value.trim(); if (v) { p.opts[+row.dataset.i].n = v; row.querySelector('.chip').textContent = v; } } };
+    box.onclick = (e) => { const row = e.target.closest('.dr'); if (!row) return; const o = p.opts[+row.dataset.i]; if (e.target.closest('[data-del]')) { p.opts.splice(+row.dataset.i, 1); draw(); } else if (e.target.closest('[data-col]')) pickOptColor(e.target.closest('[data-col]'), o.c, (c) => { o.c = c; draw(); }); };
     const add = () => { const n = $('#chNew').value.trim(); if (!n || p.opts.some(o => o.n === n)) return; addOpt(p, n); draw(); $('#chNew').focus(); };
     $('#chAdd').onclick = add; $('#chNew').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
     $('#chSort').onclick = () => { p.opts.sort((a, b) => a.n.localeCompare(b.n)); draw(); };
     $('#chDone').onclick = back;
   };
   draw();
+}
+const choicesOnly = (d, pid) => { const work = workProps(d), wp = work.find(x => x.id === pid); if (wp) choicesDialog(wp, () => saveProps(d, work), 'Save'); };
+/* color picker for choices (CX-7: 2.6.1): 10 high-contrast presets, soft colors, the full palette, Recent and Custom */
+function pickOptColor(anchor, cur, done){
+  const pop = $('#colorPop'); pop.dataset.for = 'opt';
+  const recent = ls.get('cx-recent-opt', []);
+  const sw = (list) => list.map(c => `<button style="background:${c}" data-c="${c}" title="${c}"${c === cur ? ' class="cur"' : ''}></button>`).join('');
+  pop.innerHTML = `<h4>High contrast</h4><div id="cpPresets">${TAG_COLORS.map(([n, c]) => `<button style="background:${c}" data-c="${c}" title="${n}"></button>`).join('')}</div>
+    <h4 style="margin-top:8px">Soft</h4><div class="sw">${sw(OPT_COLORS)}</div>
+    ${recent.length ? `<h4 style="margin-top:8px">Recent</h4><div class="sw">${sw(recent)}</div>` : ''}
+    <h4 style="margin-top:8px">All colors</h4><div class="sw">${sw(PALETTE)}</div>
+    <div class="row"><label>Custom <input type="color" id="cpCustom" value="${/^#[0-9a-f]{6}$/i.test(cur || '') ? cur : '#39d353'}"></label></div>`;
+  const apply = (c) => { ls.set('cx-recent-opt', [c, ...recent.filter(x => x !== c)].slice(0, 10)); closePops(); done(c); };
+  pop.querySelectorAll('button[data-c]').forEach(b => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => apply(b.dataset.c); });
+  $('#cpCustom').onchange = (e) => apply(e.target.value);
+  placePop(pop, anchor);
+}
+/* ---------- bulk edit (CX-8 additional 3): several fields at once · change text like a bulk file renamer · undo ---------- */
+let lastBulk = null;
+function snapRows(d, rows, label){ lastBulk = { dbId: d.id, label, rows: rows.map(r => ({ id: r.id, title: r.title, props: JSON.parse(JSON.stringify(r.props || {})) })) }; }
+async function undoBulk(){
+  if (!lastBulk) return;
+  const list = lastBulk.rows.map(s => { const r = pages.get(s.id); if (!r) return null; r.title = s.title; r.props = s.props; r.updated = Date.now(); return r; }).filter(Boolean);
+  const lbl = lastBulk.label; lastBulk = null; await savePages(list, list.length); renderDb(); toast(`Undone: ${lbl}.`);
+}
+function setField(p, r, v){
+  if (p.type === 'title') { r.title = v || ''; return; }
+  r.props = { ...(r.props || {}) }; if (isEmpty(v) || (p.type === 'check' && !v)) delete r.props[p.id]; else r.props[p.id] = v;
+}
+function bulkDialog(d, ids){
+  const rows = ids.map(id => pages.get(id)).filter(live); if (!rows.length) { toast('Tick one or more rows first.'); return; }
+  const fields = d.db.props.filter(p => !p.hidden);
+  const ed = (p) => {
+    switch (p.type) {
+      case 'number': return `<input type="number" step="any" data-v placeholder="new number (empty = clear)">`;
+      case 'date': return `<input type="date" data-v>`;
+      case 'check': return `<select data-v><option value="1">☑ Tick</option><option value="">☐ Untick</option></select>`;
+      case 'select': return `<select data-v><option value="">(empty)</option>${(p.opts || []).map(o => `<option value="${esc(o.n)}">${esc(o.n)}</option>`).join('')}</select>`;
+      case 'multi': case 'relation': {
+        const items = p.type === 'multi' ? (p.opts || []).map(o => [o.n, chip(p, o.n)]) : relRows(p.target).map(x => [x.id, `${iconHTML(x)} ${esc(titleOf(x))}`]);
+        return `<select data-m><option value="set">Set to</option><option value="add">Add</option><option value="rem">Remove</option></select><div style="max-height:130px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:2px 6px;width:100%">${items.map(([k, h]) => `<label style="display:flex;gap:6px;align-items:center;padding:2px 0"><input type="checkbox" data-o="${esc(k)}"> ${h}</label>`).join('') || '<span class="muted small">No choices yet.</span>'}</div>`;
+      }
+      default: return `<input type="text" data-v placeholder="new text (empty = clear)" style="flex:1;min-width:120px">`;
+    }
+  };
+  modal(`<h3>✏️ Bulk edit · ${rows.length} row${rows.length === 1 ? '' : 's'}</h3>
+    <p class="small muted" style="margin-top:0">Change as many fields as you like. A field you change gets a green tick, and only ticked fields are written, to all ${rows.length} selected row(s). Untick a field to leave it alone.</p>
+    <p><button id="bkTx">✂ Change text inside a field… <span class="small muted">(replace, add, remove, spaces, capitals, numbering)</span></button></p>
+    <div id="bkList">${fields.map(p => `<div class="bkRow" data-p="${p.id}"><input type="checkbox" data-on title="Change this field"><span>${PICON[p.type]} ${esc(p.name)}</span><div class="v">${ed(p)}</div></div>`).join('')}</div>
+    <div class="btns"><button id="bkCancel">Cancel</button><button id="bkOk" class="on">Apply to ${rows.length} row${rows.length === 1 ? '' : 's'}</button></div>`, true);
+  const list = $('#bkList');
+  const tick = (row, on) => { row.querySelector('[data-on]').checked = on; row.classList.toggle('on', on); };
+  list.addEventListener('input', (e) => { const row = e.target.closest('.bkRow'); if (!row) return; if (e.target.hasAttribute('data-on')) { row.classList.toggle('on', e.target.checked); return; } tick(row, true); });
+  list.addEventListener('change', (e) => { const row = e.target.closest('.bkRow'); if (!row) return; if (e.target.hasAttribute('data-on')) { row.classList.toggle('on', e.target.checked); return; } tick(row, true); });
+  $('#bkTx').onclick = () => textDialog(d, ids);
+  $('#bkCancel').onclick = closeModal;
+  $('#bkOk').onclick = async () => {
+    const todo = [...list.querySelectorAll('.bkRow')].filter(r => r.querySelector('[data-on]').checked);
+    if (!todo.length) { toast('Change a field first (it gets a green tick).'); return; }
+    snapRows(d, rows, `bulk edit of ${rows.length} row(s)`);
+    for (const rowEl of todo) {
+      const p = propOf(d, rowEl.dataset.p), inp = rowEl.querySelector('[data-v]');
+      if (p.type === 'multi' || p.type === 'relation') {
+        const mode = rowEl.querySelector('[data-m]').value, picked = [...rowEl.querySelectorAll('[data-o]:checked')].map(x => x.dataset.o);
+        rows.forEach(r => { const cur = [].concat((r.props || {})[p.id] || []); setField(p, r, mode === 'set' ? picked : mode === 'add' ? [...new Set([...cur, ...picked])] : cur.filter(x => !picked.includes(x))); });
+        continue;
+      }
+      let v = inp.value;
+      if (p.type === 'number') v = v.trim() === '' ? null : +v;
+      else if (p.type === 'check') v = v === '1' ? true : null;
+      else if (p.type === 'url') { v = v.trim(); if (v && !/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v; v = v || null; }
+      else if (p.type === 'title') v = v.trim();
+      else v = typeof v === 'string' ? (v.trim() || null) : v;
+      rows.forEach(r => setField(p, r, v));
+    }
+    rows.forEach(r => { r.updated = Date.now(); });
+    closeModal(); await savePages(rows, rows.length * todo.length); renderDb();
+    toast(`${todo.length} field(s) changed in ${rows.length} row(s). ↶ Undo bulk edit is in the selection bar.`, 5000);
+  };
+}
+/* ✂ Change text: like a bulk file renamer, with a live preview */
+function txFn(o){
+  if (o.m === 'rep') {
+    if (!o.find) return null;
+    let b = o.wc ? o.find.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\?/g, '.').replace(/\*/g, '.*?') : o.find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (o.ww) b = `(?<![\\p{L}\\p{N}])(?:${b})(?![\\p{L}\\p{N}])`;
+    let re; try { re = new RegExp(b, 'u' + (o.cs ? '' : 'i') + (o.one ? '' : 'g')); } catch { return null; }
+    return (s) => s.replace(re, () => o.rep);
+  }
+  if (o.m === 'add') { if (!o.add) return null; return (s) => o.at === 'e' ? s + o.add : o.add + s; }
+  if (o.m === 'rem') { const n = parseInt(o.n); if (!(n > 0)) return null; return (s) => o.at === 'e' ? [...s].slice(0, -n).join('') : [...s].slice(n).join(''); }
+  if (o.m === 'sp') return (s) => o.sp === 'lead' ? s.replace(/^\s+/, '') : o.sp === 'trail' ? s.replace(/\s+$/, '') : o.sp === 'both' ? s.trim() : o.sp === 'dbl' ? s.replace(/[ \t ]{2,}/g, ' ') : s.replace(/[ \t ]+/g, '');
+  if (o.m === 'cap') return (s) => o.cap === 'up' ? s.toUpperCase() : o.cap === 'low' ? s.toLowerCase() : o.cap === 'title' ? s.toLowerCase().replace(/(^|[^\p{L}\p{N}'’])(\p{L})/gu, (m, a, c) => a + c.toUpperCase()) : s.toLowerCase().replace(/\p{L}/u, c => c.toUpperCase());
+  if (o.m === 'seq') return (s, i) => { const t = o.pre + String((+o.start || 0) + i * (+o.step || 1)).padStart(+o.pad || 1, '0') + o.post; return o.sat === 'r' ? t : o.sat === 's' ? t + s : s + t; };
+  return null;
+}
+function txCommon(vals){
+  const out = [], v = vals.filter(Boolean); if (v.length < 2) return out;
+  let p = v[0]; for (const x of v) { let i = 0; while (i < p.length && i < x.length && p[i] === x[i]) i++; p = p.slice(0, i); if (!p) break; } if (p.trim().length >= 2) out.push(['Starts with', p]);
+  let q = v[0]; for (const x of v) { let i = 0; while (i < q.length && i < x.length && q[q.length - 1 - i] === x[x.length - 1 - i]) i++; q = i ? q.slice(q.length - i) : ''; if (!q) break; } if (q.trim().length >= 2) out.push(['Ends with', q]);
+  const W = new Map(); v.forEach(x => new Set(x.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []).forEach(w => W.set(w, (W.get(w) || 0) + 1)));
+  [...W].filter(([w, n]) => n === v.length && w.length > 1).sort((a, b) => b[0].length - a[0].length).slice(0, 8).forEach(([w]) => out.push(['In all', w]));
+  return out;
+}
+function txDiff(a, b){
+  let p = 0; while (p < a.length && p < b.length && a[p] === b[p]) p++;
+  let q = 0; while (q < a.length - p && q < b.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
+  const vis = (s) => esc(s).replace(/ /g, '␣');
+  return `${esc(a.slice(0, p))}${a.length - p - q > 0 ? `<del>${vis(a.slice(p, a.length - q))}</del>` : ''}${b.length - p - q > 0 ? `<ins>${vis(b.slice(p, b.length - q))}</ins>` : ''}${esc(a.slice(a.length - q))}`;
+}
+function textDialog(d, ids){
+  const rows = ids.map(id => pages.get(id)).filter(live); if (!rows.length) { toast('Tick one or more rows first.'); return; }
+  const fields = d.db.props.filter(p => ['title', 'text', 'url'].includes(p.type) && !p.hidden);
+  const o = { f: fields[0].id, m: 'rep', find: '', rep: '', cs: false, ww: false, wc: false, one: false, add: '', at: 's', n: 1, sp: 'both', cap: 'up', pre: '', start: 1, step: 1, pad: 1, post: '', sat: 'e' };
+  const MODES = [['rep', 'Replace text'], ['add', 'Add text'], ['rem', 'Remove characters'], ['sp', 'Spaces'], ['cap', 'Capitals'], ['seq', 'Numbering']];
+  modal(`<div id="txWrap"><h3>✂ Change text · ${rows.length} row${rows.length === 1 ? '' : 's'}</h3>
+    <div class="fr"><label style="min-width:60px">Field</label><select id="txF">${fields.map(p => `<option value="${p.id}">${PICON[p.type]} ${esc(p.name)}</option>`).join('')}</select>
+      <select id="txM">${MODES.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></div>
+    <div data-g="rep"><div class="fr"><input type="text" data-o="find" placeholder="Find" style="flex:1;min-width:120px"><input type="text" data-o="rep" placeholder="Replace with (empty = remove)" style="flex:1;min-width:120px"></div>
+      <div class="fr small"><label style="min-width:0"><input type="checkbox" data-o="cs"> Match capitals</label><label style="min-width:0"><input type="checkbox" data-o="ww"> Whole word</label><label style="min-width:0"><input type="checkbox" data-o="wc"> Wildcards (? *)</label><label style="min-width:0"><input type="checkbox" data-o="one"> First only</label></div>
+      <div id="txCommon" class="fr small"></div></div>
+    <div data-g="add"><div class="fr"><input type="text" data-o="add" placeholder="Text to add" style="flex:1;min-width:120px"><select data-o="at"><option value="s">at the start</option><option value="e">at the end</option></select></div></div>
+    <div data-g="rem"><div class="fr"><input type="number" data-o="n" min="1" value="1" style="width:80px"> characters <select data-o="at"><option value="s">from the start</option><option value="e">from the end</option></select></div></div>
+    <div data-g="sp"><div class="fr"><select data-o="sp"><option value="both">Trim both ends</option><option value="lead">Trim the start</option><option value="trail">Trim the end</option><option value="dbl">Double spaces → one</option><option value="all">Remove every space</option></select></div></div>
+    <div data-g="cap"><div class="fr"><select data-o="cap"><option value="up">UPPER CASE</option><option value="low">lower case</option><option value="title">Title Case</option><option value="sent">Sentence case</option></select></div></div>
+    <div data-g="seq"><div class="fr"><input type="text" data-o="pre" placeholder="Text before" style="width:110px"><label style="min-width:0">Start <input type="number" data-o="start" value="1" style="width:70px"></label><label style="min-width:0">Step <input type="number" data-o="step" value="1" style="width:60px"></label><label style="min-width:0">Digits <input type="number" data-o="pad" value="1" min="1" max="6" style="width:55px"></label><input type="text" data-o="post" placeholder="Text after" style="width:110px"></div>
+      <div class="fr"><select data-o="sat"><option value="e">Add at the end</option><option value="s">Add at the start</option><option value="r">Replace the whole value</option></select><span class="small muted">Numbers follow the table's order.</span></div></div>
+    <div id="txPrev"></div>
+    <div class="btns"><button id="txCancel">Cancel</button><button id="txOk" class="on">Apply</button></div></div>`, true);
+  const box = $('#txWrap');
+  const field = () => propOf(d, o.f);
+  const calc = () => { const fn = txFn(o), p = field(); return rows.map((r, i) => { const a = fieldText(p, r) || ''; const b = fn ? fn(a, i) : a; return { r, a, b }; }); };
+  const update = () => {
+    box.querySelectorAll('[data-g]').forEach(g => { g.style.display = g.dataset.g === o.m ? '' : 'none'; });
+    const res = calc(), ch = res.filter(x => x.a !== x.b);
+    $('#txPrev').innerHTML = `<p class="small" style="margin:8px 0 0"><b>${ch.length}</b> of ${rows.length} row(s) will change.</p><table class="prevT">${res.slice(0, 40).map(x => `<tr><td>${x.a !== x.b ? txDiff(x.a, x.b) : `<span class="muted">${esc(x.a) || '(empty)'}</span>`}</td></tr>`).join('')}</table>${res.length > 40 ? '<p class="small muted">Showing the first 40.</p>' : ''}`;
+    $('#txOk').textContent = `Apply to ${ch.length} row${ch.length === 1 ? '' : 's'}`; $('#txOk').disabled = !ch.length;
+    if (o.m === 'rep') $('#txCommon').innerHTML = txCommon(rows.map(r => fieldText(field(), r))).map(([k, w]) => `<button class="plain small" data-pick="${esc(w)}" title="Put it in Find">${k}: <b>${esc(w)}</b></button>`).join('');
+  };
+  box.addEventListener('input', (e) => { const k = e.target.dataset.o; if (!k) return; o[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (e.target.tagName === 'SELECT' && k === 'at') box.querySelectorAll('[data-o="at"]').forEach(x => { x.value = o.at; }); update(); });
+  box.addEventListener('change', (e) => { const k = e.target.dataset.o; if (k && e.target.tagName === 'SELECT') { o[k] = e.target.value; update(); } });
+  $('#txF').onchange = (e) => { o.f = e.target.value; update(); };
+  $('#txM').onchange = (e) => { o.m = e.target.value; update(); };
+  $('#txCommon').onclick = (e) => { const b = e.target.closest('[data-pick]'); if (!b) return; o.find = b.dataset.pick; box.querySelector('[data-o="find"]').value = o.find; update(); };
+  $('#txCancel').onclick = closeModal;
+  $('#txOk').onclick = async () => {
+    const p = field(), ch = calc().filter(x => x.a !== x.b); if (!ch.length) return;
+    snapRows(d, ch.map(x => x.r), `text change in “${p.name}” (${ch.length} row(s))`);
+    ch.forEach(x => { setField(p, x.r, p.type === 'title' ? x.b : (x.b.trim() ? x.b : null)); x.r.updated = Date.now(); });
+    closeModal(); await savePages(ch.map(x => x.r), ch.length * 5); renderDb();
+    toast(`“${p.name}” changed in ${ch.length} row(s). ↶ Undo bulk edit is in the selection bar.`, 5000);
+  };
+  update();
 }
 function convertVal(v, from, to){
   const text = Array.isArray(v) ? (from.type === 'relation' ? v.map(id => titleOf(pages.get(id))) : v).join(', ') : from.type === 'check' ? (v ? 'Yes' : '') : String(v);
@@ -3058,8 +3943,8 @@ function convertVal(v, from, to){
     default: return null;
   }
 }
-async function saveProps(d, work){
-  for (const p of work) { if (!String(p.name || '').trim()) { toast('Every property needs a name.'); return; } if (p.type === 'relation' && !p.target) { toast(`Pick the database for “${p.name}”.`); return; } }
+async function saveProps(d, work, vw){
+  for (const p of work) { if (!String(p.name || '').trim()) { toast('Every field needs a name.'); return; } if (p.type === 'relation' && !p.target) { toast(`Pick the database for “${p.name}”.`); return; } }
   closeModal();
   const old = new Map(d.db.props.map(p => [p.id, p])), keep = new Set(work.map(p => p.id));
   const rows = [...pages.values()].filter(r => r.rowOf === d.id), changed = new Set();
@@ -3079,10 +3964,14 @@ async function saveProps(d, work){
     }
     r.props = pr;
   }
-  d.db.props = work.map(p => { const { _o, _new, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'relation') delete q.target; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; return q; });
+  d.db.props = work.map(p => { const { _o, _new, _vhide, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'relation') delete q.target; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
   for (const p of d.db.props) if (p.type === 'select' || p.type === 'multi') for (const r of rows) { const v = (r.props || {})[p.id]; [].concat(v ?? []).forEach(n => addOpt(p, String(n))); }
-  d.db.views.forEach(v => { ensureCols(v, d); for (const k of Object.keys(v.filters)) if (!keep.has(k)) delete v.filters[k]; });
-  await savePages([d, ...changed], 5); renderDb(); toast('Properties saved.');
+  d.db.views.forEach(v => { ensureCols(v, d); for (const k of Object.keys(v.filters)) if (!keep.has(k)) delete v.filters[k]; if (v.group && !keep.has(v.group)) v.group = null; if (v.freeze && !keep.has(v.freeze)) v.freeze = null; v.sort = (v.sort || []).filter(s => keep.has(s.p)); });
+  if (vw) {   /* DB Fields: top-to-bottom order and the View ticks go to this view (CX-8 additional 1) */
+    const ord = work.map(p => p.id); vw.cols.sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id));
+    vw.cols.forEach(c => { const w = work.find(p => p.id === c.id); if (w) c.hide = w.type !== 'title' && !!w._vhide; });
+  }
+  await savePages([d, ...changed], 5); renderDb(); renderProps(); toast('DB Fields saved.');
 }
 
 /* ---------- a row opened as a page: its properties above the text ---------- */
@@ -3093,7 +3982,7 @@ function renderProps(){
   const subs = rowKids(r.id);
   const from = [...pages.values()].filter(x => live(x) && x.rowOf && x.id !== r.id && Object.entries(x.props || {}).some(([pid, v]) => Array.isArray(v) && v.includes(r.id) && isDb(pages.get(x.rowOf)) && (propOf(pages.get(x.rowOf), pid) || {}).type === 'relation'));
   host.innerHTML = `<div class="pIn">in <a data-open="${d.id}">${iconHTML(d)} ${esc(titleOf(d))}</a></div>
-    ${d.db.props.filter(p => p.type !== 'title').map(p => `<div class="pRow"><div class="pName">${PICON[p.type]} ${esc(p.name)}</div><div class="pVal cell ${p.type}" data-p="${p.id}" tabindex="0">${valHTML(p, (r.props || {})[p.id]) || '<span class="muted">Empty</span>'}</div></div>`).join('')}
+    ${d.db.props.filter(p => p.type !== 'title' && !p.hidden).map(p => `<div class="pRow"><div class="pName">${PICON[p.type]} ${esc(p.name)}</div><div class="pVal cell ${p.type}" data-p="${p.id}" tabindex="0">${valHTML(p, (r.props || {})[p.id]) || '<span class="muted">Empty</span>'}</div></div>`).join('')}
     <div class="pSubs"><b>Sub-items (${subs.length}):</b> ${subs.map(s => `<a data-open="${s.id}">${iconHTML(s)} ${esc(titleOf(s))}</a>`).join('')}<a data-act="addSub">＋ Add a sub-item</a></div>
     ${from.length ? `<div class="pSubs"><b>Linked from:</b> ${from.map(x => `<a data-open="${x.id}">${iconHTML(x)} ${esc(titleOf(x))}</a>`).join('')}</div>` : ''}`;
   host.onclick = async (e) => {
@@ -3168,7 +4057,7 @@ async function importCsv(file, parentId){
   }
   await savePages([d, ...made]);
   await openPage(d.id);
-  toast(`Imported ${made.length} rows with ${props.length} properties. Check the types in ⚙ Properties.`, 7000);
+  toast(`Imported ${made.length} rows with ${props.length} fields. Check the types in ⚙ DB Fields.`, 7000);
 }
 $('#csvFile').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await importCsv(f, csvParent); } catch (err) { toast('⚠ Could not import: ' + err.message, 7000); } };
 
@@ -3247,12 +4136,20 @@ async function seedDoc(html){
 
 /* ================= settings ================= */
 const AUTO_LABELS = { off: 'off', change: 'after each change', '10m': 'every 10 minutes', '30m': 'every 30 minutes', '1h': 'every hour', '2h': 'every 2 hours', '6h': 'every 6 hours', '12h': 'every 12 hours', '24h': 'every 24 hours', '168h': 'once a week' };
-async function settingsDialog(){
+const AV_EMOJI = ['🧠', '🙂', '😎', '🦊', '🐼', '🦉', '🐙', '🌟', '🚀', '🎧', '📚', '🌿'];
+async function settingsDialog(section){
   const s = settings, b = s.bk;
   const dir = canFolder ? await getDir() : null;
   let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch {}
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`;
+  let av = { ...(profile.avatar || { t: 'ini' }) };
   modal(`<h3>⚙ Settings <span class="small muted">(this device)</span></h3>
+    <h4 id="stYouH">You <span style="text-transform:none;letter-spacing:0">— shown on edits, comments and the top bar</span></h4>
+    <div class="fr"><label>Your name</label><input type="text" id="stName" value="${esc(profile.name || '')}" placeholder="Me" style="flex:1;min-width:140px"></div>
+    <div class="fr"><label>This device</label><input type="text" id="stDev" value="${esc(profile.device || '')}" placeholder="${esc(guessDevice())}" style="flex:1;min-width:140px"></div>
+    <div class="fr"><label>Avatar</label><div class="avPick" id="stAv"></div></div>
+    <div class="fr"><label></label><button id="stAvImg">🖼 Import a picture…</button><input type="file" id="stAvFile" accept="image/*" hidden></div>
+    <div class="fr"><label>Avatar size (top bar)</label><input type="range" id="stAvSz" min="1" max="3" step="0.25" value="${esc(profile.size || 1)}" style="flex:1;max-width:220px"><b id="stAvSzL">${(+profile.size || 1)}×</b></div>
     <h4>Display</h4>
     <div class="fr"><label>Page titles</label><select id="stTitle">${opt('wrap', 'Wrap onto more lines', s.titleWrap ? 'wrap' : 'clip')}${opt('clip', 'Clip to one line', s.titleWrap ? 'wrap' : 'clip')}</select></div>
     <div class="fr"><label>Page names in the side panel</label><select id="stTree">${opt('wrap', 'Wrap', s.treeWrap ? 'wrap' : 'clip')}${opt('clip', 'Clip to one line', s.treeWrap ? 'wrap' : 'clip')}</select></div>
@@ -3284,6 +4181,22 @@ async function settingsDialog(){
     bk: { ...b, auto: $('#stAuto').value, threshold: $('#stThr') ? Math.max(100, +$('#stThr').value || 2000) : b.threshold, keep: $('#stKeep') ? Math.max(1, +$('#stKeep').value || 20) : b.keep,
       prefix: $('#stPre').value.trim() || 'Cortex backup', dateFmt: $('#stDate').value, timeFmt: $('#stTime').value, tz: $('#stTz').value }
   });
+  const drawAv = () => {
+    const items = [{ t: 'ini' }, ...AV_EMOJI.map(v => ({ t: 'emoji', v })), ...(av.t === 'img' ? [av] : (profile.avatar && profile.avatar.t === 'img' ? [profile.avatar] : []))];
+    $('#stAv').innerHTML = items.map((x, i) => `<button data-i="${i}" class="${x.t === av.t && (x.v || '') === (av.v || '') ? 'cur' : ''}" title="${x.t === 'ini' ? 'Your initials' : x.t === 'img' ? 'Your picture' : ''}">${x.t === 'img' ? `<img src="${x.v}" alt="">` : x.t === 'emoji' ? esc(x.v) : `<b style="font-size:14px">${esc(($('#stName') && $('#stName').value.trim() ? $('#stName').value.trim() : 'Me').split(/\s+/).map(w => w[0]).join('').slice(0, 3).toUpperCase())}</b>`}</button>`).join('');
+    $('#stAv').querySelectorAll('button').forEach(bt => bt.onclick = () => { av = { ...items[+bt.dataset.i] }; drawAv(); });
+  };
+  drawAv();
+  $('#stName').oninput = drawAv;
+  $('#stAvSz').oninput = (e) => { $('#stAvSzL').textContent = e.target.value + '×'; };
+  $('#stAvImg').onclick = () => $('#stAvFile').click();
+  $('#stAvFile').onchange = (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const img = new Image(); const u = URL.createObjectURL(f);
+    img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 160; const k = Math.min(img.width, img.height); c.getContext('2d').drawImage(img, (img.width - k) / 2, (img.height - k) / 2, k, k, 0, 0, 160, 160); av = { t: 'img', v: c.toDataURL('image/jpeg', 0.86) }; URL.revokeObjectURL(u); drawAv(); };
+    img.onerror = () => toast('That picture could not be read.'); img.src = u;
+  };
+  if (section === 'you') setTimeout(() => { $('#stName').focus(); }, 50);
   const prev = () => { const keep = settings.bk; settings.bk = read().bk; $('#stPrev').textContent = backupName(false) + '\n' + backupName(true); settings.bk = keep; };
   ['#stPre', '#stDate', '#stTime', '#stTz'].forEach(id => $(id).addEventListener('input', prev));
   prev();
@@ -3297,7 +4210,9 @@ async function settingsDialog(){
   $('#stIcons').onclick = saveIconsOffline;
   $('#stCancel').onclick = closeModal;
   $('#stOk').onclick = () => {
-    Object.assign(settings, read()); saveSettings(); closeModal();
+    Object.assign(settings, read()); saveSettings();
+    Object.assign(profile, { name: $('#stName').value.trim(), device: $('#stDev').value.trim(), avatar: av, size: +$('#stAvSz').value || 1 }); saveProfile(); renderAvatar();
+    closeModal();
     renderTree(); renderCrumbs(); fitTitle(); redrawLists(); renderBackupAge();
     if (settings.bk.auto === 'change' && bk.dirty) noteChange(0.0001);
     toast('Settings saved.');
@@ -3320,9 +4235,14 @@ async function aboutDialog(){
       <li>Select text for the quick bar (MB: it sits at the bottom of the screen).</li>
       <li>Search: ? = one letter, * = any letters, "quotes" = whole word. See Pages found and Instances found.</li>
       <li>DT: Ctrl+click a web link to open it in a background tab.</li>
-      <li>Blocks: point at a line (DT) or tap in it (MB) for ⠿. Drag ⠿ to move the block; point at or tap ⠿ for its menu. ＋ adds a line below (Alt+click: above).</li>
+      <li>Blocks: point at a line (DT) or tap in it (MB) for ⠿. DT: click ⠿ for its menu, press and drag ⠿ to move the block. MB: tap ⠿ for its menu; touch and hold ⠿ for ½ second, then slide to move. ＋ adds a line below (Alt+click: above).</li>
+      <li>Block menu: 🔍 search the actions, Turn into, Color, Copy link to block, Duplicate, Move to page, 💬 Comment, Move up/down. Its footer shows who last edited it and when.</li>
+      <li>Tabs: Ctrl+click (DT) or a page's ⋯ → Open in new tab. Drag tabs to reorder them. Favorites: ⋯ → Add to Favorites, or drag a page onto ⭐ Favorites.</li>
+      <li>You: tap your picture (top right) to set your name, device and picture.</li>
       <li>Files: paste or drop any file or picture into a page, or use Text ▾ → 📎 File or image…</li>
-      <li>Databases: side panel ⋯ → 🗃️ Add a database inside, or ⋯ (top right) → New database / Import a CSV. Rows open as full pages (↗); ▸ shows sub-items.</li>
+      <li>Databases: side panel ⋯ → 🗃️ Add a database inside, or ⋯ (top right) → New database / Import a CSV. Rows open as full pages (↗); ▸ shows sub-items; ▾▾ / ▸▸ shows or folds them all.</li>
+      <li>Column ▾ menu: sort (＋ Add as next sort level; DT: Shift+click a heading), filter, search in this field, group, freeze, hide, insert, calculate. ⚙ DB Fields lists every field and brings hidden ones back.</li>
+      <li>Tick rows for ✏️ Bulk edit (several fields at once) or ✂ Change text (replace, add, remove, capitals, numbering) with a live preview and ↶ Undo.</li>
       <li>Title: put the cursor in the page title and the toolbar styles the whole title.</li></ul></details>
     <details class="about"><summary>▸ Building blocks and credits</summary><p>TipTap 3.34 editor (MIT), Yjs 13.6 (MIT), Google Fonts (open licenses). 3D icons: Fluent Emoji 3D © Microsoft (MIT license), served from the @lobehub/fluent-emoji-3d package. Icon names: Emojibase (MIT).</p></details>
     <div class="btns"><button id="abClose" class="on">Close</button></div>`);
@@ -3380,7 +4300,9 @@ async function start(){
   if (!(await db.meta('sampleW03'))) { try { sample = await createSamples(); await db.putMeta('sampleW03', Date.now()); } catch (err) { console.error(err); } }
   if (!fresh) {
     const last = await db.meta('lastPage');
-    await openPage(sample ? sample.id : live(pages.get(last)) ? last : kids(null)[0].id);
+    cleanTabs();   /* W04: open tabs come back; a #p= link opens its page */
+    const tabId = tabs.list[tabs.cur];
+    if (!(await followHash())) await openPage(sample ? sample.id : tabId ? tabId : live(pages.get(last)) ? last : kids(null)[0].id, null, { tab: !sample && !!tabId });
   } else renderTree();
   document.body.classList.remove('booting');
   /* tidy up: files no page uses any more (and older than 7 days) are removed from this device */
