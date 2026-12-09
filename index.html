@@ -520,7 +520,13 @@ body.present #presentX{display:block}
 .ic.none{display:none}
 #pageIcon .ic.none{display:inline-flex}
 #pageIcon .ic.none::before{content:'☺';opacity:.28}
-.tiptap h4{font-size:1.3em;margin:.7em 0 .3em}   /* CX-10 add. 2.2 — Heading 4 = a larger Heading 3 (as asked) */
+.tiptap h4{font-size:1.08em;margin:.7em 0 .3em}   /* CX-11: 3.3b — Heading 4 is smaller than Heading 3 (standard order) */
+#navBack,#navFwd{font-size:17px;font-weight:700;min-width:30px}
+#navBack:disabled,#navFwd:disabled{opacity:.35;cursor:default}
+.mgList{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.mgRow{padding:6px 8px;border-bottom:1px solid var(--line)}.mgRow:last-child{border-bottom:0}.mgRow.skip .mgHead{opacity:.45}
+.mgHead{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mgTo{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:3px}.mgTo select,.mgTo input{max-width:100%;min-width:0}.mgTo input{flex:1 1 120px}
 .fxChips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
 .fxChips button{padding:2px 8px;min-height:0;font-size:12.5px}
 .fxOut{margin:6px 0 8px;padding:6px 8px;border:1px dashed var(--line);border-radius:6px;min-height:22px}
@@ -563,7 +569,7 @@ body.present #presentX{display:block}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06b</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -583,6 +589,8 @@ body.present #presentX{display:block}
   <div id="main">
     <div id="tabBar" role="tablist" aria-label="Open pages"></div>
     <div id="toolbar">
+      <button id="navBack" title="Back: the page you came from (not Undo)" disabled>←</button><button id="navFwd" title="Forward: the page you went back from (not Redo)" disabled>→</button>
+      <span class="sep"></span>
       <button id="typeBtn" data-menu="type" title="Turn into: text, heading, list, toggle, quote…">Text ▾</button>
       <button data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
       <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
@@ -696,7 +704,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06';
+const BUILD = 'W06b';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1422,6 +1430,8 @@ async function openPage(id, seedHtml, o = {}){
     if (currentId !== id) { dbState.sel.clear(); dbState.q = ''; }
     lastFocus = 'editor';
     currentId = id;
+    if (o.navI != null) nav.i = o.navI; else navPush(id);
+    navBtns();
     ydoc = new Y.Doc();
     const saved = await db.doc(id);
     if (saved) Y.applyUpdate(ydoc, saved);
@@ -1447,6 +1457,25 @@ async function openPage(id, seedHtml, o = {}){
     $('#pageView').scrollTop = 0;
   } finally { opening = false; }
 }
+/* ← Back / → Forward (CX-11 add. 1.1–1.2): the pages you opened, in order, like a web browser's back and forward (not Undo / Redo) */
+const nav = { list: [], i: -1 };
+function navPush(id){
+  if (nav.list[nav.i] === id) return;
+  nav.list = nav.list.slice(0, nav.i + 1); nav.list.push(id);
+  if (nav.list.length > 200) nav.list.shift();
+  nav.i = nav.list.length - 1;
+}
+const navStep = (step) => { let j = nav.i + step; while (j >= 0 && j < nav.list.length && (!live(pages.get(nav.list[j])) || nav.list[j] === currentId)) j += step; return j >= 0 && j < nav.list.length ? j : -1; };
+function navBtns(){
+  const b = navStep(-1), f = navStep(1), t = (j) => titleOf(pages.get(nav.list[j]));
+  $('#navBack').disabled = b < 0; $('#navFwd').disabled = f < 0;
+  $('#navBack').title = b < 0 ? 'Back (no earlier page yet)' : `← Back to “${t(b)}” (not Undo)`;
+  $('#navFwd').title = f < 0 ? 'Forward (nothing to go forward to)' : `→ Forward to “${t(f)}” (not Redo)`;
+}
+function navGo(step){ const j = navStep(step); if (j >= 0) openPage(nav.list[j], null, { navI: j }); }
+$('#navBack').onclick = () => navGo(-1);
+$('#navFwd').onclick = () => navGo(1);
+document.addEventListener('keydown', (e) => { if (e.altKey && !e.ctrlKey && !e.shiftKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && $('#pageView').classList.contains('show')) { e.preventDefault(); navGo(e.key === 'ArrowLeft' ? -1 : 1); } });
 function renderHeadIcon(){ const p = pages.get(currentId); if (p) $('#pageIcon').innerHTML = iconHTML(p); }
 function applyPageStyle(p){
   const st = p.style || {}, paper = $('#paper'), t = $('#pageTitle');
@@ -2109,10 +2138,12 @@ $('#importIn').onchange = async (e) => {
   editor.chain().focus().insertContentAt(editor.state.doc.content.size, html).run();
   toast(`“${f.name}” added at the end of this page.`);
 };
-async function renamePage(id){
-  if (id === currentId) { const t = $('#pageTitle'); t.focus(); t.select(); return; }
-  const p = pages.get(id); const n = prompt('New name:', p.title || ''); if (n === null) return;
-  p.title = n.trim(); p.updated = Date.now(); p.eby = me(); await savePages([p], n.length); renderTree(); renderTabs(); if (isDb(pages.get(currentId)) || pages.get(currentId)?.rowOf) { renderDb(); renderProps(); }
+async function renamePage(id){   /* CX-11 add. 2.1 — the same "New name" box for every page, the open one included */
+  const p = pages.get(id); if (!p) return; const n = prompt('New name:', p.title || ''); if (n === null) return;
+  p.title = n.trim(); p.updated = Date.now(); p.eby = me(); await savePages([p], n.length); renderTree(); renderTabs();
+  if (id === currentId) { $('#pageTitle').value = p.title; fitTitle(); renderCrumbs(); }
+  if (isDb(pages.get(currentId)) || pages.get(currentId)?.rowOf) { renderDb(); renderProps(); }
+  navBtns();
 }
 /* move a block to the end of another page (CX-8: 5.2) */
 function moveBlockDialog(pos){
@@ -2229,9 +2260,11 @@ $('#moreBtn').onclick = (e) => {
     null,
     { t: 'New database (top level)', ic: '🗃️', fn: () => addDatabase(null) },
     { t: 'Import a CSV as a database…', ic: '⤒', fn: () => { csvParent = null; $('#csvFile').click(); } },
+    { t: 'New database from a table…', ic: '📋', fn: () => { const c = pages.get(currentId), par = c && live(c) && !c.rowOf ? c.id : null; pasteGridDialog('🗃️ New database from a table' + (par ? ` (inside “${esc(titleOf(c))}”)` : ''), (g) => mapGridDialog(g, null, (res) => newDbFromGrid(res, par))); } },
     null,
     { t: 'Trash', ic: '🗑', fn: () => $('#trashBtn').click() },
     { t: 'Sync between devices…', ic: '🔄', fn: syncDialog },
+    { t: 'Currencies and rates…', ic: '💱', fn: () => currencyDialog() },
     { t: 'Settings', ic: '⚙', fn: settingsDialog },
     { t: 'About Cortex ' + BUILD, ic: 'ℹ', fn: aboutDialog }
   ], { foot: p && live(p) ? pageInfo(p) : '' });
@@ -2682,6 +2715,7 @@ function blockMenu(){
       null, { t: 'More colors…', ic: '🖌', fn: () => { editor.chain().focus().setTextSelection(range()).run(); openColorPop($('#bhDrag'), 'fg'); } }] });
   }
   if (lpid && live(pages.get(lpid))) entries.push({ h: 'Page: ' + titleOf(pages.get(lpid)) }, ...pageActions(lpid, true));
+  if (node.type.name === 'table') entries.push({ t: 'Turn into a database…', ic: '🗃️', fn: () => tableToDb(P()) });   /* CX-11 add. 3.2 */
   entries.push(null,
     { t: 'Copy link to block', ic: '🔗', fn: () => copyText(appLink(currentId, ensureBid(P())), 'Link copied. Paste it into any page to make a 🔁 linked block (a live copy).') },
     { t: 'Duplicate', ic: '⧉', fn: () => { const p = P(), n = N(); editor.chain().insertContentAt(p + n.nodeSize, n.toJSON()).run(); } },
@@ -3539,10 +3573,20 @@ const fmtNum = (prop, v) => {
   const f = prop.nf || (prop.fmt === 'usd' ? { style: 'currency', cur: 'USD' } : {});
   if (f.style === 'date') { const dt = new Date(n * 86400000); return isNaN(dt) ? '' : dt.toISOString().slice(0, 10); }
   const o = { useGrouping: f.sep !== false };
-  if (f.style === 'currency') { o.style = 'currency'; o.currency = f.cur || 'USD'; } else if (f.style === 'percent') o.style = 'percent';
-  if (f.dec != null) { o.minimumFractionDigits = o.maximumFractionDigits = f.dec; } else if (f.style !== 'currency') o.maximumFractionDigits = f.style === 'percent' ? 2 : 4;
+  if (f.style === 'currency') {   /* CX-11: 4.1.2 — also shown in other currencies, converted at the 💱 rates */
+    const base = f.cur || 'USD', to = (f.to || []).filter(c => c !== base && FX_NAME[c]);
+    const parts = [...(f.only && to.length ? [] : [fmtCur(n, base, f)]), ...to.map(c => fmtCur(fxConv(n, base, c), c, f))];
+    return parts.join(' · ');
+  }
+  if (f.style === 'percent') o.style = 'percent';
+  if (f.dec != null) { o.minimumFractionDigits = o.maximumFractionDigits = f.dec; } else o.maximumFractionDigits = f.style === 'percent' ? 2 : 4;
   try { return n.toLocaleString('en-US', o); } catch { return String(n); }
 };
+function fmtCur(n, cur, f){
+  const o = { style: 'currency', currency: cur, useGrouping: f.sep !== false }; if (cur === 'THB') o.currencyDisplay = 'narrowSymbol';
+  if (f.dec != null) o.minimumFractionDigits = o.maximumFractionDigits = f.dec;
+  if (n == null || !isFinite(n)) return '#N/A'; try { return n.toLocaleString('en-US', o); } catch { return cur + ' ' + n; }
+}
 /* ---------- ƒ Formula fields (CX-10 add. 3.1): spreadsheet-style formulas, e.g.  [Qty] * [Est. price]  or  ROUNDUP(SUM([A], [B]) / 2, 0)
    Fields are named in [square brackets]. Operators + − * / ^ & (joins text) % = <> < > <= >= and ( ). Text in "quotes". ---------- */
 const FX_FUNCS = {
@@ -3566,9 +3610,10 @@ const FX_FUNCS = {
   MID: (x, s, n) => fxStr(x).substr(fxNum(s) - 1, fxNum(n)), VALUE: (x) => fxNum(x), TEXT: (x) => fxStr(x),
   TODAY: () => fxDay(isoDate(new Date())), NOW: () => Date.now() / 86400000,
   DAYS: (e, s) => fxNum(e) - fxNum(s), YEAR: (x) => fxDate(x).getUTCFullYear(), MONTH: (x) => fxDate(x).getUTCMonth() + 1, DAY: (x) => fxDate(x).getUTCDate(),
-  DATE: (y, m, d) => Math.round(Date.UTC(fxNum(y), fxNum(m) - 1, fxNum(d)) / 86400000)
+  DATE: (y, m, d) => Math.round(Date.UTC(fxNum(y), fxNum(m) - 1, fxNum(d)) / 86400000),
+  CURRENCY: (x, from = 'USD', to = 'USD') => { from = fxStr(from).trim().toUpperCase(); to = fxStr(to).trim().toUpperCase(); const r = fxConv(fxNum(x), from, to); if (r == null) throw fxE(`#N/A (no 💱 rate for ${FX_NAME[from] ? to : from})`); return r; }
 };
-const FX_HELP = [['SUM', 'SUM([A], [B], …)'], ['AVERAGE', 'AVERAGE([A], [B])'], ['MEDIAN', 'MEDIAN(…)'], ['MIN', 'MIN(…)'], ['MAX', 'MAX(…)'], ['COUNT', 'COUNT(…) numbers'], ['COUNTA', 'COUNTA(…) filled'], ['ROUND', 'ROUND(x, places)'], ['ROUNDUP', 'ROUNDUP(x, places)'], ['ROUNDDOWN', 'ROUNDDOWN(x, places)'], ['INT', 'INT(x)'], ['CEILING', 'CEILING(x, step)'], ['FLOOR', 'FLOOR(x, step)'], ['ABS', 'ABS(x)'], ['MOD', 'MOD(x, y)'], ['POWER', 'POWER(x, y)'], ['SQRT', 'SQRT(x)'], ['PRODUCT', 'PRODUCT(…)'], ['IF', 'IF(test, yes, no)'], ['IFS', 'IFS(test1, v1, test2, v2…)'], ['IFERROR', 'IFERROR(x, if error)'], ['AND', 'AND(…)'], ['OR', 'OR(…)'], ['NOT', 'NOT(x)'], ['ISBLANK', 'ISBLANK([A])'], ['CONCAT', 'CONCAT(…) or a & b'], ['LEN', 'LEN(text)'], ['UPPER', 'UPPER(text)'], ['LOWER', 'LOWER(text)'], ['PROPER', 'PROPER(text)'], ['TRIM', 'TRIM(text)'], ['LEFT', 'LEFT(text, n)'], ['RIGHT', 'RIGHT(text, n)'], ['MID', 'MID(text, start, n)'], ['VALUE', 'VALUE(text)'], ['TODAY', 'TODAY()'], ['DAYS', 'DAYS(end, start)'], ['YEAR', 'YEAR(date)'], ['MONTH', 'MONTH(date)'], ['DAY', 'DAY(date)'], ['DATE', 'DATE(y, m, d)']];
+const FX_HELP = [['SUM', 'SUM([A], [B], …)'], ['AVERAGE', 'AVERAGE([A], [B])'], ['MEDIAN', 'MEDIAN(…)'], ['MIN', 'MIN(…)'], ['MAX', 'MAX(…)'], ['COUNT', 'COUNT(…) numbers'], ['COUNTA', 'COUNTA(…) filled'], ['ROUND', 'ROUND(x, places)'], ['ROUNDUP', 'ROUNDUP(x, places)'], ['ROUNDDOWN', 'ROUNDDOWN(x, places)'], ['INT', 'INT(x)'], ['CEILING', 'CEILING(x, step)'], ['FLOOR', 'FLOOR(x, step)'], ['ABS', 'ABS(x)'], ['MOD', 'MOD(x, y)'], ['POWER', 'POWER(x, y)'], ['SQRT', 'SQRT(x)'], ['PRODUCT', 'PRODUCT(…)'], ['IF', 'IF(test, yes, no)'], ['IFS', 'IFS(test1, v1, test2, v2…)'], ['IFERROR', 'IFERROR(x, if error)'], ['AND', 'AND(…)'], ['OR', 'OR(…)'], ['NOT', 'NOT(x)'], ['ISBLANK', 'ISBLANK([A])'], ['CONCAT', 'CONCAT(…) or a & b'], ['LEN', 'LEN(text)'], ['UPPER', 'UPPER(text)'], ['LOWER', 'LOWER(text)'], ['PROPER', 'PROPER(text)'], ['TRIM', 'TRIM(text)'], ['LEFT', 'LEFT(text, n)'], ['RIGHT', 'RIGHT(text, n)'], ['MID', 'MID(text, start, n)'], ['VALUE', 'VALUE(text)'], ['TODAY', 'TODAY()'], ['DAYS', 'DAYS(end, start)'], ['YEAR', 'YEAR(date)'], ['MONTH', 'MONTH(date)'], ['DAY', 'DAY(date)'], ['DATE', 'DATE(y, m, d)'], ['CURRENCY', 'CURRENCY(x, "USD", "TWD") converts at the 💱 rates']];
 class FxErr { constructor(c){ this.c = c; } }
 const fxE = (c) => new FxErr(c);
 const fxDay = (iso) => Math.round(Date.parse(iso + 'T00:00:00Z') / 86400000);
@@ -3681,7 +3726,61 @@ function computeFormulas(d){
   }
 }
 const fxIsNum = (p) => p.type === 'number' || (p.type === 'formula' && p._rt === 'number');
-const FX_CURS = [['USD', '$ US dollar'], ['CAD', 'CA$ Canadian dollar'], ['EUR', '€ Euro'], ['GBP', '£ Pound'], ['JPY', '¥ Yen'], ['AUD', 'A$ Australian dollar'], ['CHF', 'CHF Swiss franc'], ['MXN', 'MX$ Peso'], ['INR', '₹ Rupee'], ['CNY', 'CN¥ Yuan']];
+const FX_CURS = [['USD', '$ US dollar'], ['CAD', 'CA$ Canadian dollar'], ['EUR', '€ Euro'], ['GBP', '£ Pound'], ['JPY', '¥ Yen'], ['AUD', 'A$ Australian dollar'], ['CHF', 'CHF Swiss franc'], ['MXN', 'MX$ Peso'], ['INR', '₹ Rupee'], ['CNY', 'CN¥ Yuan'],
+  ['TWD', 'NT$ Taiwan dollar'], ['VND', '₫ Vietnamese dong'], ['THB', '฿ Thai baht']];   /* CX-11: 4.1.1 */
+const FX_NAME = Object.fromEntries(FX_CURS);
+/* 💱 rates (CX-11: 4.1.2): how many of each currency 1 US dollar buys. Built-in rates are from 2026-12-09; while a conversion is in use they
+   update by themselves once a day when online, from a free service (open.er-api.com, no key; only the request for the rate list leaves the device). */
+const FX_DEF_RATES = { USD: 1, CAD: 1.4251, EUR: 0.92068, GBP: 0.7689, JPY: 160.66, AUD: 1.5211, CHF: 0.85554, MXN: 19.881, INR: 92.674, CNY: 6.6849, TWD: 32.967, VND: 26006, THB: 33.852 };
+function fxCfg(){
+  const f = settings.fx = settings.fx || {};
+  if (!fxCfg.done) { f.rates = { ...FX_DEF_RATES, ...(f.rates || {}) }; if (f.auto === undefined) f.auto = true; fxCfg.done = true; }
+  return f;
+}
+const fxConv = (n, from, to) => { const r = fxCfg().rates; return r[from] > 0 && r[to] > 0 ? n / r[from] * r[to] : null; };
+/* the currency list, in the chosen order: ⠿ Manual (drag), A → Z or Z → A (CX-11: 4.1.3) */
+function curList(){
+  const f = fxCfg(), all = FX_CURS.map(c => c[0]), ord = (f.order || []).filter(k => FX_NAME[k]);
+  const list = [...ord, ...all.filter(k => !ord.includes(k))];
+  if (f.sort) list.sort((a, b) => a.localeCompare(b) * (f.sort === 'za' ? -1 : 1));
+  return list;
+}
+const curLabel = (k) => `${k} · ${FX_NAME[k]}`;
+async function fxRefresh(force){
+  const f = fxCfg(); if (!force && (!f.auto || !f.used || Date.now() - (f.at || 0) < 864e5)) return null;
+  if (!navigator.onLine) return 'offline';
+  try {
+    const j = await (await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' })).json();
+    if (j.result !== 'success' || !j.rates) throw new Error('no rates');
+    for (const k of Object.keys(FX_NAME)) if (j.rates[k] > 0) f.rates[k] = j.rates[k];
+    f.at = Date.now(); f.asOf = j.time_last_update_utc || ''; saveSettings();
+    if (isDb(pages.get(currentId)) || pages.get(currentId)?.rowOf) { renderDb(); renderProps(); }
+    return 'ok';
+  } catch (e) { return 'fail'; }
+}
+setTimeout(() => fxRefresh(false), 8000);
+function currencyDialog(back){
+  const f = fxCfg();
+  const draw = () => {
+    const list = curList();
+    modal(`<h3>💱 Currencies and rates</h3>
+      <p class="small muted" style="margin-top:0">Rate = how many of each currency <b>1 US dollar</b> buys. ${f.at ? `Updated ${esc(new Date(f.at).toLocaleString())}.` : 'Built-in rates from 2026-12-09.'} Drag ⠿ to set the order of every currency list (dragging switches the sort to Manual).</p>
+      <div class="dragList" id="cuList">${list.map((k, i) => `<div class="dr" data-i="${i}" data-k="${k}"><span class="hd">⠿</span><span style="flex:1"><b>${k}</b> ${esc(FX_NAME[k].replace(/^\S+\s/, ''))} <span class="muted">${esc(FX_NAME[k].split(' ')[0])}</span></span>${k === 'USD' ? '<span class="muted small">1 (base)</span>' : `<input type="number" step="any" min="0" data-rate="${k}" value="${+(+f.rates[k]).toPrecision(6)}" style="width:110px" title="How many ${k} for 1 US dollar">`}</div>`).join('')}</div>
+      <label class="tog small" style="margin-top:8px"><input type="checkbox" id="cuAuto" ${f.auto ? 'checked' : ''}> Update the rates by themselves (once a day, when online, while a conversion is in use)</label>
+      <div class="btns"><button id="cuSort" class="${f.sort ? 'on' : ''}" title="Tap to switch: Manual (drag ⠿) → A → Z → Z → A">${f.sort === 'az' ? '▲ Sort: A → Z' : f.sort === 'za' ? '▼ Sort: Z → A' : '⠿ Sort: Manual'}</button><button id="cuNow">🔄 Update rates now</button><span style="flex:1"></span><button id="cuDone" class="on">Done</button></div>
+      <p class="small muted">Rates from <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a> (free; for planning, not for trading). A rate you type stays until the next update; untick “by themselves” to keep it.</p>`, true);
+    const box = $('#cuList');
+    enableDragList(box, (fr, t) => { const l = curList(); const [m] = l.splice(fr, 1); l.splice(t, 0, m); f.order = l; if (f.sort) { delete f.sort; toast('Sort switched to Manual: your drag order is kept.'); } saveSettings(); draw(); });
+    box.onchange = (e) => { const k = e.target.dataset.rate; if (!k) return; const v = parseFloat(e.target.value); if (v > 0) { f.rates[k] = v; saveSettings(); } };
+    $('#cuAuto').onchange = (e) => { f.auto = e.target.checked; saveSettings(); };
+    $('#cuSort').onclick = () => { if (!f.sort && !f.order) f.order = curList(); f.sort = !f.sort ? 'az' : f.sort === 'az' ? 'za' : undefined; if (!f.sort) delete f.sort; saveSettings(); draw(); };
+    $('#cuNow').onclick = async () => { $('#cuNow').textContent = '… updating'; const r = await fxRefresh(true); toast(r === 'ok' ? '💱 Rates updated.' : r === 'offline' ? 'No internet: the rates stay as they are.' : '⚠ Could not reach the rate service; the rates stay as they are.'); draw(); };
+    $('#cuDone').onclick = () => { if (back) back(); else { closeModal(); if (isDb(pages.get(currentId))) renderDb(); } };
+  };
+  draw();
+}
+/* a renamed field is renamed inside every formula that uses it (CX-11: 4.1.4.1) */
+const fxRename = (src, ren) => String(src).replace(/\[\s*(@?)([^\]]*?)\s*\]/g, (m, at, n) => { const hit = ren.find(([a]) => a.toLowerCase() === n.toLowerCase()); return hit ? '[' + hit[1] + ']' : m; });
 function valText(prop, v){
   if (isEmpty(v)) return '';
   switch (prop.type) {
@@ -3825,8 +3924,8 @@ function cellHTML(x, r, depth, kidsN, filtering){
   return `<td class="cell ${x.p.type}${wrap}" data-p="${x.p.id}">${valHTML(x.p, (r.props || {})[x.p.id])}</td>`;
 }
 /* totals in the footer (CX-8: 4.1 Calculate): tap a footer cell to choose */
-const CALCS = { none: 'None', count: 'Count all', filled: 'Count filled', empty: 'Count empty', pct: 'Percent filled', uniq: 'Count unique', sum: 'Sum', avg: 'Average', med: 'Median', min: 'Smallest', max: 'Largest', range: 'Range', early: 'Earliest date', late: 'Latest date', ticked: 'Ticked', unticked: 'Not ticked', pctT: 'Percent ticked' };
-const calcOpts = (p) => fxIsNum(p) ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'sum', 'avg', 'med', 'min', 'max', 'range'] : p.type === 'date' ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'early', 'late'] : p.type === 'check' ? ['none', 'count', 'ticked', 'unticked', 'pctT'] : ['none', 'count', 'filled', 'empty', 'pct', 'uniq'];
+const CALCS = { none: 'None', count: 'Count all', filled: 'Count filled', empty: 'Count empty', pct: 'Percent filled', uniq: 'Count unique', sum: 'Sum', avg: 'Average', med: 'Median', min: 'Smallest', max: 'Largest', range: 'Range', minmax: 'Min – Max', early: 'Earliest date', late: 'Latest date', ticked: 'Ticked', unticked: 'Not ticked', pctT: 'Percent ticked' };
+const calcOpts = (p) => fxIsNum(p) ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'sum', 'avg', 'med', 'min', 'max', 'range', 'minmax'] : p.type === 'date' ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'early', 'late', 'minmax'] : p.type === 'check' ? ['none', 'count', 'ticked', 'unticked', 'pctT'] : ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'minmax'];
 const calcOf = (v, p) => (v.calc || {})[p.id] || (p.type === 'title' ? 'count' : p.type === 'number' ? 'sum' : p.type === 'check' ? 'ticked' : 'none');
 function calcText(p, rows, fn){
   const vals = rows.map(r => fieldVal(p, r)), isE = (x) => isEmpty(x) || (p.type === 'check' && !x), filled = vals.filter(x => !isE(x)), n = rows.length;
@@ -3843,6 +3942,12 @@ function calcText(p, rows, fn){
     case 'min': return nums.length ? `Min ${f(nums[0])}` : 'Min —';
     case 'max': return nums.length ? `Max ${f(nums[nums.length - 1])}` : 'Max —';
     case 'range': return nums.length ? `Range ${f(nums[nums.length - 1] - nums[0])}` : 'Range —';
+    case 'minmax': {   /* CX-11: 4.2.1 — smallest – largest (numbers), earliest – latest (dates), first – last A → Z (text and choices) */
+      if (fxIsNum(p)) return nums.length ? `${f(nums[0])} – ${f(nums[nums.length - 1])}` : 'Min – Max —';
+      if (p.type === 'date') { const s = filled.map(String).sort(); return s.length ? `${s[0]} – ${s[s.length - 1]}` : 'Min – Max —'; }
+      const t = filled.flatMap(x => p.type === 'multi' ? [].concat(x) : [p.type === 'title' ? x : valText(p, x)]).map(String).filter(Boolean).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+      return t.length ? `${t[0]} – ${t[t.length - 1]}` : 'Min – Max —';
+    }
     case 'early': return filled.length ? `Earliest ${[...filled].sort()[0]}` : 'Earliest —';
     case 'late': return filled.length ? `Latest ${[...filled].sort().pop()}` : 'Latest —';
     case 'ticked': return `☑ ${filled.length}`;
@@ -4363,6 +4468,7 @@ function dbMoreMenu(anchor, d, v, cols, out){
     ...(lastBulk && lastBulk.dbId === d.id ? [{ t: 'Undo last bulk edit', ic: '↶', fn: undoBulk }] : []),
     null,
     { t: 'Export this view as CSV', ic: '⤓', fn: () => exportCsv(d, cols, out) },
+    { t: 'Paste rows from a table…', ic: '📋', fn: () => pasteGridDialog(`📋 Paste rows into “${esc(titleOf(d))}”`, (g) => mapGridDialog(g, d, (res) => addGridRows(res, d))) },
     { t: 'Import a CSV as a new database…', ic: '⤒', fn: () => { csvParent = d.parentId || null; $('#csvFile').click(); } }
   ], { title: titleOf(d) });
 }
@@ -4496,25 +4602,30 @@ function choicesDialog(p, back, saveLabel){
 }
 const formulaOnly = (d, pid) => { const work = workProps(d), wp = work.find(x => x.id === pid); if (wp) formulaDialog(wp, d, () => saveProps(d, work), 'Save'); };
 /* ƒ Formula window (CX-10 add. 3.1): the formula, fields and functions to tap in, a live preview, and the result's format */
-function formulaDialog(p, d, back, saveLabel){
-  const nf = { ...(p.nf || {}) }, others = d.db.props.filter(x => x.id !== p.id);
+function formulaDialog(p, d, back, saveLabel, st){
+  const nf = st ? st.nf : { ...(p.nf || {}) }, others = d.db.props.filter(x => x.id !== p.id);
   const rows = [...pages.values()].filter(r => live(r) && r.rowOf === d.id).sort((a, b) => a.order - b.order).slice(0, 3);
   modal(`<h3>ƒ Formula · ${esc(p.name)}</h3>
     <p class="small muted" style="margin-top:0">Works like a spreadsheet: put field names in <b>[square brackets]</b>. Examples: <code>[Qty] * [Est. price]</code> · <code>ROUNDUP([Est. price] * 1.13, 2)</code> · <code>IF([Qty] &gt; 5, "Bulk", "")</code></p>
-    <textarea id="fxT" rows="3" spellcheck="false" style="width:100%;font-family:Consolas,monospace;font-size:15px">${esc(p.formula || '')}</textarea>
+    <textarea id="fxT" rows="3" spellcheck="false" style="width:100%;font-family:Consolas,monospace;font-size:15px">${esc(st ? st.text : p.formula || '')}</textarea>
     <div id="fxOut" class="fxOut small"></div>
     <details open><summary><b>Fields</b> · tap to put one in</summary><div class="fxChips">${others.map(x => `<button data-ins="[${esc(x.name)}]">${PICON[x.type] || ''} ${esc(x.name)}</button>`).join('')}</div></details>
     <details><summary><b>Functions</b> · tap to put one in (hover: how to use it)</summary><div class="fxChips">${FX_HELP.map(([k, h]) => `<button data-ins="${k}(" title="${esc(h)}">${k}</button>`).join('')}</div>
       <p class="small muted">Operators: + − * / · ^ power · &amp; joins text · % percent · = &lt;&gt; &lt; &gt; &lt;= &gt;= · ( ) to group.</p></details>
     <div class="fxFmt"><b>Result format</b>
       <select id="fxSt" title="Number, currency, percent or date"><option value="">1,234.5 Number</option><option value="currency">$ Currency</option><option value="percent">% Percent</option><option value="date">📅 Date</option></select>
-      <select id="fxCur" title="Currency">${FX_CURS.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select>
+      <select id="fxCur" title="The currency the amounts are in">${curList().map(k => `<option value="${k}">${esc(curLabel(k))}</option>`).join('')}</select>
       <span class="fxDec"><button id="fxDecM" title="Fewer decimal places">.0</button><span id="fxDecV"></span><button id="fxDecP" title="More decimal places">.00</button></span>
-      <label class="tog" title="Thousands separator"><input type="checkbox" id="fxSep"> 1,000</label></div>
+      <label class="tog" title="Thousands separator"><input type="checkbox" id="fxSep"> 1,000</label>
+      <div id="fxConvW" style="width:100%"><span class="small"><b>💱 Also show in</b> (converted at today's rates):</span>
+        <div class="fxChips" id="fxTo">${curList().map(k => `<button data-to="${k}" title="${esc(FX_NAME[k])}">${k}</button>`).join('')}</div>
+        <label class="tog small"><input type="checkbox" id="fxOnly"> Show only the converted amounts</label> <button id="fxRates" class="small">💱 Rates and order…</button></div></div>
     <div class="btns"><button id="fxCancel">Cancel</button><button id="fxOk" class="on">${saveLabel || 'Done'}</button></div>`, true);
   const ta = $('#fxT');
   const show = () => {
-    $('#fxSt').value = nf.style || ''; $('#fxCur').value = nf.cur || 'USD'; $('#fxCur').style.display = nf.style === 'currency' ? '' : 'none';
+    $('#fxSt').value = nf.style || ''; $('#fxCur').value = nf.cur || 'USD'; $('#fxCur').style.display = $('#fxConvW').style.display = nf.style === 'currency' ? '' : 'none';
+    document.querySelectorAll('#fxTo [data-to]').forEach(b => { const k = b.dataset.to, base = k === (nf.cur || 'USD'); b.classList.toggle('on', !base && (nf.to || []).includes(k)); b.disabled = base; });
+    $('#fxOnly').checked = !!nf.only;
     $('#fxDecV').textContent = nf.dec == null ? 'Auto' : nf.dec + ' dp'; $('#fxSep').checked = nf.sep !== false;
     const tmp = { ...p, formula: ta.value, nf };
     if (!ta.value.trim()) { $('#fxOut').innerHTML = '<span class="muted">Type a formula; the first rows show its result here.</span>'; return; }
@@ -4525,11 +4636,21 @@ function formulaDialog(p, d, back, saveLabel){
   document.querySelectorAll('#modalBox [data-ins]').forEach(b => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { const s = ta.selectionStart ?? ta.value.length, en = ta.selectionEnd ?? s; ta.setRangeText(b.dataset.ins, s, en, 'end'); ta.focus(); show(); }; });
   $('#fxSt').onchange = (e) => { nf.style = e.target.value || undefined; show(); };
   $('#fxCur').onchange = (e) => { nf.cur = e.target.value; show(); };
+  $('#fxTo').onclick = (e) => { const b = e.target.closest('[data-to]'); if (!b || b.disabled) return; const k = b.dataset.to, l = (nf.to || []).filter(x => x !== k); if (l.length === (nf.to || []).length) l.push(k); nf.to = curList().filter(x => l.includes(x)); if (!nf.to.length) delete nf.to; show(); };
+  $('#fxOnly').onchange = (e) => { nf.only = e.target.checked || undefined; show(); };
+  $('#fxRates').onclick = () => { const s = { text: ta.value, nf }; currencyDialog(() => formulaDialog(p, d, back, saveLabel, s)); };
   $('#fxDecM').onclick = () => { nf.dec = Math.max(0, (nf.dec ?? 2) - 1); show(); };
   $('#fxDecP').onclick = () => { nf.dec = Math.min(10, (nf.dec ?? 1) + 1); show(); };
   $('#fxSep').onchange = (e) => { nf.sep = e.target.checked ? undefined : false; show(); };
   $('#fxCancel').onclick = back;
-  $('#fxOk').onclick = () => { p.formula = ta.value.trim(); const c = {}; for (const k of ['style', 'cur', 'dec', 'sep']) if (nf[k] != null) c[k] = nf[k]; if (c.style !== 'currency') delete c.cur; if (Object.keys(c).length) p.nf = c; else delete p.nf; back(); };
+  $('#fxOk').onclick = () => {
+    p.formula = ta.value.trim(); const c = {}; for (const k of ['style', 'cur', 'dec', 'sep', 'to', 'only']) if (nf[k] != null) c[k] = nf[k];
+    if (c.style !== 'currency') { delete c.cur; delete c.to; delete c.only; } else if (c.to) c.to = c.to.filter(k => k !== (c.cur || 'USD'));
+    if (c.to && !c.to.length) { delete c.to; delete c.only; }
+    if (Object.keys(c).length) p.nf = c; else delete p.nf;
+    if (c.to || /CURRENCY\s*\(/i.test(p.formula)) { const f = fxCfg(); if (!f.used) { f.used = true; saveSettings(); fxRefresh(false); } }
+    back();
+  };
   show(); setTimeout(() => ta.focus(), 0);
 }
 const choicesOnly = (d, pid) => { const work = workProps(d), wp = work.find(x => x.id === pid); if (wp) choicesDialog(wp, () => saveProps(d, work), 'Save'); };
@@ -4719,6 +4840,8 @@ async function saveProps(d, work, vw){
     r.props = pr;
   }
   d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
+  const ren = d.db.props.map(p => [old.get(p.id)?.name, p.name]).filter(([a, b]) => a && a !== b);   /* CX-11: 4.1.4.1 — formulas follow renamed fields */
+  if (ren.length) for (const p of d.db.props) if (p.type === 'formula' && p.formula) p.formula = fxRename(p.formula, ren);
   for (const p of d.db.props) if (p.type === 'select' || p.type === 'multi') for (const r of rows) { const v = (r.props || {})[p.id]; [].concat(v ?? []).forEach(n => addOpt(p, String(n))); }
   d.db.views.forEach(v => { ensureCols(v, d); for (const k of Object.keys(v.filters)) if (!keep.has(k)) delete v.filters[k]; if (v.group && !keep.has(v.group)) v.group = null; if (v.freeze && !keep.has(v.freeze)) v.freeze = null; v.sort = (v.sort || []).filter(s => keep.has(s.p)); });
   if (vw) {   /* DB Fields: top-to-bottom order and the View ticks go to this view (CX-8 additional 1) */
@@ -4783,15 +4906,7 @@ async function importCsv(file, parentId){
   head.forEach((h, i) => {
     if (i === ti || i === pi || i === si) return;
     const vals = rows.map(r => clean(r[i])).filter(Boolean);
-    const p = { id: newId(), name: h, type: 'text' };
-    const distinct = new Set(vals.flatMap(v => v.split(/,\s*/)));
-    if (!vals.length) p.type = 'text';
-    else if (vals.every(v => /^(yes|no|true|false|checked|unchecked|✓|x)$/i.test(v))) p.type = 'check';
-    else if (vals.every(v => /^-?\$?\s?-?[\d,]*\.?\d+$/.test(v))) { p.type = 'number'; if (vals.some(v => v.includes('$'))) p.fmt = 'usd'; }
-    else if (vals.every(v => /\d{4}/.test(v) && !/^\d+$/.test(v) && toIso(v))) p.type = 'date';
-    else if (vals.every(v => /^https?:\/\//i.test(v))) p.type = 'url';
-    else if (vals.some(v => /,\s/.test(v)) && distinct.size <= 40 && vals.every(v => v.length < 120)) p.type = 'multi';
-    else if (new Set(vals).size <= 20 && (new Set(vals).size <= Math.max(2, vals.length / 2) || /status|stage|category|type|priority|kind|state|level/i.test(h)) && vals.every(v => v.length < 60)) p.type = 'select';
+    const p = { id: newId(), name: h, ...guessField(h, vals) };
     props.push(p); colOf.push([i, p]);
   });
   const v = { id: newId(), name: 'All', filters: {}, sort: [], cols: [] };
@@ -4813,6 +4928,172 @@ async function importCsv(file, parentId){
   await savePages([d, ...made]);
   await openPage(d.id);
   toast(`Imported ${made.length} rows with ${props.length} fields. Check the types in ⚙ DB Fields.`, 7000);
+}
+/* a field type from a column's heading and values (CSV import, pasted tables) */
+function guessField(h, vals){
+  const distinct = new Set(vals.flatMap(v => v.split(/,\s*/)));
+  if (!vals.length) return { type: 'text' };
+  if (vals.every(v => /^(yes|no|true|false|checked|unchecked|✓|x)$/i.test(v))) return { type: 'check' };
+  if (vals.every(v => /^-?\$?\s?-?[\d,]*\.?\d+$/.test(v))) return vals.some(v => v.includes('$')) ? { type: 'number', fmt: 'usd' } : { type: 'number' };
+  if (vals.every(v => /\d{4}/.test(v) && !/^\d+$/.test(v) && toIso(v))) return { type: 'date' };
+  if (vals.every(v => /^https?:\/\//i.test(v))) return { type: 'url' };
+  if (vals.some(v => /,\s/.test(v)) && distinct.size <= 40 && vals.every(v => v.length < 120)) return { type: 'multi' };
+  if (new Set(vals).size <= 20 && (new Set(vals).size <= Math.max(2, vals.length / 2) || /status|stage|category|type|priority|kind|state|level/i.test(h)) && vals.every(v => v.length < 60)) return { type: 'select' };
+  return { type: 'text' };
+}
+/* ---------- tables → databases (CX-11 add. 3.1–3.2): a copied table (Excel, Google Sheets, a web page, a Cortex table) becomes rows;
+   a window matches each column to a field (or makes a new one) ---------- */
+function gridFromHtml(html){
+  if (!/<table/i.test(html || '')) return null;
+  const t = new DOMParser().parseFromString(html, 'text/html').querySelector('table'); if (!t || !t.rows.length) return null;
+  const txt = (c) => { const ps = c.querySelectorAll('p'); return (ps.length ? [...ps].map(x => x.textContent.trim()).filter(Boolean).join(', ') : c.textContent).replace(/\s+/g, ' ').trim(); };
+  const head = [...t.rows[0].cells].every(c => c.tagName === 'TH') || null;
+  const rows = [...t.rows].map(tr => [...tr.cells].map(txt)).filter(r => r.some(Boolean));
+  return rows.length ? { rows, head } : null;
+}
+function gridFromText(s, loose){
+  s = String(s || '').replace(/\r\n?/g, '\n').replace(/\n+$/, ''); if (!s.trim()) return null;
+  const lines = s.split('\n');
+  if (s.includes('\t')) return { rows: lines.map(l => l.split('\t').map(x => x.trim())).filter(r => r.some(Boolean)), head: null };
+  if (lines.length > 1 && lines.every(l => !l.trim() || l.includes(','))) return { rows: parseCSV(s).map(r => r.map(x => x.trim())), head: null };
+  return loose ? { rows: lines.map(l => [l.trim()]).filter(r => r[0]), head: null } : null;
+}
+const gridFrom = (cd) => cd ? gridFromHtml(cd.getData('text/html')) || gridFromText(cd.getData('text/plain')) : null;
+function cellVal(p, s){
+  s = String(s ?? '').trim(); if (!s) return null;
+  switch (p.type) {
+    case 'check': return /^(yes|y|true|checked|✓|✔|x|1)$/i.test(s) ? true : null;
+    case 'number': { const n = parseFloat(s.replace(/[^\d.eE-]/g, '')); return isFinite(n) ? n : null; }
+    case 'date': return toIso(s);
+    case 'multi': return s.split(/\s*[,;]\s*/).filter(Boolean);
+    case 'relation': { const t = s.split(/\s*,\s*/).map(x => x.toLowerCase()); const ids = [...pages.values()].filter(r => live(r) && r.rowOf === p.target && t.includes((r.title || '').toLowerCase())).map(r => r.id); return ids.length ? ids : null; }
+    case 'formula': return null;
+    default: return s;
+  }
+}
+/* the "Match columns to fields" window; d = the database the rows go into, or null for a new database */
+function mapGridDialog(grid, d, done){
+  const width = Math.max(...grid.rows.map(r => r.length));
+  const numLike = (x) => /^[-+$€£¥₫฿\d.,%\s]+$/.test(x);
+  const st = { head: grid.head ?? (grid.rows.length > 1 && grid.rows[0].every(x => x && !numLike(x))), map: [], name: 'New database' };
+  const fields = d ? d.db.props.filter(p => p.type !== 'formula') : [];
+  const build = () => ({
+    hdr: Array.from({ length: width }, (_, i) => (st.head && (grid.rows[0][i] || '').trim()) || 'Column ' + (i + 1)),
+    data: (st.head ? grid.rows.slice(1) : grid.rows).map(r => Array.from({ length: width }, (_, i) => (r[i] ?? '').trim()))
+  });
+  const defaults = () => {
+    const { hdr, data } = build(); let ti = -1;
+    st.map = hdr.map((h, i) => {
+      const vals = data.map(r => r[i]).filter(Boolean), g = guessField(h, vals);
+      const hit = fields.find(p => p.name.toLowerCase() === h.toLowerCase());
+      if (hit) { if (hit.type === 'title') ti = i; return { to: hit.id, name: h, type: g.type, g }; }
+      return { to: vals.length ? 'new' : 'skip', name: h, type: g.type, g };
+    });
+    if (ti < 0 && st.map.length) { ti = hdr.findIndex(h => /^(name|title|item|task)$/i.test(h)); if (ti < 0) ti = st.map.findIndex(m => m.to === 'new' && m.type === 'text'); if (ti < 0) ti = 0; st.map[ti].to = 'title'; }
+  };
+  const TYPES_OK = PTYPES.filter(([k]) => k !== 'relation' && k !== 'formula');
+  const draw = () => {
+    const { hdr, data } = build(), tn = d ? titleProp(d).name : 'Name';
+    modal(`<h3>${d ? `📋 Paste rows into “${esc(titleOf(d))}”` : '🗃️ New database from a table'}</h3>
+      ${d ? '' : `<label class="small">Database name<br><input id="mgName" value="${esc(st.name)}" style="width:100%"></label>`}
+      <label class="tog small" style="margin:8px 0"><input type="checkbox" id="mgHead" ${st.head ? 'checked' : ''}> The first row is headings (field names)</label>
+      <p class="small muted" style="margin:4px 0">${data.length} row${data.length === 1 ? '' : 's'} · ${width} column${width === 1 ? '' : 's'}. Match each column to a field:</p>
+      <div class="mgList">${hdr.map((h, i) => { const m = st.map[i], ex = data.map(r => r[i]).filter(Boolean).slice(0, 3).join(' · ');
+        return `<div class="mgRow" data-i="${i}"><div class="mgHead"><b>${esc(h)}</b> <span class="muted small">${esc(ex.slice(0, 90)) || '(empty)'}</span></div>
+          <div class="mgTo">→ <select data-to><option value="title">Aa ${esc(tn)} (each row's name)</option>${fields.filter(p => p.type !== 'title').map(p => `<option value="${p.id}">${PICON[p.type] || ''} ${esc(p.name)}</option>`).join('')}<option value="new">＋ New field</option><option value="skip">— Skip this column</option></select>
+          ${m.to === 'new' ? `<input data-name value="${esc(m.name)}" placeholder="Field name"><select data-type>${TYPES_OK.map(([k, l]) => `<option value="${k}" ${k === m.type ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>` : ''}</div></div>`; }).join('')}</div>
+      <div class="btns"><button id="mgCancel">Cancel</button><button id="mgOk" class="on">${d ? `Add ${data.length} row${data.length === 1 ? '' : 's'}` : 'Create database'}</button></div>`, true);
+    document.querySelectorAll('.mgRow').forEach(r => { const m = st.map[+r.dataset.i]; r.querySelector('[data-to]').value = m.to; r.classList.toggle('skip', m.to === 'skip'); });
+    const keep = () => { if ($('#mgName')) st.name = $('#mgName').value; };
+    $('#mgHead').onchange = (e) => { keep(); st.head = e.target.checked; defaults(); draw(); };
+    $('#modalBox .mgList').onchange = (e) => {
+      const r = e.target.closest('.mgRow'); if (!r) return; const m = st.map[+r.dataset.i];
+      if (e.target.matches('[data-to]')) { const v = e.target.value; if (v === 'title' || v !== 'new' && v !== 'skip') st.map.forEach(x => { if (x !== m && x.to === v) x.to = v === 'title' ? 'new' : 'skip'; }); m.to = v; keep(); draw(); }
+      else if (e.target.matches('[data-type]')) m.type = e.target.value;
+    };
+    $('#modalBox .mgList').oninput = (e) => { if (e.target.matches('[data-name]')) st.map[+e.target.closest('.mgRow').dataset.i].name = e.target.value; };
+    $('#mgCancel').onclick = closeModal;
+    $('#mgOk').onclick = () => {
+      keep(); if (!data.length) { toast('There are no rows to add.'); return; }
+      if (st.map.some(m => m.to === 'new' && !m.name.trim())) { toast('Every new field needs a name.'); return; }
+      if (!st.map.some(m => m.to !== 'skip')) { toast('Match at least one column to a field.'); return; }
+      closeModal(); done({ name: st.name.trim() || 'New database', hdr, data, map: st.map });
+    };
+  };
+  defaults(); draw();
+}
+/* make the rows (and any new fields); d = null makes a new database inside parentId */
+async function gridToDb(res, d, parentId){
+  if (!d) {
+    const v = { id: newId(), name: 'All', filters: {}, sort: [], cols: [] }, tm = res.map.find(m => m.to === 'title');
+    d = { ...makePage(parentId, res.name), icon: '🗃️', db: { props: [{ id: 'title', name: tm ? tm.name.trim() || 'Name' : 'Name', type: 'title' }], views: [v], view: v.id }, style: { width: 'wide' } };
+  }
+  const cols = res.map.map((m, i) => {
+    if (m.to === 'skip') return null;
+    if (m.to === 'new') { const p = { id: newId(), name: uniqueName(d, m.name.trim()), type: m.type }; if (m.g && m.g.type === m.type && m.g.fmt) p.fmt = m.g.fmt; if (p.type === 'select' || p.type === 'multi') p.opts = []; d.db.props.push(p); return [i, p]; }
+    const p = propOf(d, m.to); return p ? [i, p] : null;
+  }).filter(Boolean);
+  d.db.views.forEach(v => ensureCols(v, d));
+  const k0 = rowKids(d.id); let ord = k0.length ? k0[k0.length - 1].order + 1 : 0;
+  const made = res.data.map(r => {
+    const x = { ...makePage(null, ''), parentId: d.id, rowOf: d.id, order: ord++, props: {} };
+    for (const [i, p] of cols) {
+      const val = cellVal(p, r[i]); if (isEmpty(val)) continue;
+      if (p.type === 'title') x.title = val; else { x.props[p.id] = val; if (p.type === 'select' || p.type === 'multi') [].concat(val).forEach(o => addOpt(p, String(o))); }
+    }
+    return x;
+  });
+  d.updated = Date.now();
+  const ch = [d, ...made], par = parentId && pages.get(parentId); if (par && !par.open) { par.open = true; ch.push(par); }
+  await savePages(ch, made.length + 5);
+  return { d, made };
+}
+async function addGridRows(res, d){
+  const { made } = await gridToDb(res, d);
+  if (currentId === d.id) { dbState.sel = new Set(made.map(x => x.id)); renderDb(); renderTree(); }
+  toast(`Added ${made.length} row${made.length === 1 ? '' : 's'}. They are ticked: 🗑 Move to Trash (in the bar) takes them out again.`, 7000);
+}
+async function newDbFromGrid(res, parentId){
+  const { d, made } = await gridToDb(res, null, parentId);
+  renderTree(); await openPage(d.id);
+  toast(`New database “${titleOf(d)}”: ${made.length} rows. ⚙ DB Fields changes names and types.`, 6000);
+  return d;
+}
+/* a box to paste a table into (works on MB too: touch and hold → Paste) */
+function pasteGridDialog(head, done){
+  modal(`<h3>${head}</h3><p class="small muted" style="margin-top:0">Copy a table (Excel, Google Sheets, a web page or a Cortex table), then paste it here. <b>DT:</b> Ctrl+V · <b>MB:</b> touch and hold → Paste.</p>
+    <textarea id="pgT" rows="7" style="width:100%" placeholder="Paste the table here"></textarea>
+    <div class="btns"><button id="pgCancel">Cancel</button><button id="pgOk" class="on">Next ›</button></div>`);
+  let g = null; const flat = (x) => x.rows.map(r => r.join('\t')).join('\n');
+  $('#pgT').addEventListener('paste', (e) => { g = gridFrom(e.clipboardData); if (g) { e.preventDefault(); $('#pgT').value = flat(g); } });
+  $('#pgOk').onclick = () => { const s = $('#pgT').value, gg = g && s === flat(g) ? g : gridFromText(s, true); if (!gg || !gg.rows.length) { toast('Paste a table first: one row per line, columns split by tabs or commas.'); return; } closeModal(); done(gg); };
+  $('#pgCancel').onclick = closeModal; setTimeout(() => $('#pgT').focus(), 0);
+}
+/* DT: on a database page, Ctrl+V with a copied table (and no text box in use) adds its rows */
+document.addEventListener('paste', (e) => {
+  const d = pages.get(currentId); if (!isDb(d) || !$('#pageView').classList.contains('show') || $('#modal').classList.contains('show')) return;
+  const a = document.activeElement; if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
+  const g = gridFrom(e.clipboardData); if (!g || (g.rows.length < 2 && (g.rows[0] || []).length < 2)) return;
+  e.preventDefault(); if (d.locked) { lockedNow(); return; }
+  mapGridDialog(g, d, (res) => addGridRows(res, d));
+});
+/* ⠿ on a Cortex table → Turn into a database: the table's place becomes a link to the new database */
+function tableToDb(pos){
+  if (!ready() || lockedNow()) return;
+  const node = editor.state.doc.nodeAt(pos); if (!node || node.type.name !== 'table') return;
+  const rows = []; let head = true;
+  node.forEach((tr, _o, ri) => { const r = []; tr.forEach(c => { r.push(c.textBetween(0, c.content.size, ', ').trim()); if (ri === 0 && c.type.name !== 'tableHeader') head = false; }); rows.push(r); });
+  const grid = { rows: rows.filter(r => r.some(Boolean)), head: head || null }; if (!grid.rows.length) { toast('The table is empty.'); return; }
+  const srcId = currentId;
+  mapGridDialog(grid, null, async (res) => {
+    if (currentId !== srcId || !editor) return;
+    let at = editor.state.doc.nodeAt(pos) === node ? pos : null;
+    if (at == null) editor.state.doc.descendants((n, p) => { if (at == null && n === node) at = p; return at == null; });
+    const { d, made } = await gridToDb(res, null, srcId);
+    if (at != null && currentId === srcId && editor) editor.chain().insertContentAt({ from: at, to: at + node.nodeSize }, { type: 'paragraph', content: [{ type: 'text', text: titleOf(d), marks: [{ type: 'link', attrs: { href: '#page:' + d.id } }] }] }).run();
+    await flushSave(); renderTree(); await openPage(d.id);
+    toast(`The table is now the database “${titleOf(d)}” (${made.length} rows). Its old place links here; ← Back returns.`, 7000);
+  });
 }
 $('#csvFile').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await importCsv(f, csvParent); } catch (err) { toast('⚠ Could not import: ' + err.message, 7000); } };
 
@@ -5181,6 +5462,9 @@ async function aboutDialog(){
       <li>Rows: point at a row (DT) for ＋ and ⠿ left of its tick box. Click ⠿ for the row menu, drag ⠿ to move the row (MB: tap ⠿ for the menu; touch and hold ½ second, then slide). A sorted view asks before it drops its sort.</li>
       <li>Delete rows: tick them, then 🗑 in the top toolbar, 🗑 in the selection bar, or (DT) the Delete key. They go to the Trash.</li>
       <li>Page bar (top right of every page and record): 🔗 copy its link · ☆ add to Favorites · ⋯ copy, duplicate (with or without content), move, layout, 🔒 lock, present, import, export.</li>
+      <li>← Back / → Forward (left end of the top bar; DT: Alt+← / Alt+→): the pages you opened, in order, like a web browser. Not Undo.</li>
+      <li>Tables → databases: on a database page, DT Ctrl+V with a copied table (Excel, Sheets, a web page, a Cortex table) adds its rows; ⋯ → 📋 Paste rows from a table… works on MB too. ⠿ on a Cortex table → 🗃️ Turn into a database…; ⋯ (top right) → 📋 New database from a table…. A window matches each column to a field or makes a new one.</li>
+      <li>💱 Currencies: a ƒ Formula in $ Currency can also show other currencies, converted at daily rates (⋯ → 💱 Currencies and rates… sets the order and the rates). CURRENCY(x, "USD", "TWD") converts inside a formula. Renaming a field renames it inside formulas.</li>
       <li>🔁 Linked blocks: ⠿ → Copy link to block, then paste the link into any page. The copy edits like any block, and every change goes back to the source (hover the 🔁 tag to see where it comes from; ↗ Source opens it; 🔗 Plain link turns it back into a link). Opening a block link shows its page and flashes the block.</li>
       <li>Turn into (Text ▾ or ⠿): Heading 4, 📄 Page (the line becomes a link to a new page inside this one), 📂 Page in… (pick where it goes), 🗃️ Database (choose its first fields).</li>
       <li>ƒ Formula fields: ⚙ DB Fields → type ƒ Formula → ƒ Formula…, written like a spreadsheet with field names in [brackets], e.g. [Qty] * [Est. price]. Format the result as a number, currency, percent or date, with − / + decimals.</li>
