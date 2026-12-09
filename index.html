@@ -39,6 +39,7 @@ button.on{background:var(--green);color:var(--green-ink);border-color:var(--gree
 button.plain{border-color:transparent;background:transparent}
 button.plain:hover{background:var(--hover)}
 select,input[type=text],input[type=search],input[type=url],input[type=number]{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 7px;min-height:32px}
+input:not([type]),input[type=password],textarea{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 7px;min-height:32px;font:inherit}   /* W06: every text box dark-mode friendly */
 .small{font-size:12.5px}
 /* top bar */
 #topbar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
@@ -459,10 +460,10 @@ body.bhDragging [class*="dropcursor"]{display:none!important}
 #focusBar{display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin:4px 0 10px;border:2px solid var(--green);border-radius:8px;background:color-mix(in srgb,var(--green) 14%,transparent)}
 #focusBar.show{display:flex}
 #focusBar span{flex:1;min-width:200px}
-.kn{font-size:11px;line-height:1.5;padding:0 6px;border-radius:9px}   /* CX-9: 5.1.1 — half the W04 size, fits the row */
+.kn{font-size:16px;line-height:1.35;padding:0 8px;border-radius:12px}   /* CX-10: 4.6.1 — midway between W04 (22px) and W05 (11px) */
 td.wrap .tcell{flex-wrap:wrap;align-items:flex-start}   /* CX-9 additional 1.5: wrapped text uses the cell's full width */
 td.wrap .tcell .tt{flex:1 1 auto;min-width:min(6em,100%)}
-.dbt td.cell.t{position:relative}
+.dbt td.cell.t:not(.frz){position:relative}   /* CX-10: 4.8.1 — a frozen Item cell must stay sticky (sticky also holds the ↗ corner button) */
 .dbt td.cell.t .tcell{padding-right:26px}
 .dbt td.cell.t .openRow{position:absolute;right:3px;top:5px}
 .thIn{flex-direction:column;align-items:stretch;gap:1px}   /* CX-9 additional 1.1: title row, then a row of controls */
@@ -512,6 +513,36 @@ body.present #presentX{display:block}
 .avBg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .avBg button{width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line)}
 .avBg button.cur{outline:3px solid var(--green);outline-offset:1px}
+/* ===== W06 (CX-10) ===== */
+.trow .chev{font-size:33px;line-height:1;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;overflow:visible}   /* CX-10 add. 1.2 — 3× chevrons */
+.trow.cur .tact button,.trow.cur .chev{color:#000;font-weight:900}   /* CX-10 add. 1.1 — bold black on the green row */
+.trow.cur .tact button:hover,.trow.cur .chev:hover{background:rgba(0,0,0,.14);color:#000}
+.ic.none{display:none}
+#pageIcon .ic.none{display:inline-flex}
+#pageIcon .ic.none::before{content:'☺';opacity:.28}
+.tiptap h4{font-size:1.3em;margin:.7em 0 .3em}   /* CX-10 add. 2.2 — Heading 4 = a larger Heading 3 (as asked) */
+.fxChips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.fxChips button{padding:2px 8px;min-height:0;font-size:12.5px}
+.fxOut{margin:6px 0 8px;padding:6px 8px;border:1px dashed var(--line);border-radius:6px;min-height:22px}
+.fxErr{color:var(--warn);font-weight:700}
+#fxT{font-family:Consolas,monospace;padding:6px 8px}
+.fxOut .num{display:inline;text-align:left}
+.fxFmt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.fxFmt select{width:auto}
+.fxDec{display:inline-flex;align-items:center;gap:4px}
+.fxDec button{min-height:0;padding:2px 8px}
+.lnkBlock{margin:6px 0;border:1.5px solid #9b7bff;border-left-width:5px;border-radius:8px;background:color-mix(in srgb,#9b7bff 7%,transparent)}   /* CX-10: 2.1.1 — linked block */
+.lnkBlock.ProseMirror-selectednode{outline:2px solid var(--green)}
+.lbTag{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:2px 6px 2px 8px;border-bottom:1px dashed color-mix(in srgb,#9b7bff 55%,transparent)}
+.lbTag b{color:var(--ink)}
+.lbTag .grow{flex:1}
+.lbTag button{min-height:0;padding:1px 7px;font-size:12px}
+.lbBody .tiptap{outline:none;padding:2px 10px;min-height:1.6em}
+#syncBtn{width:100%;margin-top:6px;font-size:13px}
+#syncBtn.busy{opacity:.75}
+#syncBtn.err{border-color:var(--warn);color:var(--warn)}
+.lbBody .tiptap>:first-child{margin-top:.2em}.lbBody .tiptap>:last-child{margin-bottom:.2em}
+#modalBox code{background:var(--hover);padding:0 4px;border-radius:4px}
 </style>
 <style id="listCss"></style>
 </head>
@@ -532,7 +563,7 @@ body.present #presentX{display:block}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W05</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -543,6 +574,7 @@ body.present #presentX{display:block}
       <div class="row"><button id="trashBtn" class="plain">🗑 Trash <span id="trashCount" class="muted"></span></button><button id="settingsBtn" class="plain">⚙ Settings</button></div>
       <div class="row"><button id="saveBackupBtn">💾 Save backup</button><button id="openBackupBtn">📂 Open</button></div>
       <div id="backupAge"></div>
+      <button id="syncBtn" style="display:none" title="Swap changes with your other devices now">🔄 Sync</button>
       <input type="file" id="backupFile" accept=".json,application/json" hidden>
     </div>
     <div id="sideGrip" title="Drag to change the width"></div>
@@ -664,7 +696,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W05';
+const BUILD = 'W06';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -782,8 +814,8 @@ async function idb(store, mode, fn){
 }
 const db = {
   pages: () => idb('pages', 'readonly', s => s.getAll()),
-  putPage: (p) => idb('pages', 'readwrite', s => s.put(p)),
-  putPages: async (list) => { const d = await dbp; return new Promise((res, rej) => { const t = d.transaction('pages', 'readwrite'); const s = t.objectStore('pages'); list.forEach(p => s.put(p)); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
+  putPage: (p) => { p.m = Date.now(); return idb('pages', 'readwrite', s => s.put(p)); },   /* m = last change on this device (sync: newest wins) */
+  putPages: async (list) => { const d = await dbp, now = Date.now(); return new Promise((res, rej) => { const t = d.transaction('pages', 'readwrite'); const s = t.objectStore('pages'); list.forEach(p => { p.m = now; s.put(p); }); t.oncomplete = res; t.onerror = () => rej(t.error); }); },
   delPage: (id) => idb('pages', 'readwrite', s => s.delete(id)),
   doc: (id) => idb('docs', 'readonly', s => s.get(id)),
   putDoc: (id, u) => idb('docs', 'readwrite', s => s.put(u, id)),
@@ -827,7 +859,7 @@ function loadFluent(){
   return flLoad;
 }
 const customIcons = new Map();
-const iconRefs = (p) => (p && p.icons && p.icons.length) ? p.icons : [(p && p.icon) || '📄'];
+const iconRefs = (p) => (p && p.noIcon) ? [] : (p && p.icons && p.icons.length) ? p.icons : [(p && p.icon) || '📄'];   /* CX-10: 4.15.1 — noIcon = no icon shown */
 function refName(r){
   if (r.startsWith('f:')) { const x = FL_BY_H.get(r.slice(2)); return x ? x.n : '3D icon'; }
   if (r.startsWith('c:')) { const c = customIcons.get(r.slice(2)); return c ? c.name : 'Imported icon'; }
@@ -843,7 +875,7 @@ function refHTML(r){
   if (r.startsWith('c:')) { const c = customIcons.get(r.slice(2)); return c ? `<img src="${c.data}" alt="" draggable="false">` : '<span>🖼</span>'; }
   return `<span>${esc(r)}</span>`;
 }
-function iconHTML(p){ const refs = iconRefs(p); return `<span class="ic${refs.length > 1 ? ' multi' : ''}">${refs.map(refHTML).join('')}</span>`; }
+function iconHTML(p){ const refs = iconRefs(p); return `<span class="ic${refs.length > 1 ? ' multi' : ''}${refs.length ? '' : ' none'}">${refs.map(refHTML).join('')}</span>`; }
 const iconText = (p) => iconRefs(p).map(refText).join('');
 
 /* ================= editor extensions ================= */
@@ -1108,10 +1140,127 @@ const FileBlock = TNode.create({
   renderText({ node }){ return '📎 ' + node.attrs.name; },
   addNodeView(){ return ({ node }) => { const dom = document.createElement('div'); dom.className = 'fileBlock'; dom.contentEditable = 'false'; fillFileBlock(dom, node.attrs); return { dom, ignoreMutation: () => true, stopEvent: (e) => !!(e.target && e.target.closest && e.target.closest('button')) }; }; }
 });
+/* ---------- linked blocks (CX-10: 2.1.1): paste a "Copy link to block" link → a live copy of that block.
+   It edits like any block; each change goes back to the source block, so every copy and the source stay the same.
+   A 🔁 tag and a border mark it; hovering the tag shows the source page. ---------- */
+const linkedViews = new Set();
+const blockLinkOf = (t) => { t = String(t || '').trim(); if (!/^\S+$/.test(t) || !isAppLink(t)) return null; const m = /#p=([a-z0-9]+)&b=([a-z0-9]+)/i.exec(t); return m ? { lp: m[1], lb: m[2] } : null; };
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+/* open another page's text out of sight, read or change it, and save it */
+async function withPageDoc(pid, fn, write){
+  const p = pages.get(pid); if (!p) return null;
+  const host = document.createElement('div'); host.style.display = 'none'; host.dataset.headless = '1'; document.body.appendChild(host);
+  const yd = new Y.Doc(); const u = await db.doc(pid); if (u) Y.applyUpdate(yd, u);
+  const frag = yd.getXmlFragment('default'); const ed = makeEditor(host, yd);
+  try {
+    for (let i = 0; i < 40; i++) { await sleep(25); if (!frag.length || ed.state.doc.childCount >= frag.length) break; }
+    await sleep(25);
+    const out = await fn(ed);
+    if (write && out !== false) {
+      const html = ed.getHTML();
+      p.links = [...new Set([...html.matchAll(/href="#page:([a-z0-9]+)"/g), ...html.matchAll(/data-lp="([a-z0-9]+)"/g)].map(m => m[1]))];
+      p.files = [...new Set([...html.matchAll(/data-fid="([a-z0-9]+)"/g)].map(m => m[1]))];
+      p.text = ed.getText({ blockSeparator: '\n' }).slice(0, 50000); p.updated = Date.now(); p.eby = me();
+      await db.putDoc(pid, Y.encodeStateAsUpdate(yd)); await savePages([p], 1);
+    }
+    return out;
+  } finally { ed.destroy(); yd.destroy(); host.remove(); }
+}
+function grabBlock(ed, lb){
+  const pos = findBid(ed.state.doc, lb); if (pos == null) return null;
+  const n = ed.state.doc.nodeAt(pos), j = n.toJSON();
+  if (n.type.name === 'listItem' || n.type.name === 'taskItem') {   /* a list item shows inside a one-item list of the same style */
+    const $p = ed.state.doc.resolve(pos), par = $p.parent, a = { ...par.attrs };
+    if ('start' in a) a.start = (+par.attrs.start || 1) + $p.index();
+    return { doc: { type: 'doc', content: [{ type: par.type.name, attrs: a, content: [j] }] }, wrapped: true, text: n.textContent };
+  }
+  return { doc: { type: 'doc', content: [j] }, wrapped: false, text: n.textContent };
+}
+async function readLinkedBlock(lp, lb){
+  if (!live(pages.get(lp))) return null;
+  if (lp === currentId && editor && !editor.isDestroyed) return grabBlock(editor, lb);
+  return withPageDoc(lp, (ed) => grabBlock(ed, lb), false);
+}
+function putBlock(ed, lb, nodes){
+  const pos = findBid(ed.state.doc, lb); if (pos == null) return false;
+  const n = ed.state.doc.nodeAt(pos);
+  return ed.chain().insertContentAt({ from: pos, to: pos + n.nodeSize }, nodes, { updateSelection: false }).run();
+}
+async function writeLinked(v){
+  clearTimeout(v.t); v.t = null;
+  if (!v.ed || v.ed.isDestroyed || !v.dirty) return; v.dirty = false;
+  let nodes = v.ed.getJSON().content || [];
+  if (v.wrapped) nodes = nodes.flatMap(l => l.content || []);
+  if (!nodes.length) nodes = [{ type: 'paragraph' }];
+  nodes[0] = { ...nodes[0], attrs: { ...(nodes[0].attrs || {}), bid: v.lb } };
+  v.writing = true;
+  try {
+    if (v.lp === currentId && editor && !editor.isDestroyed) putBlock(editor, v.lb, nodes);
+    else await withPageDoc(v.lp, (ed) => putBlock(ed, v.lb, nodes), true);
+  } catch (err) { toast('⚠ The linked block could not update its source: ' + err.message); }
+  v.writing = false;
+  for (const o of linkedViews) if (o !== v && o.lp === v.lp && o.lb === v.lb) o.refresh();
+}
+function makeLinkedView(node, hostEd){
+  const { lp, lb } = node.attrs, dom = document.createElement('div');
+  dom.className = 'lnkBlock'; dom.contentEditable = 'false';
+  const src = pages.get(lp), name = src ? titleOf(src) : 'a missing page';
+  const main = hostEd.options.element && hostEd.options.element.id === 'editorHost';
+  dom.innerHTML = `<div class="lbTag" title="Linked block · source: ${esc(src ? pathOf(src) : 'missing')}"><span class="lbSrc">🔁 Linked from <b>${esc(name)}</b></span><span class="grow"></span>${main ? '<button data-a="src" title="Open the source page at this block">↗ Source</button><button data-a="plain" title="Turn this into a plain link">🔗 Plain link</button>' : ''}</div><div class="lbBody"></div>`;
+  const body = dom.querySelector('.lbBody');
+  const v = { dom, lp, lb, body, ed: null, t: null, dirty: false, wrapped: false };
+  v.refresh = async () => {
+    if (!main) { body.innerHTML = '<p class="muted small">(a linked block: open its page to see it)</p>'; return; }
+    const r = await readLinkedBlock(lp, lb);
+    if (!r) { if (v.ed) { v.ed.destroy(); v.ed = null; } body.innerHTML = '<p class="muted small">⚠ The source block is gone (deleted, or its page is in the Trash).</p>'; return; }
+    v.wrapped = r.wrapped;
+    if (v.ed && !v.ed.isDestroyed) { if (!v.ed.isFocused && !v.dirty) v.ed.commands.setContent(r.doc, { emitUpdate: false }); return; }
+    body.innerHTML = '';
+    v.ed = new Editor({ element: body, extensions: cxExtensions(true), content: r.doc, editable: !document.body.classList.contains('pageLocked'),
+      onUpdate: () => { v.dirty = true; clearTimeout(v.t); v.t = setTimeout(() => writeLinked(v), 700); },
+      onBlur: () => { if (v.dirty) writeLinked(v); } });
+  };
+  dom.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-a]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+    if (b.dataset.a === 'src') { location.hash = `#p=${lp}&b=${lb}`; return; }
+    const pos = typeof v.getPos === 'function' ? v.getPos() : null; if (pos == null) return;
+    hostEd.chain().insertContentAt({ from: pos, to: pos + 1 }, { type: 'paragraph', content: [{ type: 'text', text: `🔗 block in “${name}”`, marks: [{ type: 'link', attrs: { href: appLink(lp, lb) } }] }] }).run();
+  });
+  linkedViews.add(v); v.refresh();
+  return v;
+}
+const LinkedBlock = TNode.create({
+  name: 'linkedBlock', group: 'block', atom: true, selectable: true, draggable: true,
+  addAttributes(){
+    const at = (k) => ({ default: null, parseHTML: el => el.getAttribute('data-' + k), renderHTML: a => a[k] ? { ['data-' + k]: a[k] } : {} });
+    return { lp: at('lp'), lb: at('lb') };
+  },
+  parseHTML(){ return [{ tag: 'div[data-type="linked"]' }]; },
+  renderHTML({ HTMLAttributes }){ return ['div', { 'data-type': 'linked', ...HTMLAttributes }]; },
+  renderText({ node }){ return '🔁 linked block'; },
+  addNodeView(){
+    return ({ node, editor: hostEd, getPos }) => {
+      const v = makeLinkedView(node, hostEd); v.getPos = getPos;
+      return { dom: v.dom, ignoreMutation: () => true, stopEvent: (e) => !!(e.target && e.target.closest && e.target.closest('.lbBody, button')),
+        destroy(){ if (v.dirty) writeLinked(v).finally(() => { if (v.ed) v.ed.destroy(); }); else if (v.ed) v.ed.destroy(); linkedViews.delete(v); } };
+    };
+  }
+});
+function pasteLinkedBlock(lk){
+  if (!live(pages.get(lk.lp))) { toast('That block’s page is not on this device (or it is in the Trash).'); return; }
+  const { $from } = editor.state.selection, empty = $from.parent.type.name === 'paragraph' && !$from.parent.content.size && $from.depth >= 1;
+  const node = { type: 'linkedBlock', attrs: lk };
+  if (empty) editor.chain().focus().insertContentAt({ from: $from.before(), to: $from.after() }, node).run();
+  else editor.chain().focus().insertContent(node).run();
+  toast('🔁 Linked block: edits here change the source block too. 🔗 Plain link turns it back into a link.', 5000);
+}
+/* the source block changed on this page: copies of it on this page follow */
+let lnkT = null;
+function refreshLinkedHere(){ clearTimeout(lnkT); lnkT = setTimeout(() => { for (const v of linkedViews) if (v.lp === currentId && !(v.ed && v.ed.isFocused) && !v.dirty) v.refresh(); }, 400); }
 /* ---------- block times (CX-8: 5.4): every block keeps an id, when it was made and last edited, and by whom ----------
    bid = id · bc = created (0 = before W04) · bcb = created by · bu = last edited · be = edited by. Blocks from before W04
    get an id the first time they are edited. Edit times are refreshed at most once a minute per block. */
-const META_TYPES = ['paragraph', 'heading', 'listItem', 'taskItem', 'blockquote', 'codeBlock', 'details', 'table', 'fileBlock', 'breadcrumb', 'horizontalRule'];
+const META_TYPES = ['paragraph', 'heading', 'listItem', 'taskItem', 'blockquote', 'codeBlock', 'details', 'table', 'fileBlock', 'linkedBlock', 'breadcrumb', 'horizontalRule'];
 const metaKey = new PluginKey('cxBlockMeta');
 const numAttr = (k) => ({ default: null, keepOnSplit: false, parseHTML: el => el.hasAttribute('data-' + k) ? +el.getAttribute('data-' + k) || 0 : null, renderHTML: a => a[k] != null ? { ['data-' + k]: a[k] } : {} });
 const strAttr = (k) => ({ default: null, keepOnSplit: false, parseHTML: el => el.getAttribute('data-' + k), renderHTML: a => a[k] ? { ['data-' + k]: a[k] } : {} });
@@ -1164,7 +1313,7 @@ const BlockMeta = Extension.create({
             return true;
           });
         }
-        return n ? tr.setMeta(metaKey, true).setMeta('addToHistory', false) : null;
+        return n ? tr.setMeta(metaKey, true) : null;   /* CX-10: 1.2.1 — no 'skip undo' flag: it made the user's own edit un-undoable */
       }
     })];
   }
@@ -1193,25 +1342,30 @@ async function addFiles(files, pos){
 }
 function pickFiles(){ $('#fileIn').click(); }
 
+/* the editor's building blocks; a linked block's small editor (mini) keeps its own undo instead of the shared one */
+function cxExtensions(mini){
+  return [
+    StarterKit.configure({ ...(mini ? {} : { undoRedo: false }), orderedList: false, bulletList: false, listItem: false, link: { openOnClick: false, autolink: true, defaultProtocol: 'https', isAllowedUri: (url, ctx) => url.startsWith('#page:') || ctx.defaultValidate(url) } }),
+    CxOrderedList, CxBulletList, CxListItem,
+    TextStyleKit.configure({ lineHeight: false }),
+    TaskList, TaskItem.configure({ nested: true }),
+    Details.configure({ persist: true, HTMLAttributes: { class: 'details' } }), DetailsSummary, DetailsContent,
+    TableKit.configure({ table: { resizable: true } }),
+    TextAlign.configure({ types: ['heading', 'paragraph'] }),
+    Placeholder.configure({ placeholder: mini ? '' : 'Write here…' }),
+    BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, FileBlock, LinkedBlock, BlockMeta
+  ];
+}
 function makeEditor(el, ydoc){
   return new Editor({
     element: el,
-    extensions: [
-      StarterKit.configure({ undoRedo: false, orderedList: false, bulletList: false, listItem: false, link: { openOnClick: false, autolink: true, defaultProtocol: 'https', isAllowedUri: (url, ctx) => url.startsWith('#page:') || ctx.defaultValidate(url) } }),
-      CxOrderedList, CxBulletList, CxListItem,
-      TextStyleKit.configure({ lineHeight: false }),
-      TaskList, TaskItem.configure({ nested: true }),
-      Details.configure({ persist: true, HTMLAttributes: { class: 'details' } }), DetailsSummary, DetailsContent,
-      TableKit.configure({ table: { resizable: true } }),
-      TextAlign.configure({ types: ['heading', 'paragraph'] }),
-      Placeholder.configure({ placeholder: 'Write here…' }),
-      BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, FileBlock, BlockMeta,
-      Collaboration.configure({ document: ydoc, field: 'default' })
-    ],
+    extensions: [...cxExtensions(false), Collaboration.configure({ document: ydoc, field: 'default' })],
     editorProps: {
       /* a copied file or image (no text with it) becomes a file block; copied text pastes as usual */
       handlePaste: (view, event) => {
         const cd = event.clipboardData; const fl = cd ? [...cd.files] : [];
+        const lk = blockLinkOf(cd ? cd.getData('text/plain') : '');   /* CX-10: 2.1.1 — a pasted link to a block becomes a linked block */
+        if (lk && el.id === 'editorHost') { event.preventDefault(); pasteLinkedBlock(lk); return true; }
         if (!fl.length || (cd.getData('text/plain') || '').trim()) return false;
         event.preventDefault(); addFiles(fl); return true;
       },
@@ -1230,7 +1384,7 @@ function makeEditor(el, ydoc){
     onSelectionUpdate: () => { syncToolbar(); placeBubble(); handleForCursor(); },
     onTransaction: ({ transaction: tr }) => {
       syncToolbar();
-      if (tr.docChanged) { clearTimeout(cmT); cmT = setTimeout(renderCommentMarks, 300); }
+      if (tr.docChanged) { clearTimeout(cmT); cmT = setTimeout(renderCommentMarks, 300); if (linkedViews.size && el.id === 'editorHost') refreshLinkedHere(); }
       if (tr.docChanged && !tr.getMeta('y-sync$')) {
         let n = 0; for (const s of tr.steps) { if (s.slice) n += Math.max(1, (s.to - s.from) + s.slice.size); else n += 1; }
         noteChange(n);
@@ -1247,7 +1401,7 @@ async function flushSave(){
   const p = pages.get(currentId);
   if (!p || !ydoc || !editor || editor.isDestroyed) return;
   const html = editor.getHTML();
-  p.links = [...new Set([...html.matchAll(/href="#page:([a-z0-9]+)"/g)].map(m => m[1]))];
+  p.links = [...new Set([...html.matchAll(/href="#page:([a-z0-9]+)"/g), ...html.matchAll(/data-lp="([a-z0-9]+)"/g)].map(m => m[1]))];
   p.files = [...new Set([...html.matchAll(/data-fid="([a-z0-9]+)"/g)].map(m => m[1]))];
   p.text = editor.getText({ blockSeparator: '\n' }).slice(0, 50000);
   p.updated = Date.now(); p.eby = me();
@@ -1832,25 +1986,11 @@ function flashBlock(bid){
   if (dom && dom.scrollIntoView) dom.scrollIntoView({ block: 'center', behavior: 'smooth' });
   if (node.nodeSize > 2) { editor.view.dispatch(editor.state.tr.setMeta(flashKey, { from: pos + 1, to: pos + node.nodeSize - 1 })); setTimeout(() => { if (editor && !editor.isDestroyed) editor.view.dispatch(editor.state.tr.setMeta(flashKey, null)); }, 2600); }
 }
-function focusBlock(bid){
-  if (!editor || editor.isDestroyed) return;
-  if (findBid(editor.state.doc, bid) == null) { toast('That block is no longer on this page.'); return; }
-  editor.view.dispatch(editor.state.tr.setMeta(focusKey, bid));
-  const bar = $('#focusBar');
-  bar.innerHTML = `<span>🔗 <b>Block view</b> — only the linked block of this page is shown.</span><button id="fbAll" class="on">📄 Show the whole page</button>`;
-  bar.classList.add('show'); $('#fbAll').onclick = () => unfocusBlock(bid);
-  $('#pageView').scrollTop = 0; setTimeout(renderCommentMarks, 60);
-}
-function unfocusBlock(bid){
-  $('#focusBar').classList.remove('show');
-  if (editor && !editor.isDestroyed) { editor.view.dispatch(editor.state.tr.setMeta(focusKey, null)); if (bid) setTimeout(() => flashBlock(bid), 60); }
-  setTimeout(renderCommentMarks, 90);
-}
 async function followHash(){
   const m = /#p=([a-z0-9]+)(?:&b=([a-z0-9]+))?/i.exec(location.hash); if (!m) return false;
   history.replaceState(null, '', location.pathname + location.search);
   if (!live(pages.get(m[1]))) { toast('That page is not on this device (or it is in the Trash).'); return false; }
-  await openPage(m[1]); if (m[2]) setTimeout(() => focusBlock(m[2]), 200);
+  await openPage(m[1]); if (m[2]) setTimeout(() => flashBlock(m[2]), 250);   /* CX-10: 2.1.1 — the page opens as it is; the linked block flashes */
   return true;
 }
 const isAppLink = (href) => { try { const u = new URL(href, location.href); return u.origin === location.origin && u.pathname === location.pathname && /^#p=/.test(u.hash); } catch { return false; } };
@@ -1925,6 +2065,7 @@ function applyLock(){
   const p = pages.get(currentId), on = !!(p && p.locked);
   if (editor && !editor.isDestroyed) editor.setEditable(!on && !document.body.classList.contains('present'));
   $('#pageTitle').readOnly = on; document.body.classList.toggle('pageLocked', on); if (on) hideHandle();
+  for (const v of linkedViews) if (v.ed && !v.ed.isDestroyed) v.ed.setEditable(!on);
 }
 async function toggleLock(id){
   const p = pages.get(id); if (!p) return; p.locked = !p.locked; if (!p.locked) delete p.locked;
@@ -2067,7 +2208,7 @@ function renderCommentMarks(){
   const paper = $('#paper'), pr = paper.getBoundingClientRect();
   for (const [bid, arr] of Object.entries(p.comments)) {
     if (!arr || !arr.length) continue;
-    const el = document.querySelector(`#editorHost [data-bid="${bid}"]`); if (!el || !el.offsetHeight) continue;
+    const el = [...document.querySelectorAll(`#editorHost [data-bid="${bid}"]`)].find(x => !x.closest('.lbBody')); if (!el || !el.offsetHeight) continue;
     const st = cmBlockState(p, bid), n = arr.reduce((a, c) => a + 1 + (c.replies || []).length, 0);
     const b = document.createElement('button'); b.className = 'cmMark ' + st; b.textContent = '💬 ' + n;
     b.title = { new: 'New comment (not seen yet, or no reply yet)', open: 'Open comment (has a reply, not resolved)', done: 'Resolved comments' }[st];
@@ -2090,6 +2231,7 @@ $('#moreBtn').onclick = (e) => {
     { t: 'Import a CSV as a database…', ic: '⤒', fn: () => { csvParent = null; $('#csvFile').click(); } },
     null,
     { t: 'Trash', ic: '🗑', fn: () => $('#trashBtn').click() },
+    { t: 'Sync between devices…', ic: '🔄', fn: syncDialog },
     { t: 'Settings', ic: '⚙', fn: settingsDialog },
     { t: 'About Cortex ' + BUILD, ic: 'ℹ', fn: aboutDialog }
   ], { foot: p && live(p) ? pageInfo(p) : '' });
@@ -2129,7 +2271,7 @@ function titleSizeMenu(anchor){
   openMenu(anchor, [{ h: 'Title size · ★ = default' }, { chips: withVals([18, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44, 48, 56, 64, 72].map(String), cur).map(s => [(s === '30' ? '★' : '') + s, () => setTitleStyle({ titleSize: s === '30' ? null : s + 'px' }), s === cur]) },
     ['Custom…', () => { const n = parseFloat(prompt('Title size in px:', cur) || ''); if (n > 0) setTitleStyle({ titleSize: n + 'px' }); }]], 'Page title');
 }
-const TYPES = [['p', 'Text'], ['h1', 'Heading 1'], ['h2', 'Heading 2'], ['h3', 'Heading 3'], ['ul', '• Bullet list'], ['ol', '1. Numbered list'], ['todo', '☑ To-do list'], ['toggle', '▸ Toggle list'], ['quote', '❝ Quote'], ['code', '{ } Code']];
+const TYPES = [['p', 'Text'], ['h1', 'Heading 1'], ['h2', 'Heading 2'], ['h3', 'Heading 3'], ['h4', 'Heading 4'], ['ul', '• Bullet list'], ['ol', '1. Numbered list'], ['todo', '☑ To-do list'], ['toggle', '▸ Toggle list'], ['quote', '❝ Quote'], ['code', '{ } Code']];
 const LIST_TYPES = { ul: 'bulletList', ol: 'orderedList', todo: 'taskList' };
 function findUp(names, outermost){
   const $f = editor.state.selection.$from; let hit = null;
@@ -2138,7 +2280,7 @@ function findUp(names, outermost){
 }
 function currentType(){
   const e = editor; if (!e) return 'p';
-  if (e.isActive('heading', { level: 1 })) return 'h1'; if (e.isActive('heading', { level: 2 })) return 'h2'; if (e.isActive('heading', { level: 3 })) return 'h3';
+  if (e.isActive('heading', { level: 1 })) return 'h1'; if (e.isActive('heading', { level: 2 })) return 'h2'; if (e.isActive('heading', { level: 3 })) return 'h3'; if (e.isActive('heading', { level: 4 })) return 'h4';
   if (e.isActive('codeBlock')) return 'code';
   const l = findUp(['bulletList', 'orderedList', 'taskList']);
   if (l) return { bulletList: 'ul', orderedList: 'ol', taskList: 'todo' }[l.node.type.name];
@@ -2208,7 +2350,52 @@ function typeMenu(anchor){
   if (titleMode()) { titleOnly(); return; }
   if (!ready()) return;
   const cur = currentType();
-  openMenu(anchor, [...TYPES.map(([k, l]) => [l, () => setBlock(k), k === cur]), null, ['⤷ Breadcrumb (page path)', () => setBlock('crumb')], ['📎 File or image…', pickFiles]], 'Turn into');
+  openMenu(anchor, [...TYPES.map(([k, l]) => [l, () => setBlock(k), k === cur]), null, ...PAGE_TYPES.map(([l, fn]) => [l, fn]), null, ['⤷ Breadcrumb (page path)', () => setBlock('crumb')], ['📎 File or image…', pickFiles]], 'Turn into');
+}
+/* CX-10 add. 2.1, 2.3, 2.4: Turn into → Page / Page in… / Database. The line becomes a link to the new page, which opens.
+   Its text becomes the new page's title. A new database starts with "Choose fields". */
+const PAGE_TYPES = [['📄 Page (inside this page)', () => turnIntoPage()], ['📂 Page in…', () => pickPageFor('Page in…', (id) => turnIntoPage(id))], ['🗃️ Database (inside this page)', () => turnIntoPage(undefined, true)]];
+async function turnIntoPage(parentId, asDb){
+  if (!ready() || lockedNow()) return;
+  const host = parentId === undefined ? currentId : parentId, srcId = currentId;
+  const sel = editor.state.selection, $f = sel.$from, tb = $f.parent;
+  const swap = $f.depth > 0 && ['paragraph', 'heading'].includes(tb.type.name);
+  const from = swap ? $f.before() : ($f.depth > 0 ? $f.after(1) : sel.from), to = swap ? $f.after() : from;
+  const title = swap ? tb.textContent.trim().slice(0, 200) : '';
+  let np;
+  if (asDb) { const cfg = await dbStarterDialog(title); if (!cfg) return; np = { ...makePage(host, cfg.name), icon: '🗃️', db: newDbDef(cfg.fields), style: { width: 'wide' } }; }
+  else np = makePage(host, title);
+  if (!editor || currentId !== srcId) return;
+  const ch = [np]; const par = host && pages.get(host); if (par) { par.open = true; ch.push(par); }
+  await savePages(ch);
+  editor.chain().insertContentAt({ from, to }, { type: 'paragraph', content: [{ type: 'text', text: titleOf(np), marks: [{ type: 'link', attrs: { href: '#page:' + np.id } }] }] }).run();
+  await flushSave(); await openPage(np.id);
+  if (!title || asDb) { $('#pageTitle').focus(); $('#pageTitle').select(); }
+  toast(asDb ? 'New database: ＋ New adds rows; ⚙ DB Fields changes the fields. The line you came from links here.' : `New page${par ? ' inside “' + titleOf(par) + '”' : ''}. The line you came from links here.`, 5000);
+}
+/* a page picker: 🔍 search at the top, A → Z (CX-10 add. 2.4) */
+function pickPageFor(head, done){
+  const list = [...pages.values()].filter(p => live(p) && !p.rowOf).sort((a, b) => titleOf(a).localeCompare(titleOf(b), undefined, { sensitivity: 'base' }));
+  modal(`<h3>📂 ${esc(head)}</h3><p class="small muted" style="margin-top:0">Pick the page the new page goes inside (A → Z).</p>
+    <input type="search" id="ppQ" placeholder="🔍 Search pages" style="width:100%"><div class="pickList" id="ppList"><div data-v="">⬆ Top level (no parent page)</div>${list.map(p => `<div data-v="${p.id}" title="${esc(pathOf(p))}">${iconHTML(p)} ${esc(titleOf(p))} <span class="muted" style="font-size:12px">${esc(ancestors(p.id).map(titleOf).join(' / '))}</span></div>`).join('')}</div><div class="btns"><button id="ppCancel">Cancel</button></div>`);
+  $('#ppCancel').onclick = closeModal;
+  $('#ppQ').oninput = (e) => { const q = e.target.value.trim(); $('#ppQ').classList.toggle('active', !!q); const w = q.toLowerCase().split(/\s+/).filter(Boolean); document.querySelectorAll('#ppList div[data-v]').forEach(x => { const t = x.textContent.toLowerCase(); x.style.display = w.every(s => t.includes(s)) ? '' : 'none'; }); };
+  $('#ppList').onclick = (e) => { const x = e.target.closest('div[data-v]'); if (!x) return; closeModal(); done(x.dataset.v || null); };
+  if (!isTouch) setTimeout(() => $('#ppQ').focus(), 0);
+}
+/* the starter for a new database: its name and which fields it begins with (more any time in ⚙ DB Fields) */
+const DB_STARTER = [['status', '▾ Status (Not started / In progress / Done)', 1], ['tags', '☰ Tags', 1], ['date', '📅 Date', 1], ['notes', '≡ Notes', 1], ['number', '# Number', 0], ['check', '☑ Done (tick box)', 0], ['url', '🔗 Web link', 0], ['priority', '▾ Priority (High / Normal / Low)', 0]];
+function dbStarterDialog(name){
+  return new Promise((res) => {
+    modal(`<h3>🗃️ New database · choose fields</h3>
+      <label class="small">Name<br><input id="dsName" value="${esc(name || 'New database')}" style="width:100%"></label>
+      <p class="small muted" style="margin:10px 0 4px">Every row has a <b>Name</b>. Tick the other fields to start with:</p>
+      <div class="dragList" id="dsList">${DB_STARTER.map(([k, l, on]) => `<label class="dr"><input type="checkbox" data-k="${k}" ${on ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>
+      <div class="btns"><button id="dsCancel">Cancel</button><button id="dsOk" class="on">Create database</button></div>`);
+    $('#dsCancel').onclick = () => { closeModal(); res(null); };
+    $('#dsOk').onclick = () => { const fields = [...document.querySelectorAll('#dsList input:checked')].map(i => i.dataset.k); const n = $('#dsName').value.trim() || 'New database'; closeModal(); res({ name: n, fields }); };
+    setTimeout(() => { $('#dsName').focus(); $('#dsName').select(); }, 0);
+  });
 }
 /* Defaults (CX-6: 2.1.1): the value in effect is blue; ★ marks the default; "★ Change the default…" sets it for every page on this device. */
 const withVals = (arr, ...more) => [...new Set([...arr, ...more.filter(x => x != null && x !== '').map(String)])].sort((a, b) => parseFloat(a) - parseFloat(b));
@@ -2395,6 +2582,7 @@ function blockElAt(x, y){
   for (let px = Math.max(x, tr.left + 2); px < tr.right; px += 14) {
     const el = document.elementFromPoint(px, y);
     if (!el || !tip.contains(el) || el === tip || /^(UL|OL)$/.test(el.tagName)) { if (px > tr.left + 260) break; continue; }
+    const lk = el.closest('.lnkBlock'); if (lk && tip.contains(lk)) return lk;   /* a linked block moves as one block */
     const b = el.closest(BLOCK_SEL); if (b && tip.contains(b)) return b;
   }
   return null;
@@ -2488,14 +2676,14 @@ function blockMenu(){
   const link = !atom && el.querySelector && el.querySelector('a[href^="#page:"]'), lpid = link ? link.getAttribute('href').slice(6) : null;
   const entries = [];
   if (!atom) {
-    entries.push({ t: 'Turn into', ic: '⟳', sub: () => TYPES.map(([k, l]) => ({ t: l, fn: () => into(k) })) });
+    entries.push({ t: 'Turn into', ic: '⟳', sub: () => [...TYPES.map(([k, l]) => ({ t: l, fn: () => into(k) })), null, ...PAGE_TYPES.map(([l, fn]) => ({ t: l, fn: () => { caretInto(P() + (isLi ? 2 : 1)); fn(); } }))] });
     entries.push({ t: 'Color', ic: '🎨', sub: () => [{ h: 'Text color' }, { t: 'Default', icHtml: sw('var(--ink)'), fn: () => paint('fg', null) }, ...BLOCK_COLORS.map(([n, c]) => ({ t: n + ' text', icHtml: sw(c), fn: () => paint('fg', c) })),
       { h: 'Background' }, { t: 'Default background', icHtml: sw('transparent', true), fn: () => paint('bg', null) }, ...BLOCK_BGS.map(([n, c]) => ({ t: n + ' background', icHtml: sw(c, true), fn: () => paint('bg', c) })),
       null, { t: 'More colors…', ic: '🖌', fn: () => { editor.chain().focus().setTextSelection(range()).run(); openColorPop($('#bhDrag'), 'fg'); } }] });
   }
   if (lpid && live(pages.get(lpid))) entries.push({ h: 'Page: ' + titleOf(pages.get(lpid)) }, ...pageActions(lpid, true));
   entries.push(null,
-    { t: 'Copy link to block', ic: '🔗', fn: () => copyText(appLink(currentId, ensureBid(P())), 'Link to this block copied.') },
+    { t: 'Copy link to block', ic: '🔗', fn: () => copyText(appLink(currentId, ensureBid(P())), 'Link copied. Paste it into any page to make a 🔁 linked block (a live copy).') },
     { t: 'Duplicate', ic: '⧉', fn: () => { const p = P(), n = N(); editor.chain().insertContentAt(p + n.nodeSize, n.toJSON()).run(); } },
     { t: 'Move to page…', ic: '↪', fn: () => moveBlockDialog(P()) },
     { t: 'Comment', ic: '💬', fn: () => commentDialog(ensureBid(P())) },
@@ -2850,6 +3038,7 @@ async function openIconPicker(pid){
     <div class="top"><h3>${iconHTML(p)} Page icon · ${esc(titleOf(p))}</h3>
       <label class="tog" title="Pick up to 4 icons that show side by side"><input type="checkbox" id="icMulti" ${IC.multi ? 'checked' : ''}> Multi</label>
       <label class="tog" title="Show each icon's name under it"><input type="checkbox" id="icNames" ${IC.names ? 'checked' : ''}> Names</label>
+      <button id="icRemove" title="Show no icon on this page (side panel, tabs, title)">🚫 Remove icon</button>
       <button id="icClose" class="plain" title="Close">✕</button></div>
     <div class="top"><button id="icImport" title="Add your own icons (PNG, JPG, WebP, SVG, GIF)">⤒ Import icon</button><input type="file" id="icFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" multiple hidden>
       <input type="search" id="icQ" placeholder="🔍 Search icons by name">
@@ -2869,6 +3058,7 @@ async function openIconPicker(pid){
   $('#icImport').onclick = () => $('#icFile').click();
   $('#icFile').onchange = (e) => importIcons([...e.target.files]).finally(() => { e.target.value = ''; });
   $('#icNone').onclick = () => { setIcons(IC.pid, []); closeIconPicker(); };
+  $('#icRemove').onclick = () => { setIcons(IC.pid, 'none'); closeIconPicker(); };
   $('#icUseTyped').onclick = () => { const v = $('#icType').value.trim(); if (!v) return; if (IC.multi) toggleSel(v); else { setIcons(IC.pid, [v]); closeIconPicker(); } };
   $('#icUse').onclick = () => { setIcons(IC.pid, IC.sel); closeIconPicker(); };
   $('#icModal').onmousedown = (e) => { if (e.target.id === 'icModal') closeIconPicker(); };
@@ -2919,8 +3109,10 @@ function toggleSel(r){
 }
 async function setIcons(pid, refs){
   const p = pages.get(pid); if (!p) return;
+  const none = refs === 'none'; if (none) refs = [];   /* CX-10: 4.15.1 — 'none' = no icon at all */
   p.icons = refs.length ? refs.slice(0, 4) : null;
-  p.icon = refs.length ? refText(refs[0]) : '📄';
+  p.icon = none ? '' : refs.length ? refText(refs[0]) : '📄';
+  if (none) p.noIcon = true; else delete p.noIcon;
   for (const r of refs) { const rec = ls.get('cx-recent-icons', []); ls.set('cx-recent-icons', [r, ...rec.filter(x => x !== r)].slice(0, 40)); }
   await savePages([p]);
   renderTree(); renderCrumbs(); renderFoot(); if (pid === currentId) renderHeadIcon();
@@ -3109,7 +3301,7 @@ const saveBk = () => ls.set('cx-bk-state', bk);
 let autoT = null, bkSaveT = null;
 function noteChange(n){
   if (!n) return;
-  bk.dirty = true; bk.sinceKept += n;
+  bk.dirty = true; bk.sinceKept += n; syncSoon();
   clearTimeout(bkSaveT); bkSaveT = setTimeout(saveBk, 1500);
   if (settings.bk.auto === 'change') { clearTimeout(autoT); autoT = setTimeout(() => autoBackup(false), 60000); }
 }
@@ -3328,8 +3520,8 @@ ${LIST_CSS}
 /* ================= databases (P2 · W03) =================
    A database is a page with p.db = { props, views, view }. Its rows are pages too (p.rowOf = database id), so every row
    can be opened as a full page. Sub-items: a row's parentId is another row (any depth). Rows stay out of the side panel. */
-const PTYPES = [['text', '≡ Text'], ['number', '# Number'], ['select', '▾ Select'], ['multi', '☰ Multi-select'], ['date', '📅 Date'], ['check', '☑ Checkbox'], ['url', '🔗 Web link'], ['relation', '⇄ Relation (to a database)']];
-const PICON = { title: 'Aa', text: '≡', number: '#', select: '▾', multi: '☰', date: '📅', check: '☑', url: '🔗', relation: '⇄' };
+const PTYPES = [['text', '≡ Text'], ['number', '# Number'], ['select', '▾ Select'], ['multi', '☰ Multi-select'], ['date', '📅 Date'], ['check', '☑ Checkbox'], ['url', '🔗 Web link'], ['relation', '⇄ Relation (to a database)'], ['formula', 'ƒ Formula (worked out from other fields)']];
+const PICON = { title: 'Aa', text: '≡', number: '#', select: '▾', multi: '☰', date: '📅', check: '☑', url: '🔗', relation: '⇄', formula: 'ƒ' };
 const OPT_COLORS = ['#e3e2e0', '#eedfd8', '#fadec9', '#fdecc8', '#dbeddb', '#d3e5ef', '#e8deee', '#f5e0e9', '#ffe2dd', '#c9e7f5'];
 const isDb = (p) => !!(p && p.db && Array.isArray(p.db.props));
 const rowKids = (pid) => [...pages.values()].filter(p => live(p) && p.rowOf && p.parentId === pid).sort((a, b) => a.order - b.order);
@@ -3341,11 +3533,160 @@ const isoDate = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStar
 const toIso = (s) => { s = String(s).trim(); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10); const t = Date.parse(s); return isNaN(t) ? null : isoDate(new Date(t)); };
 const dbState = { sel: new Set(), q: '', qf: '', showFilters: false };
 let dbQT = null, csvParent = null;
-const fmtNum = (prop, v) => { const n = +v; if (v === '' || v == null || !isFinite(n)) return ''; return prop.fmt === 'usd' ? n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : n.toLocaleString('en-US', { maximumFractionDigits: 4 }); };
+/* numbers: plain, currency, percent or date; decimals; thousands separator (prop.nf, CX-10 add. 3.1.2; the older prop.fmt 'usd' still works) */
+const fmtNum = (prop, v) => {
+  const n = +v; if (v === '' || v == null || typeof v === 'boolean' || !isFinite(n)) return '';
+  const f = prop.nf || (prop.fmt === 'usd' ? { style: 'currency', cur: 'USD' } : {});
+  if (f.style === 'date') { const dt = new Date(n * 86400000); return isNaN(dt) ? '' : dt.toISOString().slice(0, 10); }
+  const o = { useGrouping: f.sep !== false };
+  if (f.style === 'currency') { o.style = 'currency'; o.currency = f.cur || 'USD'; } else if (f.style === 'percent') o.style = 'percent';
+  if (f.dec != null) { o.minimumFractionDigits = o.maximumFractionDigits = f.dec; } else if (f.style !== 'currency') o.maximumFractionDigits = f.style === 'percent' ? 2 : 4;
+  try { return n.toLocaleString('en-US', o); } catch { return String(n); }
+};
+/* ---------- ƒ Formula fields (CX-10 add. 3.1): spreadsheet-style formulas, e.g.  [Qty] * [Est. price]  or  ROUNDUP(SUM([A], [B]) / 2, 0)
+   Fields are named in [square brackets]. Operators + − * / ^ & (joins text) % = <> < > <= >= and ( ). Text in "quotes". ---------- */
+const FX_FUNCS = {
+  SUM: (...a) => fxNums(a).reduce((s, x) => s + x, 0),
+  AVERAGE: (...a) => { const n = fxNums(a); if (!n.length) throw fxE('#DIV/0!'); return n.reduce((s, x) => s + x, 0) / n.length; },
+  MEDIAN: (...a) => { const n = fxNums(a).sort((x, y) => x - y); if (!n.length) throw fxE('#NUM!'); const m = n.length >> 1; return n.length % 2 ? n[m] : (n[m - 1] + n[m]) / 2; },
+  MIN: (...a) => { const n = fxNums(a); return n.length ? Math.min(...n) : 0; }, MAX: (...a) => { const n = fxNums(a); return n.length ? Math.max(...n) : 0; },
+  COUNT: (...a) => fxNums(a).length, COUNTA: (...a) => a.flat().filter(x => !isEmpty(x)).length, COUNTBLANK: (...a) => a.flat().filter(x => isEmpty(x)).length,
+  ROUND: (x, d = 0) => fxRound(fxNum(x), fxNum(d), Math.round), ROUNDUP: (x, d = 0) => fxRound(fxNum(x), fxNum(d), (v) => Math.sign(v) * Math.ceil(Math.abs(v) - 1e-9)),
+  ROUNDDOWN: (x, d = 0) => fxRound(fxNum(x), fxNum(d), Math.trunc), INT: (x) => Math.floor(fxNum(x)), TRUNC: (x, d = 0) => fxRound(fxNum(x), fxNum(d), Math.trunc),
+  CEILING: (x, s = 1) => { s = fxNum(s) || 1; return Math.ceil(fxNum(x) / s) * s; }, FLOOR: (x, s = 1) => { s = fxNum(s) || 1; return Math.floor(fxNum(x) / s) * s; },
+  ABS: (x) => Math.abs(fxNum(x)), SIGN: (x) => Math.sign(fxNum(x)), SQRT: (x) => { x = fxNum(x); if (x < 0) throw fxE('#NUM!'); return Math.sqrt(x); },
+  POWER: (x, y) => Math.pow(fxNum(x), fxNum(y)), MOD: (x, y) => { y = fxNum(y); if (!y) throw fxE('#DIV/0!'); x = fxNum(x); return x - y * Math.floor(x / y); },
+  PRODUCT: (...a) => fxNums(a).reduce((s, x) => s * x, 1), PI: () => Math.PI,
+  IF: (c, a = true, b = false) => fxBool(c) ? a : b, IFERROR: null, IFS: (...a) => { for (let i = 0; i + 1 < a.length; i += 2) if (fxBool(a[i])) return a[i + 1]; throw fxE('#N/A'); },
+  AND: (...a) => a.flat().every(fxBool), OR: (...a) => a.flat().some(fxBool), NOT: (x) => !fxBool(x), TRUE: () => true, FALSE: () => false,
+  ISBLANK: (x) => isEmpty(x), ISNUMBER: (x) => typeof x === 'number',
+  CONCAT: (...a) => a.flat().map(fxStr).join(''), CONCATENATE: (...a) => a.flat().map(fxStr).join(''), LEN: (x) => fxStr(x).length,
+  UPPER: (x) => fxStr(x).toUpperCase(), LOWER: (x) => fxStr(x).toLowerCase(), PROPER: (x) => fxStr(x).toLowerCase().replace(/(^|[^a-z])([a-z])/g, (m, a, b) => a + b.toUpperCase()),
+  TRIM: (x) => fxStr(x).trim().replace(/\s+/g, ' '), LEFT: (x, n = 1) => fxStr(x).slice(0, fxNum(n)), RIGHT: (x, n = 1) => { n = fxNum(n); return n ? fxStr(x).slice(-n) : ''; },
+  MID: (x, s, n) => fxStr(x).substr(fxNum(s) - 1, fxNum(n)), VALUE: (x) => fxNum(x), TEXT: (x) => fxStr(x),
+  TODAY: () => fxDay(isoDate(new Date())), NOW: () => Date.now() / 86400000,
+  DAYS: (e, s) => fxNum(e) - fxNum(s), YEAR: (x) => fxDate(x).getUTCFullYear(), MONTH: (x) => fxDate(x).getUTCMonth() + 1, DAY: (x) => fxDate(x).getUTCDate(),
+  DATE: (y, m, d) => Math.round(Date.UTC(fxNum(y), fxNum(m) - 1, fxNum(d)) / 86400000)
+};
+const FX_HELP = [['SUM', 'SUM([A], [B], …)'], ['AVERAGE', 'AVERAGE([A], [B])'], ['MEDIAN', 'MEDIAN(…)'], ['MIN', 'MIN(…)'], ['MAX', 'MAX(…)'], ['COUNT', 'COUNT(…) numbers'], ['COUNTA', 'COUNTA(…) filled'], ['ROUND', 'ROUND(x, places)'], ['ROUNDUP', 'ROUNDUP(x, places)'], ['ROUNDDOWN', 'ROUNDDOWN(x, places)'], ['INT', 'INT(x)'], ['CEILING', 'CEILING(x, step)'], ['FLOOR', 'FLOOR(x, step)'], ['ABS', 'ABS(x)'], ['MOD', 'MOD(x, y)'], ['POWER', 'POWER(x, y)'], ['SQRT', 'SQRT(x)'], ['PRODUCT', 'PRODUCT(…)'], ['IF', 'IF(test, yes, no)'], ['IFS', 'IFS(test1, v1, test2, v2…)'], ['IFERROR', 'IFERROR(x, if error)'], ['AND', 'AND(…)'], ['OR', 'OR(…)'], ['NOT', 'NOT(x)'], ['ISBLANK', 'ISBLANK([A])'], ['CONCAT', 'CONCAT(…) or a & b'], ['LEN', 'LEN(text)'], ['UPPER', 'UPPER(text)'], ['LOWER', 'LOWER(text)'], ['PROPER', 'PROPER(text)'], ['TRIM', 'TRIM(text)'], ['LEFT', 'LEFT(text, n)'], ['RIGHT', 'RIGHT(text, n)'], ['MID', 'MID(text, start, n)'], ['VALUE', 'VALUE(text)'], ['TODAY', 'TODAY()'], ['DAYS', 'DAYS(end, start)'], ['YEAR', 'YEAR(date)'], ['MONTH', 'MONTH(date)'], ['DAY', 'DAY(date)'], ['DATE', 'DATE(y, m, d)']];
+class FxErr { constructor(c){ this.c = c; } }
+const fxE = (c) => new FxErr(c);
+const fxDay = (iso) => Math.round(Date.parse(iso + 'T00:00:00Z') / 86400000);
+function fxNum(x){
+  if (x instanceof FxErr) throw x; if (typeof x === 'number') return x; if (typeof x === 'boolean') return x ? 1 : 0; if (isEmpty(x)) return 0;
+  const s = String(x).trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return fxDay(s);
+  const n = +s.replace(/[$€£¥,\s]/g, '').replace(/%$/, ''); if (!isFinite(n)) throw fxE('#VALUE!'); return /%$/.test(s) ? n / 100 : n;
+}
+const fxNums = (a) => a.flat().filter(x => !isEmpty(x) && x !== '').map(x => { try { return fxNum(x); } catch (e) { if (e instanceof FxErr && e.c === '#VALUE!') return null; throw e; } }).filter(x => x != null);
+const fxStr = (x) => { if (x instanceof FxErr) throw x; return x == null ? '' : typeof x === 'boolean' ? (x ? 'TRUE' : 'FALSE') : typeof x === 'number' ? String(+x.toFixed(10)) : String(x); };
+const fxBool = (x) => { if (x instanceof FxErr) throw x; if (typeof x === 'string') return /^true$/i.test(x) ? true : /^false$/i.test(x) || x === '' ? false : !!x; return !!x; };
+const fxDate = (x) => new Date(fxNum(x) * 86400000);
+function fxRound(x, d, f){ const m = Math.pow(10, d); return f(x * m + (f === Math.round ? Math.sign(x) * 1e-9 : 0)) / m; }
+function fxTokens(s){
+  const out = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (c === '[') { const j = s.indexOf(']', i); if (j < 0) throw fxE('#NAME? (a [ has no ])'); out.push({ t: 'f', v: s.slice(i + 1, j).replace(/^@/, '').trim() }); i = j + 1; continue; }
+    if (c === '"') { let j = i + 1, v = ''; for (;;) { if (j >= s.length) throw fxE('#VALUE! (a " has no closing ")'); if (s[j] === '"') { if (s[j + 1] === '"') { v += '"'; j += 2; continue; } break; } v += s[j++]; } out.push({ t: 's', v }); i = j + 1; continue; }
+    const num = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i)); if (num) { out.push({ t: 'n', v: +num[0] }); i += num[0].length; continue; }
+    const id = /^[A-Za-z_][A-Za-z0-9_.]*/.exec(s.slice(i)); if (id) { out.push({ t: 'id', v: id[0].toUpperCase() }); i += id[0].length; continue; }
+    const op = /^(<=|>=|<>|!=|[-+*/^&%=<>(),;])/.exec(s.slice(i)); if (op) { out.push({ t: 'o', v: op[0] === '!=' ? '<>' : op[0] === ';' ? ',' : op[0] }); i += op[0].length; continue; }
+    throw fxE(`#NAME? (“${c}”)`);
+  }
+  return out;
+}
+function fxParse(src){
+  const tk = fxTokens(String(src || '').replace(/^\s*=/, '')); let k = 0;
+  const peek = () => tk[k], next = () => tk[k++], isOp = (v) => tk[k] && tk[k].t === 'o' && tk[k].v === v;
+  const BIN = { '=': 1, '<>': 1, '<': 1, '>': 1, '<=': 1, '>=': 1, '&': 2, '+': 3, '-': 3, '*': 4, '/': 4, '^': 6 };
+  const expr = (min) => {
+    let left = unary();
+    for (;;) {
+      const t = peek(); if (!t || t.t !== 'o' || !(t.v in BIN) || BIN[t.v] < min) break;
+      next(); const right = expr(BIN[t.v] + 1); left = { op: t.v, a: left, b: right };   /* left to right, as in Excel and Sheets: 2^3^2 = 64 */
+    }
+    return left;
+  };
+  const unary = () => { if (isOp('-')) { next(); return { op: 'neg', a: unary() }; } if (isOp('+')) { next(); return unary(); } return postfix(primary()); };   /* a leading minus binds first, as in Excel: -2^2 = 4 */
+  const postfix = (n) => { while (isOp('%')) { next(); n = { op: 'pct', a: n }; } return n; };
+  const primary = () => {
+    const t = next(); if (!t) throw fxE('#ERROR! (the formula ends too soon)');
+    if (t.t === 'n') return { v: t.v }; if (t.t === 's') return { v: t.v }; if (t.t === 'f') return { f: t.v };
+    if (t.t === 'o' && t.v === '(') { const e = expr(1); if (!isOp(')')) throw fxE('#ERROR! (a ( has no ))'); next(); return e; }
+    if (t.t === 'id') {
+      if (t.v === 'TRUE' && !isOp('(')) return { v: true }; if (t.v === 'FALSE' && !isOp('(')) return { v: false };
+      if (!isOp('(')) throw fxE(`#NAME? (${t.v}: put field names in [brackets])`);
+      if (!(t.v in FX_FUNCS)) throw fxE(`#NAME? (no function ${t.v})`);
+      next(); const args = [];
+      if (!isOp(')')) for (;;) { args.push(expr(1)); if (isOp(',')) { next(); continue; } break; }
+      if (!isOp(')')) throw fxE(`#ERROR! (${t.v}( has no ))`); next();
+      return { fn: t.v, args };
+    }
+    throw fxE(`#ERROR! (unexpected “${t.v}”)`);
+  };
+  const tree = expr(1); if (k < tk.length) throw fxE(`#ERROR! (unexpected “${tk[k].v}”)`);
+  return tree;
+}
+const fxCache = new Map();
+function fxEval(node, get){
+  if ('v' in node) return node.v;
+  if (node.f !== undefined) return get(node.f);
+  if (node.fn) {
+    if (node.fn === 'IFERROR') { try { const r = fxEval(node.args[0], get); if (r instanceof FxErr) throw r; return r; } catch (e) { if (e instanceof FxErr) return node.args[1] ? fxEval(node.args[1], get) : ''; throw e; } }
+    if (node.fn === 'IF') { const c = fxEval(node.args[0], get); return fxBool(c) ? (node.args[1] ? fxEval(node.args[1], get) : true) : (node.args[2] ? fxEval(node.args[2], get) : false); }
+    return FX_FUNCS[node.fn](...node.args.map(a => fxEval(a, get)));
+  }
+  const a = fxEval(node.a, get);
+  if (node.op === 'neg') return -fxNum(a); if (node.op === 'pct') return fxNum(a) / 100;
+  const b = fxEval(node.b, get);
+  switch (node.op) {
+    case '+': return fxNum(a) + fxNum(b); case '-': return fxNum(a) - fxNum(b); case '*': return fxNum(a) * fxNum(b);
+    case '/': { const d = fxNum(b); if (!d) throw fxE('#DIV/0!'); return fxNum(a) / d; }
+    case '^': return Math.pow(fxNum(a), fxNum(b)); case '&': return fxStr(a) + fxStr(b);
+  }
+  const cmp = (typeof a === 'number' || typeof b === 'number') && !isNaN(+a) && !isNaN(+b) ? fxNum(a) - fxNum(b) : fxStr(a).toLowerCase().localeCompare(fxStr(b).toLowerCase());
+  return { '=': cmp === 0, '<>': cmp !== 0, '<': cmp < 0, '>': cmp > 0, '<=': cmp <= 0, '>=': cmp >= 0 }[node.op];
+}
+/* one row's value for a formula field; other fields are read by name ([Name] = the row's title) */
+function fxValue(d, f, r, seen = new Set()){
+  if (!f.formula || !String(f.formula).trim()) return null;
+  if (seen.has(f.id)) return '#CYCLE! (formulas use each other)';
+  let tree = fxCache.get(f.formula);
+  try { if (!tree) { tree = fxParse(f.formula); fxCache.set(f.formula, tree); } } catch (e) { return e instanceof FxErr ? e.c : '#ERROR!'; }
+  const byName = (n) => d.db.props.find(p => p.name.toLowerCase() === n.toLowerCase());
+  const get = (n) => {
+    const p = byName(n); if (!p) throw fxE(`#REF! (no field [${n}])`);
+    if (p.type === 'title') return r.title || '';
+    if (p.type === 'formula') { const s2 = new Set(seen); s2.add(f.id); const v = fxValue(d, p, r, s2); if (typeof v === 'string' && /^#[A-Z]/.test(v)) throw fxE(v); return v; }
+    const v = (r.props || {})[p.id];
+    if (p.type === 'number') return isEmpty(v) ? null : +v;
+    if (p.type === 'check') return !!v;
+    if (p.type === 'date') return isEmpty(v) ? null : fxDay(String(v).slice(0, 10));
+    if (p.type === 'multi' || p.type === 'relation') return valText(p, v);
+    return isEmpty(v) ? null : String(v);
+  };
+  try { const out = fxEval(tree, get); if (out instanceof FxErr) return out.c; if (typeof out === 'number') return isFinite(out) ? +out.toFixed(10) : '#NUM!'; return out; }
+  catch (e) { return e instanceof FxErr ? e.c : '#ERROR!'; }
+}
+const fxIsErr = (v) => typeof v === 'string' && /^#[A-Z/0!?]/.test(v);
+/* formula values are worked out fresh (kept with the rows, so sort, filter, search and totals use them) */
+function computeFormulas(d){
+  if (!isDb(d)) return; const fx = d.db.props.filter(p => p.type === 'formula'); if (!fx.length) return;
+  const rows = [...pages.values()].filter(r => r.rowOf === d.id);
+  for (const f of fx) {
+    let nums = 0, other = 0;
+    for (const r of rows) { const v = fxValue(d, f, r); r.props = r.props || {}; if (v == null || v === '') delete r.props[f.id]; else r.props[f.id] = v; if (typeof v === 'number') nums++; else if (v != null && v !== '') other++; }
+    f._rt = nums && !other ? 'number' : other ? 'text' : (f._rt || 'number');
+  }
+}
+const fxIsNum = (p) => p.type === 'number' || (p.type === 'formula' && p._rt === 'number');
+const FX_CURS = [['USD', '$ US dollar'], ['CAD', 'CA$ Canadian dollar'], ['EUR', '€ Euro'], ['GBP', '£ Pound'], ['JPY', '¥ Yen'], ['AUD', 'A$ Australian dollar'], ['CHF', 'CHF Swiss franc'], ['MXN', 'MX$ Peso'], ['INR', '₹ Rupee'], ['CNY', 'CN¥ Yuan']];
 function valText(prop, v){
   if (isEmpty(v)) return '';
   switch (prop.type) {
     case 'number': return fmtNum(prop, v);
+    case 'formula': return typeof v === 'number' ? fmtNum(prop, v) : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : String(v);
     case 'check': return v ? 'Yes' : '';
     case 'multi': return [].concat(v).join(', ');
     case 'relation': return [].concat(v).map(id => pages.get(id)).filter(live).map(titleOf).join(', ');
@@ -3367,6 +3708,7 @@ function valHTML(prop, v){
     case 'url': return `<a class="cellLink" href="${esc(v)}" target="_blank" rel="noopener">${esc(String(v).replace(/^https?:\/\/(www\.)?/, ''))}</a>`;
     case 'relation': return [].concat(v).map(id => pages.get(id)).filter(live).map(x => `<a class="relChip" data-open="${x.id}">${iconHTML(x)} ${esc(titleOf(x))}</a>`).join('');
     case 'number': return `<span class="num">${esc(fmtNum(prop, v))}</span>`;
+    case 'formula': return fxIsErr(v) ? `<span class="fxErr" title="${esc(v)}">⚠ ${esc(v)}</span>` : typeof v === 'number' ? `<span class="num">${esc(fmtNum(prop, v))}</span>` : typeof v === 'boolean' ? (v ? '✓ TRUE' : '✗ FALSE') : esc(v);
     default: return esc(v);
   }
 }
@@ -3382,10 +3724,12 @@ function ensureCols(v, d){
 }
 function relTree(d){ const out = []; const walk = (pid, depth) => { for (const r of rowKids(pid)) { out.push({ r, depth }); walk(r.id, depth + 1); } }; walk(d.id, 0); return out; }
 const relRows = (id) => { const t = pages.get(id); return isDb(t) && live(t) ? relTree(t).map(x => x.r) : []; };
-function newDbDef(){
-  const props = [{ id: 'title', name: 'Name', type: 'title' },
-    { id: newId(), name: 'Status', type: 'select', opts: [{ n: 'Not started', c: OPT_COLORS[0] }, { n: 'In progress', c: OPT_COLORS[5] }, { n: 'Done', c: OPT_COLORS[4] }] },
-    { id: newId(), name: 'Tags', type: 'multi', opts: [] }, { id: newId(), name: 'Date', type: 'date' }, { id: newId(), name: 'Notes', type: 'text' }];
+function newDbDef(pick = ['status', 'tags', 'date', 'notes']){
+  const F = { status: () => ({ name: 'Status', type: 'select', opts: [{ n: 'Not started', c: OPT_COLORS[0] }, { n: 'In progress', c: OPT_COLORS[5] }, { n: 'Done', c: OPT_COLORS[4] }] }),
+    tags: () => ({ name: 'Tags', type: 'multi', opts: [] }), date: () => ({ name: 'Date', type: 'date' }), notes: () => ({ name: 'Notes', type: 'text' }),
+    number: () => ({ name: 'Number', type: 'number' }), check: () => ({ name: 'Done', type: 'check' }), url: () => ({ name: 'Web link', type: 'url' }),
+    priority: () => ({ name: 'Priority', type: 'select', opts: [{ n: 'High', c: OPT_COLORS[8] }, { n: 'Normal', c: OPT_COLORS[3] }, { n: 'Low', c: OPT_COLORS[0] }] }) };
+  const props = [{ id: 'title', name: 'Name', type: 'title' }, ...pick.filter(k => F[k]).map(k => ({ id: newId(), ...F[k]() }))];
   const v = { id: newId(), name: 'All', filters: {}, sort: [], cols: [] };
   const def = { props, views: [v], view: v.id }; ensureCols(v, { db: def });
   return def;
@@ -3406,13 +3750,13 @@ const COND_OPS = {
   number: [['eq', '='], ['ne', '≠'], ['gt', '>'], ['lt', '<'], ['ge', '≥'], ['le', '≤'], ['empty', 'is empty'], ['filled', 'is not empty']],
   date: [['on', 'is on'], ['before', 'is before'], ['after', 'is after'], ['empty', 'is empty'], ['filled', 'is not empty']]
 };
-const opsFor = (p) => COND_OPS[p.type === 'number' ? 'number' : p.type === 'date' ? 'date' : 'text'];
+const opsFor = (p) => COND_OPS[fxIsNum(p) ? 'number' : p.type === 'date' ? 'date' : 'text'];
 const isChoiceType = (p) => ['select', 'multi', 'check', 'relation'].includes(p.type);
 function condMatch(prop, val, f){
   const op = f.op, w = f.v, empty = isEmpty(val) || (prop.type === 'check' && !val);
   if (op === 'empty') return empty;
   if (op === 'filled') return !empty;
-  if (prop.type === 'number') { if (empty) return false; const a = +val, b = +w; return { eq: a === b, ne: a !== b, gt: a > b, lt: a < b, ge: a >= b, le: a <= b }[op] ?? true; }
+  if (fxIsNum(prop)) { if (empty) return false; const a = +val, b = +w; return { eq: a === b, ne: a !== b, gt: a > b, lt: a < b, ge: a >= b, le: a <= b }[op] ?? true; }
   if (prop.type === 'date') { if (empty) return false; return { on: val === w, before: val < w, after: val > w }[op] ?? true; }
   const t = String(prop.type === 'title' ? (val || '') : valText(prop, val)).toLowerCase(), x = String(w || '').toLowerCase();
   return { has: t.includes(x), not: !t.includes(x), is: t === x, starts: t.startsWith(x), ends: t.endsWith(x) }[op] ?? true;
@@ -3440,6 +3784,7 @@ function rowMatch(d, v, r, res){
 function sortKey(prop, r){
   const v = prop.type === 'title' ? titleOf(r) : (r.props || {})[prop.id];
   if (prop.type === 'number') return isEmpty(v) ? null : +v;
+  if (prop.type === 'formula' && typeof v === 'number') return v;
   if (prop.type === 'check') return v ? 1 : 0;
   if (prop.type === 'select') { const i = (prop.opts || []).findIndex(o => o.n === v); return i < 0 ? null : i; }
   return valText(prop, v).toLowerCase() || null;
@@ -3481,7 +3826,7 @@ function cellHTML(x, r, depth, kidsN, filtering){
 }
 /* totals in the footer (CX-8: 4.1 Calculate): tap a footer cell to choose */
 const CALCS = { none: 'None', count: 'Count all', filled: 'Count filled', empty: 'Count empty', pct: 'Percent filled', uniq: 'Count unique', sum: 'Sum', avg: 'Average', med: 'Median', min: 'Smallest', max: 'Largest', range: 'Range', early: 'Earliest date', late: 'Latest date', ticked: 'Ticked', unticked: 'Not ticked', pctT: 'Percent ticked' };
-const calcOpts = (p) => p.type === 'number' ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'sum', 'avg', 'med', 'min', 'max', 'range'] : p.type === 'date' ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'early', 'late'] : p.type === 'check' ? ['none', 'count', 'ticked', 'unticked', 'pctT'] : ['none', 'count', 'filled', 'empty', 'pct', 'uniq'];
+const calcOpts = (p) => fxIsNum(p) ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'sum', 'avg', 'med', 'min', 'max', 'range'] : p.type === 'date' ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'early', 'late'] : p.type === 'check' ? ['none', 'count', 'ticked', 'unticked', 'pctT'] : ['none', 'count', 'filled', 'empty', 'pct', 'uniq'];
 const calcOf = (v, p) => (v.calc || {})[p.id] || (p.type === 'title' ? 'count' : p.type === 'number' ? 'sum' : p.type === 'check' ? 'ticked' : 'none');
 function calcText(p, rows, fn){
   const vals = rows.map(r => fieldVal(p, r)), isE = (x) => isEmpty(x) || (p.type === 'check' && !x), filled = vals.filter(x => !isE(x)), n = rows.length;
@@ -3535,6 +3880,7 @@ function groupOut(d, v, out){
 function renderDb(){
   const host = $('#dbHost'); const d = pages.get(currentId);
   if (!isDb(d)) { host.innerHTML = ''; host.style.display = 'none'; $('#tbDel').disabled = true; return; }
+  computeFormulas(d);
   host.style.display = '';
   const oldWrap = host.querySelector('.dbWrap'), sl = oldWrap ? oldWrap.scrollLeft : 0, st = oldWrap ? oldWrap.scrollTop : 0;
   const qFocus = document.activeElement && document.activeElement.id === 'dbQ';
@@ -3798,6 +4144,7 @@ async function setVal(prop, r, v){
 function editValue(d, prop, r, anchor, done){
   const cur = prop.type === 'title' ? r.title : (r.props || {})[prop.id];
   const set = async (v) => { await setVal(prop, r, v); done(); };
+  if (prop.type === 'formula') { formulaOnly(d, prop.id); return; }   /* a formula is worked out, not typed: tapping it edits the formula */
   if (prop.type === 'check') { set(!cur); return; }
   if (prop.type === 'select') {
     openMenu(anchor, [...(prop.opts || []).map(o => [o.n, () => set(o.n), o.n === cur]), null,
@@ -4097,6 +4444,7 @@ function fieldsDialog(d, o = {}){
   const draw = () => {
     const extra = (p) => (p.type === 'select' || p.type === 'multi') ? `<button data-choices>Choices (${(p.opts || []).length})…</button>`
       : p.type === 'number' ? `<select data-k="fmt"><option value="">1,234.5</option><option value="usd" ${p.fmt === 'usd' ? 'selected' : ''}>$1,234.50</option></select>`
+      : p.type === 'formula' ? `<button data-formula title="${esc(p.formula || 'No formula yet')}">ƒ Formula…</button>`
       : p.type === 'relation' ? `<select data-k="target"><option value="">→ pick a database</option>${dbs.map(x => `<option value="${x.id}" ${p.target === x.id ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}</select>` : '';   /* CX-9: 5.6.1 — each box only as wide as its words */
     const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? '<span class="small muted" style="padding:0 6px">Aa each row\'s name</span>' : `<select data-k="type" title="Field type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l.replace(/ \(.*\)$/, ''))}</option>`).join('')}</select>${extra(p)}<button data-del title="Delete this field">🗑</button>`}</div>`; };
     modal(`<h3>⚙ DB Fields · ${esc(titleOf(d))}</h3>
@@ -4118,6 +4466,7 @@ function fieldsDialog(d, o = {}){
       const rowEl = e.target.closest('.dr'); if (!rowEl) return; const p = work[+rowEl.dataset.i];
       if (e.target.closest('[data-del]')) { if (!p._new && !confirm(`Delete the field “${p.name}” and its values in every row?`)) return; work.splice(work.indexOf(p), 1); draw(); }
       else if (e.target.closest('[data-choices]')) choicesDialog(p, () => draw());
+      else if (e.target.closest('[data-formula]')) formulaDialog(p, d, () => draw());
     };
     $('#pdAdd').onclick = () => { const np = { id: newId(), name: 'New field', type: 'text', _new: true, _vhide: false }; work.push(np); focusId = np.id; draw(); };
     $('#pdCancel').onclick = closeModal;
@@ -4144,6 +4493,44 @@ function choicesDialog(p, back, saveLabel){
     $('#chDone').onclick = back;
   };
   draw();
+}
+const formulaOnly = (d, pid) => { const work = workProps(d), wp = work.find(x => x.id === pid); if (wp) formulaDialog(wp, d, () => saveProps(d, work), 'Save'); };
+/* ƒ Formula window (CX-10 add. 3.1): the formula, fields and functions to tap in, a live preview, and the result's format */
+function formulaDialog(p, d, back, saveLabel){
+  const nf = { ...(p.nf || {}) }, others = d.db.props.filter(x => x.id !== p.id);
+  const rows = [...pages.values()].filter(r => live(r) && r.rowOf === d.id).sort((a, b) => a.order - b.order).slice(0, 3);
+  modal(`<h3>ƒ Formula · ${esc(p.name)}</h3>
+    <p class="small muted" style="margin-top:0">Works like a spreadsheet: put field names in <b>[square brackets]</b>. Examples: <code>[Qty] * [Est. price]</code> · <code>ROUNDUP([Est. price] * 1.13, 2)</code> · <code>IF([Qty] &gt; 5, "Bulk", "")</code></p>
+    <textarea id="fxT" rows="3" spellcheck="false" style="width:100%;font-family:Consolas,monospace;font-size:15px">${esc(p.formula || '')}</textarea>
+    <div id="fxOut" class="fxOut small"></div>
+    <details open><summary><b>Fields</b> · tap to put one in</summary><div class="fxChips">${others.map(x => `<button data-ins="[${esc(x.name)}]">${PICON[x.type] || ''} ${esc(x.name)}</button>`).join('')}</div></details>
+    <details><summary><b>Functions</b> · tap to put one in (hover: how to use it)</summary><div class="fxChips">${FX_HELP.map(([k, h]) => `<button data-ins="${k}(" title="${esc(h)}">${k}</button>`).join('')}</div>
+      <p class="small muted">Operators: + − * / · ^ power · &amp; joins text · % percent · = &lt;&gt; &lt; &gt; &lt;= &gt;= · ( ) to group.</p></details>
+    <div class="fxFmt"><b>Result format</b>
+      <select id="fxSt" title="Number, currency, percent or date"><option value="">1,234.5 Number</option><option value="currency">$ Currency</option><option value="percent">% Percent</option><option value="date">📅 Date</option></select>
+      <select id="fxCur" title="Currency">${FX_CURS.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select>
+      <span class="fxDec"><button id="fxDecM" title="Fewer decimal places">.0</button><span id="fxDecV"></span><button id="fxDecP" title="More decimal places">.00</button></span>
+      <label class="tog" title="Thousands separator"><input type="checkbox" id="fxSep"> 1,000</label></div>
+    <div class="btns"><button id="fxCancel">Cancel</button><button id="fxOk" class="on">${saveLabel || 'Done'}</button></div>`, true);
+  const ta = $('#fxT');
+  const show = () => {
+    $('#fxSt').value = nf.style || ''; $('#fxCur').value = nf.cur || 'USD'; $('#fxCur').style.display = nf.style === 'currency' ? '' : 'none';
+    $('#fxDecV').textContent = nf.dec == null ? 'Auto' : nf.dec + ' dp'; $('#fxSep').checked = nf.sep !== false;
+    const tmp = { ...p, formula: ta.value, nf };
+    if (!ta.value.trim()) { $('#fxOut').innerHTML = '<span class="muted">Type a formula; the first rows show its result here.</span>'; return; }
+    let msg = ''; try { fxParse(ta.value); } catch (e) { msg = e instanceof FxErr ? e.c : '#ERROR!'; }
+    $('#fxOut').innerHTML = msg ? `<span class="fxErr">⚠ ${esc(msg)}</span>` : rows.length ? rows.map(r => `<div>${esc(titleOf(r))} → <b>${valHTML(tmp, fxValue(d, tmp, r)) || '<span class="muted">(empty)</span>'}</b></div>`).join('') : '<span class="muted">No rows yet to preview.</span>';
+  };
+  ta.oninput = show;
+  document.querySelectorAll('#modalBox [data-ins]').forEach(b => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { const s = ta.selectionStart ?? ta.value.length, en = ta.selectionEnd ?? s; ta.setRangeText(b.dataset.ins, s, en, 'end'); ta.focus(); show(); }; });
+  $('#fxSt').onchange = (e) => { nf.style = e.target.value || undefined; show(); };
+  $('#fxCur').onchange = (e) => { nf.cur = e.target.value; show(); };
+  $('#fxDecM').onclick = () => { nf.dec = Math.max(0, (nf.dec ?? 2) - 1); show(); };
+  $('#fxDecP').onclick = () => { nf.dec = Math.min(10, (nf.dec ?? 1) + 1); show(); };
+  $('#fxSep').onchange = (e) => { nf.sep = e.target.checked ? undefined : false; show(); };
+  $('#fxCancel').onclick = back;
+  $('#fxOk').onclick = () => { p.formula = ta.value.trim(); const c = {}; for (const k of ['style', 'cur', 'dec', 'sep']) if (nf[k] != null) c[k] = nf[k]; if (c.style !== 'currency') delete c.cur; if (Object.keys(c).length) p.nf = c; else delete p.nf; back(); };
+  show(); setTimeout(() => ta.focus(), 0);
 }
 const choicesOnly = (d, pid) => { const work = workProps(d), wp = work.find(x => x.id === pid); if (wp) choicesDialog(wp, () => saveProps(d, work), 'Save'); };
 /* color picker for choices (CX-7: 2.6.1): 10 high-contrast presets, soft colors, the full palette, Recent and Custom */
@@ -4331,7 +4718,7 @@ async function saveProps(d, work, vw){
     }
     r.props = pr;
   }
-  d.db.props = work.map(p => { const { _o, _new, _vhide, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'relation') delete q.target; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
+  d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
   for (const p of d.db.props) if (p.type === 'select' || p.type === 'multi') for (const r of rows) { const v = (r.props || {})[p.id]; [].concat(v ?? []).forEach(n => addOpt(p, String(n))); }
   d.db.views.forEach(v => { ensureCols(v, d); for (const k of Object.keys(v.filters)) if (!keep.has(k)) delete v.filters[k]; if (v.group && !keep.has(v.group)) v.group = null; if (v.freeze && !keep.has(v.freeze)) v.freeze = null; v.sort = (v.sort || []).filter(s => keep.has(s.p)); });
   if (vw) {   /* DB Fields: top-to-bottom order and the View ticks go to this view (CX-8 additional 1) */
@@ -4345,6 +4732,7 @@ async function saveProps(d, work, vw){
 function renderProps(){
   const host = $('#propsHost'), r = pages.get(currentId), d = r && r.rowOf ? pages.get(r.rowOf) : null;
   if (!isDb(d)) { host.innerHTML = ''; host.style.display = 'none'; return; }
+  computeFormulas(d);
   host.style.display = '';
   const subs = rowKids(r.id);
   const from = [...pages.values()].filter(x => live(x) && x.rowOf && x.id !== r.id && Object.entries(x.props || {}).some(([pid, v]) => Array.isArray(v) && v.includes(r.id) && isDb(pages.get(x.rowOf)) && (propOf(pages.get(x.rowOf), pid) || {}).type === 'relation'));
@@ -4501,6 +4889,176 @@ async function seedDoc(html){
   const u = Y.encodeStateAsUpdate(yd); ed.destroy(); yd.destroy(); host.remove(); return u;
 }
 
+/* ================= 🔄 sync between devices (W06 test · CX-10: P1.1) =================
+   Each device keeps everything offline as before. "Sync" swaps changes with a PRIVATE GitHub repository that only
+   its owner can see (no other server). The GitHub key and repository name stay on this device (never in backups).
+   Page text merges change by change (two devices can edit the same page); a page's other settings and fields go to
+   the newest change. Three-way: this device · GitHub · the state both had at the last sync. */
+const SYNC_KEY = 'cx-sync-cfg';
+const syncCfg = () => ls.get(SYNC_KEY, null);
+let syncBusy = false, syncTimer = null, syncDueT = null;
+const GH = 'https://api.github.com';
+async function gh(cfg, path, opt = {}){
+  const r = await fetch(GH + path.replace('{repo}', 'repos/' + cfg.repo), { ...opt, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + cfg.token, 'X-GitHub-Api-Version': '2022-11-28', ...(opt.body ? { 'Content-Type': 'application/json' } : {}) }, cache: 'no-store' });
+  if (r.status === 409 && opt.empty) return null;
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message; } catch {} const e = new Error(`GitHub ${r.status}${m ? ': ' + m : ''}`); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+const stableJSON = (v) => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(n => [n, x[n]])) : x);
+const enc = new TextEncoder(), dec = new TextDecoder();
+async function gitSha(bytes){   /* the id GitHub gives a file: SHA-1 of "blob <size>\0<bytes>" */
+  const head = enc.encode(`blob ${bytes.length}\0`), all = new Uint8Array(head.length + bytes.length); all.set(head); all.set(bytes, head.length);
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-1', all))].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+const SYNC_SKIP = new Set(['open']);   /* side-panel fold state stays per device */
+const pageOut = (p) => { const o = {}; for (const k of Object.keys(p)) if (!SYNC_SKIP.has(k) && !k.startsWith('_')) o[k] = p[k]; return o; };
+/* everything on this device, as files: cx/p/<id>.json page · cx/d/<id>.json page text · cx/f/<id>.json file · cx/i/<id>.json icon */
+async function syncLocal(){
+  if (saveTimer) await flushSave();
+  const out = new Map();
+  const put = async (path, obj) => { const text = stableJSON(obj), bytes = enc.encode(text); out.set(path, { text, sha: await gitSha(bytes), obj }); };
+  for (const p of pages.values()) {
+    await put(`cx/p/${p.id}.json`, pageOut(p));
+    const u = await db.doc(p.id); if (u) await put(`cx/d/${p.id}.json`, { y: b64(u) });
+  }
+  const used = new Set([...pages.values()].flatMap(p => p.files || []));
+  for (const f of await db.files()) if (used.has(f.id)) await put(`cx/f/${f.id}.json`, { id: f.id, name: f.name, mime: f.mime, size: f.size, added: f.added, data: b64(new Uint8Array(await f.blob.arrayBuffer())) });
+  for (const ic of customIcons.values()) await put(`cx/i/${ic.id}.json`, ic);
+  return out;
+}
+const pageStamp = (o) => (o && (o.m || o.updated)) || 0;
+async function syncNow(quiet){
+  const cfg = syncCfg(); if (!cfg || !cfg.repo || !cfg.token) { if (!quiet) syncDialog(); return; }
+  if (syncBusy) return; if (!navigator.onLine) { if (!quiet) toast('🔄 Sync needs internet. Your changes stay on this device until then.'); return; }
+  syncBusy = true; syncMark('busy');
+  try { let n = await syncOnce(cfg); if (n === 'retry') n = await syncOnce(cfg); if (n === 'retry') throw new Error('another device was syncing at the same moment; try again'); ls.set('cx-sync-last', { at: Date.now(), msg: n }); if (!quiet || /↓/.test(n)) toast('🔄 Synced: ' + n); syncMark('ok'); }
+  catch (err) { ls.set('cx-sync-last', { at: Date.now(), err: err.message }); syncMark('err'); toast('⚠ Sync failed: ' + (err.status === 401 ? 'GitHub did not accept the key (check it in ⚙ Settings → 🔄 Sync)' : err.status === 404 ? 'repository not found, or the key cannot open it' : err.status === 409 ? 'the repository is empty: on GitHub, add a README file to it first' : err.status === 403 ? 'the key may not write to this repository (Contents: Read and write)' : err.message), 7000); }
+  finally { syncBusy = false; }
+}
+async function syncOnce(cfg){
+  const br = cfg.branch || 'main';
+  /* 1 · GitHub's side */
+  let head = null, remote = new Map();
+  try { const ref = await gh(cfg, `/{repo}/git/ref/heads/${br}`); head = ref.object.sha; }
+  catch (e) { if (e.status !== 404 && e.status !== 409) throw e; }
+  let baseTree = null;
+  if (head) {
+    const cm = await gh(cfg, `/{repo}/git/commits/${head}`); baseTree = cm.tree.sha;
+    const t = await gh(cfg, `/{repo}/git/trees/${baseTree}?recursive=1`);
+    if (t.truncated) throw new Error('the repository is too large to list');
+    for (const e of t.tree) if (e.type === 'blob' && e.path.startsWith('cx/')) remote.set(e.path, e.sha);
+  }
+  /* 2 · this device, and the last sync */
+  const local = await syncLocal(), base = new Map(Object.entries((await db.meta('syncBase')) || {}));
+  const paths = new Set([...local.keys(), ...remote.keys(), ...base.keys()]);
+  const up = [], down = [], drop = [], merge = [];
+  for (const path of paths) {
+    const L = local.has(path) ? local.get(path).sha : null, R = remote.get(path) || null, B = base.get(path) || null;
+    if (L === R) continue;
+    if (R === B) { if (L) up.push(path); else drop.push(path); continue; }        /* only this device changed it */
+    if (L === B) { down.push(path); continue; }                                    /* only GitHub changed it */
+    if (path.startsWith('cx/d/') && L && R) { merge.push(path); continue; }        /* both changed the text: merge */
+    if (!L) { down.push(path); continue; } if (!R) { up.push(path); continue; }     /* a change beats a delete */
+    if (path.startsWith('cx/p/')) { merge.push(path); continue; }                  /* page settings: newest wins */
+    down.push(path);
+  }
+  const blob = async (sha) => dec.decode(unb64((await gh(cfg, `/{repo}/git/blobs/${sha}`)).content.replace(/\n/g, '')));
+  /* 3 · bring GitHub's changes here */
+  const gotPages = [], openTextChanged = { v: false }; let nDown = 0;
+  const applyDoc = async (id, remoteU) => {
+    if (id === currentId && ydoc) { Y.applyUpdate(ydoc, remoteU); openTextChanged.v = true; return; }   /* the open page merges live */
+    const mine = await db.doc(id); await db.putDoc(id, mine ? Y.mergeUpdates([mine, remoteU]) : remoteU);
+  };
+  for (const path of [...down, ...merge]) {
+    const R = remote.get(path), id = path.slice(5, -5), kind = path[3];
+    if (!R) {   /* deleted on another device */
+      if (kind === 'p') { pages.delete(id); await idb('pages', 'readwrite', s => s.delete(id)); } else if (kind === 'd') await db.delDoc(id); else if (kind === 'f') await db.delFile(id); else if (kind === 'i') { customIcons.delete(id); await db.delIcon(id); }
+      nDown++; continue;
+    }
+    const obj = JSON.parse(await blob(R));
+    if (kind === 'p') {
+      const mine = local.get(path); if (merge.includes(path) && mine && pageStamp(mine.obj) > pageStamp(obj)) { up.push(path); continue; }
+      const keep = pages.get(id); if (keep) obj.open = keep.open;
+      gotPages.push(obj); nDown++;
+    } else if (kind === 'd') { await applyDoc(id, unb64(obj.y)); nDown++; if (merge.includes(path)) up.push(path); }
+    else if (kind === 'f') { await db.putFile({ id: obj.id, name: obj.name, mime: obj.mime, size: obj.size, added: obj.added, blob: new Blob([unb64(obj.data)], { type: obj.mime || 'application/octet-stream' }) }); nDown++; }
+    else if (kind === 'i') { customIcons.set(obj.id, obj); await db.putIcon(obj); nDown++; }
+  }
+  if (gotPages.length) { await idb('pages', 'readwrite', s => { gotPages.forEach(p => s.put(p)); }); gotPages.forEach(p => pages.set(p.id, p)); }
+  if (openTextChanged.v) await flushSave();
+  /* 4 · send this device's changes (one commit) */
+  const now = (up.length || drop.length) ? await syncLocal() : local;
+  const entries = [];
+  for (const path of up) { const x = now.get(path); if (x) entries.push({ path, mode: '100644', type: 'blob', content: x.text }); }
+  for (const path of drop) if (remote.has(path)) entries.push({ path, mode: '100644', type: 'blob', sha: null });
+  let finalSha = new Map(remote);
+  for (const path of down) { if (remote.get(path)) finalSha.set(path, remote.get(path)); else finalSha.delete(path); }
+  if (entries.length) {
+    for (const e of entries) if (e.content && e.content.length > 900000) { const b = await gh(cfg, '/{repo}/git/blobs', { method: 'POST', body: JSON.stringify({ content: b64(enc.encode(e.content)), encoding: 'base64' }) }); e.sha = b.sha; delete e.content; }
+    const tree = await gh(cfg, '/{repo}/git/trees', { method: 'POST', body: JSON.stringify(baseTree ? { base_tree: baseTree, tree: entries } : { tree: entries }) });
+    const commit = await gh(cfg, '/{repo}/git/commits', { method: 'POST', body: JSON.stringify({ message: `Cortex sync · ${me()} · ${new Date().toISOString()}`, tree: tree.sha, parents: head ? [head] : [] }) });
+    try {
+      if (head) await gh(cfg, `/{repo}/git/refs/heads/${br}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: false }) });
+      else await gh(cfg, '/{repo}/git/refs', { method: 'POST', body: JSON.stringify({ ref: 'refs/heads/' + br, sha: commit.sha }) });
+    } catch (e) { if (e.status === 422 || e.status === 409) return 'retry'; throw e; }
+    for (const e of entries) { if (e.sha === null) finalSha.delete(e.path); else finalSha.set(e.path, e.sha || now.get(e.path).sha); }
+  }
+  /* 5 · remember what both sides now hold */
+  const after = await syncLocal(), baseOut = {};
+  for (const [path, sha] of finalSha) if (after.has(path)) baseOut[path] = sha;   /* what GitHub now holds; a file written differently here is simply sent once next time */
+  await db.putMeta('syncBase', baseOut);
+  if (nDown) {
+    renderTree(); renderCrumbs(); renderFoot(); renderPageBar(); renderProps(); renderDb();
+    const cp = pages.get(currentId); if (cp) { $('#pageTitle').value = cp.title || ''; renderHeadIcon(); }
+    if (!live(cp)) { const first = kids(null)[0]; if (first) await openPage(first.id); }
+  }
+  const nUp = entries.length;
+  return `${nDown ? '↓ ' + nDown + ' from other devices' : ''}${nDown && nUp ? ' · ' : ''}${nUp ? '↑ ' + nUp + ' sent' : ''}` || 'already up to date';
+}
+function syncMark(state){
+  const b = $('#syncBtn'); if (!b) return; const cfg = syncCfg();
+  b.style.display = cfg && cfg.repo ? '' : 'none';
+  const last = ls.get('cx-sync-last', null);
+  b.classList.toggle('busy', state === 'busy'); b.classList.toggle('err', state === 'err' || !!(last && last.err && state !== 'ok' && state !== 'busy'));
+  b.textContent = state === 'busy' ? '🔄 Syncing…' : '🔄 Sync' + (last && last.at ? ' · ' + agoText(last.at) : '');
+  b.title = last && last.err ? 'Last sync failed: ' + last.err : 'Swap changes with your other devices now';
+}
+const agoText = (t) => { const s = (Date.now() - t) / 1000; return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' d ago'; };
+/* automatic: when Cortex opens, every 5 minutes while open, 30 s after a change, and when the app goes to the background */
+function syncAuto(){
+  clearInterval(syncTimer); const cfg = syncCfg();
+  if (!cfg || !cfg.auto || !cfg.repo || !cfg.token) return;
+  syncTimer = setInterval(() => syncNow(true), 5 * 60000);
+}
+function syncSoon(){ const cfg = syncCfg(); if (!cfg || !cfg.auto) return; clearTimeout(syncDueT); syncDueT = setTimeout(() => syncNow(true), 30000); }
+document.addEventListener('visibilitychange', () => { const cfg = syncCfg(); if (document.visibilityState === 'hidden' && cfg && cfg.auto && syncDueT) { clearTimeout(syncDueT); syncDueT = null; syncNow(true); } });
+function syncDialog(){
+  const c = syncCfg() || { repo: '', token: '', branch: 'main', auto: false }, last = ls.get('cx-sync-last', null);
+  modal(`<h3>🔄 Sync between devices <span class="muted small">(W06 test)</span></h3>
+    <p class="small" style="margin-top:0">Cortex swaps changes through a <b>private GitHub repository</b> that only you can see. Nothing else leaves this device. Set this up once on <b>each</b> device, with the same repository.</p>
+    <details class="small"><summary><b>First time: make the repository and a key</b> (about 5 minutes, on DT)</summary>
+      <ol style="padding-left:18px;line-height:1.5">
+        <li>On github.com, signed in: <b>＋ (top right) → New repository</b>. Name: <code>cortex-data</code> · choose <b>Private</b> · tick <b>Add a README</b> · Create.</li>
+        <li>Your picture (top right) → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+        <li>Name: <code>Cortex sync</code> · Expiration: 1 year · Repository access: <b>Only select repositories → cortex-data</b>.</li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b> (Metadata turns to Read by itself) → Generate token → copy it.</li>
+        <li>Paste it below on each device. Keep it private (it is a password for that one repository).</li>
+      </ol></details>
+    <label class="small">Repository (owner/name)<br><input id="syRepo" placeholder="your-github-name/cortex-data" value="${esc(c.repo || '')}" style="width:100%" autocomplete="off" spellcheck="false"></label>
+    <label class="small">GitHub key (fine-grained token)<br><input id="syTok" type="password" placeholder="github_pat_…" value="${esc(c.token || '')}" style="width:100%" autocomplete="off"></label>
+    <label class="tog small" style="margin-top:8px"><input type="checkbox" id="syAuto" ${c.auto ? 'checked' : ''}> Sync by itself (when Cortex opens, every 5 min, 30 s after a change)</label>
+    <p class="small muted" id="syLast">${last ? (last.err ? '⚠ Last try ' + agoText(last.at) + ': ' + esc(last.err) : 'Last sync ' + agoText(last.at) + ': ' + esc(last.msg || '')) : 'Not synced yet on this device.'}</p>
+    <div class="btns"><button id="syOff" title="Remove the key and repository from this device">Turn off</button><span style="flex:1"></span><button id="syCancel">Close</button><button id="syGo" class="on">Save and sync now</button></div>`);
+  $('#syCancel').onclick = closeModal;
+  $('#syOff').onclick = async () => { if (!confirm('Turn sync off on this device? (Your pages stay here; nothing is deleted on GitHub.)')) return; localStorage.removeItem(SYNC_KEY); await db.delMeta('syncBase'); closeModal(); syncAuto(); syncMark(); toast('🔄 Sync is off on this device.'); };
+  $('#syGo').onclick = () => {
+    const repo = $('#syRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/+$/, ''), token = $('#syTok').value.trim();
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { toast('Repository: write it as owner/name, e.g. your-github-name/cortex-data'); return; }
+    if (!token) { toast('Paste the GitHub key first.'); return; }
+    const old = syncCfg(); if (old && old.repo !== repo) db.delMeta('syncBase');
+    ls.set(SYNC_KEY, { repo, token, branch: 'main', auto: $('#syAuto').checked }); closeModal(); syncAuto(); syncMark(); syncNow();
+  };
+}
 /* ================= settings ================= */
 const AUTO_LABELS = { off: 'off', change: 'after each change', '10m': 'every 10 minutes', '30m': 'every 30 minutes', '1h': 'every hour', '2h': 'every 2 hours', '6h': 'every 6 hours', '12h': 'every 12 hours', '24h': 'every 24 hours', '168h': 'once a week' };
 const AV_EMOJI = ['🧠', '🙂', '😎', '🦊', '🐼', '🦉', '🐙', '🌟', '🚀', '🎧', '📚', '🌿'];
@@ -4623,7 +5181,11 @@ async function aboutDialog(){
       <li>Rows: point at a row (DT) for ＋ and ⠿ left of its tick box. Click ⠿ for the row menu, drag ⠿ to move the row (MB: tap ⠿ for the menu; touch and hold ½ second, then slide). A sorted view asks before it drops its sort.</li>
       <li>Delete rows: tick them, then 🗑 in the top toolbar, 🗑 in the selection bar, or (DT) the Delete key. They go to the Trash.</li>
       <li>Page bar (top right of every page and record): 🔗 copy its link · ☆ add to Favorites · ⋯ copy, duplicate (with or without content), move, layout, 🔒 lock, present, import, export.</li>
-      <li>A link to a block opens that block on its own (Block view); 📄 Show the whole page brings the rest back.</li>
+      <li>🔁 Linked blocks: ⠿ → Copy link to block, then paste the link into any page. The copy edits like any block, and every change goes back to the source (hover the 🔁 tag to see where it comes from; ↗ Source opens it; 🔗 Plain link turns it back into a link). Opening a block link shows its page and flashes the block.</li>
+      <li>Turn into (Text ▾ or ⠿): Heading 4, 📄 Page (the line becomes a link to a new page inside this one), 📂 Page in… (pick where it goes), 🗃️ Database (choose its first fields).</li>
+      <li>ƒ Formula fields: ⚙ DB Fields → type ƒ Formula → ƒ Formula…, written like a spreadsheet with field names in [brackets], e.g. [Qty] * [Est. price]. Format the result as a number, currency, percent or date, with − / + decimals.</li>
+      <li>🔄 Sync (test): ⋯ (top right) → Sync between devices… links this device to your private GitHub repository. Then 🔄 Sync in the side panel swaps changes; text edited on two devices merges.</li>
+      <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo typing, new lines and block moves.</li>
       <li>💬 Comments: GREEN = new (not seen yet, or no reply yet) · YELLOW = open (has a reply) · GRAY = resolved. Reply nests under the comment.</li>
       <li>Title: put the cursor in the page title and the toolbar styles the whole title.</li></ul></details>
     <details class="about"><summary>▸ Building blocks and credits</summary><p>TipTap 3.34 editor (MIT), Yjs 13.6 (MIT), Google Fonts (open licenses). 3D icons: Fluent Emoji 3D © Microsoft (MIT license), served from the @lobehub/fluent-emoji-3d package. Icon names: Emojibase (MIT).</p></details>
@@ -4687,6 +5249,9 @@ async function start(){
     if (!(await followHash())) await openPage(sample ? sample.id : tabId ? tabId : live(pages.get(last)) ? last : kids(null)[0].id, null, { tab: !sample && !!tabId });
   } else renderTree();
   document.body.classList.remove('booting');
+  /* W06: sync — the button in the side panel; automatic sync starts when Cortex opens */
+  $('#syncBtn').onclick = () => syncNow(); syncMark(); syncAuto(); setInterval(() => { if (!syncBusy) syncMark(); }, 60000);
+  { const c = syncCfg(); if (c && c.auto) setTimeout(() => syncNow(true), 1500); }
   /* tidy up: files no page uses any more (and older than 7 days) are removed from this device */
   setTimeout(async () => { try { const used = new Set([...pages.values()].flatMap(p => p.files || [])); for (const f of await db.files()) if (!used.has(f.id) && Date.now() - (f.added || 0) > 7 * 864e5) await db.delFile(f.id); } catch {} }, 20000);
   setSaveState('');
