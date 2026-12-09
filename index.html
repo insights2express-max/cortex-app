@@ -225,7 +225,7 @@ body.touch #bhAdd{display:none}
 .tcell .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 td.wrap .tcell .tt{white-space:normal}
 .tcell .ricon{flex:none}
-.cec{min-height:34px!important;height:34px;width:34px;padding:0!important;border:0!important;background:transparent!important;color:var(--muted);font-size:33px;line-height:1;flex:none}   /* W04: 3× */
+.cec{min-height:24px!important;height:24px;width:34px;padding:0!important;overflow:visible;border:0!important;background:transparent!important;color:var(--muted);font-size:33px;line-height:1;flex:none}   /* W04: 3× */
 .cec:hover{color:var(--ink)}
 .cec0{width:34px;flex:none}
 .kn{font-size:22px;line-height:1.25;font-weight:800;color:#ff7a00;background:var(--hover);border-radius:16px;padding:0 10px;flex:none}   /* W04: 2×, bold bright orange */
@@ -316,6 +316,7 @@ td.wrap .tcell .tt{white-space:normal}
 .dragList .dr.dragging{opacity:.6;outline:2px solid var(--accent)}
 .dragList .hd{cursor:grab;touch-action:none;padding:4px 6px;color:var(--muted);user-select:none;font-size:18px;line-height:1}
 .dragList .dr input{flex:1;min-width:0}
+.dragList .dr input[type=checkbox]{flex:none;width:18px;height:18px;min-width:18px}   /* CX-9: 5.6.1 / 5.7.1 — tick boxes keep their square shape */
 .bpick{display:flex;flex-wrap:wrap;gap:3px}
 .bpick button{min-width:30px;min-height:30px;padding:0}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:90;display:none;max-width:90vw;font-size:13.5px}
@@ -451,6 +452,66 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 .avPick button{width:40px;height:40px;min-height:0;padding:0;font-size:22px;border-radius:50%;overflow:hidden}
 .avPick button img{width:100%;height:100%;object-fit:cover}
 .avPick button.cur{outline:3px solid var(--green);outline-offset:1px}
+/* ===== W05 (CX-9) ===== */
+#bhGhost{position:fixed;z-index:40;display:none;pointer-events:none;border-radius:4px;background:color-mix(in srgb,var(--green) 30%,transparent);outline:2px solid var(--green)}
+body.bhDragging [class*="dropcursor"]{display:none!important}
+.tiptap .cxHide{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none}
+#focusBar{display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin:4px 0 10px;border:2px solid var(--green);border-radius:8px;background:color-mix(in srgb,var(--green) 14%,transparent)}
+#focusBar.show{display:flex}
+#focusBar span{flex:1;min-width:200px}
+.kn{font-size:11px;line-height:1.5;padding:0 6px;border-radius:9px}   /* CX-9: 5.1.1 — half the W04 size, fits the row */
+td.wrap .tcell{flex-wrap:wrap;align-items:flex-start}   /* CX-9 additional 1.5: wrapped text uses the cell's full width */
+td.wrap .tcell .tt{flex:1 1 auto;min-width:min(6em,100%)}
+.dbt td.cell.t{position:relative}
+.dbt td.cell.t .tcell{padding-right:26px}
+.dbt td.cell.t .openRow{position:absolute;right:3px;top:5px}
+.thIn{flex-direction:column;align-items:stretch;gap:1px}   /* CX-9 additional 1.1: title row, then a row of controls */
+.thTop{display:flex;align-items:center;gap:3px;min-width:0}
+.thBot{display:flex;align-items:center;gap:3px;min-height:20px}
+.thBot .pic{color:var(--muted);font-size:12px;flex:1;min-width:0}
+th.wrapH .thName{white-space:normal;overflow-wrap:anywhere}
+.dbCount{font-size:14px;font-weight:800;color:var(--green);background:#000;border:1px solid var(--green);border-radius:999px;padding:2px 10px;margin-left:auto;white-space:nowrap}   /* CX-9: 5.4.1 */
+.dbCount.on{background:var(--green);color:#000;font-size:15px}
+.dbt tr.grp td{overflow:visible}
+.gIn{position:sticky;left:8px;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}   /* CX-9: 5.5.1 */
+.dbt tfoot td.calcOn{background:var(--green);color:#000;font-weight:700}   /* CX-9: 5.5.2 */
+.dbt tfoot td.calcOn:hover{color:#000}
+.rowH{display:flex;align-items:center;justify-content:flex-end;gap:0}   /* CX-9: 2.3.1 row handles */
+.rowH button{min-height:22px!important;height:22px;width:20px;padding:0!important;border:0!important;background:transparent!important;color:var(--muted);font-size:15px;line-height:1;visibility:hidden;flex:none}
+.rowH .rH{cursor:grab;touch-action:none}
+.rowH input{margin-left:3px!important}
+.dbt tr:hover .rowH button{visibility:visible}
+@media (hover:none){ .rowH .rH{visibility:visible} .rowH .rA{display:none} }
+body.rowDragging,body.rowDragging *{cursor:grabbing!important;user-select:none}
+#pdList .dr{flex-wrap:nowrap!important}   /* CX-9: 5.6.1 — one line per field */
+#pdList .dr select{width:auto;field-sizing:content;max-width:180px;flex:none}
+#pdList .dr button{flex:none}
+#pdList .dr input[data-k=name]{flex:1;min-width:80px}
+#pdList .dr .tg{min-width:40px}
+@media (max-width:640px){ #pdList .dr{flex-wrap:wrap!important} }
+.cmMark.new{background:var(--green)!important;color:#000;font-weight:800;border-color:#000}   /* CX-9: 3.5.1 */
+.cmMark.open{background:#ffd400!important;color:#000;font-weight:800;border-color:#000}
+.cmMark.done{background:var(--hover)!important;color:var(--muted)}
+.cmTh{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:6px 0}
+.cmTh.done{opacity:.62}
+.cmTh .who{font-size:12px;color:var(--muted)}
+.cmTh .tx{white-space:pre-wrap;margin-top:3px}
+.cmR{margin:6px 0 0 22px;border-left:3px solid var(--line);padding-left:8px}
+.cmAct{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+.cmAct button{min-height:28px;font-size:13px}
+.cmState{font-size:11px;font-weight:800;border-radius:8px;padding:0 6px;margin-left:6px}
+#pageBar{display:flex;justify-content:flex-end;gap:2px;margin:-6px 0 0}   /* CX-9 additional 1.3 */
+#pageBar button{min-height:32px;height:32px;padding:0 9px;border:0;background:transparent;font-size:17px;border-radius:6px}
+#pageBar button:hover{background:var(--hover)}
+#pageBar button.on{background:var(--green);color:#000}
+#tbDel:disabled{opacity:.35}
+body.present #topbar,body.present #sidebar,body.present #toolbar,body.present #tabBar,body.present #pageBar,body.present #blockHandle{display:none!important}
+body.present .paper{font-size:1.18em}
+#presentX{display:none;position:fixed;right:12px;top:10px;z-index:60}
+body.present #presentX{display:block}
+.avBg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.avBg button{width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line)}
+.avBg button.cur{outline:3px solid var(--green);outline-offset:1px}
 </style>
 <style id="listCss"></style>
 </head>
@@ -471,7 +532,7 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W04</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W05</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -518,9 +579,11 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
       <button data-cmd="redo" title="Redo (Ctrl+Y)">↷</button>
       <span class="sep"></span>
       <button data-cmd="pageStyle" title="Page style: default font, size, width and title look">Aa</button>
+      <button id="tbDel" title="Delete the ticked database rows (they go to the Trash) · DT: Delete key" disabled>🗑</button>
     </div>
     <section id="pageView" class="view show">
       <div class="paper" id="paper">
+        <div id="pageBar"></div>
         <nav id="pathLine" aria-label="Page path"></nav>
         <div id="pageHead">
           <button id="pageIcon" title="Change icon">📄</button>
@@ -528,6 +591,7 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
         </div>
         <div id="propsHost" style="display:none"></div>
         <div id="dbHost" style="display:none"></div>
+        <div id="focusBar"></div>
         <div id="editorHost"><div id="boot">Starting Cortex… (the first start needs internet)</div></div>
         <div class="pageFoot">
           <div id="subpages"></div>
@@ -564,8 +628,11 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 </div>
 <div id="blockHandle"><button id="bhAdd" title="Add a line below (Alt+click: above)">＋</button><button id="bhDrag" draggable="true" title="Click: menu · press and drag: move this block (MB: tap = menu · touch and hold, then slide = move)">⠿</button></div>
 <div id="bhLine"></div>
+<div id="bhGhost"></div>
 <input type="file" id="fileIn" multiple hidden>
 <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+<input type="file" id="importIn" accept=".txt,.md,.markdown,.html,.htm,text/plain,text/markdown,text/html" hidden>
+<button id="presentX" class="on">✕ Exit presentation (Esc)</button>
 <div id="icModal"><div id="icBox"></div></div>
 <div id="icFly"></div>
 <div id="modal"><div id="modalBox"></div></div>
@@ -597,7 +664,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W04';
+const BUILD = 'W05';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -649,8 +716,9 @@ const utStamp = (ms) => { if (!ms) return ''; const s = new Date(ms).toISOString
 function avatarHTML(px){
   const a = profile.avatar || {};
   if (a.t === 'img' && a.v) return `<img src="${a.v}" alt="">`;
-  if (a.t === 'emoji' && a.v) return `<span style="font-size:${Math.round(px * 0.72)}px">${esc(a.v)}</span>`;
-  return `<span class="ini" style="font-size:${Math.round(px * 0.4)}px">${esc(initials())}</span>`;
+  const bg = profile.bg;   /* CX-9: 4.3.1 — your own background color */
+  if (a.t === 'emoji' && a.v) return `<span style="font-size:${Math.round(px * 0.72)}px;width:100%;height:100%;display:flex;align-items:center;justify-content:center;${bg ? 'background:' + bg : ''}">${esc(a.v)}</span>`;
+  return `<span class="ini" style="font-size:${Math.round(px * 0.4)}px;${bg ? `background:${bg};color:${(lum(bg) ?? 1) < 0.5 ? '#fff' : '#000'}` : ''}">${esc(initials())}</span>`;
 }
 function renderAvatar(){
   const b = $('#avatarBtn'), px = Math.round(28 * Math.min(3, Math.max(1, +profile.size || 1)));
@@ -983,6 +1051,30 @@ const Flash = Extension.create({
     })];
   }
 });
+/* CX-9: 3.4.1 — block view: a link to a block opens that block on its own; the rest of the page folds away until "Show the whole page" */
+const focusKey = new PluginKey('cxFocus');
+function findBid(doc, bid){ let at = null; doc.descendants((n, p) => { if (at != null) return false; if (n.attrs && n.attrs.bid === bid) { at = p; return false; } return true; }); return at; }
+const FocusBlock = Extension.create({
+  name: 'cxFocus',
+  addProseMirrorPlugins(){
+    return [new Plugin({
+      key: focusKey,
+      state: { init: () => null, apply(tr, v){ const m = tr.getMeta(focusKey); return m !== undefined ? m : v; } },
+      props: {
+        decorations(state){
+          const bid = focusKey.getState(state); if (!bid) return null;
+          const pos = findBid(state.doc, bid); if (pos == null) return null;
+          const $p = state.doc.resolve(pos), decos = [];
+          for (let d = 0; d <= $p.depth; d++) {
+            const parent = $p.node(d), idx = $p.index(d), start = d === 0 ? 0 : $p.start(d);
+            parent.forEach((ch, off, i) => { if (i !== idx && !ch.isInline) decos.push(Decoration.node(start + off, start + off + ch.nodeSize, { class: 'cxHide' })); });
+          }
+          return DecorationSet.create(state.doc, decos);
+        }
+      }
+    })];
+  }
+});
 /* ---------- files and images in pages (CX-6 additional 1): paste, drop or 📎 attach; kept on this device and in backups ---------- */
 const fmtSize = (n) => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(0) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
 const fileEmoji = (a) => /^image\//.test(a.mime) ? '🖼' : /pdf/.test(a.mime) ? '📕' : /^audio\//.test(a.mime) ? '🎵' : /^video\//.test(a.mime) ? '🎬' : /zip|compressed/.test(a.mime) ? '🗜' : /sheet|excel|csv/.test(a.mime) ? '📊' : /word|document|text/.test(a.mime) ? '📄' : '📎';
@@ -1113,7 +1205,7 @@ function makeEditor(el, ydoc){
       TableKit.configure({ table: { resizable: true } }),
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
       Placeholder.configure({ placeholder: 'Write here…' }),
-      BlockSpacing, ListFormats, Breadcrumb, Flash, AutoContrast, FileBlock, BlockMeta,
+      BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, FileBlock, BlockMeta,
       Collaboration.configure({ document: ydoc, field: 'default' })
     ],
     editorProps: {
@@ -1172,7 +1264,7 @@ async function openPage(id, seedHtml, o = {}){
     const p = pages.get(id); if (!live(p)) return;
     if (editor) { editor.destroy(); editor = null; }
     if (ydoc) { ydoc.destroy(); ydoc = null; }
-    hideHandle();
+    hideHandle(); $('#focusBar').classList.remove('show');
     if (currentId !== id) { dbState.sel.clear(); dbState.q = ''; }
     lastFocus = 'editor';
     currentId = id;
@@ -1192,7 +1284,7 @@ async function openPage(id, seedHtml, o = {}){
     showView('pageView');
     tabsOnOpen(id, o);
     renderTree(); renderCrumbs(); renderFoot(); syncToolbar();
-    renderProps(); renderDb();
+    renderProps(); renderDb(); renderPageBar(); applyLock();
     setTimeout(renderCommentMarks, 120);
     fitTitle();
     db.putMeta('lastPage', id);
@@ -1323,7 +1415,7 @@ async function toggleFav(id){
   const p = pages.get(id); if (!p) return;
   if (p.fav) { delete p.fav; toast(`“${titleOf(p)}” removed from Favorites.`); }
   else { p.fav = Math.max(0, ...favList().map(x => x.fav)) + 1; settings.favOpen = true; saveSettings(); toast(`“${titleOf(p)}” added to ★ Favorites (top of the side panel).`); }
-  await savePages([p], 0); renderTree();
+  await savePages([p], 0); renderTree(); if (id === currentId) renderPageBar();
 }
 async function moveFav(id, targetId, after){
   const list = favList().filter(x => x.id !== id), p = pages.get(id);
@@ -1372,7 +1464,7 @@ function renderTabs(){
 }
 (() => {
   const bar = $('#tabBar');
-  bar.onclick = (e) => { const x = e.target.closest('[data-x]'); if (x) { closeTab(+x.dataset.x); return; } const t = e.target.closest('.ptab'); if (t && +t.dataset.i !== tabs.cur) openPage(tabs.list[+t.dataset.i], null, { tab: true }); };
+  bar.onclick = (e) => { const x = e.target.closest('[data-x]'); if (x) { const i = +x.dataset.x; if (isTouch && !confirm(`Close the tab “${titleOf(pages.get(tabs.list[i]))}”?`)) return; closeTab(i); return; }   /* CX-9: 4.2.1 — MB asks first */ const t = e.target.closest('.ptab'); if (t && +t.dataset.i !== tabs.cur) openPage(tabs.list[+t.dataset.i], null, { tab: true }); };
   bar.addEventListener('auxclick', (e) => { const t = e.target.closest('.ptab'); if (t && e.button === 1) { e.preventDefault(); closeTab(+t.dataset.i); } });
   bar.addEventListener('dragstart', (e) => { const t = e.target.closest('.ptab'); if (!t) return; tabDrag = +t.dataset.i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'tab'); });
   bar.addEventListener('dragover', (e) => { if (tabDrag == null) return; const t = e.target.closest('.ptab'); if (!t) return; e.preventDefault(); bar.querySelectorAll('.ptab').forEach(x => x.classList.remove('dropL', 'dropR')); const r = t.getBoundingClientRect(); t.classList.add(e.clientX < r.left + r.width / 2 ? 'dropL' : 'dropR'); });
@@ -1438,19 +1530,19 @@ function moveDialog(id){
   $('#mvQ').oninput = (e) => { const q = e.target.value.toLowerCase(); document.querySelectorAll('#mvList div').forEach(d => { d.style.display = d.textContent.toLowerCase().includes(q) ? '' : 'none'; }); };
   $('#mvList').onclick = (e) => { const d = e.target.closest('div[data-v]'); if (!d) return; closeModal(); movePage(id, d.dataset.v || null, 'inside'); toast('Moved.'); };
 }
-async function duplicatePage(id){
+async function duplicatePage(id, empty){   /* empty = without content (CX-9 additional 1.3.4) */
   if (id === currentId) await flushSave();
   const src = pages.get(id);
-  if (src.rowOf) { await dupRow(pages.get(src.rowOf), src); return; }
-  const copy = { ...makePage(src.parentId, titleOf(src) + ' (copy)'), icon: src.icon, icons: src.icons ? [...src.icons] : null, style: { ...(src.style || {}) }, text: src.text, links: [...(src.links || [])], files: src.files };
+  if (src.rowOf) { const c = await dupRow(pages.get(src.rowOf), src, empty); if (id === currentId && c) await openPage(c.id); return; }
+  const copy = { ...makePage(src.parentId, titleOf(src) + ' (copy)'), icon: src.icon, icons: src.icons ? [...src.icons] : null, style: { ...(src.style || {}) }, text: empty ? '' : src.text, links: empty ? [] : [...(src.links || [])], files: empty ? [] : src.files };
   if (src.db) copy.db = JSON.parse(JSON.stringify(src.db));   /* a copied database keeps its properties and views, without the rows */
   const sib = kids(src.parentId);
   const at = sib.findIndex(s => s.id === id);
   sib.splice(at + 1, 0, copy); sib.forEach((s, i) => { s.order = i; });
-  const u = await db.doc(id); if (u) await db.putDoc(copy.id, u);
+  if (!empty) { const u = await db.doc(id); if (u) await db.putDoc(copy.id, u); }
   await savePages(sib);
   await openPage(copy.id);
-  toast('Duplicated (sub-pages are not copied).');
+  toast(empty ? 'Duplicated without content (sub-pages are not copied).' : 'Duplicated (sub-pages are not copied).');
 }
 
 /* ================= trash ================= */
@@ -1677,6 +1769,13 @@ function placePop(pop, anchor){
 }
 function closePops(){ document.querySelectorAll('.pop.show').forEach(p => p.classList.remove('show')); popOpen = null; }
 document.addEventListener('mousedown', (e) => { if (popOpen && !e.target.closest('.pop') && !e.target.closest('[data-pop]') && !e.target.closest('[data-menu]') && !e.target.closest('#moreBtn') && !e.target.closest('.tact') && !e.target.closest('.tiptap a[href]')) closePops(); });
+/* CX-9 additional 1.4 — DT: Delete or Backspace deletes the ticked rows (after a confirmation) */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Delete' && e.key !== 'Backspace') return;
+  if (!dbState.sel.size || !currentId || !isDb(pages.get(currentId)) || $('#modal').classList.contains('show') || popOpen) return;
+  if (e.target.closest && e.target.closest('input:not([type=checkbox]),textarea,select,[contenteditable="true"],.tiptap')) return;
+  e.preventDefault(); deleteSelectedRows();
+});
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   const hadPop = !!popOpen; closePops();
@@ -1725,18 +1824,36 @@ function richMenu(anchor, entries, opt = {}){
 /* links into Cortex: …/cortex-app/#p=<page>&b=<block> (CX-8: 5.2) */
 const appLink = (pid, bid) => `${location.origin}${location.pathname}#p=${pid}${bid ? '&b=' + bid : ''}`;
 async function copyText(t, msg){ try { await navigator.clipboard.writeText(t); toast(msg); } catch { prompt('Copy this:', t); } }
+/* a green flash on one block (a decoration: the editor's own lines are never changed by hand) */
 function flashBlock(bid){
-  const el = document.querySelector(`#editorHost [data-bid="${bid}"]`);
-  if (!el) { toast('That block is no longer on this page.'); return; }
-  el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('cxBlockFlash'); setTimeout(() => el.classList.remove('cxBlockFlash'), 2600);
+  if (!editor || editor.isDestroyed) return;
+  const pos = findBid(editor.state.doc, bid); if (pos == null) { toast('That block is no longer on this page.'); return; }
+  const node = editor.state.doc.nodeAt(pos), dom = editor.view.nodeDOM(pos);
+  if (dom && dom.scrollIntoView) dom.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  if (node.nodeSize > 2) { editor.view.dispatch(editor.state.tr.setMeta(flashKey, { from: pos + 1, to: pos + node.nodeSize - 1 })); setTimeout(() => { if (editor && !editor.isDestroyed) editor.view.dispatch(editor.state.tr.setMeta(flashKey, null)); }, 2600); }
+}
+function focusBlock(bid){
+  if (!editor || editor.isDestroyed) return;
+  if (findBid(editor.state.doc, bid) == null) { toast('That block is no longer on this page.'); return; }
+  editor.view.dispatch(editor.state.tr.setMeta(focusKey, bid));
+  const bar = $('#focusBar');
+  bar.innerHTML = `<span>🔗 <b>Block view</b> — only the linked block of this page is shown.</span><button id="fbAll" class="on">📄 Show the whole page</button>`;
+  bar.classList.add('show'); $('#fbAll').onclick = () => unfocusBlock(bid);
+  $('#pageView').scrollTop = 0; setTimeout(renderCommentMarks, 60);
+}
+function unfocusBlock(bid){
+  $('#focusBar').classList.remove('show');
+  if (editor && !editor.isDestroyed) { editor.view.dispatch(editor.state.tr.setMeta(focusKey, null)); if (bid) setTimeout(() => flashBlock(bid), 60); }
+  setTimeout(renderCommentMarks, 90);
 }
 async function followHash(){
   const m = /#p=([a-z0-9]+)(?:&b=([a-z0-9]+))?/i.exec(location.hash); if (!m) return false;
   history.replaceState(null, '', location.pathname + location.search);
   if (!live(pages.get(m[1]))) { toast('That page is not on this device (or it is in the Trash).'); return false; }
-  await openPage(m[1]); if (m[2]) setTimeout(() => flashBlock(m[2]), 200);
+  await openPage(m[1]); if (m[2]) setTimeout(() => focusBlock(m[2]), 200);
   return true;
 }
+const isAppLink = (href) => { try { const u = new URL(href, location.href); return u.origin === location.origin && u.pathname === location.pathname && /^#p=/.test(u.hash); } catch { return false; } };
 window.addEventListener('hashchange', () => { if (/#p=/.test(location.hash)) followHash(); });
 /* page actions, shared by the block menu (a line that links to a page), the side panel ⋯ and the top ⋯ (CX-8: 5.2.1.1) */
 function pageInfo(p){
@@ -1753,6 +1870,104 @@ function pageActions(id, short){
     { t: 'Copy link', ic: '🔗', fn: () => copyText(appLink(id), 'Link to “' + titleOf(p) + '” copied.') }
   ];
 }
+/* CX-9 additional 1.3: the page bar at the top right of every page and record — 🔗 copy link · ★ Favorites · ⋯ page menu */
+function renderPageBar(){
+  const bar = $('#pageBar'), p = pages.get(currentId); if (!bar) return;
+  if (!live(p)) { bar.innerHTML = ''; return; }
+  bar.innerHTML = `${p.locked ? '<button data-pb="lock" class="on" title="This page is locked (read only) · tap to unlock">🔒</button>' : ''}<button data-pb="link" title="Copy the link to this ${p.rowOf ? 'record' : 'page'}">🔗</button><button data-pb="fav" title="${p.fav ? 'Remove from ★ Favorites' : 'Add to ★ Favorites (top of the side panel)'}">${p.fav ? '★' : '☆'}</button><button data-pb="menu" title="Page menu: copy, duplicate, move, layout, lock, trash, present, import, export">⋯</button>`;
+}
+$('#pageBar').onclick = async (e) => {
+  const b = e.target.closest('[data-pb]'); if (!b) return; const id = currentId, p = pages.get(id); if (!live(p)) return;
+  if (b.dataset.pb === 'link') copyText(appLink(id), `Link to “${titleOf(p)}” copied.`);
+  else if (b.dataset.pb === 'fav') { await toggleFav(id); renderPageBar(); }
+  else if (b.dataset.pb === 'lock') toggleLock(id);
+  else pageFullMenu(b);
+};
+function pageFullMenu(anchor){
+  const id = currentId, p = pages.get(id); if (!live(p)) return;
+  richMenu(anchor, [
+    { t: 'Copy link', ic: '🔗', fn: () => copyText(appLink(id), `Link to “${titleOf(p)}” copied.`) },
+    { t: 'Copy page contents', ic: '📋', fn: copyPageContents },
+    { t: 'Duplicate', ic: '⧉', sub: () => [{ t: 'Duplicate with content', ic: '⧉', fn: () => duplicatePage(id) }, { t: 'Duplicate without content (title and fields only)', ic: '⬚', fn: () => duplicatePage(id, true) }] },
+    { t: 'Move to…', ic: '↪', fn: () => p.rowOf ? moveRowDialog(id) : moveDialog(id) },
+    null,
+    { t: 'Appearance & layout', ic: 'Aa', sub: () => [{ t: 'Page style… (font, size, width, title look)', ic: 'Aa', fn: pageStyleDialog }, { t: 'Edit icon', ic: '🙂', fn: () => openIconPicker(id) }, { t: 'Color tag', ic: '🏷', sub: () => tagEntries(id) }] },
+    null,
+    { t: p.locked ? 'Unlock page' : 'Lock page (read only)', ic: p.locked ? '🔓' : '🔒', cur: !!p.locked, fn: () => toggleLock(id) },
+    { t: 'Move to Trash', ic: '🗑', fn: () => trashPage(id) },
+    null,
+    { t: 'More', ic: '⋯', sub: () => [
+      { t: 'Present (full screen, read only)', ic: '▶', fn: presentOn },
+      { t: 'Import into this page… (text, Markdown, HTML)', ic: '⤒', fn: () => $('#importIn').click() },
+      { t: 'Export this page (HTML)', ic: '⤓', fn: exportPage }] }
+  ], { title: titleOf(p), foot: pageInfo(p) });
+}
+async function copyPageContents(){
+  if (!editor || editor.isDestroyed) return;
+  const p = pages.get(currentId), props = propsText(p);
+  const text = [titleOf(p), props, editor.getText({ blockSeparator: '\n' })].filter(Boolean).join('\n\n');
+  const html = `<h1>${esc(titleOf(p))}</h1>${props ? `<p>${esc(props)}</p>` : ''}${editor.getHTML()}`;
+  try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]); toast('Page contents copied (with formatting).'); }
+  catch { copyText(text, 'Page contents copied.'); }
+}
+function moveRowDialog(id){   /* a record moves inside its own database: to the top level, or under another row */
+  const r = pages.get(id), d = pages.get(r.rowOf); if (!isDb(d)) return;
+  const bad = new Set([id, ...descendants(id).map(x => x.id)]);
+  const opts = [[d.id, `⬆ Top level of “${titleOf(d)}”`], ...relTree(d).filter(({ r: x }) => !bad.has(x.id)).map(({ r: x, depth }) => [x.id, '  '.repeat(depth + 1) + iconText(x) + ' ' + titleOf(x)])];
+  modal(`<h3>↪ Move “${esc(titleOf(r))}” to…</h3><p class="small muted" style="margin-top:0">A record stays in its database: pick the top level, or the row it should sit under.</p>
+    <input type="search" id="mrQ" placeholder="Filter rows" style="width:100%"><div class="pickList" id="mrList">${opts.map(([v, l]) => `<div data-v="${v}" style="white-space:pre">${esc(l)}</div>`).join('')}</div><div class="btns"><button id="mrCancel">Cancel</button></div>`);
+  $('#mrCancel').onclick = closeModal;
+  $('#mrQ').oninput = (e) => { const q = e.target.value.toLowerCase(); document.querySelectorAll('#mrList div').forEach(x => { x.style.display = x.textContent.toLowerCase().includes(q) ? '' : 'none'; }); };
+  $('#mrList').onclick = async (e) => { const x = e.target.closest('div[data-v]'); if (!x) return; closeModal(); await reparentRow(d, r, x.dataset.v); renderProps(); renderCrumbs(); toast('Moved.'); };
+}
+/* Lock page: read only until unlocked (the text, the title and a record's fields) */
+function applyLock(){
+  const p = pages.get(currentId), on = !!(p && p.locked);
+  if (editor && !editor.isDestroyed) editor.setEditable(!on && !document.body.classList.contains('present'));
+  $('#pageTitle').readOnly = on; document.body.classList.toggle('pageLocked', on); if (on) hideHandle();
+}
+async function toggleLock(id){
+  const p = pages.get(id); if (!p) return; p.locked = !p.locked; if (!p.locked) delete p.locked;
+  await savePages([p], 0); applyLock(); renderPageBar(); toast(p.locked ? '🔒 Page locked: read only. ⋯ → Unlock page (or tap 🔒) to edit again.' : '🔓 Page unlocked.');
+}
+const lockedNow = () => { const p = pages.get(currentId); if (p && p.locked) { toast('🔒 This page is locked. Tap 🔒 at the top right to unlock it.'); return true; } return false; };
+/* Present: full screen, read only; Esc or ✕ ends it */
+function presentOn(){
+  document.body.classList.add('present'); applyLock(); hideHandle();
+  try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch {}
+}
+function presentOff(){
+  if (!document.body.classList.contains('present')) return;
+  document.body.classList.remove('present'); applyLock();
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+}
+$('#presentX').onclick = presentOff;
+$('#tbDel').onclick = () => deleteSelectedRows();   /* CX-9 additional 1.2 */
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) presentOff(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('present')) presentOff(); });
+/* Import into this page: a text, Markdown or HTML file goes at the end of the page */
+function mdToHtml(md){
+  const out = []; let list = null;
+  const inl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\[(.+?)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
+  const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  for (const line of String(md).replace(/\r/g, '').split('\n')) {
+    let m;
+    if ((m = /^(#{1,3})\s+(.*)/.exec(line))) { close(); out.push(`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`); }
+    else if ((m = /^\s*[-*+]\s+\[( |x)\]\s+(.*)/i.exec(line)) || (m = /^\s*[-*+]\s+(.*)/.exec(line))) { if (list !== 'ul') { close(); out.push('<ul>'); list = 'ul'; } out.push(`<li><p>${inl(m[m.length - 1])}</p></li>`); }
+    else if ((m = /^\s*\d+[.)]\s+(.*)/.exec(line))) { if (list !== 'ol') { close(); out.push('<ol>'); list = 'ol'; } out.push(`<li><p>${inl(m[1])}</p></li>`); }
+    else if ((m = /^>\s?(.*)/.exec(line))) { close(); out.push(`<blockquote><p>${inl(m[1])}</p></blockquote>`); }
+    else if (!line.trim()) close();
+    else { close(); out.push(`<p>${inl(line)}</p>`); }
+  }
+  close(); return out.join('');
+}
+$('#importIn').onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !ready() || lockedNow()) return;
+  const text = await f.text(), isHtml = /\.html?$/i.test(f.name) || /^\s*</.test(text);
+  const html = isHtml ? (new DOMParser().parseFromString(text, 'text/html').body.innerHTML) : mdToHtml(text);
+  editor.chain().focus().insertContentAt(editor.state.doc.content.size, html).run();
+  toast(`“${f.name}” added at the end of this page.`);
+};
 async function renamePage(id){
   if (id === currentId) { const t = $('#pageTitle'); t.focus(); t.select(); return; }
   const p = pages.get(id); const n = prompt('New name:', p.title || ''); if (n === null) return;
@@ -1798,22 +2013,52 @@ async function appendToPage(pid, content){
     return true;
   } finally { ed.destroy(); yd.destroy(); host.remove(); }
 }
-/* comments on a block (CX-8: 5.2): kept with the page (and in backups); 💬 n marks the block */
+/* comments on a block (CX-8: 5.2; CX-9: 3.5.1): kept with the page (and in backups) · replies nest under their comment ·
+   💬 marker: GREEN = new (not yet seen on this device, or no reply yet) · YELLOW = open (has a reply, still unresolved) · GRAY = resolved */
+const cmSeenAll = () => ls.get('cx-cm-seen', {});
+function cmThreads(p, bid){
+  return ((p.comments || {})[bid] || []).map(c => ({ id: c.id || 'c' + c.at, t: c.t, at: c.at, by: c.by, replies: c.replies || [], done: !!c.done, dAt: c.dAt, dBy: c.dBy }));
+}
+function cmState(th, seen){
+  if (th.done) return 'done';
+  const last = Math.max(th.at || 0, ...th.replies.map(r => r.at || 0));
+  return !th.replies.length || last > (seen || 0) ? 'new' : 'open';
+}
+const CM_LABEL = { new: ['NEW', 'var(--green)', '#000'], open: ['OPEN', '#ffd400', '#000'], done: ['RESOLVED', 'var(--hover)', 'var(--muted)'] };
+function cmBlockState(p, bid){
+  const seen = cmSeenAll()[p.id + ':' + bid] || 0, st = cmThreads(p, bid).map(t => cmState(t, seen));
+  return st.includes('new') ? 'new' : st.includes('open') ? 'open' : 'done';
+}
 function commentDialog(bid){
   const p = pages.get(currentId); if (!p || !bid) return;
+  const key = p.id + ':' + bid, seen0 = cmSeenAll()[key] || 0;
+  let replyTo = null;
   const draw = () => {
-    const list = (p.comments || {})[bid] || [];
+    const list = cmThreads(p, bid);
+    const one = (c, i, ri) => `<div class="${ri == null ? '' : 'cmR'}"><div class="who">${esc(c.by || '')} · ${utStamp(c.at)}${ri == null ? (() => { const [l, bg, fg] = CM_LABEL[cmState(c, seen0)]; return `<span class="cmState" style="background:${bg};color:${fg}">${l}</span>`; })() : ''}</div><div class="tx">${esc(c.t)}</div>${ri != null ? `<div class="cmAct"><button class="plain" data-rdel="${i}:${ri}">🗑</button></div>` : ''}</div>`;
     modal(`<h3>💬 Comments on this block</h3>
-      ${list.map((c, i) => `<div class="hit" style="cursor:default"><div class="path">${esc(c.by || '')} · ${utStamp(c.at)}</div><div style="white-space:pre-wrap;margin-top:3px">${esc(c.t)}</div><div style="text-align:right"><button data-del="${i}" class="plain small">🗑 Delete</button></div></div>`).join('') || '<p class="muted">No comments yet.</p>'}
-      <textarea id="cmT" rows="3" style="width:100%;font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel)" placeholder="Write a comment"></textarea>
-      <div class="btns"><button id="cmClose">Close</button><button id="cmAdd" class="on">＋ Add comment</button></div>`);
+      ${list.map((c, i) => `<div class="cmTh${c.done ? ' done' : ''}">${one(c, i)}
+        ${c.replies.map((r, ri) => one(r, i, ri)).join('')}
+        ${c.done && c.dAt ? `<div class="who" style="margin-top:4px">✓ Resolved${c.dBy ? ' by ' + esc(c.dBy) : ''} · ${utStamp(c.dAt)}</div>` : ''}
+        ${replyTo === i ? `<div class="cmR"><textarea id="cmRT" rows="2" style="width:100%;font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel)" placeholder="Write a reply"></textarea><div class="cmAct"><button data-rcancel>Cancel</button><button data-rsend="${i}" class="on">↩ Reply</button></div></div>` : ''}
+        <div class="cmAct">${c.done ? `<button data-reopen="${i}">↺ Reopen</button>` : `<button data-reply="${i}">↩ Reply</button><button data-done="${i}">✓ Resolve</button>`}<button class="plain" data-del="${i}">🗑 Delete</button></div></div>`).join('') || '<p class="muted">No comments yet.</p>'}
+      <textarea id="cmT" rows="3" style="width:100%;font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel)" placeholder="Write a new comment"></textarea>
+      <div class="btns"><span class="small muted" style="flex:1">💬 GREEN = new · YELLOW = open · GRAY = resolved</span><button id="cmClose">Close</button><button id="cmAdd" class="on">＋ Add comment</button></div>`);
     const save = async (arr) => { p.comments = { ...(p.comments || {}) }; if (arr.length) p.comments[bid] = arr; else delete p.comments[bid]; await savePages([p], 5); renderCommentMarks(); draw(); };
+    const box = $('#modalBox');
     $('#cmClose').onclick = closeModal;
-    $('#cmAdd').onclick = () => { const t = $('#cmT').value.trim(); if (!t) { $('#cmT').focus(); return; } save([...list, { t, at: Date.now(), by: me() }]); };
-    $('#modalBox').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('Delete this comment?')) save(list.filter((_, i) => i !== +b.dataset.del)); });
-    if (!isTouch) $('#cmT').focus();
+    $('#cmAdd').onclick = () => { const t = $('#cmT').value.trim(); if (!t) { $('#cmT').focus(); return; } save([...list, { id: newId(), t, at: Date.now(), by: me(), replies: [] }]); };
+    box.querySelectorAll('[data-reply]').forEach(b => b.onclick = () => { replyTo = +b.dataset.reply; draw(); setTimeout(() => { const x = $('#cmRT'); if (x) x.focus(); }, 30); });
+    box.querySelectorAll('[data-rcancel]').forEach(b => b.onclick = () => { replyTo = null; draw(); });
+    box.querySelectorAll('[data-rsend]').forEach(b => b.onclick = () => { const t = $('#cmRT').value.trim(); if (!t) { $('#cmRT').focus(); return; } const i = +b.dataset.rsend; list[i].replies = [...list[i].replies, { t, at: Date.now(), by: me() }]; replyTo = null; markSeen(); save(list); });
+    box.querySelectorAll('[data-done]').forEach(b => b.onclick = () => { const c = list[+b.dataset.done]; c.done = true; c.dAt = Date.now(); c.dBy = me(); save(list); });
+    box.querySelectorAll("[data-reopen]").forEach(b => b.onclick = () => { const c = list[+b.dataset.reopen]; c.done = false; delete c.dAt; delete c.dBy; save(list); });
+    box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('Delete this comment and its replies?')) save(list.filter((_, i) => i !== +b.dataset.del)); });
+    box.querySelectorAll('[data-rdel]').forEach(b => b.onclick = () => { const [i, ri] = b.dataset.rdel.split(':').map(Number); if (confirm('Delete this reply?')) { list[i].replies = list[i].replies.filter((_, k) => k !== ri); save(list); } });
+    if (!isTouch && replyTo == null) $('#cmT').focus();
   };
-  draw();
+  const markSeen = () => { const s = cmSeenAll(); s[key] = Date.now(); ls.set('cx-cm-seen', s); };
+  draw(); markSeen(); setTimeout(renderCommentMarks, 50);
 }
 let cmT = null;
 function renderCommentMarks(){
@@ -1822,8 +2067,10 @@ function renderCommentMarks(){
   const paper = $('#paper'), pr = paper.getBoundingClientRect();
   for (const [bid, arr] of Object.entries(p.comments)) {
     if (!arr || !arr.length) continue;
-    const el = document.querySelector(`#editorHost [data-bid="${bid}"]`); if (!el) continue;
-    const b = document.createElement('button'); b.className = 'cmMark'; b.textContent = '💬 ' + arr.length; b.title = 'Comments on this block';
+    const el = document.querySelector(`#editorHost [data-bid="${bid}"]`); if (!el || !el.offsetHeight) continue;
+    const st = cmBlockState(p, bid), n = arr.reduce((a, c) => a + 1 + (c.replies || []).length, 0);
+    const b = document.createElement('button'); b.className = 'cmMark ' + st; b.textContent = '💬 ' + n;
+    b.title = { new: 'New comment (not seen yet, or no reply yet)', open: 'Open comment (has a reply, not resolved)', done: 'Resolved comments' }[st];
     b.style.top = (el.getBoundingClientRect().top - pr.top) + 'px'; b.onclick = () => commentDialog(bid); paper.appendChild(b);
   }
 }
@@ -2186,7 +2433,7 @@ function showHandle(el){
 }
 const hideHandle = () => { clearTimeout(bhMenuT); $('#blockHandle').classList.remove('show'); bhEl = null; };
 $('#pageView').addEventListener('mousemove', (e) => {
-  if (isTouch || !editor || editor.isDestroyed) return;
+  if (isTouch || !editor || editor.isDestroyed || document.body.classList.contains('pageLocked') || document.body.classList.contains('present')) return;
   if (popOpen && $('#menuPop').dataset.for === 'bhDrag') return;
   const el = blockElAt(e.clientX, e.clientY);
   if (el) showHandle(el);
@@ -2195,7 +2442,7 @@ $('#pageView').addEventListener('mouseleave', (e) => { if (!e.relatedTarget || !
 $('#pageView').addEventListener('scroll', () => { if (!isTouch) hideHandle(); else if (bhEl) showHandle(bhEl); });
 document.addEventListener('keydown', (e) => { if (!isTouch && e.target.closest && e.target.closest('.tiptap')) hideHandle(); });
 function handleForCursor(){
-  if (!isTouch || !editor || !editor.isFocused) return;
+  if (!isTouch || !editor || !editor.isFocused || document.body.classList.contains('pageLocked')) return;
   try { const { node } = editor.view.domAtPos(editor.state.selection.from); const el = (node.nodeType === 3 ? node.parentElement : node).closest(BLOCK_SEL); showHandle(el && $('#editorHost').contains(el) ? el : null); } catch { showHandle(null); }
 }
 function caretInto(pos){ editor.chain().focus().command(({ tr }) => { tr.setSelection(TextSelection.near(tr.doc.resolve(Math.min(pos, tr.doc.content.size)))); return true; }).run(); }
@@ -2265,62 +2512,88 @@ function blockMenu(){
 $('#bhAdd').addEventListener('mousedown', (e) => e.preventDefault());
 $('#bhAdd').onclick = (e) => addBlockNear(e.altKey);
 $('#bhDrag').onclick = () => { if (!isTouch) blockMenu(); };
-let tdrag = null;
-function tdragTarget(y){
-  const tip = $('#editorHost .tiptap'); if (!tip) return null;
+/* CX-9: 3.1.1 / 3.2.1 — moving a block. Both DT drag and MB hold-and-slide use the same drop code:
+   the block is remembered by its position (the editor's own lines are never marked by hand, which made the editor redraw them and lose the drop),
+   and a list item keeps its list's numbering or bullet style wherever it lands. */
+let bdrag = null;
+function dragGhost(el){
+  const g = $('#bhGhost'); if (!el || !el.getBoundingClientRect) { g.style.display = 'none'; return; }
+  const r = el.getBoundingClientRect(); Object.assign(g.style, { display: 'block', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: Math.max(8, r.height) + 'px' });
+}
+function dragTarget(y){
+  const tip = $('#editorHost .tiptap'); if (!tip || !bdrag) return null;
   const tr = tip.getBoundingClientRect();
-  const el = blockElAt(tr.left + 30, Math.min(Math.max(y, tr.top + 2), tr.bottom - 2)); if (!el || el === tdrag.el || tdrag.el.contains(el)) return null;
+  const el = blockElAt(tr.left + 30, Math.min(Math.max(y, tr.top + 2), tr.bottom - 2)); if (!el) return null;
+  const pos = blockPosOf(el), node = editor.state.doc.nodeAt(bdrag.pos); if (pos == null || !node) return null;
+  if (pos >= bdrag.pos && pos < bdrag.pos + node.nodeSize) { $('#bhLine').style.display = 'none'; return null; }   /* on itself */
   const r = el.getBoundingClientRect(), before = y < r.top + r.height / 2;
   const line = $('#bhLine'); line.style.display = 'block'; line.style.left = r.left + 'px'; line.style.width = Math.max(60, r.width) + 'px'; line.style.top = (before ? r.top - 2 : r.bottom) + 'px';
-  return { el, before };
+  return { pos, before };
 }
-function tdragDrop(t){
-  const from = blockPosOf(tdrag.el), to = blockPosOf(t.el); if (from == null || to == null) return;
-  const st = editor.state, node = st.doc.nodeAt(from), tn = st.doc.nodeAt(to); if (!node || !tn) return;
-  let at = t.before ? to : to + tn.nodeSize;
+const MOVE_LISTS = ['orderedList', 'bulletList'];
+function outerList(doc, pos){ const $p = doc.resolve(pos); for (let d = 1; d <= $p.depth; d++) { const n = $p.node(d); if (MOVE_LISTS.includes(n.type.name)) return { pos: $p.before(d), node: n }; } return null; }
+function moveBlockTo(from, t){
+  const st = editor.state, node = st.doc.nodeAt(from), tn = st.doc.nodeAt(t.pos); if (!node || !tn) return;
+  const isLi = node.type.name === 'listItem', src = isLi ? outerList(st.doc, from) : null;
+  let at = t.before ? t.pos : t.pos + tn.nodeSize;
   try {
-    const tr = st.tr.delete(from, from + node.nodeSize); at = tr.mapping.map(at);
-    tr.replace(at, at, new Slice(Fragment.from(node), 0, 0));
+    let dFrom = from, dTo = from + node.nodeSize; const $f = st.doc.resolve(from);   /* the only item of a sub-list: the empty sub-list goes too */
+    for (let dp = $f.depth; dp > 0 && $f.node(dp).childCount === 1 && [...MOVE_LISTS, 'taskList'].includes($f.node(dp).type.name); dp--) { dFrom = $f.before(dp); dTo = $f.after(dp); }
+    if (at > dFrom && at < dTo) return;
+    const tr = st.tr.delete(dFrom, dTo); at = tr.mapping.map(at);
+    const $a = tr.doc.resolve(at), fits = $a.parent.canReplaceWith($a.index(), $a.index(), node.type);
+    if (isLi && !fits && src) {   /* landed outside a list: wrap it in a list with the SAME style as the one it came from */
+      const { start, ...keep } = src.node.attrs;
+      tr.insert(at, src.node.type.create({ ...keep, start: 1 }, node));
+      const nl = tr.doc.nodeAt(at), $n = tr.doc.resolve(at), par = $n.parent, i = $n.index();
+      if (i + 1 < par.childCount && par.child(i + 1).type === nl.type) tr.join(at + nl.nodeSize);   /* joins the list right below */
+      if (i > 0 && par.child(i - 1).type === nl.type) tr.join(at);   /* joins the list right above */
+    } else tr.replace(at, at, new Slice(Fragment.from(node), 0, 0));
     editor.view.dispatch(tr.scrollIntoView());
   } catch (err) { toast('That block cannot go there.'); }
 }
+const endDrag = () => { bdrag = null; $('#bhLine').style.display = 'none'; dragGhost(null); document.body.classList.remove('bhDragging'); };
+/* MB: tap = menu · touch and hold ½ s, then slide = move */
 $('#bhDrag').addEventListener('touchstart', (e) => {
   if (!bhEl) return; e.preventDefault();
-  const t = e.touches[0];
-  tdrag = { x: t.clientX, y: t.clientY, el: bhEl, on: false, moved: false, target: null };
-  tdrag.timer = setTimeout(() => { if (!tdrag || tdrag.moved) return; tdrag.on = true; document.body.classList.add('bhDragging'); if (navigator.vibrate) navigator.vibrate(15); tdrag.el.classList.add('cxBlockFlash'); }, 450);
+  const t = e.touches[0], pos = blockPosOf(bhEl); if (pos == null) return;
+  bdrag = { x: t.clientX, y: t.clientY, pos, el: bhEl, on: false, moved: false, target: null, touch: true };
+  bdrag.timer = setTimeout(() => { if (!bdrag || bdrag.moved) return; bdrag.on = true; document.body.classList.add('bhDragging'); if (navigator.vibrate) navigator.vibrate(15); dragGhost(bdrag.el); }, 450);
 }, { passive: false });
 $('#bhDrag').addEventListener('touchmove', (e) => {
-  if (!tdrag) return; e.preventDefault();
+  if (!bdrag || !bdrag.touch) return; e.preventDefault();
   const t = e.touches[0];
-  if (!tdrag.on) { if (Math.hypot(t.clientX - tdrag.x, t.clientY - tdrag.y) > 10) tdrag.moved = true; return; }
-  tdrag.target = tdragTarget(t.clientY);
+  if (!bdrag.on) { if (Math.hypot(t.clientX - bdrag.x, t.clientY - bdrag.y) > 10) bdrag.moved = true; return; }
+  bdrag.target = dragTarget(t.clientY);
   const pv = $('#pageView'), r = pv.getBoundingClientRect();   /* scroll by itself near the top or bottom edge */
   if (t.clientY < r.top + 60) pv.scrollTop -= 14; else if (t.clientY > r.bottom - 60) pv.scrollTop += 14;
+  dragGhost(bdrag.el.isConnected ? bdrag.el : editor.view.nodeDOM(bdrag.pos));
 }, { passive: false });
 const tdragEnd = (cancel) => {
-  if (!tdrag) return; clearTimeout(tdrag.timer);
-  const d = tdrag; tdrag = null;
-  $('#bhLine').style.display = 'none'; document.body.classList.remove('bhDragging'); d.el.classList.remove('cxBlockFlash');
-  if (d.on) { if (!cancel && d.target) { tdrag = d; tdragDrop(d.target); tdrag = null; } return; }
+  if (!bdrag || !bdrag.touch) return; clearTimeout(bdrag.timer);
+  const d = bdrag; endDrag();
+  if (d.on) { if (!cancel && d.target) moveBlockTo(d.pos, d.target); return; }
   if (!d.moved && !cancel) blockMenu();
 };
 $('#bhDrag').addEventListener('touchend', () => tdragEnd(false));
 $('#bhDrag').addEventListener('touchcancel', () => tdragEnd(true));
+/* DT: press and drag ⠿ — the green line shows where it lands */
 $('#bhDrag').addEventListener('dragstart', (e) => {
   clearTimeout(bhMenuT); closePops();
   const pos = blockPosOf(bhEl); if (pos == null) { e.preventDefault(); return; }
-  const view = editor.view;
-  const sel = NodeSelection.create(view.state.doc, pos);
-  view.dispatch(view.state.tr.setSelection(sel));
-  const slice = sel.content();
-  view.dragging = { slice, move: true };
-  try { const { dom, text } = view.serializeForClipboard(slice); e.dataTransfer.setData('text/html', dom.innerHTML); e.dataTransfer.setData('text/plain', text); }
-  catch { e.dataTransfer.setData('text/plain', bhEl.textContent || ''); }
-  e.dataTransfer.effectAllowed = 'copyMove';
+  bdrag = { pos, el: bhEl, target: null };
+  document.body.classList.add('bhDragging');
+  e.dataTransfer.effectAllowed = 'move';
+  try { e.dataTransfer.setData('text/plain', bhEl.textContent || ''); } catch {}
   try { e.dataTransfer.setDragImage(bhEl, 10, 10); } catch {}
 });
-$('#bhDrag').addEventListener('dragend', () => { hideHandle(); if (editor) editor.view.dragging = null; });
+$('#editorHost').addEventListener('dragover', (e) => { if (!bdrag || bdrag.touch) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; bdrag.target = dragTarget(e.clientY); }, true);
+$('#editorHost').addEventListener('drop', (e) => {
+  if (!bdrag || bdrag.touch) return; e.preventDefault(); e.stopPropagation();
+  const t = dragTarget(e.clientY) || bdrag.target, d = bdrag; endDrag(); hideHandle();
+  if (t) moveBlockTo(d.pos, t);
+}, true);
+$('#bhDrag').addEventListener('dragend', () => { if (bdrag && !bdrag.touch) endDrag(); hideHandle(); });
 $('#fileIn').onchange = (e) => { const fl = [...e.target.files]; e.target.value = ''; if (fl.length) addFiles(fl); };
 
 /* ---------- font picker (fast: never builds hundreds of previews at once) ---------- */
@@ -2476,6 +2749,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   const href = a.getAttribute('href');
   if (href.startsWith('#page:')) { const id = href.slice(6); if (live(pages.get(id))) openPage(id); else toast('That page is in the Trash or was deleted.'); return; }
+  if (isAppLink(href) && !(e.ctrlKey || e.metaKey)) { location.hash = new URL(href, location.href).hash; return; }   /* CX-9: 3.4.1 — a Cortex page/block link opens right here */
   if (e.ctrlKey || e.metaKey) { openBackground(href); return; }
   if (settings.linkClick === 'open') { window.open(href, '_blank', 'noopener'); return; }
   showLinkCard(a, href);
@@ -3078,13 +3352,14 @@ function valText(prop, v){
     default: return String(v);
   }
 }
-function addOpt(prop, n){ prop.opts = prop.opts || []; if (!prop.opts.some(o => o.n === n)) prop.opts.push({ n, c: OPT_COLORS[prop.opts.length % OPT_COLORS.length] }); }
+function addOpt(prop, n){ prop.opts = prop.opts || []; if (!prop.opts.some(o => o.n === n)) { prop.opts.push({ n, c: OPT_COLORS[prop.opts.length % OPT_COLORS.length] }); sortOpts(prop); } }
+function sortOpts(prop){ if (prop.osort && prop.opts) prop.opts.sort((a, b) => a.n.localeCompare(b.n, undefined, { numeric: true, sensitivity: 'base' }) * (prop.osort === 'za' ? -1 : 1)); }   /* choices kept A → Z or Z → A (CX-9: 5.8.1) */
 const inkOn = (bg) => { const L = lum(bg); return L != null && L < 0.5 ? '#ffffff' : '#1f2328'; };   /* choice text stays readable on any color (CX-8: 4.4) */
 const chip = (prop, n) => { const c = ((prop.opts || []).find(o => o.n === n) || {}).c || OPT_COLORS[0]; return `<span class="chip" style="background:${c};color:${inkOn(c)}">${esc(n)}</span>`; };
 const fieldVal = (prop, r) => prop.type === 'title' ? (r.title || '') : (r.props || {})[prop.id];
 const fieldText = (prop, r) => prop.type === 'title' ? titleOf(r) : valText(prop, (r.props || {})[prop.id]);
 function valHTML(prop, v){
-  if (prop.type === 'check') return v ? '<span class="cbx on">☑</span>' : '<span class="cbx">☐</span>';
+  if (prop.type === 'check') return v ? '<span class="cbx on" role="img" aria-label="Ticked"></span>' : '<span class="cbx" role="img" aria-label="Not ticked"></span>';   /* CX-9: 2.1.1 — the drawn box only (the old ☑ letter made a double image) */
   if (isEmpty(v)) return '';
   switch (prop.type) {
     case 'select': return chip(prop, v);
@@ -3259,7 +3534,7 @@ function groupOut(d, v, out){
 }
 function renderDb(){
   const host = $('#dbHost'); const d = pages.get(currentId);
-  if (!isDb(d)) { host.innerHTML = ''; host.style.display = 'none'; return; }
+  if (!isDb(d)) { host.innerHTML = ''; host.style.display = 'none'; $('#tbDel').disabled = true; return; }
   host.style.display = '';
   const oldWrap = host.querySelector('.dbWrap'), sl = oldWrap ? oldWrap.scrollLeft : 0, st = oldWrap ? oldWrap.scrollTop : 0;
   const qFocus = document.activeElement && document.activeElement.id === 'dbQ';
@@ -3287,14 +3562,15 @@ function renderDb(){
   const sorts = (v.sort || []).filter(s => propOf(d, s.p));
   const th = cols.map((x, i) => {
     const si = sorts.findIndex(s => s.p === x.p.id), s = sorts[si];
-    return `<th data-i="${i}"><div class="thIn">${x.p.type === 'title' && parents.length ? `<button class="foldAll" data-act="foldAll" title="${anyClosed ? 'Expand all sub-items' : 'Collapse all sub-items'}">${anyClosed ? '▾▾' : '▸▸'}</button>` : ''}<span class="thName" title="${esc(x.p.name)} · click to sort · drag to move · ▾ for more">${PICON[x.p.type] || ''} ${esc(x.p.name)}</span>${s ? `<span class="sortMk" title="Sort level ${si + 1}">${s.d === 'desc' ? '▼' : '▲'}${sorts.length > 1 ? si + 1 : ''}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button><button class="thMenu" data-colmenu="${i}" title="Sort, filter, group, hide, freeze, insert… (shortcut menu)">▾</button></div><span class="grip" title="Drag to change the width"></span></th>`;
+    return `<th data-i="${i}" class="${x.c.wrap ? 'wrapH' : ''}"><div class="thIn"><div class="thTop">${x.p.type === 'title' && parents.length ? `<button class="foldAll" data-act="foldAll" title="${anyClosed ? 'Expand all sub-items' : 'Collapse all sub-items'}">${anyClosed ? '▾▾' : '▸▸'}</button>` : ''}<span class="thName" title="${esc(x.p.name)} · click to sort · drag to move · ▾ for more">${esc(x.p.name)}</span></div><div class="thBot"><span class="pic" title="Field type: ${esc((PTYPES.find(t => t[0] === x.p.type) || [0, 'Aa Name (each row’s title)'])[1])}">${PICON[x.p.type] || ''}</span>${s ? `<span class="sortMk" title="Sort level ${si + 1}">${s.d === 'desc' ? '▼' : '▲'}${sorts.length > 1 ? si + 1 : ''}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button><button class="thMenu" data-colmenu="${i}" title="Sort, filter, group, hide, freeze, insert… (shortcut menu)">▾</button></div></div><span class="grip" title="Drag to change the width"></span></th>`;
   }).join('');
-  const rowHTML = ({ r, depth, dim, kidsN }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"><td class="ck"><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
+  const rowHTML = ({ r, depth, dim, kidsN }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a row below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: row menu · touch and hold ½ s, then slide: move' : 'Click: row menu · drag: move this row'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
   const G = v.group ? groupOut(d, v, out) : null;
   const gfold = new Set(v.gfold || []);
-  const rowsHtml = G ? G.groups.map(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); return `<tr class="grp"><td colspan="${cols.length + 2}"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></td></tr>` + (f ? '' : g.units.flat().map(rowHTML).join('')); }).join('') : out.map(rowHTML).join('');
-  const foot = cols.map(x => { const fn = calcOf(v, x.p); return `<td data-calc="${x.p.id}" title="Tap to choose a calculation (${esc(CALCS[fn])})">${fn === 'none' ? '<span style="opacity:.45">Calculate ▾</span>' : esc(calcText(x.p, shown.map(o => o.r), fn))}</td>`; }).join('');
-  const tw = 34 + 44 + cols.reduce((a, x) => a + cw(x), 0);
+  const rowsHtml = G ? G.groups.map(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); return `<tr class="grp"><td colspan="${cols.length + 2}"><span class="gIn"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></span></td></tr>` + (f ? '' : g.units.flat().map(rowHTML).join('')); }).join('') : out.map(rowHTML).join('');
+  const foot = cols.map(x => { const fn = calcOf(v, x.p); return `<td data-calc="${x.p.id}" class="${fn === 'none' ? '' : 'calcOn'}" title="Tap to choose a calculation (${esc(CALCS[fn])})">${fn === 'none' ? '<span style="opacity:.45">Calculate ▾</span>' : esc(calcText(x.p, shown.map(o => o.r), fn))}</td>`; }).join('');
+  const CKW = isTouch ? 58 : 72;   /* the tick column also holds ＋ and ⠿ (CX-9: 2.3.1) */
+  const tw = CKW + 44 + cols.reduce((a, x) => a + cw(x), 0);
   const qp = dbState.qf && propOf(d, dbState.qf);
   const qfOpts = d.db.props.filter(p => !p.hidden).sort((a, b) => a.name.localeCompare(b.name));
   host.innerHTML = `<div class="dbBar">
@@ -3307,12 +3583,12 @@ function renderDb(){
       <button data-act="newRow" class="on">＋ New</button>
       <button data-act="props" title="DB Fields: add, rename, reorder, show or hide, change type, edit choices">⚙ DB Fields</button>
       <button data-act="more" title="Edit view, sort levels, layout, CSV">⋯</button>
-      <span class="dbCount">${filtering ? `${matched} of ${total} rows` : `${total} row${total === 1 ? '' : 's'}`}</span>
+      <span class="dbCount${filtering ? ' on' : ''}" title="${filtering ? 'Rows that match the search and filters' : 'Every row in this database'}">${filtering ? `${matched} of ${total} rows` : `${total} row${total === 1 ? '' : 's'}`}</span>
     </div>
     <div class="dbFilters${dbState.showFilters ? ' open' : ''}">${ff}<button data-act="addFilter" class="plain" title="Filter any field: contains, starts with, is empty, greater than…">＋ Filter…</button>${nAct > 1 ? '<button data-act="clearFilters" class="plain">✕ Clear all</button>' : ''}</div>
   </div>
   <div class="dbSelBar${sel.size ? ' show' : ''}"><button data-act="selClear" class="on" title="Clear the selection (Esc)">✕ ${sel.size} selected</button><button data-act="bulk" title="Change several fields in every selected row">✏️ Bulk edit…</button><button data-act="btext" title="Replace, add or remove text in one field of every selected row, like a file renamer">✂ Change text…</button><button data-act="selSet">✎ Set a field…</button><button data-act="selDup">⧉ Duplicate</button><button data-act="selTrash">🗑 Move to Trash</button>${lastBulk && lastBulk.dbId === d.id ? `<button data-act="undoBulk" title="${esc(lastBulk.label)}">↶ Undo bulk edit</button>` : ''}</div>
-  <div class="dbWrap"><table class="dbt" style="width:${tw}px"><colgroup><col style="width:34px">${cols.map(x => `<col style="width:${cw(x)}px">`).join('')}<col style="width:44px"></colgroup>
+  <div class="dbWrap"><table class="dbt" style="width:${tw}px"><colgroup><col style="width:${CKW}px">${cols.map(x => `<col style="width:${cw(x)}px">`).join('')}<col style="width:44px"></colgroup>
   <thead><tr><th class="ck"><input type="checkbox" id="dbAll" title="Select every row shown · tap again to clear"></th>${th}<th class="addCol"><button data-act="addProp" title="Add a field (column)">＋</button></th></tr></thead>
   <tbody>${rowsHtml || `<tr><td></td><td colspan="${cols.length + 1}" class="muted">${filtering ? 'No rows match the search or filters.' : 'No rows yet — tap ＋ New.'}</td></tr>`}</tbody>
   <tfoot><tr><td></td>${foot}<td></td></tr></tfoot></table></div>
@@ -3322,13 +3598,15 @@ function renderDb(){
   /* freeze (CX-8: 4.1.2.1): the tick column and every column up to the chosen one stay put while the table scrolls sideways */
   const fi = v.freeze ? cols.findIndex(x => x.c.id === v.freeze) : -1;
   if (fi >= 0) {
-    const lefts = [0]; let acc = 34; cols.forEach((x, j) => { lefts.push(acc); acc += cw(x); });
+    const lefts = [0]; let acc = CKW; cols.forEach((x, j) => { lefts.push(acc); acc += cw(x); });
     host.querySelectorAll('.dbt tr').forEach(tr => {
       if (tr.classList.contains('grp') || tr.children.length !== cols.length + 2) return;
       for (let j = 0; j <= fi + 1; j++) { const c = tr.children[j]; c.classList.add('frz'); c.style.left = lefts[j] + 'px'; if (j === fi + 1) c.classList.add('frzEdge'); }
     });
   }
   host.onclick = (e) => dbClick(e, d, v, cols, out);
+  host.onpointerdown = (e) => rowDragStart(e, d, v, out);
+  $('#tbDel').disabled = !sel.size;
   host.onchange = async (e) => {
     if (e.target.id === 'dbQf') { dbState.qf = e.target.value; renderDb(); $('#dbQ').focus(); return; }
     const f = e.target.closest('[data-filter]'); if (!f) return; if (f.value) v.filters[f.dataset.filter] = f.value; else delete v.filters[f.dataset.filter]; await saveDb(d); renderDb();
@@ -3345,6 +3623,7 @@ async function dbClick(e, d, v, cols, out){
   const actEl = t.closest('[data-act]'), act = actEl && actEl.dataset.act;
   if (t.closest('[data-open]')) { e.preventDefault(); openPage(t.closest('[data-open]').dataset.open); return; }
   if (t.closest('a.cellLink') || t.closest('select')) return;
+  if (t.closest('[data-rowh]')) return;   /* the row handle works on its own (rowDragStart) */
   if (t.id === 'dbQx') { dbState.q = ''; renderDb(); return; }
   if (t.id === 'dbQfx') { dbState.qf = ''; renderDb(); return; }
   if (t.matches('input[data-ck]') && r) { t.checked ? dbState.sel.add(r.id) : dbState.sel.delete(r.id); renderDb(); return; }
@@ -3368,9 +3647,9 @@ async function dbClick(e, d, v, cols, out){
     case 'newView': newView(d, v); return;
     case 'viewMenu': viewMenu(actEl, d, v); return;
     case 'selClear': dbState.sel.clear(); renderDb(); return;
-    case 'selTrash': trashRows([...dbState.sel]); return;
+    case 'selTrash': deleteSelectedRows(); return;
     case 'selSet': selSetMenu(actEl, d); return;
-    case 'selDup': { for (const id of [...dbState.sel]) { const x = pages.get(id); if (x) await dupRow(d, x, true); } toast('Selected rows duplicated (their sub-items are not copied).'); renderDb(); return; }
+    case 'selDup': { for (const id of [...dbState.sel]) { const x = pages.get(id); if (x) await dupRow(d, x); } toast('Selected rows duplicated (their sub-items are not copied).'); renderDb(); return; }
     case 'bulk': bulkDialog(d, [...dbState.sel]); return;
     case 'btext': textDialog(d, [...dbState.sel]); return;
     case 'undoBulk': undoBulk(); return;
@@ -3378,6 +3657,7 @@ async function dbClick(e, d, v, cols, out){
   if (!r) return;
   if (act === 'fold') { r.open = !r.open; await savePages([r], 0); renderDb(); return; }
   if (act === 'open') { openPage(r.id); return; }
+  if (act === 'rowAdd') { addRow(d, r.parentId === d.id ? null : r.parentId, true, { id: r.id, above: e.altKey }); return; }
   if (act === 'rowMenu') { rowMenu(actEl, d, r, out); return; }
   const td = t.closest('td.cell');
   if (td) { const p = propOf(d, td.dataset.p); if (p) editValue(d, p, r, td, renderDb); }
@@ -3572,7 +3852,7 @@ function checkModal(title, items, selected, onSave, prop, onEdit){
 }
 
 /* ---------- rows ---------- */
-async function addRow(d, parentId, startEdit = true){
+async function addRow(d, parentId, startEdit = true, at = null){   /* at = { id, above }: next to that row (CX-9: 2.3.1) */
   const pid = parentId || d.id, v = curView(d);
   const r = { ...makePage(null, ''), parentId: pid, rowOf: d.id, order: rowKids(pid).length, icon: '📄', props: {} };
   for (const [k, val] of Object.entries(v.filters || {})) {   /* a new row starts with the view's filter values, so it stays visible */
@@ -3580,6 +3860,7 @@ async function addRow(d, parentId, startEdit = true){
     if (p.type === 'check') { if (val === 'yes') r.props[k] = true; } else r.props[k] = (p.type === 'multi' || p.type === 'relation') ? [val] : val;
   }
   const ch = [r]; if (parentId) { const par = pages.get(parentId); par.open = true; ch.push(par); }
+  if (at) { const sib = rowKids(pid); const k = sib.findIndex(x => x.id === at.id); sib.splice(k < 0 ? sib.length : k + (at.above ? 0 : 1), 0, r); sib.forEach((x, i) => { x.order = i; }); ch.push(...sib.filter(x => x !== r)); }
   await savePages(ch);
   if (currentId === d.id) {
     renderDb();
@@ -3595,11 +3876,12 @@ async function reparentRow(d, r, newParent, after){
   const ch = [...sib], np = pages.get(newParent); if (np && np.rowOf) { np.open = true; ch.push(np); }
   await savePages(ch, 5); renderDb();
 }
-async function dupRow(d, r){
-  const c = { ...makePage(null, titleOf(r) + ' (copy)'), parentId: r.parentId, rowOf: r.rowOf, props: JSON.parse(JSON.stringify(r.props || {})), icon: r.icon, icons: r.icons ? [...r.icons] : null, text: r.text, files: r.files };
+async function dupRow(d, r, empty){
+  const c = { ...makePage(null, titleOf(r) + ' (copy)'), parentId: r.parentId, rowOf: r.rowOf, props: JSON.parse(JSON.stringify(r.props || {})), icon: r.icon, icons: r.icons ? [...r.icons] : null, text: empty ? '' : r.text, files: empty ? [] : r.files };
   const sib = rowKids(r.parentId); sib.splice(sib.findIndex(x => x.id === r.id) + 1, 0, c); sib.forEach((x, i) => { x.order = i; });
-  const u = await db.doc(r.id); if (u) await db.putDoc(c.id, u);
-  await savePages(sib); renderDb(); toast('Row duplicated (its sub-items are not copied).');
+  if (!empty) { const u = await db.doc(r.id); if (u) await db.putDoc(c.id, u); }
+  await savePages(sib); renderDb(); toast(empty ? 'Row duplicated without its page text (sub-items are not copied).' : 'Row duplicated (its sub-items are not copied).');
+  return c;
 }
 async function trashRows(ids){
   const set = new Set(ids), ts = Date.now(), list = [];
@@ -3613,20 +3895,80 @@ async function trashRows(ids){
   const roots = list.filter(x => x.trashRoot).length;
   toast(`${roots} row${roots > 1 ? 's' : ''} moved to the Trash${list.length > roots ? ` with ${list.length - roots} sub-item(s)` : ''}. 🗑 Trash can restore them.`, 5000);
 }
+/* the row menu (row ⋯ and the row handle ⠿): search box, actions, "Last edited" footer (CX-9: 2.3.1, additional 1.2) */
 function rowMenu(anchor, d, r, out){
-  const i = out.findIndex(o => o.r.id === r.id), me = out[i];
+  const i = out.findIndex(o => o.r.id === r.id), me = out[i] || { depth: 0 };
   let above = null; for (let j = i - 1; j >= 0; j--) { if (out[j].depth === me.depth) { above = out[j].r; break; } if (out[j].depth < me.depth) break; }
-  const parent = r.parentId !== d.id ? pages.get(r.parentId) : null;
-  openMenu(anchor, [
-    ['↗ Open as a page', () => openPage(r.id)],
-    ['＋ Add a sub-item', () => addRow(d, r.id)],
-    ...(above ? [[`→ Make it a sub-item of “${titleOf(above)}”`, () => reparentRow(d, r, above.id)]] : []),
-    ...(parent ? [['← Move it up one level', () => reparentRow(d, r, parent.parentId, parent)]] : []),
-    ['⧉ Duplicate', () => dupRow(d, r)],
-    ['🙂 Change icon…', () => openIconPicker(r.id)],
+  const parent = r.parentId !== d.id ? pages.get(r.parentId) : null, par = r.parentId === d.id ? null : r.parentId;
+  richMenu(anchor, [
+    { t: 'Open as a page', ic: '↗', fn: () => openPage(r.id) },
+    { t: 'Open in new tab', ic: '⧉', fn: () => openInNewTab(r.id) },
+    { t: 'Copy link to this record', ic: '🔗', fn: () => copyText(appLink(r.id), `Link to “${titleOf(r)}” copied.`) },
+    { t: r.fav ? 'Remove from Favorites' : 'Add to Favorites', ic: r.fav ? '★' : '☆', fn: () => toggleFav(r.id) },
     null,
-    ['🗑 Move to Trash', () => trashRows([r.id])]
-  ], titleOf(r));
+    { t: 'Add a row below', ic: '＋', fn: () => addRow(d, par, true, { id: r.id }) },
+    { t: 'Add a row above', ic: '＋', fn: () => addRow(d, par, true, { id: r.id, above: true }) },
+    { t: 'Add a sub-item', ic: '↳', fn: () => addRow(d, r.id) },
+    ...(above ? [{ t: `Make it a sub-item of “${titleOf(above)}”`, ic: '→', fn: () => reparentRow(d, r, above.id) }] : []),
+    ...(parent ? [{ t: 'Move it up one level', ic: '←', fn: () => reparentRow(d, r, parent.parentId, parent) }] : []),
+    { t: 'Move to…', ic: '↪', fn: () => moveRowDialog(r.id) },
+    null,
+    { t: 'Duplicate', ic: '⧉', sub: () => [{ t: 'Duplicate with content', ic: '⧉', fn: () => dupRow(d, r) }, { t: 'Duplicate without content (fields only)', ic: '⬚', fn: () => dupRow(d, r, true) }] },
+    { t: 'Change icon…', ic: '🙂', fn: () => openIconPicker(r.id) },
+    { t: 'Color tag', ic: '🏷', sub: () => tagEntries(r.id) },
+    null,
+    { t: 'Delete (move to Trash)', ic: '🗑', fn: () => { if (confirm(`Delete “${titleOf(r)}”${rowKids(r.id).length ? ' and its sub-items' : ''}? It goes to the 🗑 Trash, where you can restore it.`)) trashRows([r.id]); } }
+  ], { title: titleOf(r), foot: pageInfo(r) });
+}
+function deleteSelectedRows(){
+  const ids = [...dbState.sel].filter(id => live(pages.get(id))); if (!ids.length) return;
+  if (!confirm(`Delete ${ids.length} selected row${ids.length > 1 ? 's' : ''}${ids.some(id => rowKids(id).length) ? ' (with their sub-items)' : ''}?\nThey go to the 🗑 Trash, where you can restore them.`)) return;
+  trashRows(ids);
+}
+/* move a row by hand (CX-9: 2.3.1): DT = drag ⠿ · MB = touch and hold ⠿ ½ s, then slide · a short click or tap opens the row menu */
+function rowDragStart(e, d, v, out){
+  const h = e.target.closest('[data-rowh]'); if (!h || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const tr = h.closest('tr[data-id]'), r = tr && pages.get(tr.dataset.id); if (!r) return;
+  e.preventDefault(); try { h.setPointerCapture(e.pointerId); } catch {}
+  const touch = e.pointerType !== 'mouse', wrap = $('#dbHost .dbWrap'), line = $('#bhLine'), pv = $('#pageView');
+  const st = { x: e.clientX, y: e.clientY, on: false, moved: false, target: null }; let lastY = e.clientY, raf = 0;
+  const own = new Set([r.id, ...descendants(r.id).map(x => x.id)]);
+  const target = (y) => {
+    let best = null; for (const row of document.querySelectorAll('#dbHost tbody tr[data-id]')) { const rr = row.getBoundingClientRect(); if (y >= rr.top && y <= rr.bottom) { best = row; break; } }
+    if (!best || own.has(best.dataset.id)) { line.style.display = 'none'; return null; }
+    const rr = best.getBoundingClientRect(), wr = wrap.getBoundingClientRect(), before = y < rr.top + rr.height / 2;
+    Object.assign(line.style, { display: 'block', left: wr.left + 'px', width: wr.width + 'px', top: (before ? rr.top - 2 : rr.bottom - 1) + 'px' });
+    return { id: best.dataset.id, before };
+  };
+  const loop = () => {
+    const wr = wrap.getBoundingClientRect(), pr = pv.getBoundingClientRect();
+    if (lastY < wr.top + 40 && wrap.scrollTop > 0) wrap.scrollTop -= 12; else if (lastY > wr.bottom - 40) wrap.scrollTop += 12;
+    if (lastY < pr.top + 50) pv.scrollTop -= 12; else if (lastY > pr.bottom - 50) pv.scrollTop += 12;
+    st.target = target(lastY); dragGhost(tr); raf = requestAnimationFrame(loop);
+  };
+  const begin = () => { st.on = true; document.body.classList.add('rowDragging'); if (touch && navigator.vibrate) navigator.vibrate(15); dragGhost(tr); raf = requestAnimationFrame(loop); };
+  const timer = touch ? setTimeout(() => { if (!st.moved) begin(); }, 450) : 0;
+  const mv = (ev) => { lastY = ev.clientY; if (st.on) return; if (Math.hypot(ev.clientX - st.x, ev.clientY - st.y) > 8) { if (touch) { st.moved = true; clearTimeout(timer); } else begin(); } };
+  const up = (ev) => {
+    h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up);
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    const t = st.on ? (target(ev.clientY) || st.target) : null;
+    line.style.display = 'none'; dragGhost(null); document.body.classList.remove('rowDragging');
+    if (!st.on) { if (!st.moved && ev.type === 'pointerup') rowMenu(h, d, r, out); return; }
+    if (t && ev.type === 'pointerup') moveRowTo(d, v, r, t);
+  };
+  h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+}
+async function moveRowTo(d, v, r, t){
+  const tgt = pages.get(t.id); if (!tgt || tgt.id === r.id) return;
+  if ((v.sort || []).length) {
+    if (!confirm(`The view “${v.name}” is sorted, so it can't show a hand-made order.\nRemove its sort and move the row?`)) return;
+    v.sort = [];
+  }
+  const sib = rowKids(tgt.parentId).filter(x => x.id !== r.id), k = sib.findIndex(x => x.id === tgt.id);
+  sib.splice(t.before ? k : k + 1, 0, r); r.parentId = tgt.parentId; sib.forEach((x, i) => { x.order = i; });
+  await saveDb(d); await savePages(sib, 2); renderDb();
+  if (v.group) toast('Moved. In a grouped view a row stays in its own group.');
 }
 function selSetMenu(anchor, d){
   const ids = [...dbState.sel];
@@ -3682,12 +4024,24 @@ function viewDialog(d, v, focus){
   ensureCols(v, d);
   const cols = v.cols.map(c => ({ ...c })); let sorts = (v.sort || []).filter(s => propOf(d, s.p)).map(s => ({ ...s }));
   let name = v.name, group = v.group || '', freeze = v.freeze || '';
+  let filters = JSON.parse(JSON.stringify(v.filters || {}));   /* CX-9: 5.7.3 — this view's own filters */
   const props = d.db.props;
+  const fOpts = (p) => { const o = p.type === 'check' ? [['yes', '☑ Ticked'], ['no', '☐ Not ticked']] : p.type === 'relation' ? relRows(p.target).map(r => [r.id, titleOf(r)]).sort((a, b) => a[1].localeCompare(b[1])) : (p.opts || []).map(x => [x.n, x.n]).sort((a, b) => a[1].localeCompare(b[1])); if (p.type !== 'check') o.push(['__empty', '(empty)']); return o; };
+  const fRows = () => Object.entries(filters).map(([pid, f]) => {
+    const p = propOf(d, pid); if (!p) return '';
+    const ed = isChoiceType(p) ? `<select data-fv style="flex:1;min-width:120px">${fOpts(p).map(([k, l]) => `<option value="${esc(k)}" ${k === f ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`
+      : `<select data-fo>${opsFor(p).map(([k, l]) => `<option value="${k}" ${k === f.op ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${['empty', 'filled'].includes(f.op) ? '' : `<input data-fx type="${p.type === 'number' ? 'number' : p.type === 'date' ? 'date' : 'text'}" value="${esc(f.v ?? '')}" style="flex:1;min-width:100px" placeholder="value">`}`;
+    return `<div class="fr" data-fp="${pid}" style="flex-wrap:wrap"><b style="min-width:90px">${PICON[p.type]} ${esc(p.name)}</b>${ed}<button data-fdel title="Remove this filter">🗑</button></div>`;
+  }).join('') || '<p class="small muted" style="margin:0">No filters: every row shows.</p>';
   const draw = () => {
     modal(`<h3>👁 Edit view</h3>
       <div class="fr"><label style="min-width:90px">View name</label><input type="text" id="vdName" value="${esc(name)}" style="flex:1"></div>
       <h4>Fields</h4><p class="small muted" style="margin:0 0 4px">Tick to show. Top to bottom = left to right. Drag ⠿ to change the order.</p>
+      <div class="fr"><button id="vdShowAll" title="Tick every field">☑ Show ALL fields</button><button id="vdHideAll" title="Untick every field except the name">☐ Hide ALL fields</button></div>
       <div class="dragList" id="vdCols">${cols.map((c, i) => { const p = propOf(d, c.id); if (!p) return ''; const dbh = !!p.hidden; return `<div class="dr${c.hide || dbh ? ' off' : ''}" data-i="${i}"><span class="hd">⠿</span><label style="flex:1;display:flex;gap:8px;align-items:center"><input type="checkbox" data-i="${i}" ${c.hide || dbh ? '' : 'checked'} ${p.type === 'title' || dbh ? 'disabled' : ''}> ${PICON[p.type]} ${esc(p.name)}${dbh ? ' <span class="small muted">(hidden in the database: ⚙ DB Fields)</span>' : ''}</label></div>`; }).join('')}</div>
+      <h4>Filters <span style="text-transform:none;letter-spacing:0">— only rows that match every filter show in this view</span></h4>
+      <div id="vdFilt">${fRows()}</div>
+      <div class="fr"><select id="vdFAdd"><option value="">＋ Add a filter on…</option>${props.filter(p => !p.hidden && !(p.id in filters)).sort((a, b) => a.name.localeCompare(b.name)).map(p => `<option value="${p.id}">${PICON[p.type]} ${esc(p.name)}</option>`).join('')}</select>${Object.keys(filters).length ? '<button id="vdFClr">✕ Clear all filters</button>' : ''}</div>
       <h4 id="vdSortH">Sort levels</h4>
       <div class="dragList" id="vdSort">${sorts.map((s, i) => `<div class="dr" data-i="${i}" style="flex-wrap:wrap"><span class="hd">⠿</span><b style="min-width:16px">${i + 1}</b><select data-sp="${i}" style="flex:1;min-width:110px">${props.map(p => `<option value="${p.id}" ${p.id === s.p ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select><select data-sd="${i}"><option value="asc">▲ A → Z, 1 → 9</option><option value="desc" ${s.d === 'desc' ? 'selected' : ''}>▼ Z → A, 9 → 1</option></select><button data-sdel="${i}" title="Remove this level">🗑</button></div>`).join('') || '<p class="small muted">No sort: rows keep their own order.</p>'}</div>
       <div class="fr"><button id="vdAddSort">＋ Add a sort level</button>${sorts.length ? '<button id="vdClrSort">✕ Clear sort</button>' : ''}</div>
@@ -3696,6 +4050,17 @@ function viewDialog(d, v, focus){
       <div class="fr"><label>Freeze columns up to</label><select id="vdFreeze"><option value="">(none)</option>${cols.filter(c => !c.hide && propOf(d, c.id) && !propOf(d, c.id).hidden).map(c => `<option value="${c.id}" ${c.id === freeze ? 'selected' : ''}>${esc(propOf(d, c.id).name)}</option>`).join('')}</select></div>
       <div class="btns"><button id="vdCancel">Cancel</button><button id="vdOk" class="on">Save</button></div>`, true);
     $('#vdName').oninput = (e) => { name = e.target.value; };
+    const showAll = (on) => { cols.forEach(c => { const p = propOf(d, c.id); if (p && p.type !== 'title' && !p.hidden) c.hide = !on; }); draw(); };
+    $('#vdShowAll').onclick = () => showAll(true); $('#vdHideAll').onclick = () => showAll(false);
+    $('#vdFAdd').onchange = (e) => { const p = propOf(d, e.target.value); if (!p) return; filters[p.id] = isChoiceType(p) ? fOpts(p)[0][0] : { op: opsFor(p)[0][0], v: '' }; draw(); };
+    if ($('#vdFClr')) $('#vdFClr').onclick = () => { filters = {}; draw(); };
+    $('#vdFilt').onchange = (e) => {
+      const row = e.target.closest('[data-fp]'); if (!row) return; const pid = row.dataset.fp;
+      if (e.target.hasAttribute('data-fv')) filters[pid] = e.target.value;
+      else if (e.target.hasAttribute('data-fo')) { filters[pid] = { ...filters[pid], op: e.target.value }; draw(); }
+    };
+    $('#vdFilt').oninput = (e) => { const row = e.target.closest('[data-fp]'); if (row && e.target.hasAttribute('data-fx')) filters[row.dataset.fp] = { ...filters[row.dataset.fp], v: e.target.value }; };
+    $('#vdFilt').onclick = (e) => { const b = e.target.closest('[data-fdel]'); if (b) { delete filters[b.closest('[data-fp]').dataset.fp]; draw(); } };
     enableDragList($('#vdCols'), (f, t) => { const [m] = cols.splice(f, 1); cols.splice(t, 0, m); draw(); });
     $('#vdCols').onchange = (e) => { const i = e.target.dataset.i; if (i == null) return; cols[+i].hide = !e.target.checked; e.target.closest('.dr').classList.toggle('off', !e.target.checked); };
     if (sorts.length) enableDragList($('#vdSort'), (f, t) => { const [m] = sorts.splice(f, 1); sorts.splice(t, 0, m); draw(); });
@@ -3711,6 +4076,8 @@ function viewDialog(d, v, focus){
       v.name = name.trim() || v.name; v.cols = cols; v.sort = sorts.filter(s => !seen.has(s.p) && seen.add(s.p));
       if ((v.group || '') !== group) v.gfold = [];
       v.group = group || null; v.freeze = freeze || null;
+      for (const [k, f] of Object.entries(filters)) if (typeof f === 'object' && !['empty', 'filled'].includes(f.op) && !String(f.v ?? '').trim()) delete filters[k];
+      v.filters = filters;
       closeModal(); await saveDb(d); renderDb();
     };
   };
@@ -3730,8 +4097,8 @@ function fieldsDialog(d, o = {}){
   const draw = () => {
     const extra = (p) => (p.type === 'select' || p.type === 'multi') ? `<button data-choices>Choices (${(p.opts || []).length})…</button>`
       : p.type === 'number' ? `<select data-k="fmt"><option value="">1,234.5</option><option value="usd" ${p.fmt === 'usd' ? 'selected' : ''}>$1,234.50</option></select>`
-      : p.type === 'relation' ? `<select data-k="target"><option value="">→ pick a database</option>${dbs.map(x => `<option value="${x.id}" ${p.target === x.id ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}</select>` : '';
-    const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? '<span class="small muted" style="padding:0 6px">Aa each row\'s name</span>' : `<select data-k="type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${extra(p)}<button data-del title="Delete this field">🗑</button>`}</div>`; };
+      : p.type === 'relation' ? `<select data-k="target"><option value="">→ pick a database</option>${dbs.map(x => `<option value="${x.id}" ${p.target === x.id ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}</select>` : '';   /* CX-9: 5.6.1 — each box only as wide as its words */
+    const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? '<span class="small muted" style="padding:0 6px">Aa each row\'s name</span>' : `<select data-k="type" title="Field type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l.replace(/ \(.*\)$/, ''))}</option>`).join('')}</select>${extra(p)}<button data-del title="Delete this field">🗑</button>`}</div>`; };
     modal(`<h3>⚙ DB Fields · ${esc(titleOf(d))}</h3>
       <p class="small muted" style="margin-top:0">Top to bottom = left to right in the view “${esc(v.name)}”. Drag ⠿ to change the order. <b>View</b>: shown in this view. <b>Database</b>: untick to hide a field in every view (tick it again to bring it back). A new type converts the values where it can.</p>
       <div class="dragList" id="pdList">${work.map(row).join('')}</div>
@@ -3763,17 +4130,17 @@ const propsDialog = (d, addNew) => fieldsDialog(d, { addNew });
 function choicesDialog(p, back, saveLabel){
   p.opts = p.opts || [];
   const draw = () => {
-    modal(`<h3>Choices · ${esc(p.name)}</h3><p class="small muted" style="margin-top:0">Drag ⠿ to reorder (this is also the sort order). Tap a color dot to pick its color. A renamed choice is renamed in every row.</p>
+    modal(`<h3>Choices · ${esc(p.name)}</h3><p class="small muted" style="margin-top:0">Drag ⠿ to reorder (this is also the sort order; dragging switches the sort to Manual). Tap a color dot to pick its color. A renamed choice is renamed in every row.</p>
       <div class="dragList" id="chList">${p.opts.map((o, i) => `<div class="dr" data-i="${i}"><span class="hd">⠿</span><button class="cdot" data-col style="background:${o.c}" title="Pick a color"></button><input type="text" value="${esc(o.n)}"><span class="chip" style="background:${o.c};color:${inkOn(o.c)}">${esc(o.n)}</span><button data-del title="Delete this choice">🗑</button></div>`).join('') || '<p class="muted">No choices yet.</p>'}</div>
       <div class="fr"><input type="text" id="chNew" placeholder="New choice" style="flex:1"><button id="chAdd">＋ Add</button></div>
-      <div class="btns"><button id="chSort">Sort A–Z</button><span style="flex:1"></span><button id="chDone" class="on">${saveLabel || 'Done'}</button></div>`, true);
+      <div class="btns"><button id="chSort" class="${p.osort ? 'on' : ''}" title="Tap to switch: Manual (drag ⠿) → A → Z → Z → A">${p.osort === 'az' ? '▲ Sort: A → Z' : p.osort === 'za' ? '▼ Sort: Z → A' : '⠿ Sort: Manual'}</button><span style="flex:1"></span><button id="chDone" class="on">${saveLabel || 'Done'}</button></div>`, true);
     const box = $('#chList');
-    enableDragList(box, (f, t) => { const [m] = p.opts.splice(f, 1); p.opts.splice(t, 0, m); draw(); });
+    enableDragList(box, (f, t) => { const [m] = p.opts.splice(f, 1); p.opts.splice(t, 0, m); if (p.osort) { delete p.osort; toast('Sort switched to Manual: your drag order is kept.'); } draw(); });
     box.oninput = (e) => { const row = e.target.closest('.dr'); if (row && e.target.tagName === 'INPUT') { const v = e.target.value.trim(); if (v) { p.opts[+row.dataset.i].n = v; row.querySelector('.chip').textContent = v; } } };
     box.onclick = (e) => { const row = e.target.closest('.dr'); if (!row) return; const o = p.opts[+row.dataset.i]; if (e.target.closest('[data-del]')) { p.opts.splice(+row.dataset.i, 1); draw(); } else if (e.target.closest('[data-col]')) pickOptColor(e.target.closest('[data-col]'), o.c, (c) => { o.c = c; draw(); }); };
     const add = () => { const n = $('#chNew').value.trim(); if (!n || p.opts.some(o => o.n === n)) return; addOpt(p, n); draw(); $('#chNew').focus(); };
     $('#chAdd').onclick = add; $('#chNew').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
-    $('#chSort').onclick = () => { p.opts.sort((a, b) => a.n.localeCompare(b.n)); draw(); };
+    $('#chSort').onclick = () => { p.osort = !p.osort ? 'az' : p.osort === 'az' ? 'za' : undefined; if (!p.osort) delete p.osort; sortOpts(p); draw(); };   /* CX-9: 5.8.1 — 3-state */
     $('#chDone').onclick = back;
   };
   draw();
@@ -3989,7 +4356,7 @@ function renderProps(){
     const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); openPage(o.dataset.open); return; }
     if (e.target.closest('a.cellLink')) return;
     if (e.target.closest('[data-act="addSub"]')) { const k = await addRow(d, r.id, false); openPage(k.id).then(() => $('#pageTitle').focus()); return; }
-    const pv = e.target.closest('.pVal'); if (pv) { const p = propOf(d, pv.dataset.p); if (p) editValue(d, p, r, pv, renderProps); }
+    const pv = e.target.closest('.pVal'); if (pv) { if (lockedNow()) return; const p = propOf(d, pv.dataset.p); if (p) editValue(d, p, r, pv, renderProps); }
   };
 }
 
@@ -4148,6 +4515,7 @@ async function settingsDialog(section){
     <div class="fr"><label>Your name</label><input type="text" id="stName" value="${esc(profile.name || '')}" placeholder="Me" style="flex:1;min-width:140px"></div>
     <div class="fr"><label>This device</label><input type="text" id="stDev" value="${esc(profile.device || '')}" placeholder="${esc(guessDevice())}" style="flex:1;min-width:140px"></div>
     <div class="fr"><label>Avatar</label><div class="avPick" id="stAv"></div></div>
+    <div class="fr"><label>Avatar background</label><div class="avBg" id="stAvBg"></div></div>
     <div class="fr"><label></label><button id="stAvImg">🖼 Import a picture…</button><input type="file" id="stAvFile" accept="image/*" hidden></div>
     <div class="fr"><label>Avatar size (top bar)</label><input type="range" id="stAvSz" min="1" max="3" step="0.25" value="${esc(profile.size || 1)}" style="flex:1;max-width:220px"><b id="stAvSzL">${(+profile.size || 1)}×</b></div>
     <h4>Display</h4>
@@ -4185,7 +4553,16 @@ async function settingsDialog(section){
     const items = [{ t: 'ini' }, ...AV_EMOJI.map(v => ({ t: 'emoji', v })), ...(av.t === 'img' ? [av] : (profile.avatar && profile.avatar.t === 'img' ? [profile.avatar] : []))];
     $('#stAv').innerHTML = items.map((x, i) => `<button data-i="${i}" class="${x.t === av.t && (x.v || '') === (av.v || '') ? 'cur' : ''}" title="${x.t === 'ini' ? 'Your initials' : x.t === 'img' ? 'Your picture' : ''}">${x.t === 'img' ? `<img src="${x.v}" alt="">` : x.t === 'emoji' ? esc(x.v) : `<b style="font-size:14px">${esc(($('#stName') && $('#stName').value.trim() ? $('#stName').value.trim() : 'Me').split(/\s+/).map(w => w[0]).join('').slice(0, 3).toUpperCase())}</b>`}</button>`).join('');
     $('#stAv').querySelectorAll('button').forEach(bt => bt.onclick = () => { av = { ...items[+bt.dataset.i] }; drawAv(); });
+    $('#stAv').querySelectorAll('button[data-i]').forEach(bt => { const x = items[+bt.dataset.i]; if (x.t !== 'img') { bt.style.background = avBg || (x.t === 'ini' ? 'var(--green)' : ''); bt.style.color = avBg ? ((lum(avBg) ?? 1) < 0.5 ? '#fff' : '#000') : '#000'; } });
   };
+  let avBg = profile.bg || '';
+  const drawBg = () => {   /* CX-9: 4.3.1 — avatar background color */
+    const list = ['', ...TAG_COLORS.map(x => x[1])];
+    $('#stAvBg').innerHTML = list.map(c => `<button data-c="${c}" class="${c === avBg ? 'cur' : ''}" title="${c ? c : 'Default (green)'}" style="background:${c || 'var(--green)'}">${c ? '' : '<b style="font-size:10px;color:#000">D</b>'}</button>`).join('') + `<button id="stAvBgMore" style="width:auto;padding:0 10px;border-radius:14px" title="Any color">🎨 More…</button>`;
+    $('#stAvBg').querySelectorAll('button[data-c]').forEach(bt => bt.onclick = () => { avBg = bt.dataset.c; drawBg(); drawAv(); });
+    $('#stAvBgMore').onclick = (e) => pickOptColor(e.currentTarget, avBg, (c) => { avBg = c; drawBg(); drawAv(); });
+  };
+  drawBg();
   drawAv();
   $('#stName').oninput = drawAv;
   $('#stAvSz').oninput = (e) => { $('#stAvSzL').textContent = e.target.value + '×'; };
@@ -4211,7 +4588,7 @@ async function settingsDialog(section){
   $('#stCancel').onclick = closeModal;
   $('#stOk').onclick = () => {
     Object.assign(settings, read()); saveSettings();
-    Object.assign(profile, { name: $('#stName').value.trim(), device: $('#stDev').value.trim(), avatar: av, size: +$('#stAvSz').value || 1 }); saveProfile(); renderAvatar();
+    Object.assign(profile, { name: $('#stName').value.trim(), device: $('#stDev').value.trim(), avatar: av, bg: avBg, size: +$('#stAvSz').value || 1 }); saveProfile(); renderAvatar();
     closeModal();
     renderTree(); renderCrumbs(); fitTitle(); redrawLists(); renderBackupAge();
     if (settings.bk.auto === 'change' && bk.dirty) noteChange(0.0001);
@@ -4243,6 +4620,11 @@ async function aboutDialog(){
       <li>Databases: side panel ⋯ → 🗃️ Add a database inside, or ⋯ (top right) → New database / Import a CSV. Rows open as full pages (↗); ▸ shows sub-items; ▾▾ / ▸▸ shows or folds them all.</li>
       <li>Column ▾ menu: sort (＋ Add as next sort level; DT: Shift+click a heading), filter, search in this field, group, freeze, hide, insert, calculate. ⚙ DB Fields lists every field and brings hidden ones back.</li>
       <li>Tick rows for ✏️ Bulk edit (several fields at once) or ✂ Change text (replace, add, remove, capitals, numbering) with a live preview and ↶ Undo.</li>
+      <li>Rows: point at a row (DT) for ＋ and ⠿ left of its tick box. Click ⠿ for the row menu, drag ⠿ to move the row (MB: tap ⠿ for the menu; touch and hold ½ second, then slide). A sorted view asks before it drops its sort.</li>
+      <li>Delete rows: tick them, then 🗑 in the top toolbar, 🗑 in the selection bar, or (DT) the Delete key. They go to the Trash.</li>
+      <li>Page bar (top right of every page and record): 🔗 copy its link · ☆ add to Favorites · ⋯ copy, duplicate (with or without content), move, layout, 🔒 lock, present, import, export.</li>
+      <li>A link to a block opens that block on its own (Block view); 📄 Show the whole page brings the rest back.</li>
+      <li>💬 Comments: GREEN = new (not seen yet, or no reply yet) · YELLOW = open (has a reply) · GRAY = resolved. Reply nests under the comment.</li>
       <li>Title: put the cursor in the page title and the toolbar styles the whole title.</li></ul></details>
     <details class="about"><summary>▸ Building blocks and credits</summary><p>TipTap 3.34 editor (MIT), Yjs 13.6 (MIT), Google Fonts (open licenses). 3D icons: Fluent Emoji 3D © Microsoft (MIT license), served from the @lobehub/fluent-emoji-3d package. Icon names: Emojibase (MIT).</p></details>
     <div class="btns"><button id="abClose" class="on">Close</button></div>`);
