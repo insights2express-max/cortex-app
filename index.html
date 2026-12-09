@@ -755,7 +755,7 @@ const dbp = new Promise((res, rej) => {
     if (!db.objectStoreNames.contains('icons')) db.createObjectStore('icons', { keyPath: 'id' });
     if (!db.objectStoreNames.contains('files')) db.createObjectStore('files', { keyPath: 'id' });
   };
-  /* an older Cortex window still holds the data: ask JM to close it; the upgrade continues by itself */
+  /* an older Cortex window still holds the data: ask the user to close it; the upgrade continues by itself */
   r.onblocked = () => {
     const b = document.getElementById('boot');
     if (b) b.innerHTML = '⏳ Cortex was updated.<br><b>Close every other Cortex tab or app window</b> (they still run the older version).<br>This page will continue by itself.';
