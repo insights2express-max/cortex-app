@@ -3731,10 +3731,10 @@ async function mergeNewestFromFolder(){
   for (const f of files.slice(0, 15)) {   /* the newest backup that another device made */
     if (mine.has(f.name)) continue;
     let j; try { j = JSON.parse(await f.text()); } catch { continue; }
-    if (j.app !== 'Cortex' || !Array.isArray(j.pages) || j.dev === devId()) continue;
+    if (j.app !== 'Cortex' || !Array.isArray(j.pages) || !j.dev || j.dev === devId()) continue;   /* only backups marked by another device (W06f or later) */
     pick = f; data = j; break;
   }
-  if (!pick) { toast('No backup from another device is in the folder yet. On the other device: 💾 Save backup, and let the file reach this folder (for example through Google Drive).', 9000); return; }
+  if (!pick) { toast('No backup from another device (made with W06f or later) is in the folder yet. On the other device: 💾 Save backup, and let the file reach this folder (for example through Google Drive).', 9000); return; }
   const n = data.pages.filter(p => p && !p.trashed).length;
   if (!confirm(`⇄ Merge this backup into Cortex here?\n\n${pick.name}\nSaved ${new Date(pick.lastModified).toLocaleString()}${data.devKind ? ` on a ${data.devKind}` : ''} · ${n} pages\n\nPages in both are combined (nothing here is lost); pages only in the backup are added.`)) return;
   try { await restoreBackup('merge', data.pages, data.docs || {}, data, false); } catch (err) { toast('⚠ Could not merge the backup: ' + err.message, 7000); }
