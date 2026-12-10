@@ -1,7 +1,7 @@
 /* Cortex service worker: lets the installed app open with no internet.
    App files: fresh from the web when online, saved copy when offline.
    Building blocks (editor, fonts): saved on first use, then reused. */
-const APP_CACHE = 'cortex-app-W06e';
+const APP_CACHE = 'cortex-app-W06f';
 const LIB_CACHE = 'cortex-libs-1';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/fluent3d.json'];
 const LIB_HOSTS = ['esm.sh', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com'];
