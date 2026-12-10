@@ -322,6 +322,7 @@ td.wrap .tcell .tt{white-space:normal}
 .bpick button{min-width:30px;min-height:30px;padding:0}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:90;display:none;max-width:90vw;font-size:13.5px}
 #toast.show{display:block}
+#toast .tUndo{margin-left:10px;background:#ff8c1a;color:#000;font-weight:800;border:0;border-radius:999px;padding:3px 12px;min-height:28px;cursor:pointer}
 #boot{padding:40px;text-align:center;color:var(--muted)}
 #boot button{margin-top:12px}
 details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
@@ -449,6 +450,9 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 /* favorites + color tags in the side panel */
 .favHead{display:flex;align-items:center;gap:4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 4px 2px;cursor:pointer;user-select:none;border-radius:6px}
 .favHead.drop-inside{outline:2px dashed var(--accent);outline-offset:-2px}
+.treeSortBar{display:flex;align-items:center;gap:6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:4px 4px 3px}
+.treeSortBar .pill{border-radius:999px;min-height:24px;padding:0 10px;font-size:12px;text-transform:none;letter-spacing:0}
+.treeSortBar .pill.on{background:var(--green);color:#000;font-weight:800;border-color:var(--green)}
 .favSep{border-top:1px solid var(--line);margin:6px 4px}
 .trow .tag{width:5px;align-self:stretch;border-radius:3px;flex:none;margin-right:2px}
 /* avatar in the top bar (CX-8: 5.3.1) */
@@ -594,10 +598,11 @@ input.cellEd.dateEd::placeholder{color:#999}
 .dbt td.rzOn{box-shadow:inset -3px 0 0 var(--accent)}
 /* CX-13: 2.2.1 — a database inside the page's text */
 .dbEmbed{margin:.8em 0;border:1px solid var(--line);border-radius:10px;padding:6px 8px 4px;background:var(--panel);font:14.5px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);white-space:normal}
-.dbEmbed .deHead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;padding:2px 2px 6px}
-.dbEmbed .deT{cursor:pointer;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dbEmbed .deT:hover{text-decoration:underline}
-.dbEmbed .deHead button{font-size:20px;font-weight:900;min-height:30px;padding:0 8px}
+.dbEmbed .deHead,#dbHost .deHead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;padding:2px 2px 6px}
+.dbEmbed .deT,#dbHost .deT{cursor:pointer;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbEmbed .deT:hover,#dbHost .deT:hover{text-decoration:underline}
+.dbEmbed .deHead button,#dbHost .deHead button{font-size:20px;font-weight:900;min-height:30px;padding:0 8px}
+.inPar{font-weight:400;font-size:.85em;color:var(--muted)}
 .tiptap .dbEmbed.ProseMirror-selectednode{outline:2px solid var(--accent)}
 .dbEmbed .dbWrap{max-height:60vh}
 .dbEmbed a{text-decoration:none}
@@ -616,6 +621,13 @@ input.cellEd.dateEd::placeholder{color:#999}
 .fxPart{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:3px 0}
 .fxPart button{min-height:28px;min-width:30px;padding:0 7px}
 .fxPart button.on{background:var(--green);color:#000;border-color:var(--green)}
+.fxPart .fxPS{min-width:120px;font-size:15px}
+.fxPart .fxSw{display:inline-block;width:14px;height:14px;border:1px solid var(--muted);border-radius:3px;vertical-align:middle}
+.fxLays button{display:inline-flex;gap:6px;align-items:baseline;font-size:13.5px}
+.fxLays button code{font-size:11.5px;opacity:.8;background:none;color:inherit;padding:0}
+.fxLays button.on code{opacity:1}
+.fxLayL{display:flex;gap:6px;align-items:center;margin:4px 0}
+.fxPrev{font-size:18px;padding:6px 10px;margin:4px 0 8px;border:1px dashed var(--line);border-radius:8px;background:var(--bg)}
 .fxPart input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);vertical-align:middle}
 .fxSw{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid var(--line)}
 .cuUsd button{margin-right:4px;min-height:28px}
@@ -657,7 +669,7 @@ input.cellEd.dateEd::placeholder{color:#999}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06d</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06e</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -793,7 +805,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06d';
+const BUILD = 'W06e';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -871,7 +883,15 @@ const isDarkNow = () => { const k = THEMES[themeIdx][0]; return k === 'dark' || 
 
 /* ================= toast ================= */
 let toastT;
-function toast(m, ms = 3500){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+function toast(m, ms = 3500, undo){
+  const t = $('#toast'); t.textContent = m;
+  if (undo) {   /* CX-14: 3.5.1 — every Move to Trash / Delete offers ↶ Undo for a few seconds */
+    const b = document.createElement('button'); b.className = 'tUndo'; b.textContent = '↶ Undo';
+    b.onclick = async () => { t.classList.remove('show'); clearTimeout(toastT); try { await undo(); } catch (err) { toast('⚠ Could not undo: ' + err.message, 6000); } };
+    t.append(' ', b); ms = Math.max(ms, 9000);
+  }
+  t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms);
+}
 
 /* ================= database ================= */
 const dbp = new Promise((res, rej) => {
@@ -1007,6 +1027,45 @@ const AutoContrast = Extension.create({
   }
 });
 /* Paragraph spacing: line spacing + space before/after, for whole paragraphs and headings (like Word). */
+/* CX-14 add. 1.1 — Enter at the end of a heading or a toggle line makes another one of the same kind (lists already do this);
+   Enter or Backspace on an empty one turns it back into plain text (add. 1.1.1). Code blocks keep Enter for a new line. */
+const RepeatBlock = Extension.create({
+  name: 'repeatBlock', priority: 1000,
+  addKeyboardShortcuts(){
+    const toText = (e, blk) => {
+      if (blk.type.name === 'heading') return e.commands.setParagraph();
+      const $f = e.state.selection.$from, det = $f.node($f.depth - 1), body = det && det.childCount > 1 ? det.child(1) : null;
+      if (det && det.type.name === 'details' && (!body || !body.textContent.trim() && body.childCount <= 1)) {   /* an empty toggle with nothing inside: one plain line */
+        const from = $f.before($f.depth - 1);
+        return e.chain().insertContentAt({ from, to: from + det.nodeSize }, { type: 'paragraph' }).setTextSelection(from + 1).run();
+      }
+      return e.commands.unsetDetails();
+    };
+    return {
+      Enter: ({ editor: e }) => {
+        if (settings.repeatEnter === false) return false;
+        const { $from, empty } = e.state.selection; if (!empty) return false;
+        const blk = $from.parent, kind = blk.type.name;
+        if (kind !== 'heading' && kind !== 'detailsSummary') return false;
+        if (!blk.content.size) return toText(e, blk);
+        if ($from.parentOffset !== blk.content.size) return false;   /* in the middle: the line splits as usual and both halves keep the style */
+        if (kind === 'heading') {
+          const at = $from.after();
+          return e.chain().insertContentAt(at, { type: 'heading', attrs: { level: blk.attrs.level, ...(blk.attrs.textAlign ? { textAlign: blk.attrs.textAlign } : {}) } }).setTextSelection(at + 1).run();
+        }
+        const det = $from.node($from.depth - 1); if (!det || det.type.name !== 'details') return false;
+        const at = $from.after($from.depth - 1);
+        return e.chain().insertContentAt(at, { type: 'details', content: [{ type: 'detailsSummary' }, { type: 'detailsContent', content: [{ type: 'paragraph' }] }] }).setTextSelection(at + 2).run();
+      },
+      Backspace: ({ editor: e }) => {
+        const { $from, empty } = e.state.selection; if (!empty || $from.parentOffset !== 0) return false;
+        const blk = $from.parent;
+        if ((blk.type.name === 'heading' || blk.type.name === 'detailsSummary') && !blk.content.size) return toText(e, blk);
+        return false;
+      }
+    };
+  }
+});
 const BlockSpacing = Extension.create({
   name: 'blockSpacing',
   addGlobalAttributes(){
@@ -1365,7 +1424,7 @@ async function dbEmbedClick(e, v){
     { t: 'Rename', ic: '✏️', fn: () => live(d) && renamePage(d.id) },
     null,
     { t: 'Take out of the text (it stays a page inside this one)', ic: '⤴', fn: () => { del(); toast('The database is no longer in the text; it is still in the side panel, inside this page.', 6000); } },
-    { t: 'Move to Trash (the database and its rows)', ic: '🗑', fn: async () => { if (!live(d) || !confirm(`Move the database “${titleOf(d)}” and its rows to the Trash? You can restore it from the Trash.`)) return; del(); await trashPage(d.id); } }
+    { t: 'Move to Trash (the database and its rows)', ic: '🗑', fn: async () => { if (!live(d) || !confirm(`Move the database “${titleOf(d)}” and its rows to the Trash? You can restore it from the Trash.`)) return; const at = typeof v.getPos === 'function' ? v.getPos() : null, pg = currentId; del(); await trashPage(d.id, () => { if (at != null && editor && currentId === pg) insertBlockAt(at, { type: 'dbEmbed', attrs: { db: d.id } }); }); } }
   ], { title: d ? titleOf(d) : 'Database', cfg: 'dbBlock', cfgTitle: '🗃️ Database block ⋯' });
 }
 const DbEmbed = TNode.create({
@@ -1515,7 +1574,7 @@ function cxExtensions(mini){
     TableKit.configure({ table: { resizable: true } }),
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
     Placeholder.configure({ placeholder: mini ? '' : 'Write here…' }),
-    BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, FileBlock, LinkedBlock, DbEmbed, BlockMeta
+    RepeatBlock, BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, FileBlock, LinkedBlock, DbEmbed, BlockMeta
   ];
 }
 function makeEditor(el, ydoc){
@@ -1669,6 +1728,16 @@ window.addEventListener('resize', fitTitle);
 
 /* ================= page tree ================= */
 let dragId = null;
+const treeCmp = (a, b) => titleOf(a).localeCompare(titleOf(b), undefined, { numeric: true, sensitivity: 'base' }) * (settings.treeSort === 'za' ? -1 : 1);
+const treeKids = (pid) => settings.treeSort ? kids(pid).sort(treeCmp) : kids(pid);
+/* dragging a page while sorted: the sorted order becomes your own order (for the levels involved), then the drag applies */
+async function treeSortToManual(pids){
+  const ch = [];
+  for (const pid of new Set(pids)) treeKids(pid).forEach((p, i) => { if (p.order !== i) { p.order = i; ch.push(p); } });
+  delete settings.treeSort; saveSettings();
+  if (ch.length) await savePages(ch, 1);
+  toast('Sort switched to Manual: the A → Z order is now your own order, with your move.');
+}
 function renderTree(){
   const box = $('#tree'); box.innerHTML = '';
   box.classList.toggle('wrap', !!settings.treeWrap);
@@ -1701,8 +1770,14 @@ function renderTree(){
     });
     const sep = document.createElement('div'); sep.className = 'favSep'; box.appendChild(sep);
   }
+  /* CX-14 add. 2.1 — sort the pages (not the Favorites) with the 3-state pill: Manual → A → Z → Z → A */
+  const tsrt = settings.treeSort;
+  const sbar = document.createElement('div'); sbar.className = 'treeSortBar';
+  sbar.innerHTML = `<span>Pages</span><button class="pill${tsrt ? ' on' : ''}" title="Sort the pages · tap to switch: Manual (your drag order) → A → Z → Z → A. Favorites keep their own order.">${tsrt === 'az' ? '▲ Sort: A → Z' : tsrt === 'za' ? '▼ Sort: Z → A' : '⇅ Sort: Manual'}</button>`;
+  sbar.querySelector('button').onclick = () => { settings.treeSort = !tsrt ? 'az' : tsrt === 'az' ? 'za' : undefined; if (!settings.treeSort) delete settings.treeSort; saveSettings(); renderTree(); };
+  box.appendChild(sbar);
   const add = (pid, depth) => {
-    for (const p of kids(pid)) {
+    for (const p of treeKids(pid)) {
       const hasKids = kids(p.id).length > 0;
       const row = document.createElement('div');
       row.className = 'trow' + (p.id === currentId ? ' cur' : '');
@@ -1730,7 +1805,7 @@ function renderTree(){
         clearDrop(); row.classList.add('drop-' + zone); row.dataset.zone = zone;
       });
       row.addEventListener('dragleave', () => row.classList.remove('drop-before', 'drop-after', 'drop-inside'));
-      row.addEventListener('drop', (e) => { e.preventDefault(); const z = row.dataset.zone; clearDrop(); if (dragId) movePage(dragId, p.id, z); });
+      row.addEventListener('drop', async (e) => { e.preventDefault(); const z = row.dataset.zone; clearDrop(); if (!dragId) return; if (settings.treeSort && z !== 'inside') await treeSortToManual([p.parentId || null, pages.get(dragId).parentId || null]); movePage(dragId, p.id, z); });
       box.appendChild(row);
       if (p.open && hasKids) add(p.id, depth + 1);
     }
@@ -1883,14 +1958,21 @@ async function duplicatePage(id, empty){   /* empty = without content (CX-9 addi
 }
 
 /* ================= trash ================= */
-async function trashPage(id){
+/* ↶ Undo for Move to Trash: the pages come back exactly where they were */
+async function untrash(list){
+  list.forEach(x => { x.trashed = 0; x.trashRoot = false; });
+  await savePages(list); renderTree(); renderTrash(); renderAllDbs();
+  toast('↶ Back from the Trash.');
+}
+async function trashPage(id, onUndo){
   const p = pages.get(id); if (!p) return;
   if (id === currentId) await flushSave();
   const ts = Date.now();
   const list = [p, ...descendants(id).filter(d => !d.trashed)];
   list.forEach(d => { d.trashed = ts; d.trashRoot = d.id === id; });
   await savePages(list);
-  toast(`“${titleOf(p)}” moved to the Trash${list.length > 1 ? ` with ${list.length - 1} sub-page(s)` : ''}.`);
+  const was = list.some(d => d.id === currentId) ? currentId : null;
+  toast(`“${titleOf(p)}” moved to the Trash${list.length > 1 ? ` with ${list.length - 1} sub-page(s)` : ''}.`, 9000, async () => { await untrash(list); if (onUndo) await onUndo(); if (was && live(pages.get(was))) await openPage(was); });
   if (list.some(d => d.id === currentId)) {
     const next = (p.parentId && live(pages.get(p.parentId))) ? p.parentId : (kids(null)[0] || {}).id;
     if (next) await openPage(next); else await addFirstPage();
@@ -2434,8 +2516,9 @@ function commentDialog(bid){
     box.querySelectorAll('[data-rsend]').forEach(b => b.onclick = () => { const t = $('#cmRT').value.trim(); if (!t) { $('#cmRT').focus(); return; } const i = +b.dataset.rsend; list[i].replies = [...list[i].replies, { t, at: Date.now(), by: me() }]; replyTo = null; markSeen(); save(list); });
     box.querySelectorAll('[data-done]').forEach(b => b.onclick = () => { const c = list[+b.dataset.done]; c.done = true; c.dAt = Date.now(); c.dBy = me(); save(list); });
     box.querySelectorAll("[data-reopen]").forEach(b => b.onclick = () => { const c = list[+b.dataset.reopen]; c.done = false; delete c.dAt; delete c.dBy; save(list); });
-    box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('Delete this comment and its replies?')) save(list.filter((_, i) => i !== +b.dataset.del)); });
-    box.querySelectorAll('[data-rdel]').forEach(b => b.onclick = () => { const [i, ri] = b.dataset.rdel.split(':').map(Number); if (confirm('Delete this reply?')) { list[i].replies = list[i].replies.filter((_, k) => k !== ri); save(list); } });
+    const undoCm = (before) => async () => { p.comments = { ...(p.comments || {}) }; p.comments[bid] = before; await savePages([p], 5); renderCommentMarks(); if ($('#cmT')) draw(); };
+    box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!confirm('Delete this comment and its replies?')) return; const before = JSON.parse(JSON.stringify(list)); save(list.filter((_, i) => i !== +b.dataset.del)); toast('Comment deleted.', 9000, undoCm(before)); });
+    box.querySelectorAll('[data-rdel]').forEach(b => b.onclick = () => { const [i, ri] = b.dataset.rdel.split(':').map(Number); if (!confirm('Delete this reply?')) return; const before = JSON.parse(JSON.stringify(list)); list[i].replies = list[i].replies.filter((_, k) => k !== ri); save(list); toast('Reply deleted.', 9000, undoCm(before)); });
     if (!isTouch && replyTo == null) $('#cmT').focus();
   };
   const markSeen = () => { const s = cmSeenAll(); s[key] = Date.now(); ls.set('cx-cm-seen', s); };
@@ -2500,6 +2583,7 @@ let lastFocus = 'editor';
 document.addEventListener('focusin', (e) => {
   if (e.target.id === 'pageTitle') { lastFocus = 'title'; syncToolbar(); }
   else if (e.target.closest && e.target.closest('.tiptap')) lastFocus = 'editor';
+  else if (e.target.closest && !e.target.closest('#toolbar, #bubble, #menuPop, .pop, [id$="Pop"], #modal, #modalBox')) lastFocus = 'other';   /* CX-14: 3.5.2 — the title no longer "keeps" the toolbar after you leave it */
 });
 const titleMode = () => lastFocus === 'title' && !!pages.get(currentId);
 const TS = () => (pages.get(currentId) || {}).style || {};
@@ -2512,6 +2596,7 @@ async function setTitleStyle(patch){
   $('#pageTitle').focus();
 }
 const TITLE_CMDS = {
+  undo: () => { $('#pageTitle').focus(); document.execCommand('undo'); }, redo: () => { $('#pageTitle').focus(); document.execCommand('redo'); },
   bold: () => setTitleStyle({ titleBold: TS().titleBold === false ? null : false }),
   italic: () => setTitleStyle({ titleItalic: TS().titleItalic ? null : true }),
   underline: () => setTitleStyle({ titleUnderline: TS().titleUnderline ? null : true }),
@@ -3165,6 +3250,22 @@ const PALETTE = ['#000000', '#434343', '#666666', '#999999', '#b7b7b7', '#cccccc
   '#dd7e6b', '#ea9999', '#f9cb9c', '#ffe599', '#b6d7a8', '#a2c4c9', '#a4c2f4', '#9fc5e8', '#b4a7d6', '#d5a6bd',
   '#a61c00', '#cc0000', '#e69138', '#f1c232', '#6aa84f', '#45818e', '#3c78d8', '#3d85c6', '#674ea7', '#a64d79',
   '#5b0f00', '#660000', '#783f04', '#7f6000', '#274e13', '#0c343d', '#1c4587', '#073763', '#20124d', '#4c1130'];
+/* CX-14: 4.4.3 — the same color picker (palette, Recent, Custom, None) anywhere else in Cortex */
+function colorPick(anchor, cur, onPick, title = 'A · Text color', mode = 'fg'){
+  const pop = $('#colorPop'); pop.dataset.for = 'pick';
+  const recent = ls.get('cx-recent-' + mode, []); cur = cur || '';
+  const isCur = (c) => !!cur && c.toLowerCase() === String(cur).toLowerCase();
+  const sw = (list) => list.map(c => `<button style="background:${c}" data-c="${c}" title="${c}${isCur(c) ? ' (in use)' : ''}"${isCur(c) ? ' class="cur"' : ''}></button>`).join('');
+  pop.innerHTML = `<h4>${esc(title)}</h4>
+    <div class="cpCur">${cur ? `In use: <i style="background:${esc(cur)}"></i> ${esc(cur)}` : 'In use: none (the default)'}</div>
+    <div class="sw">${sw(PALETTE)}</div>
+    ${recent.length ? `<h4 style="margin-top:8px">Recent</h4><div class="sw">${sw(recent)}</div>` : ''}
+    <div class="row"><label>Custom <input type="color" id="cpCustom" value="${/^#[0-9a-f]{6}$/i.test(cur) ? cur : '#c0392b'}"></label><span style="flex:1"></span><button data-c="" class="${cur ? '' : 'on'}">✕ None</button></div>`;
+  const apply = (c) => { if (c) ls.set('cx-recent-' + mode, [c, ...recent.filter(x => x !== c)].slice(0, 10)); onPick(c || null); };
+  pop.querySelectorAll('button[data-c]').forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { closePops(); apply(b.dataset.c); }; });
+  $('#cpCustom').onchange = (e) => { closePops(); apply(e.target.value); };
+  placePop(pop, anchor);
+}
 function openColorPop(anchor, mode){
   const pop = $('#colorPop'); pop.dataset.for = mode + (anchor.closest('#bubble,#toolbar')?.id || '');
   const recent = ls.get('cx-recent-' + mode, []);
@@ -3624,10 +3725,15 @@ async function autoBackup(fromUser){
     $('#autoDue').style.display = 'none';
     const { text } = await backupText();
     if (dir) {
-      let name = bk.autoName, exists = false;
-      if (name) { try { await dir.getFileHandle(name); exists = true; } catch {} }
-      if (!exists || bk.sinceKept >= (+settings.bk.threshold || 2000)) { name = backupName(true); bk.sinceKept = 0; }
+      /* CX-14 add. 3.1 — the newest AUTO file always carries the time of its last save: it is written under a new name,
+         and the one it replaces is removed (unless enough has changed to keep it as a separate step back) */
+      let exists = false;
+      if (bk.autoName) { try { await dir.getFileHandle(bk.autoName); exists = true; } catch {} }
+      const keepOld = !exists || bk.sinceKept >= (+settings.bk.threshold || 2000);
+      const name = backupName(true);
       await writeToDir(dir, name, text);
+      if (!keepOld && bk.autoName !== name) { try { await dir.removeEntry(bk.autoName); } catch {} }
+      if (keepOld) bk.sinceKept = 0;
       bk.autoName = name;
       await pruneAuto(dir);
     } else download(backupName(true), text, 'application/json');
@@ -3868,29 +3974,32 @@ const fmtNum = (prop, v, html) => {
   const o = { useGrouping: f.sep !== false };
   if (f.style === 'currency') {   /* CX-11: 4.1.2 — also shown in other currencies, converted at the 💱 rates */
     const base = f.cur || 'USD', to = (f.to || []).filter(c => c !== base && FX_NAME[c]);
-    const parts = [...(f.only && to.length ? [] : [fmtCur(n, base, f)]), ...to.map(c => fmtCur(fxConv(n, base, c), c, f))];
+    const multi = (f.only && to.length ? 0 : 1) + to.length > 1;
+    const parts = [...(f.only && to.length ? [] : [fmtCur(n, base, f, multi)]), ...to.map(c => fmtCur(fxConv(n, base, c), c, f, multi))];
     return curJoin(parts, f, html);
   }
   if (f.style === 'percent') o.style = 'percent';
   if (f.dec != null) { o.minimumFractionDigits = o.maximumFractionDigits = f.dec; } else o.maximumFractionDigits = f.style === 'percent' ? 2 : 4;
   try { return n.toLocaleString('en-US', o); } catch { return String(n); }
 };
-function fmtCur(n, cur, f){
+function fmtCur(n, cur, f, multi){
   const o = { style: 'currency', currency: cur, useGrouping: f.sep !== false }; if (cur === 'THB') o.currencyDisplay = 'narrowSymbol';
   if (f.dec != null) o.minimumFractionDigits = o.maximumFractionDigits = f.dec;
   if (n == null || !isFinite(n)) return '#N/A';
   let s; try { s = n.toLocaleString('en-US', o); } catch { return cur + ' ' + n; }
-  if (cur === 'USD') { const u = fxCfg().usd; if (u && u !== '$') s = s.replace('$', u); }   /* CX-13 add. 3.1.2: $ · US$ · USD$ */
+  if (cur === 'USD') { const u = fxCfg().usd || 'auto'; if (u === 'auto' ? multi : u !== '$') s = s.replace('$', u === 'auto' ? 'US$' : u); }   /* CX-13 add. 3.1.2: $ · US$ · USD$; CX-14: 4.6.1 Auto = US$ next to other currencies */
   return s;
 }
 /* CX-13 add. 3.1.1: how the amounts are put together. lay = your own layout: {1} = the first amount, {2} the second…, any other characters as typed
    (amounts the layout leaves out are added after it with ·); ps = each amount's look (b bold, i italic, c color). html = with the looks. */
-const CUR_LAYS = ['{1} · {2}', '{1} ({2})', '{1} [{2}]', '{1} {{2}}', '{1} / {2}', '{1} – {2}', '{1} ({2}, {3})', '{1} | {2} | {3}'];
+/* CX-14: 4.4.4 — the amounts are written [1] [2] [3] (no curly brackets); W06d layouts written {1} are read as [1] */
+const CUR_LAYS = ['[1] · [2]', '[1] ([2])', '[1] [[2]]', '[1] / [2]', '[1] – [2]', '[1] ≈ [2]', '([2]) [1]', '[1] ([2], [3])', '[1] | [2] | [3]'];
+const curLay = (L) => L ? L.replace(/\{(\d)\}/g, '[$1]') : L;
 function curJoin(parts, f, html){
   const P = parts.map((s, i) => { const st = html && (f.ps || {})[i + 1]; if (!html) return s; const css = st ? [st.b ? 'font-weight:800' : '', st.i ? 'font-style:italic' : '', st.c ? 'color:' + st.c : ''].filter(Boolean).join(';') : ''; return css ? `<span style="${css}">${esc(s)}</span>` : esc(s); });
-  const L = f.lay, lit = (s) => html ? esc(s) : s;
-  if (parts.length < 2 || !L || !/\{\d+\}/.test(L)) return P.join(lit(' · '));
-  const bits = L.split(/\{(\d+)\}/), used = new Set();
+  const L = curLay(f.lay), lit = (s) => html ? esc(s) : s;
+  if (parts.length < 2 || !L || !/\[\d\]/.test(L)) return P.join(lit(' · '));
+  const bits = L.split(/\[(\d)\]/), used = new Set();
   if (bits.some((b, i) => i % 2 && !P[+b - 1])) return P.join(lit(' · '));   /* the layout names an amount that isn't shown */
   const out = bits.map((b, i) => i % 2 ? (used.add(+b - 1), P[+b - 1]) : lit(b)).join('');
   const rest = P.filter((_, i) => !used.has(i));
@@ -4199,7 +4308,7 @@ function currencyDialog(back){
       <p class="small muted" style="margin-top:0">Rate = how many of each currency <b>1 US dollar</b> buys. ${f.at ? `Updated ${esc(new Date(f.at).toLocaleString())}.` : 'Built-in rates from 2026-12-09.'} Drag ⠿ to set the order of every currency list (dragging switches the sort to Manual).</p>
       <div class="dragList" id="cuList">${list.map((k, i) => `<div class="dr" data-i="${i}" data-k="${k}"><span class="hd">⠿</span><span style="flex:1"><b>${k}</b> ${esc(FX_NAME[k].replace(/^\S+\s/, ''))} <span class="muted">${esc(FX_NAME[k].split(' ')[0])}</span></span>${k === 'USD' ? '<span class="muted small">1 (base)</span>' : `<input type="number" step="any" min="0" data-rate="${k}" value="${f.rates[k] > 0 ? +(+f.rates[k]).toPrecision(6) : ''}" placeholder="rate?" style="width:110px" title="How many ${k} for 1 US dollar">`}${(f.extra || []).some(x => x[0] === k) ? `<button data-rm="${k}" class="plain" title="Take ${k} out of the list">✕</button>` : ''}</div>`).join('')}</div>
       <label class="tog small" style="margin-top:8px"><input type="checkbox" id="cuAuto" ${f.auto ? 'checked' : ''}> Update the rates by themselves (once a day, when online, while a conversion is in use)</label>
-      <div class="fr small" style="margin-top:6px"><b>US dollar shows as</b> <span class="cuUsd">${['$', 'US$', 'USD$'].map(s => `<button data-usd="${s}" class="${(f.usd || '$') === s ? 'on' : ''}">${s}1,234.50</button>`).join('')}</span> <span class="muted">(CA$, NT$, A$ already show their country)</span></div>
+      <div class="fr small" style="margin-top:6px"><b>US dollar shows as</b> <span class="cuUsd">${[['auto', 'AUTO: $ alone · US$ next to other currencies'], ['$', '$1,234.50'], ['US$', 'US$1,234.50'], ['USD$', 'USD$1,234.50']].map(([s, l]) => `<button data-usd="${s}" class="${(f.usd || 'auto') === s ? 'on' : ''}">${l}</button>`).join('')}</span> <span class="muted">(CA$, NT$, A$ already show their country)</span></div>
       <div class="cuAdd"><input id="cuNew" list="cuCodes" placeholder="＋ Add a currency: code or name (KRW, Korean won…)" autocomplete="off"><datalist id="cuCodes">${fxAllCodes().filter(([k]) => !FX_NAME[k]).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</datalist><button id="cuAdd">＋ Add</button></div>
       <div class="btns"><button id="cuSort" class="${f.sort ? 'on' : ''}" title="Tap to switch: Manual (drag ⠿) → A → Z → Z → A">${f.sort === 'az' ? '▲ Sort: A → Z' : f.sort === 'za' ? '▼ Sort: Z → A' : '⠿ Sort: Manual'}</button><button id="cuNow">🔄 Update rates now</button><span style="flex:1"></span><button id="cuDone" class="on">Done</button></div>
       <p class="small muted">Rates from <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a> (free; for planning, not for trading). A rate you type stays until the next update; untick “by themselves” to keep it.</p>`, true);
@@ -4207,7 +4316,7 @@ function currencyDialog(back){
     enableDragList(box, (fr, t) => { const l = curList(); const [m] = l.splice(fr, 1); l.splice(t, 0, m); f.order = l; if (f.sort) { delete f.sort; toast('Sort switched to Manual: your drag order is kept.'); } saveSettings(); draw(); });
     box.onchange = (e) => { const k = e.target.dataset.rate; if (!k) return; const v = parseFloat(e.target.value); if (v > 0) { f.rates[k] = v; saveSettings(); } };
     $('#cuAuto').onchange = (e) => { f.auto = e.target.checked; saveSettings(); };
-    $('#modalBox .cuUsd').onclick = (e) => { const b = e.target.closest('[data-usd]'); if (!b) return; f.usd = b.dataset.usd === '$' ? undefined : b.dataset.usd; if (!f.usd) delete f.usd; saveSettings(); draw(); };   /* CX-13 add. 3.1.2 */
+    $('#modalBox .cuUsd').onclick = (e) => { const b = e.target.closest('[data-usd]'); if (!b) return; f.usd = b.dataset.usd === 'auto' ? undefined : b.dataset.usd; if (!f.usd) delete f.usd; saveSettings(); draw(); };   /* CX-13 add. 3.1.2 */
     const add = async () => {
       const s = $('#cuNew').value.trim(); if (!s) { $('#cuNew').focus(); return; }
       let k = s.toUpperCase().slice(0, 3);
@@ -4380,18 +4489,25 @@ function dbList(d, v){
       if (kidsN && (r.open || filtering)) walk(r.id, depth + 1);
     }
   };
+  if (v.flat && all.some(r => r.parentId !== d.id)) {   /* CX-14: 4.3.1.1.1 — Flat: every row sorted together; sub-items keep a note of their parent */
+    for (const r of all.slice().sort(cmp)) {
+      const own = rowMatch(d, v, r, res); if (!own) continue; matched++;
+      out.push({ r, depth: 0, dim: false, kidsN: 0, inParent: r.parentId !== d.id ? pages.get(r.parentId) : null });
+    }
+    return { out, total: all.length, matched, filtering, flat: true };
+  }
   walk(d.id, 0);
   return { out, total: all.length, matched, filtering };
 }
 
 /* ---------- the table ---------- */
-function cellHTML(x, r, depth, kidsN, filtering){
+function cellHTML(x, r, depth, kidsN, filtering, inParent){
   const wrap = x.c.wrap ? ' wrap' : '';
   if (x.p.type === 'title') {
     const open = r.open || filtering;
-    return `<td class="cell t${wrap}" data-p="${x.p.id}"><div class="tcell" style="padding-left:${depth * 22}px">${kidsN ? `<button class="cec" data-act="fold" title="${open ? 'Fold' : 'Show'} the sub-items">${open ? '▾' : '▸'}</button>` : '<span class="cec0"></span>'}<span class="ricon">${iconHTML(r)}</span><span class="tt${r.title ? '' : ' muted'}">${esc(titleOf(r))}</span>${kidsN ? `<span class="kn" title="${kidsN} sub-item(s)">${kidsN}</span>` : ''}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
+    return `<td class="cell t${wrap}" data-p="${x.p.id}"><div class="tcell" style="padding-left:${depth * 22}px${x.p.align ? `;justify-content:${x.p.align === 'center' ? 'center' : x.p.align === 'right' ? 'flex-end' : 'flex-start'}` : ''}">${kidsN ? `<button class="cec" data-act="fold" title="${open ? 'Fold' : 'Show'} the sub-items">${open ? '▾' : '▸'}</button>` : '<span class="cec0"></span>'}<span class="ricon">${iconHTML(r)}</span><span class="tt${r.title ? '' : ' muted'}">${esc(titleOf(r))}${inParent ? `<span class="inPar" title="A sub-item of “${esc(titleOf(inParent))}”"> ↰ ${esc(titleOf(inParent))}</span>` : ''}</span>${kidsN ? `<span class="kn" title="${kidsN} sub-item(s)">${kidsN}</span>` : ''}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
   }
-  return `<td class="cell ${x.p.type}${wrap}" data-p="${x.p.id}">${valHTML(x.p, (r.props || {})[x.p.id])}</td>`;
+  return `<td class="cell ${x.p.type}${wrap}" data-p="${x.p.id}"${alignCss(x.p)}>${valHTML(x.p, (r.props || {})[x.p.id])}</td>`;
 }
 /* totals in the footer (CX-8: 4.1 Calculate): tap a footer cell to choose */
 const CALCS = { none: 'None', count: 'Count all', filled: 'Count filled', empty: 'Count empty', pct: 'Percent filled', uniq: 'Count unique', sum: 'Sum', avg: 'Average', med: 'Median', min: 'Smallest', max: 'Largest', range: 'Range', minmax: 'Min – Max', early: 'Earliest date', late: 'Latest date', ticked: 'Ticked', unticked: 'Not ticked', pctT: 'Percent ticked' };
@@ -4488,7 +4604,7 @@ function renderDb(){
     const si = sorts.findIndex(s => s.p === x.p.id), s = sorts[si];
     return `<th data-i="${i}" class="${x.c.wrap ? 'wrapH' : ''}"><div class="thIn"><div class="thTop">${x.p.type === 'title' && parents.length ? `<button class="foldAll" data-act="foldAll" title="${anyClosed ? 'Expand all sub-items' : 'Collapse all sub-items'}">${anyClosed ? '▾▾' : '▸▸'}</button>` : ''}<span class="thName" title="${esc(x.p.name)} · click to sort · drag to move · ▾ for more">${esc(x.p.name)}</span></div><div class="thBot"><span class="pic" title="Field type: ${esc((PTYPES.find(t => t[0] === x.p.type) || [0, 'Aa Name (each row’s title)'])[1])}">${PICON[x.p.type] || ''}</span>${s ? `<span class="sortMk" title="Sort level ${si + 1}">${s.d === 'desc' ? '▼' : '▲'}${sorts.length > 1 ? si + 1 : ''}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button><button class="thMenu" data-colmenu="${i}" title="Sort, filter, group, hide, freeze, insert… (shortcut menu)">▾</button></div></div><span class="grip" title="Drag to change the width"></span></th>`;
   }).join('');
-  const rowHTML = ({ r, depth, dim, kidsN }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"${(v.rowH || {})[r.id] ? ` style="height:${v.rowH[r.id]}px"` : ''}><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a row below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: row menu · touch and hold ½ s, then slide: move' : 'Click: row menu · drag: move this row'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
+  const rowHTML = ({ r, depth, dim, kidsN, inParent }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"${(v.rowH || {})[r.id] ? ` style="height:${v.rowH[r.id]}px"` : ''}><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a row below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: row menu · touch and hold ½ s, then slide: move' : 'Click: row menu · drag: move this row'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering, inParent)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
   const G = v.group ? groupOut(d, v, out) : null;
   const gfold = new Set(v.gfold || []);
   const rowsHtml = G ? G.groups.map(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); return `<tr class="grp"><td colspan="${cols.length + 2}"><span class="gIn"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></span></td></tr>` + (f ? '' : g.units.flat().map(rowHTML).join('')); }).join('') : out.map(rowHTML).join('');
@@ -4497,7 +4613,7 @@ function renderDb(){
   const tw = CKW + 44 + cols.reduce((a, x) => a + cw(x), 0);
   const qp = dbState.qf && propOf(d, dbState.qf);
   const qfOpts = d.db.props.filter(p => !p.hidden).sort((a, b) => a.name.localeCompare(b.name));
-  host.innerHTML = `<div class="dbBar">
+  host.innerHTML = `${own && !d.db.noHead ? `<div class="deHead ownHead"><span class="deIc">🗃️</span><span class="deT" data-act="dbRename" title="This page's own database: tap to rename it">${esc(d.db.name || titleOf(d))}</span><button class="plain" data-act="dbHeadMenu" title="This database: rename, move to the top or bottom, hide this title line">⋯</button></div>` : ''}<div class="dbBar">
     <div class="dbViews">${d.db.views.map(x => `<button data-view="${x.id}" class="${x.id === v.id ? 'on' : ''}">${esc(x.name)}</button>`).join('')}<button data-act="newView" class="plain" title="Add a view: its own filters, sort and columns">＋ View</button><button data-act="viewMenu" class="plain" title="Edit, rename, copy or delete this view">⋯</button></div>
     <div class="dbTools">
       <span class="dbQf"><select id="dbQf" class="${qp ? 'on' : ''}" title="Search in one field, or in all of them"><option value="">ALL FIELDS</option>${qfOpts.map(p => `<option value="${p.id}" ${qp && qp.id === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>${qp ? '<button class="x" id="dbQfx" title="Back to ALL FIELDS">✕</button>' : ''}</span>
@@ -4568,6 +4684,8 @@ async function dbClick(e, d, v, cols, out){
     case 'props': fieldsDialog(d); return;
     case 'addProp': fieldsDialog(d, { addNew: true }); return;
     case 'more': dbMoreMenu(actEl, d, v, cols, out); return;
+    case 'dbRename': renameOwnDb(d); return;
+    case 'dbHeadMenu': ownDbMenu(actEl, d); return;
     case 'newView': newView(d, v); return;
     case 'viewMenu': viewMenu(actEl, d, v); return;
     case 'selClear': dbState.sel.clear(); renderDb(); return;
@@ -4592,11 +4710,22 @@ async function foldAll(d){
   await savePages(par, 0); renderDb(); toast(open ? 'Every sub-item is shown.' : 'Every sub-item is folded.');
 }
 /* the ▾ shortcut menu on each column heading (CX-7 additional 1.4, CX-8: 4.1) */
+const FIELD_ALIGNS = [['', 'Auto (text left, numbers right)'], ['left', '⯇ Left'], ['center', '≡ Center'], ['right', '⯈ Right'], ['justify', '☰ Justify (wrapped text)']];
+const alignCss = (p) => p.align ? ` style="text-align:${p.align}"` : '';
 function colMenu(anchor, d, v, cols, i){
   const x = cols[i], p = x.p, c = x.c, isT = p.type === 'title', inSort = (v.sort || []).some(s => s.p === p.id), f = v.filters[p.id];
   const save = async () => { await saveDb(d); renderDb(); };
   const setSort = (dir) => { v.sort = [{ p: p.id, d: dir }]; save(); };
+  const setAlign = async (k) => { if (k) p.align = k; else delete p.align; save(); };
   richMenu(anchor, [
+    { t: 'DB Field', ic: '⚙', k: 'dbField', sub: () => [   /* CX-14 add. 4.1 — this field: edit it, align its cells */
+      { t: 'Edit field…', ic: '✎', fn: () => fieldsDialog(d, { focus: p.id }) },
+      ...(p.type === 'number' ? [{ t: 'Number format… (decimals, currency, %)', ic: '🔢', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); numFmtDialog(wp, () => saveProps(d, work)); } }] : []),
+      ...(p.type === 'date' ? [{ t: 'Date format…', ic: '📅', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); dateFmtDialog(wp, work, () => saveProps(d, work)); } }] : []),
+      null,
+      ...FIELD_ALIGNS.map(([k, l]) => ({ t: 'Align: ' + l, cur: (p.align || '') === k, fn: () => setAlign(k) }))
+    ] },
+    null,
     { t: 'Sort A → Z, 1 → 9', ic: '▲', fn: () => setSort('asc') },
     { t: 'Sort Z → A, 9 → 1', ic: '▼', fn: () => setSort('desc') },
     ...((v.sort || []).length && !(v.sort.length === 1 && inSort) ? [{ t: 'Add as next sort level', ic: '＋', fn: () => { v.sort = v.sort.filter(s => s.p !== p.id); v.sort.push({ p: p.id, d: 'asc' }); save(); } }] : []),
@@ -4617,7 +4746,6 @@ function colMenu(anchor, d, v, cols, i){
     { t: 'Insert field right', ic: '⇥', fn: () => insertField(d, c.id, true) },
     ...(isT ? [] : [{ t: 'Duplicate field', ic: '⧉', fn: () => dupField(d, p) }]),
     ...(p.type === 'formula' ? [{ t: 'Formula and format… (currency, decimals)', ic: 'ƒ', fn: () => formulaOnly(d, p.id) }] : []),   /* CX-12 add. 4.2 */
-    { t: 'Edit field…', ic: '✎', fn: () => fieldsDialog(d, { focus: p.id }) },
     ...(p.type === 'select' || p.type === 'multi' ? [{ t: 'Edit choices…', ic: '▾', fn: () => choicesOnly(d, p.id) }] : []),
     { t: 'Calculate', ic: 'Σ', sub: () => calcOpts(p).map(k => ({ t: CALCS[k], cur: calcOf(v, p) === k, fn: async () => { v.calc = { ...(v.calc || {}), [p.id]: k }; save(); } })) },
     ...(isT ? [] : [null, { t: 'Delete field', ic: '🗑', fn: () => { if (!confirm(`Delete the field “${p.name}” and its values in every row?`)) return; saveProps(d, workProps(d).filter(w => w.id !== p.id)); } }])
@@ -4891,7 +5019,7 @@ async function trashRows(ids){
   if (!list.length) return;
   await savePages(list); ids.forEach(id => dbState.sel.delete(id)); renderDb(); renderTree();
   const roots = list.filter(x => x.trashRoot).length;
-  toast(`${roots} row${roots > 1 ? 's' : ''} moved to the Trash${list.length > roots ? ` with ${list.length - roots} sub-item(s)` : ''}. 🗑 Trash can restore them.`, 5000);
+  toast(`${roots} row${roots > 1 ? 's' : ''} moved to the Trash${list.length > roots ? ` with ${list.length - roots} sub-item(s)` : ''}.`, 9000, () => untrash(list));
 }
 /* the row menu (row ⋯ and the row handle ⠿): search box, actions, "Last edited" footer (CX-9: 2.3.1, additional 1.2) */
 function rowMenu(anchor, d, r, out){
@@ -4999,13 +5127,14 @@ function viewMenu(anchor, d, v){
     ['⧉ Duplicate this view', async () => { const nv = JSON.parse(JSON.stringify(v)); nv.id = newId(); nv.name = v.name + ' (copy)'; d.db.views.splice(i + 1, 0, nv); d.db.view = nv.id; await saveDb(d); renderDb(); }],
     ...(i > 0 ? [['← Move it left', () => move(-1)]] : []),
     ...(i < d.db.views.length - 1 ? [['→ Move it right', () => move(1)]] : []),
-    ...(d.db.views.length > 1 ? [null, ['🗑 Delete this view', async () => { if (!confirm(`Delete the view “${v.name}”? (Rows are not deleted.)`)) return; d.db.views.splice(i, 1); d.db.view = d.db.views[0].id; await saveDb(d); renderDb(); }]] : [])
+    ...(d.db.views.length > 1 ? [null, ['🗑 Delete this view', async () => { if (!confirm(`Delete the view “${v.name}”? (Rows are not deleted.)`)) return; d.db.views.splice(i, 1); d.db.view = d.db.views[0].id; await saveDb(d); renderDb(); toast(`View “${v.name}” deleted.`, 9000, async () => { d.db.views.splice(i, 0, v); d.db.view = v.id; await saveDb(d); renderDb(); }); }]] : [])
   ], 'View: ' + v.name, 'view');
 }
 function dbMoreMenu(anchor, d, v, cols, out){
   richMenu(anchor, [
     { t: 'Edit this view… (fields, order, sort, group, freeze)', ic: '👁', fn: () => viewDialog(d, v) },
     { t: 'Sort levels…', ic: '⇅', fn: () => viewDialog(d, v, 'sort') },
+    { t: v.flat ? 'Sub-items: Flat ✓ (tap for Nested: under their parent)' : 'Sub-items: Nested ✓ (tap for Flat: sorted with all rows)', ic: '↰', k: 'subFlat', fn: async () => { if (v.flat) delete v.flat; else v.flat = true; await saveDb(d); renderDb(); toast(v.flat ? 'Flat: every row is sorted on its own line.' : 'Nested: sub-items sit under their parent.'); } },
     { t: 'DB Fields…', ic: '⚙', fn: () => fieldsDialog(d) },
     null,
     { t: 'Wrap all columns', ic: '↵', fn: async () => { v.cols.forEach(c => { c.wrap = true; }); await saveDb(d); renderDb(); } },
@@ -5017,14 +5146,30 @@ function dbMoreMenu(anchor, d, v, cols, out){
     { t: 'Export this view as CSV', ic: '⤓', fn: () => exportCsv(d, cols, out) },
     { t: 'Paste rows from a table…', ic: '📋', fn: () => pasteGridDialog(`📋 Paste rows into “${esc(titleOf(d))}”`, (g) => mapGridDialog(g, d, (res) => addGridRows(res, d))) },
     { t: 'Import a CSV as a new database…', ic: '⤒', fn: () => { csvParent = d.parentId || null; $('#csvFile').click(); } },
+    ...(d.db.noHead && d.id === currentId && dbHostEl().id === 'dbHost' ? [null, { t: 'Show the title line (name and ⋯)', ic: '🗃️', k: 'showHead', fn: async () => { delete d.db.noHead; await saveDb(d); renderDb(); } }] : []),
     ...(d.id === currentId && dbHostEl().id === 'dbHost' ? [null, { t: d.dbPos === 'bottom' ? 'Move to the top of the page (above the text)' : 'Move to the bottom of the page (below the text)', ic: '↕', k: 'dbPos', fn: async () => { d.dbPos = d.dbPos === 'bottom' ? undefined : 'bottom'; await saveDb(d); renderDb(); toast(`The database is now at the ${d.dbPos === 'bottom' ? 'bottom of the page, below' : 'top of the page, above'} the text.`); } }] : [])
   ], { title: titleOf(d), cfg: "dbMore", cfgTitle: "Database ⋯" });
+}
+/* CX-14: 3.2.1 — the page's own database gets the same title line as an Inline one: its own name and ⋯ */
+async function renameOwnDb(d){
+  const n = prompt('Name of this database (the page keeps its own name):', d.db.name || titleOf(d)); if (n == null) return;
+  const t = n.trim(); if (!t || t === titleOf(d)) delete d.db.name; else d.db.name = t;
+  await saveDb(d); renderDb();
+}
+function ownDbMenu(anchor, d){
+  richMenu(anchor, [
+    { t: 'Rename this database', ic: '✏️', k: 'rename', fn: () => renameOwnDb(d) },
+    { t: d.dbPos === 'bottom' ? 'Move to the top of the page (above the text)' : 'Move to the bottom of the page (below the text)', ic: '↕', k: 'dbPos', fn: async () => { d.dbPos = d.dbPos === 'bottom' ? undefined : 'bottom'; await savePages([d], 1); renderAllDbs(); } },
+    { t: 'Hide this title line (⋯ beside DB Fields brings it back)', ic: '🙈', k: 'noHead', fn: async () => { d.db.noHead = true; await saveDb(d); renderDb(); } },
+    null,
+    { t: 'DB Fields…', ic: '⚙', fn: () => fieldsDialog(d) }
+  ], { title: d.db.name || titleOf(d), cfg: 'dbOwn', cfgTitle: '🗃️ Database title line ⋯' });
 }
 /* Edit this view (CX-7 additional 1.7.1, CX-8: 4.1.1): name, fields shown + order, sort levels, group, freeze */
 function viewDialog(d, v, focus){
   ensureCols(v, d);
   const cols = v.cols.map(c => ({ ...c })); let sorts = (v.sort || []).filter(s => propOf(d, s.p)).map(s => ({ ...s }));
-  let name = v.name, group = v.group || '', freeze = v.freeze || '';
+  let name = v.name, group = v.group || '', freeze = v.freeze || '', flat = !!v.flat;
   let filters = JSON.parse(JSON.stringify(v.filters || {}));   /* CX-9: 5.7.3 — this view's own filters */
   const props = d.db.props;
   const fOpts = (p) => { const o = p.type === 'check' ? [['yes', '☑ Ticked'], ['no', '☐ Not ticked']] : p.type === 'relation' ? relRows(p.target).map(r => [r.id, titleOf(r)]).sort((a, b) => a[1].localeCompare(b[1])) : (p.opts || []).map(x => [x.n, x.n]).sort((a, b) => a[1].localeCompare(b[1])); if (p.type !== 'check') o.push(['__empty', '(empty)']); return o; };
@@ -5046,6 +5191,8 @@ function viewDialog(d, v, focus){
       <h4 id="vdSortH">Sort levels</h4>
       <div class="dragList" id="vdSort">${sorts.map((s, i) => `<div class="dr" data-i="${i}" style="flex-wrap:wrap"><span class="hd">⠿</span><b style="min-width:16px">${i + 1}</b><select data-sp="${i}" style="flex:1;min-width:110px">${props.map(p => `<option value="${p.id}" ${p.id === s.p ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select><select data-sd="${i}"><option value="asc">▲ A → Z, 1 → 9</option><option value="desc" ${s.d === 'desc' ? 'selected' : ''}>▼ Z → A, 9 → 1</option></select><button data-sdel="${i}" title="Remove this level">🗑</button></div>`).join('') || '<p class="small muted">No sort: rows keep their own order.</p>'}</div>
       <div class="fr"><button id="vdAddSort">＋ Add a sort level</button>${sorts.length ? '<button id="vdClrSort">✕ Clear sort</button>' : ''}</div>
+      <div class="fr"><label>Sub-items</label><select id="vdFlat"><option value="">NESTED: sorted under their parent (default)</option><option value="1" ${flat ? 'selected' : ''}>Flat: sorted with all the rows</option></select></div>
+      <p class="small muted" style="margin:0">Nested keeps each sub-item under its parent, so a sort works inside each family. Flat lists every row on its own line, so a sort runs top to bottom across them all; a sub-item shows ↰ and its parent's name.</p>
       <h4>Group and freeze</h4>
       <div class="fr"><label>Group rows by</label><select id="vdGroup"><option value="">(no grouping)</option>${props.filter(p => !p.hidden).map(p => `<option value="${p.id}" ${p.id === group ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
       <div class="fr"><label>Freeze columns up to</label><select id="vdFreeze"><option value="">(none)</option>${cols.filter(c => !c.hide && propOf(d, c.id) && !propOf(d, c.id).hidden).map(c => `<option value="${c.id}" ${c.id === freeze ? 'selected' : ''}>${esc(propOf(d, c.id).name)}</option>`).join('')}</select></div>
@@ -5070,13 +5217,14 @@ function viewDialog(d, v, focus){
     $('#vdAddSort').onclick = () => { const p = props.find(p => !sorts.some(s => s.p === p.id)) || props[0]; sorts.push({ p: p.id, d: 'asc' }); draw(); };
     if ($('#vdClrSort')) $('#vdClrSort').onclick = () => { sorts = []; draw(); };
     $('#vdGroup').onchange = (e) => { group = e.target.value; };
+    $('#vdFlat').onchange = (e) => { flat = !!e.target.value; };
     $('#vdFreeze').onchange = (e) => { freeze = e.target.value; };
     $('#vdCancel').onclick = closeModal; enterSaves('#vdOk');
     $('#vdOk').onclick = async () => {
       const seen = new Set();
       v.name = name.trim() || v.name; v.cols = cols; v.sort = sorts.filter(s => !seen.has(s.p) && seen.add(s.p));
       if ((v.group || '') !== group) v.gfold = [];
-      v.group = group || null; v.freeze = freeze || null;
+      v.group = group || null; v.freeze = freeze || null; if (flat) v.flat = true; else delete v.flat;
       for (const [k, f] of Object.entries(filters)) if (typeof f === 'object' && !['empty', 'filled'].includes(f.op) && !String(f.v ?? '').trim()) delete filters[k];
       v.filters = filters;
       closeModal(); await saveDb(d); renderDb();
@@ -5097,11 +5245,11 @@ function fieldsDialog(d, o = {}){
   const dbs = [...pages.values()].filter(x => live(x) && isDb(x));
   const draw = () => {
     const extra = (p) => (p.type === 'select' || p.type === 'multi') ? `<button data-choices>Choices (${(p.opts || []).length})…</button>`
-      : p.type === 'number' ? `<select data-k="fmt"><option value="">1,234.5</option><option value="usd" ${p.fmt === 'usd' ? 'selected' : ''}>$1,234.50</option></select>`
+      : p.type === 'number' ? `<button data-numfmt title="Number, currency or percent; decimal places; thousands separator">🔢 ${esc(fmtNum({ ...p, type: 'number' }, 1234.5) || '1,234.5')}…</button>`
       : p.type === 'formula' ? `<button data-formula title="${esc(p.formula || 'No formula yet')}">ƒ Formula…</button>`
       : p.type === 'date' ? `<button data-datefmt title="How the dates show (typing stays year-month-day)">📅 ${esc(fmtDate(todayIso(), p.df))}…</button>`
       : p.type === 'relation' ? `<select data-k="target"><option value="">→ pick a database</option>${dbs.map(x => `<option value="${x.id}" ${p.target === x.id ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}</select>` : '';   /* CX-9: 5.6.1 — each box only as wide as its words */
-    const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? '<span class="small muted" style="padding:0 6px">Aa each row\'s name</span>' : `<select data-k="type" title="Field type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l.replace(/ \(.*\)$/, ''))}</option>`).join('')}</select>${extra(p)}<button data-del title="Delete this field">🗑</button>`}</div>`; };
+    const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? '<span class="small muted" style="padding:0 6px">Aa each row\'s name</span>' : `<select data-k="type" title="Field type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l.replace(/ \(.*\)$/, ''))}</option>`).join('')}</select>${extra(p)}<select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select><button data-del title="Delete this field">🗑</button>`}</div>`; };
     modal(`<h3>⚙ DB Fields · ${esc(titleOf(d))}</h3>
       <p class="small muted" style="margin-top:0">Top to bottom = left to right in the view “${esc(v.name)}”. Drag ⠿ to change the order. <b>View</b>: shown in this view. <b>Database</b>: untick to hide a field in every view (tick it again to bring it back). A new type converts the values where it can.</p>
       <div class="dragList" id="pdList">${work.map(row).join('')}</div>
@@ -5123,6 +5271,7 @@ function fieldsDialog(d, o = {}){
       else if (e.target.closest('[data-choices]')) choicesDialog(p, () => draw());
       else if (e.target.closest('[data-formula]')) formulaDialog(p, d, () => draw());
       else if (e.target.closest('[data-datefmt]')) dateFmtDialog(p, work, () => draw());
+      else if (e.target.closest('[data-numfmt]')) numFmtDialog(p, () => draw());
     };
     $('#pdAdd').onclick = () => { const np = { id: newId(), name: 'New field', type: 'text', _new: true, _vhide: false }; work.push(np); focusId = np.id; draw(); };
     $('#pdCancel').onclick = closeModal;
@@ -5155,6 +5304,40 @@ function dateFmtDialog(p, work, back){
     enterSaves('#dfOk');
   };
   draw();
+}
+/* CX-14: 4.4.5 — a # Number field gets the formula window's Result format: style, currency, any number of decimal places, 1,000 */
+function numFmtDialog(p, back){
+  const nf = { ...(p.nf || (p.fmt === 'usd' ? { style: 'currency', cur: 'USD' } : {})) };
+  modal(`<h3>🔢 Number format · ${esc(p.name)}</h3>
+    <p class="small muted" style="margin-top:0">How the numbers in this field show. What you type is kept exactly; sorting and totals use the full number.</p>
+    <div class="dfPrev" id="nfPrev"></div>
+    <div class="fxFmt"><select id="nfSt"><option value="">1,234.5 Number</option><option value="currency">$ Currency</option><option value="percent">% Percent (0.25 → 25%)</option></select>
+      <select id="nfCur">${curList().map(k => `<option value="${k}">${esc(curLabel(k))}</option>`).join('')}</select>
+      <span class="fxDec"><button id="nfDecM" title="Fewer decimal places">.0</button><span id="nfDecV"></span><button id="nfDecP" title="More decimal places">.00</button></span>
+      <button id="nfDecA" title="Decimal places as typed">Auto</button>
+      <label class="tog" title="Thousands separator"><input type="checkbox" id="nfSep"> 1,000</label></div>
+    <div class="btns"><button id="nfDef">⟲ Default (1,234.5)</button><span style="flex:1"></span><button id="nfCancel">Cancel</button><button id="nfOk" class="on">Done</button></div>`);
+  const show = () => {
+    $('#nfSt').value = nf.style || ''; $('#nfCur').value = nf.cur || 'USD'; $('#nfCur').style.display = nf.style === 'currency' ? '' : 'none';
+    $('#nfDecV').textContent = nf.dec == null ? 'Auto' : nf.dec + ' dp'; $('#nfDecA').classList.toggle('on', nf.dec == null); $('#nfSep').checked = nf.sep !== false;
+    const tp = { type: 'number', nf }, xs = nf.style === 'percent' ? [0.25, 0.12345] : [1234.5, 0.12345, 1000000];
+    $('#nfPrev').innerHTML = xs.map(x => `<span class="muted small">${x} →</span> ${esc(fmtNum(tp, x))}`).join(' &nbsp; ');
+  };
+  $('#nfSt').onchange = (e) => { nf.style = e.target.value || undefined; if (!nf.style) delete nf.style; show(); };
+  $('#nfCur').onchange = (e) => { nf.cur = e.target.value; show(); };
+  $('#nfDecM').onclick = () => { nf.dec = Math.max(0, (nf.dec ?? 2) - 1); show(); };
+  $('#nfDecP').onclick = () => { nf.dec = Math.min(10, (nf.dec ?? 1) + 1); show(); };
+  $('#nfDecA').onclick = () => { delete nf.dec; show(); };
+  $('#nfSep').onchange = (e) => { nf.sep = e.target.checked ? undefined : false; show(); };
+  $('#nfDef').onclick = () => { for (const k of Object.keys(nf)) delete nf[k]; show(); };
+  $('#nfCancel').onclick = back;
+  $('#nfOk').onclick = () => {
+    const c = {}; for (const k of ['style', 'cur', 'dec', 'sep']) if (nf[k] != null) c[k] = nf[k];
+    if (c.style !== 'currency') delete c.cur;
+    delete p.fmt; if (Object.keys(c).length) p.nf = c; else delete p.nf;
+    back();
+  };
+  enterSaves('#nfOk'); show();
 }
 function choicesDialog(p, back, saveLabel){
   p.opts = p.opts || [];
@@ -5197,10 +5380,11 @@ function formulaDialog(p, d, back, saveLabel, st){
       <div id="fxConvW" style="width:100%"><span class="small"><b>💱 Also show in</b> (converted at today's rates):</span>
         <div class="fxChips" id="fxTo">${curList().map(k => `<button data-to="${k}" title="${esc(FX_NAME[k])}">${k}</button>`).join('')}</div>
         <label class="tog small"><input type="checkbox" id="fxOnly"> Show only the converted amounts</label> <button id="fxRates" class="small">💱 Rates, order, US$…</button>
-        <div id="fxLayW"><span class="small"><b>Layout</b>: {1} = the first amount, {2} the second… Any other characters show as typed; amounts left out are added after a ·</span>
-          <div class="fxChips" id="fxLays">${CUR_LAYS.map(l => `<button data-lay="${esc(l)}">${esc(l)}</button>`).join('')}</div>
-          <input id="fxLayC" placeholder="Your own, e.g. {1} ≈ {2} or ({2}) {1}" style="width:100%;font-family:Consolas,monospace">
-          <span class="small"><b>Look of each amount</b>:</span><div id="fxParts"></div></div></div></div>
+        <div id="fxLayW"><div class="small"><b>Layout: how the amounts sit together.</b> Tap an example, or write your own in the box. <code>[1]</code> stands for the first amount, <code>[2]</code> the second, <code>[3]</code> the third; everything else (spaces, brackets, words, symbols) shows just as you type it. An amount you leave out is added at the end after a ·.</div>
+          <div class="fxChips fxLays" id="fxLays"></div>
+          <label class="small fxLayL">Your layout <input id="fxLayC" placeholder="e.g. [1] ([2])" style="flex:1;font-family:Consolas,monospace"></label>
+          <div class="fxPrev" id="fxPrev"></div>
+          <div class="small"><b>Look of each amount</b> (B bold · I italic · color); the preview above changes as you go:</div><div id="fxParts"></div></div></div></div>
     <div class="btns"><button id="fxCancel">Cancel</button><button id="fxOk" class="on">${saveLabel || 'Done'}</button></div>`, true);
   const ta = $('#fxT');
   /* the help card follows the function the cursor is in (its current part in green), or the one under the mouse in the list */
@@ -5232,9 +5416,11 @@ function formulaDialog(p, d, back, saveLabel, st){
     document.querySelectorAll('#fxTo [data-to]').forEach(b => { const k = b.dataset.to, base = k === (nf.cur || 'USD'); b.classList.toggle('on', !base && (nf.to || []).includes(k)); b.disabled = base; });
     $('#fxOnly').checked = !!nf.only;
     { const base = nf.cur || 'USD', codes = [...(nf.only && (nf.to || []).length ? [] : [base]), ...(nf.to || []).filter(k => k !== base)];   /* CX-13 add. 3.1.1 */
-      if (document.activeElement !== $('#fxLayC')) $('#fxLayC').value = nf.lay || '';
-      document.querySelectorAll('#fxLays [data-lay]').forEach(b => b.classList.toggle('on', b.dataset.lay === (nf.lay || CUR_LAYS[0])));
-      $('#fxParts').innerHTML = codes.map((k, i) => { const s = (nf.ps || {})[i + 1] || {}; return `<div class="fxPart" data-n="${i + 1}"><code>{${i + 1}}</code> <b>${k}</b> <span class="muted small">${esc(fmtCur(1234.5, k, nf))}</span><button data-ps="b" class="${s.b ? 'on' : ''}" title="Bold"><b>B</b></button><button data-ps="i" class="${s.i ? 'on' : ''}" title="Italic"><i>I</i></button><label class="small" title="Text color">Color <input type="color" data-ps="c" value="${s.c || '#888888'}"></label>${s.c ? `<span class="fxSw" style="background:${esc(s.c)}"></span><button data-ps="cx" title="Back to the normal text color">✕ Color</button>` : ''}</div>`; }).join(''); }
+      const n0 = 1234.5, P = codes.map(k => fmtCur(k === base ? n0 : fxConv(n0, base, k), k, nf, codes.length > 1)), curL = curLay(nf.lay) || CUR_LAYS[0];   /* CX-14: 4.4.1–4.4.3, 4.5.1 — live examples */
+      if (document.activeElement !== $('#fxLayC')) $('#fxLayC').value = curL;
+      $('#fxLays').innerHTML = CUR_LAYS.map(l => `<button data-lay="${esc(l)}" class="${l === curL ? 'on' : ''}" title="Layout ${esc(l)}"><code>${esc(l)}</code> ${curJoin(P, { ...nf, lay: l }, true)}</button>`).join('');
+      $('#fxPrev').innerHTML = P.length > 1 ? `<span class="muted small">Preview:</span> ${curJoin(P, nf, true)}` : `<span class="muted small">Preview:</span> ${curJoin(P, nf, true)} <span class="muted small">(tap a currency under 💱 Also show in to add a second amount)</span>`;
+      $('#fxParts').innerHTML = codes.map((k, i) => { const s = (nf.ps || {})[i + 1] || {}; return `<div class="fxPart" data-n="${i + 1}"><code>[${i + 1}]</code> <span class="fxPS">${curJoin([P[i]], { ps: { 1: s } }, true)}</span><button data-ps="b" class="${s.b ? 'on' : ''}" title="Bold"><b>B</b></button><button data-ps="i" class="${s.i ? 'on' : ''}" title="Italic"><i>I</i></button><button data-ps="col" class="${s.c ? 'on' : ''}" title="Text color: the Cortex color picker">A <span class="fxSw" style="background:${esc(s.c || 'transparent')}"></span> Color</button>${s.c ? `<button data-ps="cx" title="Back to the normal text color">✕ Color</button>` : ''}</div>`; }).join(''); }
     $('#fxDecV').textContent = nf.dec == null ? 'Auto' : nf.dec + ' dp'; $('#fxSep').checked = nf.sep !== false;
     const tmp = { ...p, formula: ta.value, nf };
     if (!ta.value.trim()) { $('#fxOut').innerHTML = '<span class="muted">Type a formula; the first rows show its result here.</span>'; return; }
@@ -5248,9 +5434,9 @@ function formulaDialog(p, d, back, saveLabel, st){
   $('#fxTo').onclick = (e) => { const b = e.target.closest('[data-to]'); if (!b || b.disabled) return; const k = b.dataset.to, l = (nf.to || []).filter(x => x !== k); if (l.length === (nf.to || []).length) l.push(k); nf.to = curList().filter(x => l.includes(x)); if (!nf.to.length) delete nf.to; show(); };
   $('#fxOnly').onchange = (e) => { nf.only = e.target.checked || undefined; show(); };
   $('#fxLays').onclick = (e) => { const b = e.target.closest('[data-lay]'); if (!b) return; nf.lay = b.dataset.lay === CUR_LAYS[0] ? undefined : b.dataset.lay; show(); };
-  $('#fxLayC').oninput = (e) => { nf.lay = e.target.value.trim() || undefined; show(); };
+  $('#fxLayC').oninput = (e) => { const l = e.target.value.trim(); nf.lay = !l || l === CUR_LAYS[0] ? undefined : l; show(); };
   const setPs = (n, fn) => { const ps = nf.ps = { ...(nf.ps || {}) }; const s = { ...(ps[n] || {}) }; fn(s); Object.keys(s).forEach(k => { if (!s[k]) delete s[k]; }); if (Object.keys(s).length) ps[n] = s; else delete ps[n]; if (!Object.keys(ps).length) delete nf.ps; show(); };
-  $('#fxParts').onclick = (e) => { const b = e.target.closest('button[data-ps]'); if (!b) return; const n = +b.closest('.fxPart').dataset.n, k = b.dataset.ps; setPs(n, (s) => { if (k === 'cx') delete s.c; else s[k] = !s[k]; }); };
+  $('#fxParts').onclick = (e) => { const b = e.target.closest('button[data-ps]'); if (!b) return; const n = +b.closest('.fxPart').dataset.n, k = b.dataset.ps; if (k === 'col') { colorPick(b, ((nf.ps || {})[n] || {}).c, (c) => setPs(n, (s) => { s.c = c || undefined; }), `A · Color of amount [${n}]`); return; } setPs(n, (s) => { if (k === 'cx') delete s.c; else s[k] = !s[k]; }); };
   $('#fxParts').onchange = (e) => { if (e.target.dataset.ps !== 'c') return; const n = +e.target.closest('.fxPart').dataset.n; setPs(n, (s) => { s.c = e.target.value; }); };
   $('#fxRates').onclick = () => { const s = { text: ta.value, nf, name: $('#fxName').value }; currencyDialog(() => formulaDialog(p, d, back, saveLabel, s)); };
   $('#fxDecM').onclick = () => { nf.dec = Math.max(0, (nf.dec ?? 2) - 1); show(); };
@@ -5438,6 +5624,9 @@ async function saveProps(d, work, vw){
   closeModal();
   const old = new Map(d.db.props.map(p => [p.id, p])), keep = new Set(work.map(p => p.id));
   const rows = [...pages.values()].filter(r => r.rowOf === d.id), changed = new Set();
+  const snap = { db: JSON.stringify(d.db), rows: rows.map(r => [r, JSON.stringify(r.props || {})]) };   /* CX-14: 3.5.1 — ↶ Undo after deleting a field or choice */
+  const nOpts = (list) => list.reduce((n, p) => n + (p.opts || []).length, 0);
+  const lost = [...old.keys()].filter(id => !keep.has(id)).length, lostOpts = nOpts([...old.values()].filter(p => keep.has(p.id))) > nOpts(work);
   for (const r of rows) {
     const pr = { ...(r.props || {}) };
     for (const id of Object.keys(pr)) if (!keep.has(id)) { delete pr[id]; changed.add(r); }
@@ -5454,7 +5643,7 @@ async function saveProps(d, work, vw){
     }
     r.props = pr;
   }
-  d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'date' || q.df === DATE_FMT_DEF) delete q.df; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
+  d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'date' || q.df === DATE_FMT_DEF) delete q.df; if (!q.align) delete q.align; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
   const ren = d.db.props.map(p => [old.get(p.id)?.name, p.name]).filter(([a, b]) => a && a !== b);   /* CX-11: 4.1.4.1 — formulas follow renamed fields */
   if (ren.length) for (const p of d.db.props) if (p.type === 'formula' && p.formula) p.formula = fxRename(p.formula, ren);
   for (const p of d.db.props) if (p.type === 'select' || p.type === 'multi') for (const r of rows) { const v = (r.props || {})[p.id]; [].concat(v ?? []).forEach(n => addOpt(p, String(n))); }
@@ -5463,7 +5652,9 @@ async function saveProps(d, work, vw){
     const ord = work.map(p => p.id); vw.cols.sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id));
     vw.cols.forEach(c => { const w = work.find(p => p.id === c.id); if (w) c.hide = w.type !== 'title' && !!w._vhide; });
   }
-  await savePages([d, ...changed], 5); renderDb(); renderProps(); toast('DB Fields saved.');
+  await savePages([d, ...changed], 5); renderDb(); renderProps();
+  if (lost || lostOpts) toast(`DB Fields saved: ${lost ? `${lost} field(s) deleted` : 'choice(s) deleted'}.`, 9000, async () => { d.db = JSON.parse(snap.db); snap.rows.forEach(([r, s]) => { r.props = JSON.parse(s); }); await savePages([d, ...snap.rows.map(x => x[0])], 5); renderDb(); renderProps(); toast('↶ DB Fields are back as they were.'); });
+  else toast('DB Fields saved.');
 }
 
 /* ---------- a row opened as a page: its properties above the text ---------- */
@@ -6126,13 +6317,20 @@ async function aboutDialog(){
       <li>⚙ Configure this menu… (at the bottom of every action menu, and ⚙ Settings → Turn into menu): tick what it shows, drag ⠿ to order, ＋ Add a line (as many as you like) to group items. One layout per menu, used wherever it opens. 💱 Currencies and rates… → ＋ Add a currency adds any other currency; US dollar shows as $, US$ or USD$.</li>
       <li>Databases in a page: 🗃️ Database (inside this page) asks where: ⬆ Top (default) or ⬇ Bottom of the page (the page's own database, one per page; database ⋯ → Move to the top / bottom changes it), or ↔ Inline: in the text at the cursor (any number per page; each is also a page inside this one). A table → database can go Inline, in the table's place.</li>
       <li>Dates: ⚙ DB Fields → 📅 next to a date field picks how its dates show (2026-12-25, 12/25/2026, Fri, Dec 25, 2026…, or your own with YYYY MM DD, dddd = Friday, ddd = Fri, DDDD = FRIDAY, DDD = FRI…). Typing and the calendar stay year-month-day.</li>
-      <li>Currency formulas: Layout puts the amounts together your way ({1} ({2}), {1} [{2}]…), and each amount can be bold, italic or colored. Functions: RANK and COUNTIF read a whole column.</li>
+      <li>Currency formulas: Layout puts the amounts together your way ([1] ([2]), [1] [[2]]…: [1] = the first amount, [2] the second), with a live preview; each amount can be bold, italic or colored (the Cortex color picker). US dollar: AUTO shows $ alone and US$ next to other currencies. Functions: RANK and COUNTIF read a whole column.</li>
+      <li>↶ Undo pop-up: after Move to Trash (pages, rows, databases) or deleting a view, a comment, a field or a choice, ↶ Undo brings it back for about 9 seconds. The 🗑 Trash still keeps pages and rows after that.</li>
+      <li>Every database has a title line: its own name (tap it to rename; the page keeps its name) and ⋯ (rename, move to the top or bottom, hide the line).</li>
+      <li>Sub-items in a sort: database ⋯ → Sub-items: <b>Nested</b> (under their parent, sorted inside each family; the default) or <b>Flat</b> (every row sorted on its own line; a sub-item shows ↰ and its parent).</li>
+      <li>Column ▾ → ⚙ DB Field: Edit field…, Number or Date format…, and Align (Auto, left, center, right, justify). ⚙ DB Fields has the same Align choice, and # Number fields have 🔢 Number format… (any number of decimal places, currency, %).</li>
+      <li>Enter at the end of a heading or a toggle line starts another one of the same kind (lists already do this). Enter or Backspace on an empty one turns it back into text.</li>
+      <li>Side panel: the ⇅ Sort pill sorts the pages A → Z or Z → A (Favorites keep their order); dragging a page while sorted makes the sorted order your own.</li>
+      <li>Automatic backup: the newest AUTO file's name always shows the time of its last save; a new AUTO file is kept as a separate step back after the set number of characters changed (⚙ Settings).</li>
       <li>💱 Currencies: a ƒ Formula in $ Currency can also show other currencies, converted at daily rates (⋯ → 💱 Currencies and rates… sets the order and the rates). CURRENCY(x, "USD", "TWD") converts inside a formula. Renaming a field renames it inside formulas.</li>
       <li>🔁 Linked blocks: ⠿ → Copy link to block, then paste the link into any page. The copy edits like any block, and every change goes back to the source (hover the 🔁 tag to see where it comes from; ↗ Source opens it; 🔗 Plain link turns it back into a link). Opening a block link shows its page and flashes the block.</li>
       <li>Turn into (Text ▾ or ⠿): Heading 4, 📄 Page (the line becomes a link to a new page inside this one), 📂 Page in… (pick where it goes), 🗃️ Database (choose its first fields).</li>
       <li>ƒ Formula fields: ⚙ DB Fields → type ƒ Formula → ƒ Formula…, written like a spreadsheet with field names in [brackets], e.g. [Qty] * [Est. price]. Format the result as a number, currency, percent or date, with − / + decimals.</li>
       <li>🔄 Sync (test): ⋯ (top right) → Sync between devices… links this device to your private GitHub repository. Then 🔄 Sync in the side panel swaps changes; text edited on two devices merges.</li>
-      <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo typing, new lines and block moves.</li>
+      <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo typing, new lines and block moves in the page text; with the cursor in the title they undo the title's typing. Each page keeps its own undo history while it is open.</li>
       <li>💬 Comments: GREEN = new (not seen yet, or no reply yet) · YELLOW = open (has a reply) · GRAY = resolved. Reply nests under the comment.</li>
       <li>Title: put the cursor in the page title and the toolbar styles the whole title.</li></ul></details>
     <details class="about"><summary>▸ Building blocks and credits</summary><p>TipTap 3.34 editor (MIT), Yjs 13.6 (MIT), Google Fonts (open licenses). 3D icons: Fluent Emoji 3D © Microsoft (MIT license), served from the @lobehub/fluent-emoji-3d package. Icon names: Emojibase (MIT).</p></details>
