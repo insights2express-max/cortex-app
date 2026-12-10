@@ -281,7 +281,7 @@ td.wrap .tcell .tt{white-space:normal}
 #colorPop .sw button,.swr button{width:21px;height:21px;min-height:0;padding:0;border-radius:4px;border:1px solid rgba(128,128,128,.4)}
 #colorPop .row{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
 #colorPop h4{margin:0 0 6px;font-size:12px;color:var(--muted);font-weight:600}
-#menuPop{z-index:79;min-width:220px;max-width:min(340px,94vw);max-height:72vh;overflow:auto;padding:5px}
+#menuPop{z-index:79;min-width:220px;max-width:min(340px,94vw);max-height:calc(100vh - 70px);overflow:auto;padding:5px}
 #menuPop>button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px}
 #menuPop>button:hover{background:var(--hover)}
 #menuPop>button.cur{background:var(--green);color:#000;font-weight:700}
@@ -537,6 +537,60 @@ body.present #presentX{display:block}
 .fxFmt select{width:auto}
 .fxDec{display:inline-flex;align-items:center;gap:4px}
 .fxDec button{min-height:0;padding:2px 8px}
+/* W06c (CX-12 add. 1.1): the side panel's ↵ ＋ « at 2×, bold; active = bright green (a plain button kept its clear background before) */
+#sideHead button.plain{font-size:26px;font-weight:900;min-height:40px;min-width:40px;padding:0 4px;line-height:1}
+#sideHead button.plain.on,#bubble button.on,button.plain.on{background:var(--green)!important;color:#000!important;border-color:var(--green);font-weight:900}
+.trow.cur .tact button{color:#000;font-weight:900;font-size:17px}   /* CX-12 add. 1.1.2 */
+.trow.cur .tact button:hover{background:rgba(0,0,0,.18);color:#000}
+.trow.cur .chev{color:#000}
+#fontList .fi.cur{background:var(--green);color:#000;font-weight:700}   /* CX-12 add. 3.1 */
+#colorPop .sw button.cur{outline:3px solid var(--green);outline-offset:1px;box-shadow:inset 0 0 0 2px #000}
+#colorPop .cpCur{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#000;font-weight:700;border-radius:6px;padding:2px 8px;font-size:12px;margin-bottom:6px}
+#colorPop .cpCur i{display:inline-block;width:14px;height:14px;border:1px solid #000;border-radius:3px}
+/* formula window: the Functions list (⠿ order, 3-state sort, search) and the help card (CX-12: 2.6.1, add. 4.4.1) */
+.fxFnTools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.fxFnTools input{flex:1 1 140px;min-width:0}
+#fxFnList{max-height:210px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px}
+#fxFnList .dr{margin-bottom:2px;padding:1px 4px;cursor:pointer}
+#fxFnList .dr:hover{background:var(--hover)}
+#fxFnList .dr.cur{background:var(--green);color:#000}
+#fxFnList .dr.cur .muted{color:#000}
+#fxFnList .fnN{font-family:Consolas,monospace;font-weight:700;min-width:96px}
+#fxFnList .fnD{flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxHelp{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;background:var(--side);font-size:13.5px;line-height:1.45}
+.fxHelp .syn{font-family:Consolas,monospace;font-size:14.5px}
+.fxHelp .syn b.arg{background:var(--green);color:#000;border-radius:3px;padding:0 2px}
+.fxHelp ul{margin:4px 0;padding-left:18px}
+.fxHelp code{font-family:Consolas,monospace;background:var(--code);border-radius:4px;padding:0 4px}
+.fxHelp .ex{margin-top:4px}
+/* dark date editing (CX-12 add. 6.1) and the dark calendar (6.2) */
+.cellEdW{display:flex;align-items:center;gap:2px;width:100%}
+input.cellEd.dateEd{background:#000!important;color:#fff!important;border:1px solid #777;border-radius:5px;color-scheme:dark;font-weight:600;flex:1;min-width:0;font-variant-numeric:tabular-nums}
+input.cellEd.dateEd::selection{background:var(--green);color:#000}
+input.cellEd.dateEd::placeholder{color:#999}
+.calBtn{min-height:26px!important;height:26px;padding:0 5px!important;background:#000!important;color:#fff;border:1px solid #777!important;flex:none}
+#calPop{background:#000;color:#fff;border:1px solid #777;padding:8px;width:268px;z-index:90}
+#calPop .cH{display:flex;align-items:center;gap:4px;margin-bottom:6px}
+#calPop .cH b{flex:1;text-align:center;font-size:15px}
+#calPop button{background:#000;color:#fff;border:1px solid #777;min-height:30px}
+#calPop button:hover{background:#333}
+#calPop .cG{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+#calPop .cG .wd{text-align:center;font-size:11px;color:#bbb;font-weight:700;padding:2px 0}
+#calPop .cG button{padding:0;min-height:32px;font-size:14px}
+#calPop .cG button.out{color:#888}
+#calPop .cG button.today{background:var(--green);color:#000;font-weight:900;border-color:var(--green)}
+#calPop .cG button.pick{outline:2px solid #fff;outline-offset:1px;font-weight:900}
+#calPop .cF{display:flex;gap:6px;margin-top:8px}
+#calPop .cF span{flex:1}
+/* column widths and row heights from any cell border (CX-12 add. 5.1) */
+.dbWrap.rzC,.dbWrap.rzC td,.dbWrap.rzC th{cursor:col-resize!important}
+.dbWrap.rzR,.dbWrap.rzR td,.dbWrap.rzR th{cursor:row-resize!important}
+.dbt td.rzOn{box-shadow:inset -3px 0 0 var(--accent)}
+.dbt tr.rzOn td{box-shadow:inset 0 -3px 0 var(--accent)}
+.tmRow{display:flex;align-items:center;gap:8px}
+.cuAdd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.cuAdd input{flex:1 1 150px;min-width:0}
+.mgPlace{margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
 .lnkBlock{margin:6px 0;border:1.5px solid #9b7bff;border-left-width:5px;border-radius:8px;background:color-mix(in srgb,#9b7bff 7%,transparent)}   /* CX-10: 2.1.1 — linked block */
 .lnkBlock.ProseMirror-selectednode{outline:2px solid var(--green)}
 .lbTag{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:2px 6px 2px 8px;border-bottom:1px dashed color-mix(in srgb,#9b7bff 55%,transparent)}
@@ -569,7 +623,7 @@ body.present #presentX{display:block}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06b</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06c</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -660,6 +714,7 @@ body.present #presentX{display:block}
   <div id="fontList"></div>
 </div>
 <div id="colorPop" class="pop"></div>
+<div id="calPop" class="pop"></div>
 <div id="menuPop" class="pop"></div>
 <div id="linkCard" class="pop">
   <div id="lcUrl"></div>
@@ -704,7 +759,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06b';
+const BUILD = 'W06c';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -2247,7 +2302,17 @@ function renderCommentMarks(){
   }
 }
 window.addEventListener('resize', () => { clearTimeout(cmT); cmT = setTimeout(renderCommentMarks, 200); });
-function modal(html, wide){ $('#modalBox').innerHTML = html; $('#modalBox').classList.toggle('wide', !!wide); $('#modal').classList.add('show'); closePops(); }
+function modal(html, wide){ $('#modalBox').innerHTML = html; $('#modalBox').dataset.enter = ''; $('#modalBox').classList.toggle('wide', !!wide); $('#modal').classList.add('show'); closePops(); }
+/* Enter = the window's main button (Save / Done) (CX-12 add. 4.1). A box with its own Enter (＋ Add a choice…) keeps it; Shift+Enter in a formula = new line */
+function enterSaves(sel){ $('#modalBox').dataset.enter = sel; }
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.defaultPrevented) return;
+  if (!$('#modal').classList.contains('show') || popOpen) return;
+  const sel = $('#modalBox').dataset.enter, t = e.target; if (!sel || !t.closest || !t.closest('#modalBox')) return;
+  if ((t.tagName === 'TEXTAREA' && !t.hasAttribute('data-enter')) || /^(BUTTON|A|SUMMARY)$/.test(t.tagName) || t.type === 'search') return;
+  const b = $(sel); if (!b || b.disabled) return;
+  e.preventDefault(); b.click();
+});
 function closeModal(){ $('#modal').classList.remove('show'); }
 $('#modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal') closeModal(); });
 
@@ -2255,12 +2320,13 @@ $('#moreBtn').onclick = (e) => {
   const p = pages.get(currentId);
   richMenu(e.currentTarget, [
     ...(p && live(p) ? [{ h: 'This page' }, ...pageActions(currentId), { t: 'Color tag', ic: '🏷', sub: () => tagEntries(currentId) }, { t: 'Page style…', ic: 'Aa', fn: pageStyleDialog }, { t: 'Add a file or image to this page…', ic: '📎', fn: pickFiles }, { t: 'Export this page (HTML)', ic: '⤓', fn: exportPage }, null] : []),
-    { t: 'Save backup', ic: '💾', fn: saveBackup },
-    { t: 'Open backup…', ic: '📂', fn: () => $('#backupFile').click() },
-    null,
+    { h: 'New' },   /* CX-12: 4.4.1 — moved up: it was below the fold */
+    { t: 'New database from a table (paste)…', ic: '📋', fn: () => { const c = pages.get(currentId), par = c && live(c) && !c.rowOf ? c.id : null; pasteGridDialog('🗃️ New database from a table', (g) => mapGridDialog(g, null, (res) => newDbFromGrid(res, par), par ? { id: par } : null)); } },
     { t: 'New database (top level)', ic: '🗃️', fn: () => addDatabase(null) },
     { t: 'Import a CSV as a database…', ic: '⤒', fn: () => { csvParent = null; $('#csvFile').click(); } },
-    { t: 'New database from a table…', ic: '📋', fn: () => { const c = pages.get(currentId), par = c && live(c) && !c.rowOf ? c.id : null; pasteGridDialog('🗃️ New database from a table' + (par ? ` (inside “${esc(titleOf(c))}”)` : ''), (g) => mapGridDialog(g, null, (res) => newDbFromGrid(res, par))); } },
+    null,
+    { t: 'Save backup', ic: '💾', fn: saveBackup },
+    { t: 'Open backup…', ic: '📂', fn: () => $('#backupFile').click() },
     null,
     { t: 'Trash', ic: '🗑', fn: () => $('#trashBtn').click() },
     { t: 'Sync between devices…', ic: '🔄', fn: syncDialog },
@@ -2382,12 +2448,58 @@ function setBlock(kind){
 function typeMenu(anchor){
   if (titleMode()) { titleOnly(); return; }
   if (!ready()) return;
-  const cur = currentType();
-  openMenu(anchor, [...TYPES.map(([k, l]) => [l, () => setBlock(k), k === cur]), null, ...PAGE_TYPES.map(([l, fn]) => [l, fn]), null, ['⤷ Breadcrumb (page path)', () => setBlock('crumb')], ['📎 File or image…', pickFiles]], 'Turn into');
+  const cur = currentType(), items = []; let g = null;
+  for (const it of turnItems()) { if (g && it.g !== g) items.push(null); g = it.g; items.push([it.l, it.fn, it.k === cur]); }
+  items.push(null, ['⚙ Choose what this menu shows…', turnMenuDialog]);
+  openMenu(anchor, items, 'Turn into');
 }
 /* CX-10 add. 2.1, 2.3, 2.4: Turn into → Page / Page in… / Database. The line becomes a link to the new page, which opens.
-   Its text becomes the new page's title. A new database starts with "Choose fields". */
-const PAGE_TYPES = [['📄 Page (inside this page)', () => turnIntoPage()], ['📂 Page in…', () => pickPageFor('Page in…', (id) => turnIntoPage(id))], ['🗃️ Database (inside this page)', () => turnIntoPage(undefined, true)]];
+   Its text becomes the new page's title. A new database starts with "Choose fields".
+   W06c (CX-12 add. 2.2): Database (inside this page) puts the database in this page; Database (in a new page) is the old one. */
+const PAGE_TYPES = [['page', '📄 Page (inside this page)', () => turnIntoPage()], ['pageIn', '📂 Page in…', () => pickPageFor('Page in…', (id) => turnIntoPage(id))],
+  ['dbHere', '🗃️ Database (inside this page)', () => dbInThisPage()], ['dbNew', '🗃️ Database (in a new page)', () => turnIntoPage(undefined, true)]];
+/* every Turn into item, in the order chosen in ⚙ Settings → Turn into menu (CX-12 add. 2.1); hidden ones left out */
+const TURN_ALL = () => [...TYPES.map(([k, l]) => ({ k, l, g: 'text', fn: () => setBlock(k) })), ...PAGE_TYPES.map(([k, l, fn]) => ({ k, l, g: 'page', fn })),
+  { k: 'table', l: '▦ Table', g: 'other', fn: insertTableHere },   /* CX-12 add. 2.3 */
+  { k: 'crumb', l: '⤷ Breadcrumb (page path)', g: 'other', fn: () => setBlock('crumb') }, { k: 'file', l: '📎 File or image…', g: 'other', fn: pickFiles }];
+/* an empty line becomes the table; a line with text keeps it and gets the table below */
+function insertTableHere(){
+  if (!ready() || lockedNow()) return;
+  const $f = editor.state.selection.$from;
+  if ($f.depth > 0 && $f.parent.isTextblock && $f.parent.content.size) editor.commands.setTextSelection($f.end());
+  chain().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
+}
+function turnItems(all){
+  const t = settings.turn || {}, list = TURN_ALL(), ord = (t.order || []).filter(k => list.some(x => x.k === k));
+  const out = [...ord.map(k => list.find(x => x.k === k)), ...list.filter(x => !ord.includes(x.k))];
+  return all ? out : out.filter(x => !(t.off || []).includes(x.k));
+}
+function turnMenuDialog(){
+  const t = settings.turn = settings.turn || {}; let list = turnItems(true), off = new Set(t.off || []);
+  const draw = () => {
+    modal(`<h3>⚙ Turn into menu</h3><p class="small muted" style="margin-top:0">Tick what the <b>Turn into</b> menu shows (top bar and quick bar). Drag ⠿ to change the order. This device only.</p>
+      <div class="dragList" id="tmList">${list.map((x, i) => `<div class="dr${off.has(x.k) ? ' off' : ''}" data-i="${i}"><span class="hd">⠿</span><label class="tmRow" style="flex:1"><input type="checkbox" data-k="${x.k}" ${off.has(x.k) ? '' : 'checked'}> <span>${esc(x.l)}</span></label></div>`).join('')}</div>
+      <div class="btns"><button id="tmAll">Show all</button><button id="tmReset" title="Show everything in the first order">⟲ Reset</button><span style="flex:1"></span><button id="tmCancel">Cancel</button><button id="tmOk" class="on">Save</button></div>`);
+    enableDragList($('#tmList'), (f, to) => { const [m] = list.splice(f, 1); list.splice(to, 0, m); draw(); });
+    $('#tmList').onchange = (e) => { const k = e.target.dataset.k; if (!k) return; e.target.checked ? off.delete(k) : off.add(k); e.target.closest('.dr').classList.toggle('off', !e.target.checked); };
+    $('#tmAll').onclick = () => { off.clear(); draw(); };
+    $('#tmReset').onclick = () => { off.clear(); list = TURN_ALL(); draw(); };
+    $('#tmCancel').onclick = closeModal;
+    $('#tmOk').onclick = () => { if (off.size >= list.length) { toast('Keep at least one item.'); return; } t.order = list.map(x => x.k); t.off = [...off]; saveSettings(); closeModal(); toast('Turn into menu saved.'); };
+    enterSaves('#tmOk');
+  };
+  draw();
+}
+/* Database (inside this page): this page itself holds the database, at the top above its text (CX-12 add. 2.2, 7.1) */
+async function dbInThisPage(){
+  if (!ready() || lockedNow()) return;
+  const p = pages.get(currentId); if (!p) return;
+  if (isDb(p) || p.rowOf) { if (confirm(p.rowOf ? 'This page is a row of a database, so it can’t hold one itself. Make the database in a new page instead?' : 'This page already holds a database. Make the new one in a new page instead?')) turnIntoPage(undefined, true); return; }
+  const cfg = await dbStarterDialog(titleOf(p), true); if (!cfg || currentId !== p.id) return;
+  p.db = newDbDef(cfg.fields); p.style = { ...(p.style || {}), width: p.style?.width || 'wide' }; p.updated = Date.now();
+  await savePages([p]); await flushSave(); await openPage(p.id, undefined, { navI: nav.i }); renderTree();
+  toast('This page now holds a database, at the top above its text. ＋ New adds rows; ⚙ DB Fields changes the fields.', 6500);
+}
 async function turnIntoPage(parentId, asDb){
   if (!ready() || lockedNow()) return;
   const host = parentId === undefined ? currentId : parentId, srcId = currentId;
@@ -2418,16 +2530,16 @@ function pickPageFor(head, done){
 }
 /* the starter for a new database: its name and which fields it begins with (more any time in ⚙ DB Fields) */
 const DB_STARTER = [['status', '▾ Status (Not started / In progress / Done)', 1], ['tags', '☰ Tags', 1], ['date', '📅 Date', 1], ['notes', '≡ Notes', 1], ['number', '# Number', 0], ['check', '☑ Done (tick box)', 0], ['url', '🔗 Web link', 0], ['priority', '▾ Priority (High / Normal / Low)', 0]];
-function dbStarterDialog(name){
+function dbStarterDialog(name, here){
   return new Promise((res) => {
     modal(`<h3>🗃️ New database · choose fields</h3>
-      <label class="small">Name<br><input id="dsName" value="${esc(name || 'New database')}" style="width:100%"></label>
+      ${here ? `<p class="small muted" style="margin-top:0">The database goes into this page (“${esc(name)}”), at the top above its text.</p>` : ''}<label class="small"${here ? ' style="display:none"' : ''}>Name<br><input id="dsName" value="${esc(name || 'New database')}" style="width:100%"></label>
       <p class="small muted" style="margin:10px 0 4px">Every row has a <b>Name</b>. Tick the other fields to start with:</p>
       <div class="dragList" id="dsList">${DB_STARTER.map(([k, l, on]) => `<label class="dr"><input type="checkbox" data-k="${k}" ${on ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>
       <div class="btns"><button id="dsCancel">Cancel</button><button id="dsOk" class="on">Create database</button></div>`);
     $('#dsCancel').onclick = () => { closeModal(); res(null); };
     $('#dsOk').onclick = () => { const fields = [...document.querySelectorAll('#dsList input:checked')].map(i => i.dataset.k); const n = $('#dsName').value.trim() || 'New database'; closeModal(); res({ name: n, fields }); };
-    setTimeout(() => { $('#dsName').focus(); $('#dsName').select(); }, 0);
+    enterSaves('#dsOk'); if (!here) setTimeout(() => { $('#dsName').focus(); $('#dsName').select(); }, 0);
   });
 }
 /* Defaults (CX-6: 2.1.1): the value in effect is blue; ★ marks the default; "★ Change the default…" sets it for every page on this device. */
@@ -2709,7 +2821,7 @@ function blockMenu(){
   const link = !atom && el.querySelector && el.querySelector('a[href^="#page:"]'), lpid = link ? link.getAttribute('href').slice(6) : null;
   const entries = [];
   if (!atom) {
-    entries.push({ t: 'Turn into', ic: '⟳', sub: () => [...TYPES.map(([k, l]) => ({ t: l, fn: () => into(k) })), null, ...PAGE_TYPES.map(([l, fn]) => ({ t: l, fn: () => { caretInto(P() + (isLi ? 2 : 1)); fn(); } }))] });
+    entries.push({ t: 'Turn into', ic: '⟳', sub: () => { const out = []; let g = null; for (const it of turnItems()) { if (g && it.g !== g) out.push(null); g = it.g; out.push({ t: it.l, fn: it.g === 'text' ? () => into(it.k) : () => { caretInto(P() + (isLi ? 2 : 1)); it.fn(); } }); } return out; } });
     entries.push({ t: 'Color', ic: '🎨', sub: () => [{ h: 'Text color' }, { t: 'Default', icHtml: sw('var(--ink)'), fn: () => paint('fg', null) }, ...BLOCK_COLORS.map(([n, c]) => ({ t: n + ' text', icHtml: sw(c), fn: () => paint('fg', c) })),
       { h: 'Background' }, { t: 'Default background', icHtml: sw('transparent', true), fn: () => paint('bg', null) }, ...BLOCK_BGS.map(([n, c]) => ({ t: n + ' background', icHtml: sw(c, true), fn: () => paint('bg', c) })),
       null, { t: 'More colors…', ic: '🖌', fn: () => { editor.chain().focus().setTextSelection(range()).run(); openColorPop($('#bhDrag'), 'fg'); } }] });
@@ -2831,6 +2943,7 @@ function openFontPop(anchor, target = 'text'){
   $('#fontQ').value = '';
   renderFontList('');
   placePop(pop, anchor);
+  const fc = [...document.querySelectorAll('#fontList .fi.cur')].pop(); if (fc) fc.scrollIntoView({ block: 'nearest' });
   if (!isTouch) setTimeout(() => $('#fontQ').focus(), 0);
 }
 function renderFontList(q){
@@ -2843,12 +2956,13 @@ function renderFontList(q){
     for (const n of arr) {
       if (shown >= 150) break;
       const pv = preview || shown < 60;
-      html += `<div class="fi" data-f="${esc(n)}"${pv ? ` style="font-family:&quot;${esc(n)}&quot;"` : ''}>${esc(n)}</div>`;
+      html += `<div class="fi${curFam && n.toLowerCase() === curFam.toLowerCase() ? ' cur' : ''}" data-f="${esc(n)}"${pv ? ` style="font-family:&quot;${esc(n)}&quot;"` : ''}>${curFam && n.toLowerCase() === curFam.toLowerCase() ? '✓ ' : ''}${esc(n)}</div>`;
       shown++;
     }
   };
   const D = settings.defaults.font, defName = D || 'Segoe UI (system)';
-  const curFam = fontTarget === 'text' && editor && !editor.isDestroyed ? (editor.getAttributes('textStyle').fontFamily || '').split(',')[0].replace(/["']/g, '').trim() : '';
+  const curFam = fontTarget === 'text' && editor && !editor.isDestroyed ? (editor.getAttributes('textStyle').fontFamily || '').split(',')[0].replace(/["']/g, '').trim()
+    : fontTarget === 'titleLive' ? (TS().titleFont || '') : fontTarget === 'default' ? (D || '') : '';   /* CX-12 add. 3.1.2: the font in use is green */
   if (fontTarget === 'default') html += `<div class="note"><b>Pick the new default font</b> (all pages on this device)</div>`;
   if (!q) html += `<div class="fi${(fontTarget === 'default' && !D) || (fontTarget === 'text' && !curFam) ? ' cur' : ''}" data-f="">★ Default font: ${esc(defName)}</div>`;
   if (!q && fontTarget === 'text') html += `<div class="fi" data-act="setdef" style="font-size:13.5px">★ Change the default font…</div>`;
@@ -2903,10 +3017,13 @@ function openColorPop(anchor, mode){
   const recent = ls.get('cx-recent-' + mode, []);
   const forTitle = titleMode() && !!anchor.closest('#toolbar');
   const cur = forTitle ? ((mode === 'fg' ? TS().titleColor : TS().titleBg) || '') : (editor.getAttributes('textStyle')[mode === 'fg' ? 'color' : 'backgroundColor'] || '');
+  const isCur = (c) => !!cur && c.toLowerCase() === String(cur).toLowerCase();   /* CX-12 add. 3.1.3: the color in use is ringed in green */
+  const sw = (list) => list.map(c => `<button style="background:${c}" data-c="${c}" title="${c}${isCur(c) ? ' (in use)' : ''}"${isCur(c) ? ' class="cur"' : ''}></button>`).join('');
   pop.innerHTML = `<h4>${mode === 'fg' ? 'A · Text color' : '🖍 Background color'}</h4>
-    <div class="sw">${PALETTE.map(c => `<button style="background:${c}" data-c="${c}" title="${c}"></button>`).join('')}</div>
-    ${recent.length ? `<h4 style="margin-top:8px">Recent</h4><div class="sw">${recent.map(c => `<button style="background:${c}" data-c="${c}" title="${c}"></button>`).join('')}</div>` : ''}
-    <div class="row"><label>Custom <input type="color" id="cpCustom" value="${/^#[0-9a-f]{6}$/i.test(cur) ? cur : (mode === 'fg' ? '#c0392b' : '#fff2cc')}"></label><span style="flex:1"></span><button data-c="">✕ None</button></div>`;
+    <div class="cpCur">${cur ? `In use: <i style="background:${esc(cur)}"></i> ${esc(cur)}` : 'In use: none (the default)'}</div>
+    <div class="sw">${sw(PALETTE)}</div>
+    ${recent.length ? `<h4 style="margin-top:8px">Recent</h4><div class="sw">${sw(recent)}</div>` : ''}
+    <div class="row"><label>Custom <input type="color" id="cpCustom" value="${/^#[0-9a-f]{6}$/i.test(cur) ? cur : (mode === 'fg' ? '#c0392b' : '#fff2cc')}"></label><span style="flex:1"></span><button data-c="" class="${cur ? '' : 'on'}">✕ None</button></div>`;
   const apply = (c) => {
     if (c) { ls.set('cx-recent-' + mode, [c, ...recent.filter(x => x !== c)].slice(0, 10)); }
     if (forTitle) { setTitleStyle(mode === 'fg' ? { titleColor: c || null } : { titleBg: c || null }); return; }
@@ -3614,6 +3731,83 @@ const FX_FUNCS = {
   CURRENCY: (x, from = 'USD', to = 'USD') => { from = fxStr(from).trim().toUpperCase(); to = fxStr(to).trim().toUpperCase(); const r = fxConv(fxNum(x), from, to); if (r == null) throw fxE(`#N/A (no 💱 rate for ${FX_NAME[from] ? to : from})`); return r; }
 };
 const FX_HELP = [['SUM', 'SUM([A], [B], …)'], ['AVERAGE', 'AVERAGE([A], [B])'], ['MEDIAN', 'MEDIAN(…)'], ['MIN', 'MIN(…)'], ['MAX', 'MAX(…)'], ['COUNT', 'COUNT(…) numbers'], ['COUNTA', 'COUNTA(…) filled'], ['ROUND', 'ROUND(x, places)'], ['ROUNDUP', 'ROUNDUP(x, places)'], ['ROUNDDOWN', 'ROUNDDOWN(x, places)'], ['INT', 'INT(x)'], ['CEILING', 'CEILING(x, step)'], ['FLOOR', 'FLOOR(x, step)'], ['ABS', 'ABS(x)'], ['MOD', 'MOD(x, y)'], ['POWER', 'POWER(x, y)'], ['SQRT', 'SQRT(x)'], ['PRODUCT', 'PRODUCT(…)'], ['IF', 'IF(test, yes, no)'], ['IFS', 'IFS(test1, v1, test2, v2…)'], ['IFERROR', 'IFERROR(x, if error)'], ['AND', 'AND(…)'], ['OR', 'OR(…)'], ['NOT', 'NOT(x)'], ['ISBLANK', 'ISBLANK([A])'], ['CONCAT', 'CONCAT(…) or a & b'], ['LEN', 'LEN(text)'], ['UPPER', 'UPPER(text)'], ['LOWER', 'LOWER(text)'], ['PROPER', 'PROPER(text)'], ['TRIM', 'TRIM(text)'], ['LEFT', 'LEFT(text, n)'], ['RIGHT', 'RIGHT(text, n)'], ['MID', 'MID(text, start, n)'], ['VALUE', 'VALUE(text)'], ['TODAY', 'TODAY()'], ['DAYS', 'DAYS(end, start)'], ['YEAR', 'YEAR(date)'], ['MONTH', 'MONTH(date)'], ['DAY', 'DAY(date)'], ['DATE', 'DATE(y, m, d)'], ['CURRENCY', 'CURRENCY(x, "USD", "TWD") converts at the 💱 rates']];
+/* function help, like Excel's and Google Sheets' (CX-12 add. 4.4.1): what it does, each part (argument), an example and its result.
+   a = [part, what it is]; a part ending in “…” may repeat. */
+const FX_DOC = {
+  SUM: { d: 'Adds numbers together.', a: [['number1', 'a number, a field such as [Qty], or a calculation'], ['number2, …', 'more numbers to add (optional)']], ex: 'SUM([Qty], [Extra])', r: '3 and 2 → 5' },
+  AVERAGE: { d: 'The average (mean) of the numbers.', a: [['number1', 'a number or field'], ['number2, …', 'more numbers (optional)']], ex: 'AVERAGE([Q1], [Q2], [Q3])', r: '4, 6 and 8 → 6' },
+  MEDIAN: { d: 'The middle number once they are put in order.', a: [['number1', 'a number or field'], ['number2, …', 'more numbers']], ex: 'MEDIAN(1, 9, 4)', r: '4' },
+  MIN: { d: 'The smallest of the numbers.', a: [['number1', 'a number or field'], ['number2, …', 'more numbers']], ex: 'MIN([Price], 20)', r: 'Price 25 → 20 (never more than 20)' },
+  MAX: { d: 'The largest of the numbers.', a: [['number1', 'a number or field'], ['number2, …', 'more numbers']], ex: 'MAX([Qty], 1)', r: 'Qty 0 → 1 (never less than 1)' },
+  COUNT: { d: 'How many of the values are numbers.', a: [['value1', 'a field or value'], ['value2, …', 'more of them']], ex: 'COUNT([A], [B], [C])', r: '5, "x" and 7 → 2' },
+  COUNTA: { d: 'How many of the values are filled in (not empty).', a: [['value1', 'a field or value'], ['value2, …', 'more of them']], ex: 'COUNTA([Phone], [Email])', r: 'only Email filled in → 1' },
+  COUNTBLANK: { d: 'How many of the values are empty.', a: [['value1', 'a field or value'], ['value2, …', 'more of them']], ex: 'COUNTBLANK([Phone], [Email])', r: 'only Email filled in → 1' },
+  ROUND: { d: 'Rounds to a set number of decimal places (5 and up rounds up).', a: [['number', 'the number, field or calculation to round'], ['places', 'decimal places to keep: 2 = cents, 0 = whole number, −1 = tens (optional; 0 if left out)']], ex: 'ROUND([Price] * 1.13, 2)', r: '12.3456 → 12.35' },
+  ROUNDUP: { d: 'Rounds up (away from zero), whatever the next digit is.', a: [['number', 'the number to round'], ['places', 'decimal places to keep (optional; 0 if left out)']], ex: 'ROUNDUP([Hours], 0)', r: '2.1 → 3' },
+  ROUNDDOWN: { d: 'Rounds down (toward zero): the extra digits are cut off.', a: [['number', 'the number to round'], ['places', 'decimal places to keep (optional; 0 if left out)']], ex: 'ROUNDDOWN(7.89, 1)', r: '7.8' },
+  INT: { d: 'The whole number below it (drops the decimals).', a: [['number', 'the number']], ex: 'INT([Days] / 7)', r: '17 days → 2 (whole weeks)' },
+  CEILING: { d: 'Rounds up to the next multiple of a step.', a: [['number', 'the number to round'], ['step', 'round to a multiple of this, e.g. 0.25 or 5 (optional; 1 if left out)']], ex: 'CEILING([Price], 0.5)', r: '3.2 → 3.5' },
+  FLOOR: { d: 'Rounds down to a multiple of a step.', a: [['number', 'the number to round'], ['step', 'a multiple of this, e.g. 15 (optional; 1 if left out)']], ex: 'FLOOR([Minutes], 15)', r: '52 → 45' },
+  ABS: { d: 'The number without its minus sign.', a: [['number', 'the number']], ex: 'ABS([Change])', r: '−12 → 12' },
+  MOD: { d: 'The remainder after dividing.', a: [['number', 'the number to divide'], ['divisor', 'what to divide by']], ex: 'MOD([Qty], 12)', r: '30 → 6 (30 = 2 dozen and 6)' },
+  POWER: { d: 'A number raised to a power (the same as ^).', a: [['number', 'the base'], ['power', 'the power (exponent)']], ex: 'POWER(2, 3)', r: '8' },
+  SQRT: { d: 'The square root.', a: [['number', 'a number of 0 or more']], ex: 'SQRT(81)', r: '9' },
+  PRODUCT: { d: 'Multiplies all the numbers together.', a: [['number1', 'a number or field'], ['number2, …', 'more numbers']], ex: 'PRODUCT([Qty], [Price], 1.13)', r: '2 × 5 × 1.13 → 11.30' },
+  IF: { d: 'Checks a condition: one result when it is TRUE, another when it is FALSE.', a: [['test', 'a check that is TRUE or FALSE: [Qty] > 5 · [Status] = "Done" · or a tick box on its own, such as [On List] (ticked = TRUE)'], ['value_if_true', 'the result when the test is TRUE: a number, a calculation, a field or "text in quotes"'], ['value_if_false', 'the result when it is FALSE (optional; left out = FALSE)']], ex: 'IF([On List], [Qty] * [Unit $], "N/A")', r: 'ticked: 3 × 2.50 → 7.50 · not ticked → N/A' },
+  IFS: { d: 'Checks several tests in order; the first TRUE one gives the result.', a: [['test1', 'the first check'], ['value1', 'the result if test1 is TRUE'], ['test2, value2, …', 'more pairs; end with TRUE, "…" for “anything else”']], ex: 'IFS([Score] >= 90, "A", [Score] >= 80, "B", TRUE, "C")', r: '85 → B' },
+  IFERROR: { d: 'Shows something else instead of an error (such as #DIV/0!).', a: [['value', 'the formula to try'], ['value_if_error', 'what to show if it gives an error (optional; empty if left out)']], ex: 'IFERROR([Total] / [Qty], 0)', r: 'Qty 0 → 0 instead of #DIV/0!' },
+  AND: { d: 'TRUE only when every test is TRUE.', a: [['test1', 'a check'], ['test2, …', 'more checks']], ex: 'IF(AND([On List], [Qty] > 0), "Buy", "")', r: 'both true → Buy' },
+  OR: { d: 'TRUE when at least one test is TRUE.', a: [['test1', 'a check'], ['test2, …', 'more checks']], ex: 'OR([Status] = "Done", [Skip])', r: 'either one → TRUE' },
+  NOT: { d: 'Turns TRUE into FALSE, and FALSE into TRUE.', a: [['test', 'a check or tick box']], ex: 'IF(NOT([On List]), "N/A", [Qty] * [Unit $])', r: 'not ticked → N/A' },
+  ISBLANK: { d: 'TRUE when the field is empty.', a: [['value', 'a field']], ex: 'IF(ISBLANK([Date]), "No date", "Dated")', r: 'empty → No date' },
+  CONCAT: { d: 'Joins pieces of text together (the same as &).', a: [['text1', 'text in quotes, a field or a number'], ['text2, …', 'more pieces']], ex: 'CONCAT([First], " ", [Last])', r: 'Ann and Lee → Ann Lee' },
+  LEN: { d: 'How many characters the text has (spaces count).', a: [['text', 'a field or "text"']], ex: 'LEN([Notes])', r: '"Buy milk" → 8' },
+  UPPER: { d: 'The text in CAPITALS.', a: [['text', 'a field or "text"']], ex: 'UPPER([Code])', r: 'ab12 → AB12' },
+  LOWER: { d: 'The text in small letters.', a: [['text', 'a field or "text"']], ex: 'LOWER([Email])', r: 'Ann@X.com → ann@x.com' },
+  PROPER: { d: 'Each word starts with a capital letter.', a: [['text', 'a field or "text"']], ex: 'PROPER([Name])', r: 'ann lee → Ann Lee' },
+  TRIM: { d: 'Takes out extra spaces.', a: [['text', 'a field or "text"']], ex: 'TRIM([Name])', r: '"  Ann   Lee " → "Ann Lee"' },
+  LEFT: { d: 'The first characters of the text.', a: [['text', 'a field or "text"'], ['count', 'how many characters (optional; 1 if left out)']], ex: 'LEFT([Code], 3)', r: 'ABC-123 → ABC' },
+  RIGHT: { d: 'The last characters of the text.', a: [['text', 'a field or "text"'], ['count', 'how many characters (optional; 1 if left out)']], ex: 'RIGHT([Phone], 4)', r: '555-0199 → 0199' },
+  MID: { d: 'Characters from the middle of the text.', a: [['text', 'a field or "text"'], ['start', 'where to start: 1 = the first character'], ['count', 'how many characters']], ex: 'MID([Code], 5, 3)', r: 'ABC-123 → 123' },
+  VALUE: { d: 'Turns text that looks like a number into a number.', a: [['text', 'a field or "text"']], ex: 'VALUE("$1,250")', r: '1250' },
+  TODAY: { d: 'Today’s date (it moves on by itself each day). Set Result format to 📅 Date to show it as a date.', a: [], ex: 'DAYS([Due], TODAY())', r: 'how many days are left until Due' },
+  DAYS: { d: 'The number of days from one date to another.', a: [['end_date', 'the later date (a date field)'], ['start_date', 'the earlier date']], ex: 'DAYS([End], [Start])', r: '2026-12-20 and 2026-12-10 → 10' },
+  YEAR: { d: 'The year of a date.', a: [['date', 'a date field']], ex: 'YEAR([Date])', r: '2026-12-10 → 2026' },
+  MONTH: { d: 'The month of a date, 1–12.', a: [['date', 'a date field']], ex: 'MONTH([Date])', r: '2026-12-10 → 12' },
+  DAY: { d: 'The day of the month, 1–31.', a: [['date', 'a date field']], ex: 'DAY([Date])', r: '2026-12-10 → 10' },
+  DATE: { d: 'Makes a date from a year, month and day. Set Result format to 📅 Date.', a: [['year', 'e.g. 2026'], ['month', '1–12'], ['day', '1–31']], ex: 'DATE(2026, 12, 25)', r: '2026-12-25' },
+  CURRENCY: { d: 'Converts an amount of money at the 💱 rates.', a: [['amount', 'the money amount (a field or number)'], ['from', 'the currency it is in, as a code in quotes: "USD"'], ['to', 'the currency to convert to: "TWD"']], ex: 'CURRENCY([Price], "USD", "TWD")', r: '$10 → about NT$330' }
+};
+const FX_HELP_ALL = [...FX_HELP.map(x => x[0]), 'COUNTBLANK'].filter(k => FX_DOC[k]);   /* the first (Manual) order: math, logic, text, dates */
+/* the function the cursor is in, and which part of it (for the help card) */
+function fxAtCursor(s, pos){
+  const st = []; let str = false, br = false;
+  for (let i = 0; i < pos && i < s.length; i++) {
+    const c = s[i];
+    if (str) { if (c === '"') { if (s[i + 1] === '"') i++; else str = false; } continue; }
+    if (br) { if (c === ']') br = false; continue; }
+    if (c === '"') str = true; else if (c === '[') br = true;
+    else if (c === '(') { const m = /([A-Za-z_][A-Za-z0-9_.]*)\s*$/.exec(s.slice(0, i)); st.push({ fn: m ? m[1].toUpperCase() : '', arg: 0 }); }
+    else if (c === ')') st.pop(); else if ((c === ',' || c === ';') && st.length) st[st.length - 1].arg++;
+  }
+  for (let k = st.length - 1; k >= 0; k--) if (FX_DOC[st[k].fn]) return st[k];
+  const m = /([A-Za-z_][A-Za-z0-9_.]*)$/.exec(s.slice(0, pos)); if (m && FX_DOC[m[1].toUpperCase()]) return { fn: m[1].toUpperCase(), arg: -1 };
+  return null;
+}
+function fxHelpHTML(fn, arg = -1){
+  const D = FX_DOC[fn]; if (!D) return '';
+  const last = D.a.length - 1, on = (i) => arg >= 0 && (i === arg || (i === last && arg > last && /…$/.test(D.a[last][0])));
+  return `<div class="syn"><b>${fn}</b>(${D.a.map((a, i) => on(i) ? `<b class="arg">${esc(a[0])}</b>` : esc(a[0])).join(', ')})</div><div>${esc(D.d)}</div>
+    ${D.a.length ? `<ul>${D.a.map(([n, t], i) => `<li${on(i) ? ' style="font-weight:700"' : ''}><code>${esc(n)}</code> — ${esc(t)}</li>`).join('')}</ul>` : ''}
+    <div class="ex"><b>Example:</b> <code>${esc(D.ex)}</code> → ${esc(D.r)}</div>`;
+}
+/* the Functions list order: ⠿ Manual (drag) · A → Z · Z → A (CX-12: 2.6.1), kept on this device */
+function fxFnList(){
+  const f = settings.fxFn || {}, ord = (f.order || []).filter(k => FX_DOC[k]);
+  const list = [...ord, ...FX_HELP_ALL.filter(k => !ord.includes(k))];
+  if (f.sort) list.sort((a, b) => a.localeCompare(b) * (f.sort === 'za' ? -1 : 1));
+  return list;
+}
 class FxErr { constructor(c){ this.c = c; } }
 const fxE = (c) => new FxErr(c);
 const fxDay = (iso) => Math.round(Date.parse(iso + 'T00:00:00Z') / 86400000);
@@ -3734,9 +3928,20 @@ const FX_NAME = Object.fromEntries(FX_CURS);
 const FX_DEF_RATES = { USD: 1, CAD: 1.4251, EUR: 0.92068, GBP: 0.7689, JPY: 160.66, AUD: 1.5211, CHF: 0.85554, MXN: 19.881, INR: 92.674, CNY: 6.6849, TWD: 32.967, VND: 26006, THB: 33.852 };
 function fxCfg(){
   const f = settings.fx = settings.fx || {};
-  if (!fxCfg.done) { f.rates = { ...FX_DEF_RATES, ...(f.rates || {}) }; if (f.auto === undefined) f.auto = true; fxCfg.done = true; }
+  if (!fxCfg.done) { f.rates = { ...FX_DEF_RATES, ...(f.rates || {}) }; if (f.auto === undefined) f.auto = true; fxCfg.done = true; for (const [k, n] of f.extra || []) fxAddName(k, n); }
   return f;
 }
+/* currencies you add yourself (CX-12: 2.2.1): any ISO code the browser knows (KRW, PHP, SGD…) */
+function fxAddName(k, n){ if (!FX_NAME[k]) { FX_CURS.push([k, n]); FX_NAME[k] = n; } }
+function fxCodeInfo(k){
+  let ok = true; try { const all = Intl.supportedValuesOf('currency'); ok = all.includes(k); } catch {}
+  if (!/^[A-Z]{3}$/.test(k) || !ok) return null;
+  let name = k, sym = k;
+  try { name = new Intl.DisplayNames(['en'], { type: 'currency' }).of(k) || k; } catch {}
+  try { sym = new Intl.NumberFormat('en-US', { style: 'currency', currency: k, currencyDisplay: 'narrowSymbol' }).formatToParts(0).find(p => p.type === 'currency').value; } catch {}
+  return { k, n: (sym || k) + ' ' + name, name };
+}
+function fxAllCodes(){ try { const dn = new Intl.DisplayNames(['en'], { type: 'currency' }); return Intl.supportedValuesOf('currency').map(k => [k, dn.of(k) || k]); } catch { return []; } }
 const fxConv = (n, from, to) => { const r = fxCfg().rates; return r[from] > 0 && r[to] > 0 ? n / r[from] * r[to] : null; };
 /* the currency list, in the chosen order: ⠿ Manual (drag), A → Z or Z → A (CX-11: 4.1.3) */
 function curList(){
@@ -3765,17 +3970,35 @@ function currencyDialog(back){
     const list = curList();
     modal(`<h3>💱 Currencies and rates</h3>
       <p class="small muted" style="margin-top:0">Rate = how many of each currency <b>1 US dollar</b> buys. ${f.at ? `Updated ${esc(new Date(f.at).toLocaleString())}.` : 'Built-in rates from 2026-12-09.'} Drag ⠿ to set the order of every currency list (dragging switches the sort to Manual).</p>
-      <div class="dragList" id="cuList">${list.map((k, i) => `<div class="dr" data-i="${i}" data-k="${k}"><span class="hd">⠿</span><span style="flex:1"><b>${k}</b> ${esc(FX_NAME[k].replace(/^\S+\s/, ''))} <span class="muted">${esc(FX_NAME[k].split(' ')[0])}</span></span>${k === 'USD' ? '<span class="muted small">1 (base)</span>' : `<input type="number" step="any" min="0" data-rate="${k}" value="${+(+f.rates[k]).toPrecision(6)}" style="width:110px" title="How many ${k} for 1 US dollar">`}</div>`).join('')}</div>
+      <div class="dragList" id="cuList">${list.map((k, i) => `<div class="dr" data-i="${i}" data-k="${k}"><span class="hd">⠿</span><span style="flex:1"><b>${k}</b> ${esc(FX_NAME[k].replace(/^\S+\s/, ''))} <span class="muted">${esc(FX_NAME[k].split(' ')[0])}</span></span>${k === 'USD' ? '<span class="muted small">1 (base)</span>' : `<input type="number" step="any" min="0" data-rate="${k}" value="${f.rates[k] > 0 ? +(+f.rates[k]).toPrecision(6) : ''}" placeholder="rate?" style="width:110px" title="How many ${k} for 1 US dollar">`}${(f.extra || []).some(x => x[0] === k) ? `<button data-rm="${k}" class="plain" title="Take ${k} out of the list">✕</button>` : ''}</div>`).join('')}</div>
       <label class="tog small" style="margin-top:8px"><input type="checkbox" id="cuAuto" ${f.auto ? 'checked' : ''}> Update the rates by themselves (once a day, when online, while a conversion is in use)</label>
+      <div class="cuAdd"><input id="cuNew" list="cuCodes" placeholder="＋ Add a currency: code or name (KRW, Korean won…)" autocomplete="off"><datalist id="cuCodes">${fxAllCodes().filter(([k]) => !FX_NAME[k]).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</datalist><button id="cuAdd">＋ Add</button></div>
       <div class="btns"><button id="cuSort" class="${f.sort ? 'on' : ''}" title="Tap to switch: Manual (drag ⠿) → A → Z → Z → A">${f.sort === 'az' ? '▲ Sort: A → Z' : f.sort === 'za' ? '▼ Sort: Z → A' : '⠿ Sort: Manual'}</button><button id="cuNow">🔄 Update rates now</button><span style="flex:1"></span><button id="cuDone" class="on">Done</button></div>
       <p class="small muted">Rates from <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a> (free; for planning, not for trading). A rate you type stays until the next update; untick “by themselves” to keep it.</p>`, true);
     const box = $('#cuList');
     enableDragList(box, (fr, t) => { const l = curList(); const [m] = l.splice(fr, 1); l.splice(t, 0, m); f.order = l; if (f.sort) { delete f.sort; toast('Sort switched to Manual: your drag order is kept.'); } saveSettings(); draw(); });
     box.onchange = (e) => { const k = e.target.dataset.rate; if (!k) return; const v = parseFloat(e.target.value); if (v > 0) { f.rates[k] = v; saveSettings(); } };
     $('#cuAuto').onchange = (e) => { f.auto = e.target.checked; saveSettings(); };
+    const add = async () => {
+      const s = $('#cuNew').value.trim(); if (!s) { $('#cuNew').focus(); return; }
+      let k = s.toUpperCase().slice(0, 3);
+      if (!/^[A-Z]{3}$/.test(s.trim().toUpperCase())) {   /* a name: only a single match is taken; several → pick from the list */
+        const hits = fxAllCodes().filter(([c, n]) => !FX_NAME[c] && n.toLowerCase().includes(s.toLowerCase()));
+        if (hits.length > 1) { toast(`Several match: ${hits.slice(0, 4).map(([c, n]) => c + ' ' + n).join(' · ')}${hits.length > 4 ? ' …' : ''}. Type the code, or pick one from the list.`, 7000); return; }
+        k = hits.length ? hits[0][0] : '';
+      }
+      if (FX_NAME[k]) { toast(`${k} is already in the list.`); return; }
+      const info = fxCodeInfo(k); if (!info) { toast('That is not a currency code this browser knows. Pick one from the list as you type.', 5000); return; }
+      f.extra = [...(f.extra || []), [k, info.n]]; fxAddName(k, info.n); if (f.order && !f.order.includes(k)) f.order.push(k); saveSettings();
+      const r = navigator.onLine ? await fxRefresh(true) : 'offline';
+      toast(r === 'ok' && f.rates[k] > 0 ? `${k} (${info.name}) added with today's rate.` : `${k} added. Type its rate (how many ${k} for 1 US dollar): it could not be fetched now.`, 6000);
+      draw();
+    };
+    $('#cuAdd').onclick = add; $('#cuNew').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
+    box.onclick = (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; const k = b.dataset.rm; if (!confirm(`Take ${k} out of the currency list? Formulas that show ${k} will show #N/A until it is added again.`)) return; f.extra = (f.extra || []).filter(x => x[0] !== k); delete FX_NAME[k]; const i = FX_CURS.findIndex(x => x[0] === k); if (i >= 0) FX_CURS.splice(i, 1); if (f.order) f.order = f.order.filter(x => x !== k); saveSettings(); draw(); };
     $('#cuSort').onclick = () => { if (!f.sort && !f.order) f.order = curList(); f.sort = !f.sort ? 'az' : f.sort === 'az' ? 'za' : undefined; if (!f.sort) delete f.sort; saveSettings(); draw(); };
     $('#cuNow').onclick = async () => { $('#cuNow').textContent = '… updating'; const r = await fxRefresh(true); toast(r === 'ok' ? '💱 Rates updated.' : r === 'offline' ? 'No internet: the rates stay as they are.' : '⚠ Could not reach the rate service; the rates stay as they are.'); draw(); };
-    $('#cuDone').onclick = () => { if (back) back(); else { closeModal(); if (isDb(pages.get(currentId))) renderDb(); } };
+    enterSaves('#cuDone'); $('#cuDone').onclick = () => { if (back) back(); else { closeModal(); if (isDb(pages.get(currentId))) renderDb(); } };
   };
   draw();
 }
@@ -4015,7 +4238,7 @@ function renderDb(){
     const si = sorts.findIndex(s => s.p === x.p.id), s = sorts[si];
     return `<th data-i="${i}" class="${x.c.wrap ? 'wrapH' : ''}"><div class="thIn"><div class="thTop">${x.p.type === 'title' && parents.length ? `<button class="foldAll" data-act="foldAll" title="${anyClosed ? 'Expand all sub-items' : 'Collapse all sub-items'}">${anyClosed ? '▾▾' : '▸▸'}</button>` : ''}<span class="thName" title="${esc(x.p.name)} · click to sort · drag to move · ▾ for more">${esc(x.p.name)}</span></div><div class="thBot"><span class="pic" title="Field type: ${esc((PTYPES.find(t => t[0] === x.p.type) || [0, 'Aa Name (each row’s title)'])[1])}">${PICON[x.p.type] || ''}</span>${s ? `<span class="sortMk" title="Sort level ${si + 1}">${s.d === 'desc' ? '▼' : '▲'}${sorts.length > 1 ? si + 1 : ''}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button><button class="thMenu" data-colmenu="${i}" title="Sort, filter, group, hide, freeze, insert… (shortcut menu)">▾</button></div></div><span class="grip" title="Drag to change the width"></span></th>`;
   }).join('');
-  const rowHTML = ({ r, depth, dim, kidsN }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a row below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: row menu · touch and hold ½ s, then slide: move' : 'Click: row menu · drag: move this row'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
+  const rowHTML = ({ r, depth, dim, kidsN }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"${(v.rowH || {})[r.id] ? ` style="height:${v.rowH[r.id]}px"` : ''}><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a row below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: row menu · touch and hold ½ s, then slide: move' : 'Click: row menu · drag: move this row'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
   const G = v.group ? groupOut(d, v, out) : null;
   const gfold = new Set(v.gfold || []);
   const rowsHtml = G ? G.groups.map(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); return `<tr class="grp"><td colspan="${cols.length + 2}"><span class="gIn"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></span></td></tr>` + (f ? '' : g.units.flat().map(rowHTML).join('')); }).join('') : out.map(rowHTML).join('');
@@ -4066,7 +4289,7 @@ function renderDb(){
   q.oninput = () => { q.classList.toggle('active', !!q.value.trim()); clearTimeout(dbQT); dbQT = setTimeout(() => { dbState.q = q.value.trim(); renderDb(); }, 220); };
   q.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); dbState.q = ''; renderDb(); } };
   if (qFocus) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
-  wireHeader(d, v, cols);
+  wireHeader(d, v, cols); wireResize(d, v, cols);
 }
 async function dbClick(e, d, v, cols, out){
   const t = e.target;
@@ -4143,6 +4366,7 @@ function colMenu(anchor, d, v, cols, i){
     { t: 'Insert field left', ic: '⇤', fn: () => insertField(d, c.id, false) },
     { t: 'Insert field right', ic: '⇥', fn: () => insertField(d, c.id, true) },
     ...(isT ? [] : [{ t: 'Duplicate field', ic: '⧉', fn: () => dupField(d, p) }]),
+    ...(p.type === 'formula' ? [{ t: 'Formula and format… (currency, decimals)', ic: 'ƒ', fn: () => formulaOnly(d, p.id) }] : []),   /* CX-12 add. 4.2 */
     { t: 'Edit field…', ic: '✎', fn: () => fieldsDialog(d, { focus: p.id }) },
     ...(p.type === 'select' || p.type === 'multi' ? [{ t: 'Edit choices…', ic: '▾', fn: () => choicesOnly(d, p.id) }] : []),
     { t: 'Calculate', ic: 'Σ', sub: () => calcOpts(p).map(k => ({ t: CALCS[k], cur: calcOf(v, p) === k, fn: async () => { v.calc = { ...(v.calc || {}), [p.id]: k }; save(); } })) },
@@ -4192,6 +4416,49 @@ async function dupField(d, p){
   rows.forEach(r => { r.props = { ...r.props, [np.id]: JSON.parse(JSON.stringify(r.props[p.id])) }; });
   if (rows.length) await savePages(rows, rows.length);
   renderDb(); toast(`“${np.name}” added with a copy of every value.`);
+}
+/* CX-12 add. 5.1 — DT: drag the right border of any cell (rows and footer, not only the heading) = that column's width;
+   drag the bottom border of any row = that row's height (double-click the border: back to its natural height) */
+function wireResize(d, v, cols){
+  const wrap = $('#dbHost .dbWrap'); if (!wrap) return;
+  const table = wrap.querySelector('table'), colEls = [...wrap.querySelectorAll('colgroup col')], E = 5;
+  let drag = null, eat = false;
+  const hit = (e) => {
+    const el = e.target.closest && e.target.closest('td') ? e.target : document.elementFromPoint(e.clientX, e.clientY);   /* a captured pointer's clicks land on the table box */
+    const td = el && el.closest && el.closest('tbody td, tfoot td'); if (!td || !wrap.contains(td)) return null;
+    const tr = td.parentElement; if (tr.classList.contains('grp')) return null;
+    const r = td.getBoundingClientRect(), ci = td.cellIndex;
+    if (ci >= 1 && ci <= cols.length && r.right - e.clientX <= E) return { k: 'c', ci };
+    if (ci >= 2 && ci <= cols.length + 1 && e.clientX - r.left <= 3) return { k: 'c', ci: ci - 1 };
+    if (tr.dataset.id && r.bottom - e.clientY <= E) return { k: 'r', tr };
+    const pv = tr.previousElementSibling; if (pv && pv.dataset.id && e.clientY - r.top <= 3) return { k: 'r', tr: pv };
+    return null;
+  };
+  wrap.addEventListener('pointermove', (e) => {
+    if (drag) {
+      if (drag.k === 'c') { const w = Math.max(50, Math.round(drag.w0 + e.clientX - drag.x)); drag.col.w = w; colEls[drag.ci].style.width = w + 'px'; table.style.width = (drag.tw0 + w - drag.w0) + 'px'; }
+      else { drag.h = Math.max(24, Math.round(drag.h0 + e.clientY - drag.y)); drag.tr.style.height = drag.h + 'px'; }
+      return;
+    }
+    if (e.pointerType === 'touch') return;
+    const h = hit(e); wrap.classList.toggle('rzC', !!h && h.k === 'c'); wrap.classList.toggle('rzR', !!h && h.k === 'r');
+  });
+  wrap.addEventListener('pointerleave', () => { if (!drag) wrap.classList.remove('rzC', 'rzR'); });
+  wrap.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch' || e.button !== 0) return;
+    const h = hit(e); if (!h) return;
+    e.preventDefault(); e.stopPropagation(); wrap.setPointerCapture(e.pointerId);
+    if (h.k === 'c') { const th = wrap.querySelector(`thead th[data-i="${h.ci - 1}"]`); drag = { k: 'c', ci: h.ci, col: cols[h.ci - 1].c, x: e.clientX, w0: th ? th.getBoundingClientRect().width : (cols[h.ci - 1].c.w || 150), tw0: table.offsetWidth }; }
+    else { drag = { k: 'r', tr: h.tr, y: e.clientY, h0: h.tr.getBoundingClientRect().height }; drag.tr.classList.add('rzOn'); }
+  }, true);
+  const end = async () => {
+    if (!drag) return; const g = drag; drag = null; eat = true; setTimeout(() => { eat = false; }, 0);
+    if (g.k === 'r') { g.tr.classList.remove('rzOn'); if (g.h == null) return; v.rowH = { ...(v.rowH || {}), [g.tr.dataset.id]: g.h }; }
+    await saveDb(d); renderDb();
+  };
+  wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
+  wrap.addEventListener('click', (e) => { if (eat || hit(e)) { e.stopPropagation(); e.preventDefault(); } }, true);
+  wrap.addEventListener('dblclick', async (e) => { const h = hit(e); if (!h || h.k !== 'r' || !(v.rowH || {})[h.tr.dataset.id]) return; e.stopPropagation(); delete v.rowH[h.tr.dataset.id]; await saveDb(d); renderDb(); }, true);
 }
 /* column headers: click = sort · drag = move (the table scrolls by itself near its edges) · drag the right edge = width */
 function wireHeader(d, v, cols){
@@ -4266,23 +4533,52 @@ function editValue(d, prop, r, anchor, done){
     return;
   }
   const inp = document.createElement('input');
-  inp.type = prop.type === 'number' ? 'number' : prop.type === 'date' ? 'date' : prop.type === 'url' ? 'url' : 'text';
+  inp.type = prop.type === 'number' ? 'number' : prop.type === 'url' ? 'url' : 'text';   /* a date is typed as text (year-month-day) or picked in 📅: the browser's own date box can't drop its blue highlight (CX-12 add. 6.1) */
+  if (prop.type === 'date') { inp.classList.add('dateEd'); inp.placeholder = 'yyyy-mm-dd'; inp.autocomplete = 'off'; if (isTouch) inp.readOnly = true; }
   if (prop.type === 'number') inp.step = 'any';
   if (prop.type === 'title') inp.placeholder = 'Name';
-  inp.className = 'cellEd'; inp.value = cur ?? '';
-  anchor.innerHTML = ''; anchor.appendChild(inp); inp.focus();
-  if (inp.type === 'text' || inp.type === 'url') inp.select();
+  inp.className = 'cellEd' + (prop.type === 'date' ? ' dateEd' : ''); inp.value = cur ?? '';
+  anchor.innerHTML = '';
+  if (prop.type === 'date') {   /* CX-12 add. 6.1–6.2: black box, white text; 📅 opens the dark calendar (today in green) */
+    const w = document.createElement('div'); w.className = 'cellEdW'; const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'calBtn'; cb.textContent = '📅'; cb.title = 'Calendar';
+    w.append(inp, cb); anchor.appendChild(w);
+    cb.onmousedown = (e) => e.preventDefault(); cb.onclick = (e) => { e.stopPropagation(); if (popOpen && popOpen.id === 'calPop') { closePops(); return; } calPop(cb, inp.value, (iso) => { inp.value = iso || ''; commit(true); }); };
+  } else anchor.appendChild(inp);
+  inp.focus();
+  if ((inp.type === 'text' || inp.type === 'url') && !inp.readOnly) inp.select();
   let fin = false;
   const commit = async (save) => {
     if (fin) return; fin = true;
     let v = inp.value;
     v = prop.type === 'number' ? (v === '' ? null : +v) : v.trim();
+    if (prop.type === 'date' && v) { const iso = toIso(v); if (!iso) { toast('Type the date as year-month-day (e.g. 2026-12-25), or pick it in 📅.', 5000); done(); return; } v = iso; }
     const was = cur ?? (prop.type === 'number' ? null : '');
     if (save && v !== was) { if (prop.type === 'url' && v && !/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v; await set(v === '' ? null : v); } else done();
   };
   inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); commit(true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); commit(false); } };
-  inp.onblur = () => commit(true);
+  inp.onblur = () => { if (prop.type === 'date' && popOpen && popOpen.id === 'calPop') return; commit(true); };
   inp.onclick = (e) => e.stopPropagation();
+}
+/* the dark calendar (CX-12 add. 6.2): black, white numbers, gray borders, today bright green with bold black */
+function calPop(anchor, iso, done){
+  const pop = $('#calPop'), today = isoDate(new Date()), pick = /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso : '';
+  let y, m; { const b = new Date((pick || today) + 'T00:00:00'); y = b.getFullYear(); m = b.getMonth(); }
+  const draw = () => {
+    const first = new Date(y, m, 1), start = new Date(y, m, 1 - ((first.getDay() + 6) % 7)), cells = [];
+    for (let i = 0; i < 42; i++) { const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), k = isoDate(dt); cells.push(`<button data-d="${k}" class="${dt.getMonth() !== m ? 'out' : ''}${k === today ? ' today' : ''}${k === pick ? ' pick' : ''}" title="${k}${k === today ? ' (today)' : ''}">${dt.getDate()}</button>`); }
+    pop.innerHTML = `<div class="cH"><button data-n="-12" title="A year back">«</button><button data-n="-1" title="Last month">‹</button><b>${first.toLocaleString('en-US', { month: 'long', year: 'numeric' })}</b><button data-n="1" title="Next month">›</button><button data-n="12" title="A year on">»</button></div>
+      <div class="cG">${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(w => `<div class="wd">${w}</div>`).join('')}${cells.join('')}</div>
+      <div class="cF"><button data-today>Today</button><span></span>${pick ? '<button data-clear>✕ Clear</button>' : ''}<button data-close>Close</button></div>`;
+  };
+  pop.onmousedown = (e) => e.preventDefault();
+  pop.onclick = (e) => {
+    e.stopPropagation(); const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.n) { const n = +b.dataset.n; m += n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; draw(); return; }
+    if (b.dataset.close != null) { closePops(); return; }
+    const v = b.dataset.d || (b.dataset.today != null ? today : b.dataset.clear != null ? null : undefined); if (v === undefined) return;
+    closePops(); done(v);
+  };
+  draw(); placePop(pop, anchor); pop.dataset.for = 'cal';
 }
 /* a list of tick boxes (multi-select choices, relations); prop = allow new choices */
 function checkModal(title, items, selected, onSave, prop, onEdit){
@@ -4297,7 +4593,7 @@ function checkModal(title, items, selected, onSave, prop, onEdit){
     $('#ckQ').oninput = (e) => { const q = e.target.value.toLowerCase(); $('#ckList').querySelectorAll('label').forEach(l => { l.style.display = l.textContent.toLowerCase().includes(q) ? '' : 'none'; }); };
     if (prop) { const add = () => { const n = $('#ckNew').value.trim(); if (!n) return; if (!items.some(it => it.v === n)) { items.push({ v: n, html: `<span class="chip" style="background:${OPT_COLORS[(prop.opts || []).length % OPT_COLORS.length]};color:#1f2328">${esc(n)}</span>` }); added.push(n); } sel.add(n); draw(); }; $('#ckAdd').onclick = add; $('#ckNew').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } }; }
     $('#ckNone').onclick = () => { sel.clear(); $('#ckList').querySelectorAll('input').forEach(x => { x.checked = false; }); };
-    $('#ckCancel').onclick = closeModal;
+    $('#ckCancel').onclick = closeModal; enterSaves('#ckOk');
     $('#ckOk').onclick = () => { closeModal(); onSave(items.filter(it => sel.has(it.v)).map(it => it.v), added); };
   };
   draw();
@@ -4464,7 +4760,8 @@ function dbMoreMenu(anchor, d, v, cols, out){
     null,
     { t: 'Wrap all columns', ic: '↵', fn: async () => { v.cols.forEach(c => { c.wrap = true; }); await saveDb(d); renderDb(); } },
     { t: 'Clip all columns', ic: '⇥', fn: async () => { v.cols.forEach(c => { c.wrap = false; }); await saveDb(d); renderDb(); } },
-    { t: 'Reset layout (widths, order, wrap, freeze)', ic: '⟲', fn: async () => { v.cols = []; v.freeze = null; ensureCols(v, d); await saveDb(d); renderDb(); } },
+    { t: 'Reset layout (widths, order, wrap, freeze, row heights)', ic: '⟲', fn: async () => { v.cols = []; v.freeze = null; delete v.rowH; ensureCols(v, d); await saveDb(d); renderDb(); } },
+    ...(v.rowH && Object.keys(v.rowH).length ? [{ t: 'Reset row heights', ic: '↕', fn: async () => { delete v.rowH; await saveDb(d); renderDb(); } }] : []),
     ...(lastBulk && lastBulk.dbId === d.id ? [{ t: 'Undo last bulk edit', ic: '↶', fn: undoBulk }] : []),
     null,
     { t: 'Export this view as CSV', ic: '⤓', fn: () => exportCsv(d, cols, out) },
@@ -4523,7 +4820,7 @@ function viewDialog(d, v, focus){
     if ($('#vdClrSort')) $('#vdClrSort').onclick = () => { sorts = []; draw(); };
     $('#vdGroup').onchange = (e) => { group = e.target.value; };
     $('#vdFreeze').onchange = (e) => { freeze = e.target.value; };
-    $('#vdCancel').onclick = closeModal;
+    $('#vdCancel').onclick = closeModal; enterSaves('#vdOk');
     $('#vdOk').onclick = async () => {
       const seen = new Set();
       v.name = name.trim() || v.name; v.cols = cols; v.sort = sorts.filter(s => !seen.has(s.p) && seen.add(s.p));
@@ -4565,7 +4862,7 @@ function fieldsDialog(d, o = {}){
       const rowEl = e.target.closest('.dr'); if (!rowEl) return; const p = work[+rowEl.dataset.i];
       if (e.target.hasAttribute('data-vis')) p._vhide = !e.target.checked;
       else if (e.target.hasAttribute('data-dbv')) p.hidden = !e.target.checked;
-      else if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; p[k] = e.target.value; if (k === 'type') { if ((p.type === 'select' || p.type === 'multi') && !p.opts) p.opts = []; draw(); return; } }
+      else if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; p[k] = e.target.value; if (k === 'type') { if ((p.type === 'select' || p.type === 'multi') && !p.opts) p.opts = []; if (p.type === 'formula' && !p.formula) { formulaDialog(p, d, () => draw()); return; } draw(); return; } }
       rowEl.classList.toggle('off', !!(p.hidden || p._vhide));
     };
     box.onclick = (e) => {
@@ -4576,7 +4873,7 @@ function fieldsDialog(d, o = {}){
     };
     $('#pdAdd').onclick = () => { const np = { id: newId(), name: 'New field', type: 'text', _new: true, _vhide: false }; work.push(np); focusId = np.id; draw(); };
     $('#pdCancel').onclick = closeModal;
-    $('#pdOk').onclick = () => saveProps(d, work, v);
+    $('#pdOk').onclick = () => saveProps(d, work, v); enterSaves('#pdOk');
     if (focusId) { const r = box.querySelector(`.dr[data-id="${focusId}"]`); if (r) { r.style.outline = '2px solid var(--green)'; r.scrollIntoView({ block: 'center' }); const inp = r.querySelector('input[data-k="name"]'); if (inp && !isTouch) { inp.focus(); inp.select(); } } focusId = null; }
   };
   draw();
@@ -4596,7 +4893,7 @@ function choicesDialog(p, back, saveLabel){
     const add = () => { const n = $('#chNew').value.trim(); if (!n || p.opts.some(o => o.n === n)) return; addOpt(p, n); draw(); $('#chNew').focus(); };
     $('#chAdd').onclick = add; $('#chNew').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
     $('#chSort').onclick = () => { p.osort = !p.osort ? 'az' : p.osort === 'az' ? 'za' : undefined; if (!p.osort) delete p.osort; sortOpts(p); draw(); };   /* CX-9: 5.8.1 — 3-state */
-    $('#chDone').onclick = back;
+    $('#chDone').onclick = back; enterSaves('#chDone');
   };
   draw();
 }
@@ -4605,12 +4902,15 @@ const formulaOnly = (d, pid) => { const work = workProps(d), wp = work.find(x =>
 function formulaDialog(p, d, back, saveLabel, st){
   const nf = st ? st.nf : { ...(p.nf || {}) }, others = d.db.props.filter(x => x.id !== p.id);
   const rows = [...pages.values()].filter(r => live(r) && r.rowOf === d.id).sort((a, b) => a.order - b.order).slice(0, 3);
-  modal(`<h3>ƒ Formula · ${esc(p.name)}</h3>
-    <p class="small muted" style="margin-top:0">Works like a spreadsheet: put field names in <b>[square brackets]</b>. Examples: <code>[Qty] * [Est. price]</code> · <code>ROUNDUP([Est. price] * 1.13, 2)</code> · <code>IF([Qty] &gt; 5, "Bulk", "")</code></p>
-    <textarea id="fxT" rows="3" spellcheck="false" style="width:100%;font-family:Consolas,monospace;font-size:15px">${esc(st ? st.text : p.formula || '')}</textarea>
+  modal(`<h3>ƒ Formula · <input id="fxName" value="${esc(st && st.name != null ? st.name : p.name)}" title="The field's name (renaming updates every formula that uses it)" style="font-size:15px;font-weight:700;min-width:120px;width:50%"></h3>
+    <p class="small muted" style="margin-top:0">Works like a spreadsheet: put field names in <b>[square brackets]</b>. Examples: <code>[Qty] * [Est. price]</code> · <code>ROUNDUP([Est. price] * 1.13, 2)</code> · <code>IF([On List], [Qty] * [Est. price], "N/A")</code>. <b>DT:</b> Enter saves · Shift+Enter = new line.</p>
+    <textarea id="fxT" rows="3" spellcheck="false" data-enter style="width:100%;font-family:Consolas,monospace;font-size:15px">${esc(st ? st.text : p.formula || '')}</textarea>
+    <div id="fxHelp" class="fxHelp"></div>
     <div id="fxOut" class="fxOut small"></div>
     <details open><summary><b>Fields</b> · tap to put one in</summary><div class="fxChips">${others.map(x => `<button data-ins="[${esc(x.name)}]">${PICON[x.type] || ''} ${esc(x.name)}</button>`).join('')}</div></details>
-    <details><summary><b>Functions</b> · tap to put one in (hover: how to use it)</summary><div class="fxChips">${FX_HELP.map(([k, h]) => `<button data-ins="${k}(" title="${esc(h)}">${k}</button>`).join('')}</div>
+    <details ${settings.fxFnOpen ? 'open' : ''} id="fxFnD"><summary><b>Functions</b> · tap one to put it in; its help shows above</summary>
+      <div class="fxFnTools"><input type="search" id="fxFnQ" placeholder="🔍 Find a function (name or what it does)"><button id="fxFnSort" title="Tap to switch: Manual (drag ⠿) → A → Z → Z → A"></button></div>
+      <div class="dragList" id="fxFnList"></div>
       <p class="small muted">Operators: + − * / · ^ power · &amp; joins text · % percent · = &lt;&gt; &lt; &gt; &lt;= &gt;= · ( ) to group.</p></details>
     <div class="fxFmt"><b>Result format</b>
       <select id="fxSt" title="Number, currency, percent or date"><option value="">1,234.5 Number</option><option value="currency">$ Currency</option><option value="percent">% Percent</option><option value="date">📅 Date</option></select>
@@ -4622,6 +4922,30 @@ function formulaDialog(p, d, back, saveLabel, st){
         <label class="tog small"><input type="checkbox" id="fxOnly"> Show only the converted amounts</label> <button id="fxRates" class="small">💱 Rates and order…</button></div></div>
     <div class="btns"><button id="fxCancel">Cancel</button><button id="fxOk" class="on">${saveLabel || 'Done'}</button></div>`, true);
   const ta = $('#fxT');
+  /* the help card follows the function the cursor is in (its current part in green), or the one under the mouse in the list */
+  let hov = null;
+  const markFn = (fn) => document.querySelectorAll('#fxFnList .dr').forEach(r => r.classList.toggle('cur', r.dataset.fn === fn));
+  const help = () => {
+    const c = fxAtCursor(ta.value, ta.selectionStart ?? ta.value.length), fn = hov || (c && c.fn);
+    $('#fxHelp').innerHTML = fn ? fxHelpHTML(fn, hov ? -1 : c.arg) : '<span class="muted">Tap a function below, or type one such as <code>IF(</code>: how to use it shows here, as in Excel and Google Sheets.</span>';
+    markFn(fn);
+  };
+  const drawFns = () => {
+    const f = settings.fxFn || {}, q = ($('#fxFnQ').value || '').trim().toLowerCase();
+    $('#fxFnSort').textContent = f.sort === 'az' ? '▲ Sort: A → Z' : f.sort === 'za' ? '▼ Sort: Z → A' : '⠿ Sort: Manual'; $('#fxFnSort').classList.toggle('on', !!f.sort);
+    $('#fxFnList').innerHTML = fxFnList().map((k, i) => { const D = FX_DOC[k], hit = !q || (k + ' ' + D.d).toLowerCase().includes(q); return `<div class="dr" data-i="${i}" data-fn="${k}"${hit ? '' : ' style="display:none"'}>${q ? '' : '<span class="hd" title="Drag to change the order">⠿</span>'}<span class="fnN">${k}</span><span class="fnD muted">${esc(D.d)}</span></div>`; }).join('');
+    help();
+  };
+  const fl = $('#fxFnList');
+  enableDragList(fl, (fr, to) => { const l = fxFnList(); const [m] = l.splice(fr, 1); l.splice(to, 0, m); const f = settings.fxFn = settings.fxFn || {}; f.order = l; if (f.sort) { delete f.sort; toast('Sort switched to Manual: your drag order is kept.'); } saveSettings(); drawFns(); });
+  $('#fxFnSort').onclick = () => { const f = settings.fxFn = settings.fxFn || {}; if (!f.sort && !f.order) f.order = fxFnList(); f.sort = !f.sort ? 'az' : f.sort === 'az' ? 'za' : undefined; if (!f.sort) delete f.sort; saveSettings(); drawFns(); };
+  $('#fxFnQ').oninput = drawFns;
+  $('#fxFnD').ontoggle = () => { settings.fxFnOpen = $('#fxFnD').open; saveSettings(); };
+  fl.onmouseover = (e) => { const r = e.target.closest('.dr'); if (r && !isTouch && hov !== r.dataset.fn) { hov = r.dataset.fn; help(); } };
+  fl.onmouseleave = () => { hov = null; help(); };
+  fl.onmousedown = (e) => { if (e.target.closest('.dr') && !e.target.closest('.hd')) e.preventDefault(); };
+  fl.onclick = (e) => { const r = e.target.closest('.dr'); if (!r || e.target.closest('.hd')) return; const k = r.dataset.fn, s = ta.selectionStart ?? ta.value.length, en = ta.selectionEnd ?? s; ta.setRangeText(k + '(' + (FX_DOC[k].a.length ? '' : ')'), s, en, 'end'); hov = null; ta.focus(); show(); help(); };
+  ['keyup', 'click', 'select'].forEach(ev => ta.addEventListener(ev, help));
   const show = () => {
     $('#fxSt').value = nf.style || ''; $('#fxCur').value = nf.cur || 'USD'; $('#fxCur').style.display = $('#fxConvW').style.display = nf.style === 'currency' ? '' : 'none';
     document.querySelectorAll('#fxTo [data-to]').forEach(b => { const k = b.dataset.to, base = k === (nf.cur || 'USD'); b.classList.toggle('on', !base && (nf.to || []).includes(k)); b.disabled = base; });
@@ -4638,12 +4962,13 @@ function formulaDialog(p, d, back, saveLabel, st){
   $('#fxCur').onchange = (e) => { nf.cur = e.target.value; show(); };
   $('#fxTo').onclick = (e) => { const b = e.target.closest('[data-to]'); if (!b || b.disabled) return; const k = b.dataset.to, l = (nf.to || []).filter(x => x !== k); if (l.length === (nf.to || []).length) l.push(k); nf.to = curList().filter(x => l.includes(x)); if (!nf.to.length) delete nf.to; show(); };
   $('#fxOnly').onchange = (e) => { nf.only = e.target.checked || undefined; show(); };
-  $('#fxRates').onclick = () => { const s = { text: ta.value, nf }; currencyDialog(() => formulaDialog(p, d, back, saveLabel, s)); };
+  $('#fxRates').onclick = () => { const s = { text: ta.value, nf, name: $('#fxName').value }; currencyDialog(() => formulaDialog(p, d, back, saveLabel, s)); };
   $('#fxDecM').onclick = () => { nf.dec = Math.max(0, (nf.dec ?? 2) - 1); show(); };
   $('#fxDecP').onclick = () => { nf.dec = Math.min(10, (nf.dec ?? 1) + 1); show(); };
   $('#fxSep').onchange = (e) => { nf.sep = e.target.checked ? undefined : false; show(); };
   $('#fxCancel').onclick = back;
   $('#fxOk').onclick = () => {
+    const nm = $('#fxName').value.trim(); if (nm) p.name = nm;
     p.formula = ta.value.trim(); const c = {}; for (const k of ['style', 'cur', 'dec', 'sep', 'to', 'only']) if (nf[k] != null) c[k] = nf[k];
     if (c.style !== 'currency') { delete c.cur; delete c.to; delete c.only; } else if (c.to) c.to = c.to.filter(k => k !== (c.cur || 'USD'));
     if (c.to && !c.to.length) { delete c.to; delete c.only; }
@@ -4651,7 +4976,7 @@ function formulaDialog(p, d, back, saveLabel, st){
     if (c.to || /CURRENCY\s*\(/i.test(p.formula)) { const f = fxCfg(); if (!f.used) { f.used = true; saveSettings(); fxRefresh(false); } }
     back();
   };
-  show(); setTimeout(() => ta.focus(), 0);
+  drawFns(); show(); enterSaves('#fxOk'); setTimeout(() => ta.focus(), 0);
 }
 const choicesOnly = (d, pid) => { const work = workProps(d), wp = work.find(x => x.id === pid); if (wp) choicesDialog(wp, () => saveProps(d, work), 'Save'); };
 /* color picker for choices (CX-7: 2.6.1): 10 high-contrast presets, soft colors, the full palette, Recent and Custom */
@@ -4972,10 +5297,11 @@ function cellVal(p, s){
   }
 }
 /* the "Match columns to fields" window; d = the database the rows go into, or null for a new database */
-function mapGridDialog(grid, d, done){
+function mapGridDialog(grid, d, done, place){
   const width = Math.max(...grid.rows.map(r => r.length));
   const numLike = (x) => /^[-+$€£¥₫฿\d.,%\s]+$/.test(x);
-  const st = { head: grid.head ?? (grid.rows.length > 1 && grid.rows[0].every(x => x && !numLike(x))), map: [], name: 'New database' };
+  const pg = place && pages.get(place.id), canHere = !!(pg && live(pg) && !isDb(pg) && !pg.rowOf);   /* CX-12 add. 7.1: this page, or a new page */
+  const st = { head: grid.head ?? (grid.rows.length > 1 && grid.rows[0].every(x => x && !numLike(x))), map: [], name: 'New database', newPg: !canHere };
   const fields = d ? d.db.props.filter(p => p.type !== 'formula') : [];
   const build = () => ({
     hdr: Array.from({ length: width }, (_, i) => (st.head && (grid.rows[0][i] || '').trim()) || 'Column ' + (i + 1)),
@@ -4995,7 +5321,9 @@ function mapGridDialog(grid, d, done){
   const draw = () => {
     const { hdr, data } = build(), tn = d ? titleProp(d).name : 'Name';
     modal(`<h3>${d ? `📋 Paste rows into “${esc(titleOf(d))}”` : '🗃️ New database from a table'}</h3>
-      ${d ? '' : `<label class="small">Database name<br><input id="mgName" value="${esc(st.name)}" style="width:100%"></label>`}
+      ${!d && pg ? `<div class="mgPlace"><label class="tog"><input type="checkbox" id="mgNewPg" ${st.newPg ? 'checked' : ''} ${canHere ? '' : 'disabled'}> 📄 Make it in a new page (inside “${esc(titleOf(pg))}”)</label>
+        <div class="small muted">${!canHere ? 'This page already holds a database, so the new one gets its own page.' : st.newPg ? (place.fromTable ? 'The table’s place becomes a link to the new page.' : 'A new page inside this one.') : `Unticked: the database goes into this page, at the top above its text${place.fromTable ? ', and the table is taken out' : ''}.`}</div></div>` : ''}
+      ${d || (pg && !st.newPg) ? '' : `<label class="small">Database name<br><input id="mgName" value="${esc(st.name)}" style="width:100%"></label>`}
       <label class="tog small" style="margin:8px 0"><input type="checkbox" id="mgHead" ${st.head ? 'checked' : ''}> The first row is headings (field names)</label>
       <p class="small muted" style="margin:4px 0">${data.length} row${data.length === 1 ? '' : 's'} · ${width} column${width === 1 ? '' : 's'}. Match each column to a field:</p>
       <div class="mgList">${hdr.map((h, i) => { const m = st.map[i], ex = data.map(r => r[i]).filter(Boolean).slice(0, 3).join(' · ');
@@ -5006,18 +5334,19 @@ function mapGridDialog(grid, d, done){
     document.querySelectorAll('.mgRow').forEach(r => { const m = st.map[+r.dataset.i]; r.querySelector('[data-to]').value = m.to; r.classList.toggle('skip', m.to === 'skip'); });
     const keep = () => { if ($('#mgName')) st.name = $('#mgName').value; };
     $('#mgHead').onchange = (e) => { keep(); st.head = e.target.checked; defaults(); draw(); };
+    if ($('#mgNewPg')) $('#mgNewPg').onchange = (e) => { keep(); st.newPg = e.target.checked; draw(); };
     $('#modalBox .mgList').onchange = (e) => {
       const r = e.target.closest('.mgRow'); if (!r) return; const m = st.map[+r.dataset.i];
       if (e.target.matches('[data-to]')) { const v = e.target.value; if (v === 'title' || v !== 'new' && v !== 'skip') st.map.forEach(x => { if (x !== m && x.to === v) x.to = v === 'title' ? 'new' : 'skip'; }); m.to = v; keep(); draw(); }
       else if (e.target.matches('[data-type]')) m.type = e.target.value;
     };
     $('#modalBox .mgList').oninput = (e) => { if (e.target.matches('[data-name]')) st.map[+e.target.closest('.mgRow').dataset.i].name = e.target.value; };
-    $('#mgCancel').onclick = closeModal;
+    $('#mgCancel').onclick = closeModal; enterSaves('#mgOk');
     $('#mgOk').onclick = () => {
       keep(); if (!data.length) { toast('There are no rows to add.'); return; }
       if (st.map.some(m => m.to === 'new' && !m.name.trim())) { toast('Every new field needs a name.'); return; }
       if (!st.map.some(m => m.to !== 'skip')) { toast('Match at least one column to a field.'); return; }
-      closeModal(); done({ name: st.name.trim() || 'New database', hdr, data, map: st.map });
+      closeModal(); done({ name: st.name.trim() || 'New database', hdr, data, map: st.map, here: !!(pg && canHere && !st.newPg) });
     };
   };
   defaults(); draw();
@@ -5053,7 +5382,20 @@ async function addGridRows(res, d){
   if (currentId === d.id) { dbState.sel = new Set(made.map(x => x.id)); renderDb(); renderTree(); }
   toast(`Added ${made.length} row${made.length === 1 ? '' : 's'}. They are ticked: 🗑 Move to Trash (in the bar) takes them out again.`, 7000);
 }
+/* the open page itself becomes the database (it shows at the top, above the page's text) */
+async function gridIntoPage(res, p){
+  const v = { id: newId(), name: 'All', filters: {}, sort: [], cols: [] }, tm = res.map.find(m => m.to === 'title');
+  p.db = { props: [{ id: 'title', name: tm ? tm.name.trim() || 'Name' : 'Name', type: 'title' }], views: [v], view: v.id };
+  p.style = { ...(p.style || {}), width: (p.style || {}).width || 'wide' };
+  return gridToDb(res, p);
+}
 async function newDbFromGrid(res, parentId){
+  if (res.here && parentId) {
+    const p = pages.get(parentId); if (currentId === parentId) await flushSave();
+    const { made } = await gridIntoPage(res, p); renderTree(); await openPage(p.id, undefined, currentId === p.id ? { navI: nav.i } : {});
+    toast(`This page now holds the database (${made.length} rows), at the top above its text. ⚙ DB Fields changes names and types.`, 6500);
+    return p;
+  }
   const { d, made } = await gridToDb(res, null, parentId);
   renderTree(); await openPage(d.id);
   toast(`New database “${titleOf(d)}”: ${made.length} rows. ⚙ DB Fields changes names and types.`, 6000);
@@ -5089,11 +5431,18 @@ function tableToDb(pos){
     if (currentId !== srcId || !editor) return;
     let at = editor.state.doc.nodeAt(pos) === node ? pos : null;
     if (at == null) editor.state.doc.descendants((n, p) => { if (at == null && n === node) at = p; return at == null; });
+    if (res.here) {   /* CX-12 add. 7.1 (default): the database goes into this same page; the table is taken out (↶ Undo brings it back) */
+      if (at != null) editor.chain().deleteRange({ from: at, to: at + node.nodeSize }).run();
+      await flushSave(); const p = pages.get(srcId), { made } = await gridIntoPage(res, p);
+      renderTree(); await openPage(p.id, undefined, { navI: nav.i });
+      toast(`The table is now this page's database (${made.length} rows), at the top above the text.`, 7000);
+      return;
+    }
     const { d, made } = await gridToDb(res, null, srcId);
     if (at != null && currentId === srcId && editor) editor.chain().insertContentAt({ from: at, to: at + node.nodeSize }, { type: 'paragraph', content: [{ type: 'text', text: titleOf(d), marks: [{ type: 'link', attrs: { href: '#page:' + d.id } }] }] }).run();
     await flushSave(); renderTree(); await openPage(d.id);
     toast(`The table is now the database “${titleOf(d)}” (${made.length} rows). Its old place links here; ← Back returns.`, 7000);
-  });
+  }, { id: srcId, fromTable: true });
 }
 $('#csvFile').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await importCsv(f, csvParent); } catch (err) { toast('⚠ Could not import: ' + err.message, 7000); } };
 
@@ -5367,6 +5716,8 @@ async function settingsDialog(section){
     <div class="fr"><label>Default bullet style</label><select id="stBul">${allSchemes().map(x => opt(x.id, `${x.levels.join(' ')}  ${x.name}`, s.bulletDefault)).join('')}</select></div>
     ${s.bulletSchemes.length ? `<div class="fr"><label>Your bullet schemes</label>${s.bulletSchemes.map(x => `<button data-edit="${x.id}">✎ ${esc(x.name)}</button>`).join('')}</div>` : ''}
     <div class="fr"><label></label><button id="stNewBul">＋ New bullet scheme…</button></div>
+    <h4>Turn into menu</h4>
+    <div class="fr"><label>Items shown and their order</label><button id="stTurn" title="Opens in place of Settings: save your other Settings changes first">⚙ Choose items…</button><span class="small muted">${(settings.turn?.off || []).length ? `${settings.turn.off.length} hidden` : 'All shown'}</span></div>
     <h4>Backups</h4>
     ${canFolder ? `<div class="fr"><label>Backup folder</label><span id="stDir"><b>${dir ? '📁 ' + esc(dir.name) : 'Downloads (no folder chosen)'}</b></span><button id="stDirPick">📁 Choose folder…</button>${dir ? '<button id="stDirForget">Forget</button>' : ''}</div>`
       : `<p class="small muted">Backups go to Downloads: this browser can't choose a folder (phones never can).</p>`}
@@ -5406,6 +5757,7 @@ async function settingsDialog(section){
   $('#stName').oninput = drawAv;
   $('#stAvSz').oninput = (e) => { $('#stAvSzL').textContent = e.target.value + '×'; };
   $('#stAvImg').onclick = () => $('#stAvFile').click();
+  $('#stTurn').onclick = turnMenuDialog;
   $('#stAvFile').onchange = (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const img = new Image(); const u = URL.createObjectURL(f);
@@ -5463,7 +5815,10 @@ async function aboutDialog(){
       <li>Delete rows: tick them, then 🗑 in the top toolbar, 🗑 in the selection bar, or (DT) the Delete key. They go to the Trash.</li>
       <li>Page bar (top right of every page and record): 🔗 copy its link · ☆ add to Favorites · ⋯ copy, duplicate (with or without content), move, layout, 🔒 lock, present, import, export.</li>
       <li>← Back / → Forward (left end of the top bar; DT: Alt+← / Alt+→): the pages you opened, in order, like a web browser. Not Undo.</li>
-      <li>Tables → databases: on a database page, DT Ctrl+V with a copied table (Excel, Sheets, a web page, a Cortex table) adds its rows; ⋯ → 📋 Paste rows from a table… works on MB too. ⠿ on a Cortex table → 🗃️ Turn into a database…; ⋯ (top right) → 📋 New database from a table…. A window matches each column to a field or makes a new one.</li>
+      <li>Tables → databases: on a database page, DT Ctrl+V with a copied table (Excel, Sheets, a web page, a Cortex table) adds its rows; ⋯ → 📋 Paste rows from a table… works on MB too. ⠿ on a Cortex table → 🗃️ Turn into a database…; ⋯ (top right) → 📋 New database from a table…. A window matches each column to a field or makes a new one. A new database goes into the same page (at the top) unless you tick “Make it in a new page”.</li>
+      <li>Database tables (DT): drag the border between two cells anywhere (rows or footer) to change a column's width; drag the line under a row to change its height (double-click that line: back to normal; ⋯ → Reset row heights).</li>
+      <li>ƒ Formulas: the help card shows how to use the function the cursor is in, as in Excel. Example of a condition: <code>IF([On List], [Qty] * [Unit $], "N/A")</code>. Enter saves most windows; Shift+Enter makes a new line in a formula.</li>
+      <li>Turn into menu: ⚙ Choose what this menu shows… (at its bottom, or ⚙ Settings) picks and orders its items. 💱 Currencies and rates… → ＋ Add a currency adds any other currency.</li>
       <li>💱 Currencies: a ƒ Formula in $ Currency can also show other currencies, converted at daily rates (⋯ → 💱 Currencies and rates… sets the order and the rates). CURRENCY(x, "USD", "TWD") converts inside a formula. Renaming a field renames it inside formulas.</li>
       <li>🔁 Linked blocks: ⠿ → Copy link to block, then paste the link into any page. The copy edits like any block, and every change goes back to the source (hover the 🔁 tag to see where it comes from; ↗ Source opens it; 🔗 Plain link turns it back into a link). Opening a block link shows its page and flashes the block.</li>
       <li>Turn into (Text ▾ or ⠿): Heading 4, 📄 Page (the line becomes a link to a new page inside this one), 📂 Page in… (pick where it goes), 🗃️ Database (choose its first fields).</li>
