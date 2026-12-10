@@ -150,9 +150,9 @@ body.booting #toolbar,body.booting #pageHead,body.booting #pathLine,body.booting
 .tiptap .details.is-open>button::before{transform:rotate(90deg)}
 .tiptap .details>div{display:flex;flex-direction:column;width:100%}
 .tiptap .details>div>[data-type="detailsContent"]>:last-child{margin-bottom:.3rem}
-.tiptap table{border-collapse:collapse;margin:.6em 0;table-layout:fixed;width:100%;overflow:hidden}
-.tiptap td,.tiptap th{border:1px solid var(--line);padding:5px 8px;vertical-align:top;position:relative;min-width:60px}
-.tiptap th{background:var(--hover);font-weight:700;text-align:left}
+.tiptap table:not(.dbt){border-collapse:collapse;margin:.6em 0;table-layout:fixed;width:100%;overflow:hidden}
+.tiptap table:not(.dbt) td,.tiptap table:not(.dbt) th{border:1px solid var(--line);padding:5px 8px;vertical-align:top;position:relative;min-width:60px}
+.tiptap table:not(.dbt) th{background:var(--hover);font-weight:700;text-align:left}
 .tiptap .selectedCell::after{content:"";position:absolute;inset:0;background:var(--sel);opacity:.55;pointer-events:none}
 .tiptap .column-resize-handle{position:absolute;right:-2px;top:0;bottom:0;width:4px;background:var(--accent)}
 .tableWrapper{overflow-x:auto}
@@ -426,7 +426,13 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 #menuPop .rmFoot{border-top:1px solid var(--line);margin-top:4px;padding:6px 10px 2px;font-size:12px;color:var(--muted);line-height:1.45}
 #menuPop .rmFoot b{color:var(--ink);font-weight:600}
 #menuPop button .kbd{float:right;color:var(--muted);font-size:12px;margin-left:12px;font-weight:400}
-#menuPop button .sub{float:right;color:var(--muted);margin-left:12px}
+#menuPop button .sub{float:right;color:var(--ink);margin-left:12px;font-size:2em;font-weight:900;line-height:.62}   /* CX-13 add. 1.2: flyout pointers 2× and bold (white in dark mode) */
+#menuPop .rmBody>button.mBack{display:inline-block;width:auto;background:#ff8c1a;color:#000;font-weight:800;border-radius:999px;padding:4px 14px;margin:2px 4px 4px}   /* CX-13 add. 1.1 */
+#menuPop .rmBody>button.mBack:hover{background:#ffa64d}
+:root[data-theme="dark"] #menuPop button .sub{color:#fff}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #menuPop button .sub{color:#fff} }
+.dragList .mcSep .mcLine{flex:1;border-top:2px solid var(--muted);height:0}
+.dragList .mcHead{text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:var(--muted)}
 .cxBlockFlash{background:color-mix(in srgb,var(--green) 45%,transparent)!important;border-radius:4px}
 .cmMark{position:absolute;right:6px;min-height:24px!important;height:24px;padding:0 5px!important;font-size:13px;border-radius:12px;z-index:3}
 @media (max-width:820px){ .cmMark{right:2px} }
@@ -557,7 +563,7 @@ body.present #presentX{display:block}
 #fxFnList .dr.cur .muted{color:#000}
 #fxFnList .fnN{font-family:Consolas,monospace;font-weight:700;min-width:96px}
 #fxFnList .fnD{flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fxHelp{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;background:var(--side);font-size:13.5px;line-height:1.45}
+.fxHelp{height:176px;overflow:auto;box-sizing:border-box;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;background:var(--side);font-size:13.5px;line-height:1.45}
 .fxHelp .syn{font-family:Consolas,monospace;font-size:14.5px}
 .fxHelp .syn b.arg{background:var(--green);color:#000;border-radius:3px;padding:0 2px}
 .fxHelp ul{margin:4px 0;padding-left:18px}
@@ -586,6 +592,34 @@ input.cellEd.dateEd::placeholder{color:#999}
 .dbWrap.rzC,.dbWrap.rzC td,.dbWrap.rzC th{cursor:col-resize!important}
 .dbWrap.rzR,.dbWrap.rzR td,.dbWrap.rzR th{cursor:row-resize!important}
 .dbt td.rzOn{box-shadow:inset -3px 0 0 var(--accent)}
+/* CX-13: 2.2.1 — a database inside the page's text */
+.dbEmbed{margin:.8em 0;border:1px solid var(--line);border-radius:10px;padding:6px 8px 4px;background:var(--panel);font:14.5px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);white-space:normal}
+.dbEmbed .deHead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;padding:2px 2px 6px}
+.dbEmbed .deT{cursor:pointer;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dbEmbed .deT:hover{text-decoration:underline}
+.dbEmbed .deHead button{font-size:20px;font-weight:900;min-height:30px;padding:0 8px}
+.tiptap .dbEmbed.ProseMirror-selectednode{outline:2px solid var(--accent)}
+.dbEmbed .dbWrap{max-height:60vh}
+.dbEmbed a{text-decoration:none}
+/* CX-13: 4.3.1 — date format window */
+.dfPrev{font-size:20px;font-weight:700;padding:6px 10px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;margin-bottom:8px}
+.dfList{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px;max-height:230px;overflow:auto;margin-bottom:8px}
+.dfList button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:5px 8px;min-height:0}
+.dfList button.on{background:var(--green);color:#000;border-color:var(--green)}
+.dfList button.on .muted{color:#000}
+.dfTok{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dfTok button{min-height:28px;padding:0 7px;font-size:12.5px}
+.dfTok code{font-family:Consolas,monospace;font-weight:700}
+/* CX-13 add. 3.1 — currency layout and looks */
+#fxLayW{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+#fxLays button{font-family:Consolas,monospace}
+.fxPart{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:3px 0}
+.fxPart button{min-height:28px;min-width:30px;padding:0 7px}
+.fxPart button.on{background:var(--green);color:#000;border-color:var(--green)}
+.fxPart input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);vertical-align:middle}
+.fxSw{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid var(--line)}
+.cuUsd button{margin-right:4px;min-height:28px}
+.cuUsd button.on{background:var(--green);color:#000;border-color:var(--green);font-weight:700}
 .dbt tr.rzOn td{box-shadow:inset 0 -3px 0 var(--accent)}
 .tmRow{display:flex;align-items:center;gap:8px}
 .cuAdd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
@@ -623,7 +657,7 @@ input.cellEd.dateEd::placeholder{color:#999}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06c</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06d</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -673,7 +707,7 @@ input.cellEd.dateEd::placeholder{color:#999}
       <button data-cmd="redo" title="Redo (Ctrl+Y)">↷</button>
       <span class="sep"></span>
       <button data-cmd="pageStyle" title="Page style: default font, size, width and title look">Aa</button>
-      <button id="tbDel" title="Delete the ticked database rows (they go to the Trash) · DT: Delete key" disabled>🗑</button>
+      <button id="tbDel" title="Move the ticked database rows to the Trash · DT: Delete key" disabled>🗑</button>
     </div>
     <section id="pageView" class="view show">
       <div class="paper" id="paper">
@@ -759,7 +793,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06c';
+const BUILD = 'W06d';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1309,6 +1343,71 @@ const LinkedBlock = TNode.create({
     };
   }
 });
+/* ---------- databases inside the page's text (CX-13: 2.2.1 Inline, 2.2.2 several databases on one page) ----------
+   Each one is its own database page inside this page (its rows need a home: the side panel lists it under this page),
+   shown live at its place in the text: edit, filter, sort and add rows right here. */
+const dbEmbedViews = new Set();
+function fillDbEmbed(v){
+  const d = pages.get(v.id), ok = live(d) && isDb(d);
+  v.head.innerHTML = `<span class="deIc">${d ? iconHTML(d) : '🗃️'}</span><span class="deT" title="${ok ? 'Open it as a full page' : ''}">${esc(d ? titleOf(d) : 'Database')}</span><button class="plain" data-de="menu" title="This database block: open as a page, rename, take out of the text">⋯</button>`;
+  if (!ok) { v.host.innerHTML = `<div class="muted small" style="padding:8px 10px">${d && d.trashed ? `This database is in the Trash. <button data-de="restore">↩ Restore it</button>` : d ? 'This page is no longer a database.' : 'This database is not on this device (yet).'}</div>`; return; }
+  const keep = dbCtx; useDb(v.id, v.host); renderDb();
+  if (keep && keep.host.isConnected && keep.host !== v.host) useDb(keep.id, keep.host);
+}
+async function dbEmbedClick(e, v){
+  const d = pages.get(v.id), b = e.target.closest('[data-de]');
+  if (e.target.closest('.deT') && live(d)) { openPage(d.id); return; }
+  if (!b) return;
+  if (b.dataset.de === 'restore') { await restorePage(d.id); renderTree(); fillDbEmbed(v); return; }
+  const del = () => { const pos = typeof v.getPos === 'function' ? v.getPos() : null; if (pos != null && editor) editor.chain().deleteRange({ from: pos, to: pos + 1 }).run(); };
+  richMenu(b, [
+    { t: 'Open as a full page', ic: '↗', fn: () => live(d) && openPage(d.id) },
+    { t: 'Rename', ic: '✏️', fn: () => live(d) && renamePage(d.id) },
+    null,
+    { t: 'Take out of the text (it stays a page inside this one)', ic: '⤴', fn: () => { del(); toast('The database is no longer in the text; it is still in the side panel, inside this page.', 6000); } },
+    { t: 'Move to Trash (the database and its rows)', ic: '🗑', fn: async () => { if (!live(d) || !confirm(`Move the database “${titleOf(d)}” and its rows to the Trash? You can restore it from the Trash.`)) return; del(); await trashPage(d.id); } }
+  ], { title: d ? titleOf(d) : 'Database', cfg: 'dbBlock', cfgTitle: '🗃️ Database block ⋯' });
+}
+const DbEmbed = TNode.create({
+  name: 'dbEmbed', group: 'block', atom: true, selectable: true, draggable: true,
+  addAttributes(){ return { db: { default: null, parseHTML: el => el.getAttribute('data-db'), renderHTML: a => a.db ? { 'data-db': a.db } : {} } }; },
+  parseHTML(){ return [{ tag: 'div[data-type="dbEmbed"]' }]; },
+  renderHTML({ HTMLAttributes }){ return ['div', { 'data-type': 'dbEmbed', ...HTMLAttributes }]; },
+  renderText({ node }){ const d = pages.get(node.attrs.db); return '🗃️ ' + (d ? titleOf(d) : 'database'); },
+  addNodeView(){
+    return ({ node, getPos }) => {
+      const dom = document.createElement('div'); dom.className = 'dbEmbed'; dom.contentEditable = 'false';
+      const head = document.createElement('div'); head.className = 'deHead';
+      const host = document.createElement('div'); host.className = 'dbEmbedHost'; host.dataset.db = node.attrs.db || '';
+      dom.append(head, host);
+      const v = { id: node.attrs.db, dom, head, host, getPos };
+      dom.addEventListener('click', (e) => { if (e.target.closest('.deHead') || e.target.closest('[data-de]')) dbEmbedClick(e, v); });
+      dbEmbedViews.add(v); setTimeout(() => { if (dom.isConnected) fillDbEmbed(v); }, 0);
+      return { dom, ignoreMutation: () => true, stopEvent: (e) => !!(e.target && e.target.closest && e.target.closest('.dbEmbedHost, .deHead')),
+        destroy(){ dbEmbedViews.delete(v); if (dbCtx && dbCtx.host === host) dbCtx = null; } };
+    };
+  }
+});
+/* put a block at a place in the text: an empty line is replaced; a line with text keeps it and gets the block below */
+function insertBlockAt(pos, node){
+  const doc = editor.state.doc, $p = doc.resolve(Math.max(0, Math.min(pos, doc.content.size)));
+  if ($p.depth > 0 && $p.parent.isTextblock) {
+    if (!$p.parent.content.size) return editor.chain().insertContentAt({ from: $p.before(), to: $p.after() }, node).run();
+    return editor.chain().insertContentAt($p.after(), node).run();
+  }
+  return editor.chain().insertContentAt($p.pos, node).run();
+}
+/* a new database inside the text, at the cursor (pos) of the open page p */
+async function dbInlineAt(p, cfg, pos, res){
+  let d, made = [];
+  if (res) ({ d, made } = await gridToDb(res, null, p.id));
+  else { d = { ...makePage(p.id, cfg.name || 'New database'), icon: '🗃️', db: newDbDef(cfg.fields), style: { width: 'wide' } }; p.open = true; await savePages([d, p]); }
+  if (currentId !== p.id || !editor) { toast('The database was made inside the page, but the page was closed: open it to place it.'); renderTree(); return d; }
+  insertBlockAt(pos, { type: 'dbEmbed', attrs: { db: d.id } });
+  await flushSave(); renderTree();
+  toast(`“${titleOf(d)}” is now in the text${made.length ? ` (${made.length} rows)` : ''}. ＋ New adds rows; ⋯ on its title line: open as a page, rename, take out.`, 6500);
+  return d;
+}
 function pasteLinkedBlock(lk){
   if (!live(pages.get(lk.lp))) { toast('That block’s page is not on this device (or it is in the Trash).'); return; }
   const { $from } = editor.state.selection, empty = $from.parent.type.name === 'paragraph' && !$from.parent.content.size && $from.depth >= 1;
@@ -1323,7 +1422,7 @@ function refreshLinkedHere(){ clearTimeout(lnkT); lnkT = setTimeout(() => { for 
 /* ---------- block times (CX-8: 5.4): every block keeps an id, when it was made and last edited, and by whom ----------
    bid = id · bc = created (0 = before W04) · bcb = created by · bu = last edited · be = edited by. Blocks from before W04
    get an id the first time they are edited. Edit times are refreshed at most once a minute per block. */
-const META_TYPES = ['paragraph', 'heading', 'listItem', 'taskItem', 'blockquote', 'codeBlock', 'details', 'table', 'fileBlock', 'linkedBlock', 'breadcrumb', 'horizontalRule'];
+const META_TYPES = ['paragraph', 'heading', 'listItem', 'taskItem', 'blockquote', 'codeBlock', 'details', 'table', 'fileBlock', 'linkedBlock', 'dbEmbed', 'breadcrumb', 'horizontalRule'];
 const metaKey = new PluginKey('cxBlockMeta');
 const numAttr = (k) => ({ default: null, keepOnSplit: false, parseHTML: el => el.hasAttribute('data-' + k) ? +el.getAttribute('data-' + k) || 0 : null, renderHTML: a => a[k] != null ? { ['data-' + k]: a[k] } : {} });
 const strAttr = (k) => ({ default: null, keepOnSplit: false, parseHTML: el => el.getAttribute('data-' + k), renderHTML: a => a[k] ? { ['data-' + k]: a[k] } : {} });
@@ -1416,7 +1515,7 @@ function cxExtensions(mini){
     TableKit.configure({ table: { resizable: true } }),
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
     Placeholder.configure({ placeholder: mini ? '' : 'Write here…' }),
-    BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, FileBlock, LinkedBlock, BlockMeta
+    BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, FileBlock, LinkedBlock, DbEmbed, BlockMeta
   ];
 }
 function makeEditor(el, ydoc){
@@ -1482,7 +1581,7 @@ async function openPage(id, seedHtml, o = {}){
     if (editor) { editor.destroy(); editor = null; }
     if (ydoc) { ydoc.destroy(); ydoc = null; }
     hideHandle(); $('#focusBar').classList.remove('show');
-    if (currentId !== id) { dbState.sel.clear(); dbState.q = ''; }
+    if (currentId !== id) { dbStates.clear(); dbCtx = null; dbState = newDbState(); }
     lastFocus = 'editor';
     currentId = id;
     if (o.navI != null) nav.i = o.navI; else navPush(id);
@@ -1503,7 +1602,7 @@ async function openPage(id, seedHtml, o = {}){
     showView('pageView');
     tabsOnOpen(id, o);
     renderTree(); renderCrumbs(); renderFoot(); syncToolbar();
-    renderProps(); renderDb(); renderPageBar(); applyLock();
+    renderProps(); renderAllDbs(); renderPageBar(); applyLock();
     setTimeout(renderCommentMarks, 120);
     fitTitle();
     db.putMeta('lastPage', id);
@@ -1753,7 +1852,7 @@ function pageMenu(id, anchor, fromFav){
     { t: 'Duplicate', ic: '⧉', fn: () => duplicatePage(id) },
     null,
     { t: 'Move to Trash', ic: '🗑', fn: () => trashPage(id) }
-  ], { title: titleOf(p), foot: pageInfo(p) });
+  ], { title: titleOf(p), foot: pageInfo(p), cfg: "pageList", cfgTitle: "Page (side panel)" });
 }
 function moveDialog(id){
   const p = pages.get(id);
@@ -2010,7 +2109,7 @@ document.addEventListener('mousedown', (e) => { if (popOpen && !e.target.closest
 /* CX-9 additional 1.4 — DT: Delete or Backspace deletes the ticked rows (after a confirmation) */
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Delete' && e.key !== 'Backspace') return;
-  if (!dbState.sel.size || !currentId || !isDb(pages.get(currentId)) || $('#modal').classList.contains('show') || popOpen) return;
+  if (!dbState.sel.size || !currentId || !isDb(dbCur()) || $('#modal').classList.contains('show') || popOpen) return;
   if (e.target.closest && e.target.closest('input:not([type=checkbox]),textarea,select,[contenteditable="true"],.tiptap')) return;
   e.preventDefault(); deleteSelectedRows();
 });
@@ -2019,10 +2118,60 @@ document.addEventListener('keydown', (e) => {
   const hadPop = !!popOpen; closePops();
   if ($('#modal').classList.contains('show')) closeModal();
   else if ($('#icModal').classList.contains('show')) closeIconPicker();
-  else if (!hadPop && dbState.sel.size && currentId && isDb(pages.get(currentId))) { dbState.sel.clear(); renderDb(); }
+  else if (!hadPop && dbState.sel.size && currentId && isDb(dbCur())) { dbState.sel.clear(); renderDb(); }
 });
 /* items: [label, fn, isCurrent] · null = line · {h} = heading · {chips:[[label, fn, isCurrent]…]} = row of small buttons */
-function openMenu(anchor, items, heading){
+/* ⚙ Configure this menu… (CX-12 add. 2.1; CX-13: 2.1.1–2.1.3): every action menu can hide items, change their order and add lines between groups.
+   One layout per menu, used wherever that menu opens (top bar, quick bar, ⠿ block menu…). This device only. */
+const mKey = (t) => String(t || '').replace(/“[^”]*”|"[^"]*"/g, '…').replace(/^[✓✔☑☐★•\s　]+/, '').replace(/\d+([.,]\d+)?/g, '#').replace(/\s+/g, ' ').trim().slice(0, 80);
+const mItemKey = (it) => !it ? null : it.h ? 'h:' + mKey(it.h) : it.chips ? null : Array.isArray(it) ? (it[3] || mKey(it[0])) : (it.k || mKey(it.t));
+const mItemLabel = (it) => it.h ? it.h : Array.isArray(it) ? it[0] : `${it.ic && !it.icHtml ? it.ic + ' ' : ''}${it.t}${it.sub ? ' ›' : ''}`;
+/* the menu's items in the saved layout; seq holds keys and '|' (a line). Items the layout doesn't know yet (new ones) stay after their neighbor. */
+function menuLayout(id, items, keepHidden){
+  const c = id && (settings.menus || {})[id]; if (!c || !c.seq) return items;
+  const off = new Set(keepHidden ? [] : c.off || []), known = new Set(c.seq.filter(k => k !== '|'));
+  const ents = items.filter(Boolean).map(it => ({ it, k: mItemKey(it) })), byKey = new Map();
+  ents.forEach(e => { if (e.k && known.has(e.k) && !byKey.has(e.k)) byKey.set(e.k, e); });
+  const out = []; for (const k of c.seq) { if (k === '|') out.push(null); else if (byKey.has(k)) out.push(byKey.get(k)); }
+  let prev = null;
+  for (const e of ents) {
+    if (byKey.get(e.k) === e) { prev = e; continue; }
+    let i = prev ? out.indexOf(prev) + 1 : 0; while (i < out.length && out[i] && out[i].after === prev) i++;
+    e.after = prev; out.splice(i, 0, e);
+  }
+  const res = [];
+  for (const e of out) { if (!e) { if (res.length && res[res.length - 1] !== null) res.push(null); } else if (!(e.k && off.has(e.k))) res.push(e.it); }
+  while (res.length && res[res.length - 1] === null) res.pop();
+  return res;
+}
+/* the edit window: tick = shown · ⠿ drag = order · ＋ Add a line (as many as you like, drag them anywhere) · ✕ takes a line out */
+function menuConfigDialog(id, title, items){
+  const c0 = (settings.menus || {})[id] || {}, off = new Set(c0.off || []);
+  let list = menuLayout(id, items, true).map(it => it ? { k: mItemKey(it), l: mItemLabel(it), h: !!it.h } : { sep: true }).filter(x => x.sep || x.k);
+  const draw = () => {
+    modal(`<h3>⚙ Configure this menu: ${esc(title)}</h3><p class="small muted" style="margin-top:0">Tick what the menu shows; drag ⠿ to change the order. <b>＋ Add a line</b> puts a dividing line at the top: drag it between any two items to group them. The same layout is used wherever this menu opens. This device only. Hidden items can still be found with 🔍 Search actions, where the menu has it.</p>
+      <div class="dragList" id="mcList">${list.map((x, i) => x.sep ? `<div class="dr mcSep" data-i="${i}"><span class="hd">⠿</span><span class="mcLine"></span><span class="small muted">line</span><button class="plain" data-rm="${i}" title="Take this line out">✕</button></div>`
+        : `<div class="dr${off.has(x.k) ? ' off' : ''}" data-i="${i}"><span class="hd">⠿</span><label class="tmRow" style="flex:1"><input type="checkbox" data-k="${esc(x.k)}" ${off.has(x.k) ? '' : 'checked'}> <span${x.h ? ' class="mcHead"' : ''}>${x.h ? 'Heading: ' : ''}${esc(x.l)}</span></label></div>`).join('')}</div>
+      <div class="btns"><button id="mcLineAdd">＋ Add a line</button><button id="mcAll">Show all</button><button id="mcReset" title="The menu as it came: everything shown, first order and lines">⟲ Reset</button><span style="flex:1"></span><button id="mcCancel">Cancel</button><button id="mcOk" class="on">Save</button></div>`);
+    enableDragList($('#mcList'), (f, to) => { const [m] = list.splice(f, 1); list.splice(to, 0, m); draw(); });
+    $('#mcList').onchange = (e) => { const k = e.target.dataset.k; if (!k) return; e.target.checked ? off.delete(k) : off.add(k); e.target.closest('.dr').classList.toggle('off', !e.target.checked); };
+    $('#mcList').onclick = (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; list.splice(+b.dataset.rm, 1); draw(); };
+    $('#mcLineAdd').onclick = () => { list.unshift({ sep: true }); draw(); };
+    $('#mcAll').onclick = () => { off.clear(); draw(); };
+    $('#mcReset').onclick = () => { off.clear(); list = items.map(it => it ? { k: mItemKey(it), l: mItemLabel(it), h: !!it.h } : { sep: true }).filter(x => x.sep || x.k); draw(); };
+    $('#mcCancel').onclick = closeModal;
+    $('#mcOk').onclick = () => {
+      if (!list.some(x => !x.sep && !x.h && !off.has(x.k))) { toast('Keep at least one item.'); return; }
+      settings.menus = settings.menus || {}; settings.menus[id] = { seq: list.map(x => x.sep ? '|' : x.k), off: [...off].filter(k => list.some(x => x.k === k)) };
+      saveSettings(); closeModal(); toast(`“${title}” menu saved.`);
+    };
+    enterSaves('#mcOk');
+  };
+  draw();
+}
+const MENU_CFG_T = '⚙ Configure this menu…';
+function openMenu(anchor, items, heading, cfg){
+  if (cfg) { const all = items; items = [...menuLayout(cfg, all), null, [MENU_CFG_T, () => menuConfigDialog(cfg, heading || 'Menu', all)]]; }
   const m = $('#menuPop'); const fns = [];
   const btn = (it, cls = '') => { fns.push(it[1]); return `<button data-i="${fns.length - 1}" class="${it[2] ? 'cur' : ''} ${cls}">${esc(it[0])}</button>`; };
   m.innerHTML = (heading ? `<div class="muted" style="padding:4px 10px;font-size:12px;max-width:300px;overflow-wrap:anywhere">${esc(heading)}</div>` : '') +
@@ -2038,14 +2187,19 @@ function richMenu(anchor, entries, opt = {}){
   m.innerHTML = (opt.title ? `<div class="muted" style="padding:4px 10px;font-size:12px;overflow-wrap:anywhere">${esc(opt.title)}</div>` : '') +
     `<input type="search" class="rmQ" placeholder="🔍 Search actions…" aria-label="Search actions"><div class="rmBody"></div>` + (opt.foot ? `<div class="rmFoot">${opt.foot}</div>` : '');
   const body = m.querySelector('.rmBody'), q = m.querySelector('.rmQ'), foot = m.querySelector('.rmFoot');
-  const flat = () => { const out = []; const walk = (list, pre) => { for (const e of list) { if (!e || e.h) continue; if (e.sub) walk(e.sub(), pre + e.t + ' › '); else out.push({ ...e, t: pre + e.t }); } }; walk(entries, ''); return out; };
+  const flat = () => { const out = []; const walk = (list, pre) => { for (const e of list) { if (!e || e.h) continue; if (e.sub) walk(e.sub(), pre + e.t + ' › '); else out.push({ ...e, t: pre + e.t }); } }; walk(entries, ''); return out; };   /* search finds hidden items too */
   let fns = [];
   const btn = (e) => { fns.push(e); return `<button data-i="${fns.length - 1}" class="${e.cur ? 'cur' : ''}">${e.icHtml || (e.ic ? esc(e.ic) : '')} ${esc(e.t)}${e.sub ? '<span class="sub">›</span>' : ''}${e.kbd ? `<span class="kbd">${esc(e.kbd)}</span>` : ''}</button>`; };
   const draw = () => {
     fns = [];
     const s = q.value.trim().toLowerCase();
     if (s) { const w = s.split(/\s+/); const hits = flat().filter(e => w.every(x => e.t.toLowerCase().includes(x))).slice(0, 40); body.innerHTML = hits.map(btn).join('') || '<div class="muted small" style="padding:6px 10px">No action matches.</div>'; }
-    else { const list = stack.length ? stack[stack.length - 1].sub() : entries; body.innerHTML = (stack.length ? `<button data-back>‹ Back</button><div class="mh">${esc(stack[stack.length - 1].t)}</div>` : '') + list.map(e => !e ? '<hr>' : e.h ? `<div class="mh">${esc(e.h)}</div>` : btn(e)).join(''); }
+    else {
+      const top = stack[stack.length - 1], raw = top ? top.sub() : entries, id = top ? top.cfgId : opt.cfg;
+      const list = id ? [...menuLayout(id, raw), null, { t: 'Configure this menu…', ic: '⚙', k: '__cfg', fn: () => menuConfigDialog(id, top ? top.t : (opt.cfgTitle || opt.title || 'Menu'), raw) }] : raw;
+      list.forEach(e => { if (e && e.sub && id && !e.cfgId) e.cfgId = e.cfg || id + ' › ' + mItemKey(e); });
+      body.innerHTML = (top ? `<button data-back class="mBack">‹ Back</button><div class="mh">${esc(top.t)}</div>` : '') + list.map(e => !e ? '<hr>' : e.h ? `<div class="mh">${esc(e.h)}</div>` : btn(e)).join('');
+    }
     if (foot) foot.style.display = s || stack.length ? 'none' : '';
     body.querySelectorAll('button').forEach(b => {
       b.onmousedown = (ev) => ev.preventDefault();
@@ -2124,7 +2278,7 @@ function pageFullMenu(anchor){
       { t: 'Present (full screen, read only)', ic: '▶', fn: presentOn },
       { t: 'Import into this page… (text, Markdown, HTML)', ic: '⤒', fn: () => $('#importIn').click() },
       { t: 'Export this page (HTML)', ic: '⤓', fn: exportPage }] }
-  ], { title: titleOf(p), foot: pageInfo(p) });
+  ], { title: titleOf(p), foot: pageInfo(p), cfg: "page", cfgTitle: "Page ⋯" });
 }
 async function copyPageContents(){
   if (!editor || editor.isDestroyed) return;
@@ -2197,7 +2351,7 @@ async function renamePage(id){   /* CX-11 add. 2.1 — the same "New name" box f
   const p = pages.get(id); if (!p) return; const n = prompt('New name:', p.title || ''); if (n === null) return;
   p.title = n.trim(); p.updated = Date.now(); p.eby = me(); await savePages([p], n.length); renderTree(); renderTabs();
   if (id === currentId) { $('#pageTitle').value = p.title; fitTitle(); renderCrumbs(); }
-  if (isDb(pages.get(currentId)) || pages.get(currentId)?.rowOf) { renderDb(); renderProps(); }
+  if (isDb(pages.get(currentId)) || pages.get(currentId)?.rowOf || dbEmbedViews.size) { renderAllDbs(); renderProps(); }
   navBtns();
 }
 /* move a block to the end of another page (CX-8: 5.2) */
@@ -2308,7 +2462,7 @@ function enterSaves(sel){ $('#modalBox').dataset.enter = sel; }
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.defaultPrevented) return;
   if (!$('#modal').classList.contains('show') || popOpen) return;
-  const sel = $('#modalBox').dataset.enter, t = e.target; if (!sel || !t.closest || !t.closest('#modalBox')) return;
+  const sel = $('#modalBox').dataset.enter, t = e.target; if (!sel || !t.closest || (t !== document.body && !t.closest('#modalBox'))) return;   /* nothing focused (after a drag) also counts */
   if ((t.tagName === 'TEXTAREA' && !t.hasAttribute('data-enter')) || /^(BUTTON|A|SUMMARY)$/.test(t.tagName) || t.type === 'search') return;
   const b = $(sel); if (!b || b.disabled) return;
   e.preventDefault(); b.click();
@@ -2333,7 +2487,7 @@ $('#moreBtn').onclick = (e) => {
     { t: 'Currencies and rates…', ic: '💱', fn: () => currencyDialog() },
     { t: 'Settings', ic: '⚙', fn: settingsDialog },
     { t: 'About Cortex ' + BUILD, ic: 'ℹ', fn: aboutDialog }
-  ], { foot: p && live(p) ? pageInfo(p) : '' });
+  ], { foot: p && live(p) ? pageInfo(p) : '', cfg: 'more', cfgTitle: '⋯ (top right)' });
 };
 $('#avatarBtn').onclick = () => settingsDialog('you');
 
@@ -2448,10 +2602,7 @@ function setBlock(kind){
 function typeMenu(anchor){
   if (titleMode()) { titleOnly(); return; }
   if (!ready()) return;
-  const cur = currentType(), items = []; let g = null;
-  for (const it of turnItems()) { if (g && it.g !== g) items.push(null); g = it.g; items.push([it.l, it.fn, it.k === cur]); }
-  items.push(null, ['⚙ Choose what this menu shows…', turnMenuDialog]);
-  openMenu(anchor, items, 'Turn into');
+  openMenu(anchor, turnMenuItems(currentType()), 'Turn into', 'turn');
 }
 /* CX-10 add. 2.1, 2.3, 2.4: Turn into → Page / Page in… / Database. The line becomes a link to the new page, which opens.
    Its text becomes the new page's title. A new database starts with "Choose fields".
@@ -2469,36 +2620,29 @@ function insertTableHere(){
   if ($f.depth > 0 && $f.parent.isTextblock && $f.parent.content.size) editor.commands.setTextSelection($f.end());
   chain().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
 }
-function turnItems(all){
-  const t = settings.turn || {}, list = TURN_ALL(), ord = (t.order || []).filter(k => list.some(x => x.k === k));
-  const out = [...ord.map(k => list.find(x => x.k === k)), ...list.filter(x => !ord.includes(x.k))];
-  return all ? out : out.filter(x => !(t.off || []).includes(x.k));
+/* the Turn into items, grouped by lines (text · pages and databases · other); its layout is the shared menu layout 'turn' */
+function turnMenuItems(cur){
+  if (settings.turn && !(settings.menus || {}).turn) {   /* W06c's Turn into settings move into the shared menu layouts */
+    const t = settings.turn, list = TURN_ALL(), ord = [...(t.order || []).filter(k => list.some(x => x.k === k)), ...list.filter(x => !(t.order || []).includes(x.k)).map(x => x.k)];
+    const seq = []; let g = null; for (const k of ord) { const x = list.find(y => y.k === k); if (g && x.g !== g) seq.push('|'); g = x.g; seq.push('turn:' + k); }
+    settings.menus = settings.menus || {}; settings.menus.turn = { seq, off: (t.off || []).map(k => 'turn:' + k) }; delete settings.turn; saveSettings();
+  }
+  const items = []; let g = null;
+  for (const it of TURN_ALL()) { if (g && it.g !== g) items.push(null); g = it.g; items.push([it.l, it.fn, it.k === cur, 'turn:' + it.k]); }
+  return items;
 }
-function turnMenuDialog(){
-  const t = settings.turn = settings.turn || {}; let list = turnItems(true), off = new Set(t.off || []);
-  const draw = () => {
-    modal(`<h3>⚙ Turn into menu</h3><p class="small muted" style="margin-top:0">Tick what the <b>Turn into</b> menu shows (top bar and quick bar). Drag ⠿ to change the order. This device only.</p>
-      <div class="dragList" id="tmList">${list.map((x, i) => `<div class="dr${off.has(x.k) ? ' off' : ''}" data-i="${i}"><span class="hd">⠿</span><label class="tmRow" style="flex:1"><input type="checkbox" data-k="${x.k}" ${off.has(x.k) ? '' : 'checked'}> <span>${esc(x.l)}</span></label></div>`).join('')}</div>
-      <div class="btns"><button id="tmAll">Show all</button><button id="tmReset" title="Show everything in the first order">⟲ Reset</button><span style="flex:1"></span><button id="tmCancel">Cancel</button><button id="tmOk" class="on">Save</button></div>`);
-    enableDragList($('#tmList'), (f, to) => { const [m] = list.splice(f, 1); list.splice(to, 0, m); draw(); });
-    $('#tmList').onchange = (e) => { const k = e.target.dataset.k; if (!k) return; e.target.checked ? off.delete(k) : off.add(k); e.target.closest('.dr').classList.toggle('off', !e.target.checked); };
-    $('#tmAll').onclick = () => { off.clear(); draw(); };
-    $('#tmReset').onclick = () => { off.clear(); list = TURN_ALL(); draw(); };
-    $('#tmCancel').onclick = closeModal;
-    $('#tmOk').onclick = () => { if (off.size >= list.length) { toast('Keep at least one item.'); return; } t.order = list.map(x => x.k); t.off = [...off]; saveSettings(); closeModal(); toast('Turn into menu saved.'); };
-    enterSaves('#tmOk');
-  };
-  draw();
-}
+function turnMenuDialog(){ menuConfigDialog('turn', 'Turn into', turnMenuItems()); }
 /* Database (inside this page): this page itself holds the database, at the top above its text (CX-12 add. 2.2, 7.1) */
 async function dbInThisPage(){
   if (!ready() || lockedNow()) return;
   const p = pages.get(currentId); if (!p) return;
-  if (isDb(p) || p.rowOf) { if (confirm(p.rowOf ? 'This page is a row of a database, so it can’t hold one itself. Make the database in a new page instead?' : 'This page already holds a database. Make the new one in a new page instead?')) turnIntoPage(undefined, true); return; }
-  const cfg = await dbStarterDialog(titleOf(p), true); if (!cfg || currentId !== p.id) return;
-  p.db = newDbDef(cfg.fields); p.style = { ...(p.style || {}), width: p.style?.width || 'wide' }; p.updated = Date.now();
+  if (p.rowOf) { if (confirm('This page is a row of a database, so it can’t hold one itself. Make the database in a new page instead?')) turnIntoPage(undefined, true); return; }
+  const at = editor.state.selection.from;
+  const cfg = await dbStarterDialog(titleOf(p), isDb(p) ? 'inlineOnly' : true); if (!cfg || currentId !== p.id) return;
+  if (cfg.place === 'inline') { await dbInlineAt(p, cfg, at); return; }
+  p.db = newDbDef(cfg.fields); p.dbPos = cfg.place === 'bottom' ? 'bottom' : undefined; p.style = { ...(p.style || {}), width: p.style?.width || 'wide' }; p.updated = Date.now();
   await savePages([p]); await flushSave(); await openPage(p.id, undefined, { navI: nav.i }); renderTree();
-  toast('This page now holds a database, at the top above its text. ＋ New adds rows; ⚙ DB Fields changes the fields.', 6500);
+  toast(`This page now holds a database, ${p.dbPos === 'bottom' ? 'at the bottom below' : 'at the top above'} its text. ＋ New adds rows; ⚙ DB Fields changes the fields.`, 6500);
 }
 async function turnIntoPage(parentId, asDb){
   if (!ready() || lockedNow()) return;
@@ -2530,15 +2674,24 @@ function pickPageFor(head, done){
 }
 /* the starter for a new database: its name and which fields it begins with (more any time in ⚙ DB Fields) */
 const DB_STARTER = [['status', '▾ Status (Not started / In progress / Done)', 1], ['tags', '☰ Tags', 1], ['date', '📅 Date', 1], ['notes', '≡ Notes', 1], ['number', '# Number', 0], ['check', '☑ Done (tick box)', 0], ['url', '🔗 Web link', 0], ['priority', '▾ Priority (High / Normal / Low)', 0]];
+/* where a database goes in the open page (CX-13: 2.2.1): the page's own (top or bottom; one per page) or inside the text (any number) */
+const DB_PLACES = [['top', '⬆ Top of the page (above the text)'], ['bottom', '⬇ Bottom of the page (below the text)'], ['inline', '↔ Inline: in the text, at the cursor']];
+function dbPlaceHTML(sel, ownOk, inlineLabel){
+  return `<div class="mgPlace"><label class="small"><b>Place in this page</b><br><select id="dbPlace" style="width:100%">${DB_PLACES.map(([k, l]) => `<option value="${k}" ${k === sel ? 'selected' : ''} ${k !== 'inline' && !ownOk ? 'disabled' : ''}>${esc(k === 'inline' && inlineLabel ? inlineLabel : l)}${k === 'top' ? ' · default' : ''}${k !== 'inline' && !ownOk ? ' (this page already holds one)' : ''}</option>`).join('')}</select></label>
+    <div class="small muted" id="dbPlaceNote"></div></div>`;
+}
+const dbPlaceNote = (k) => k === 'inline' ? 'Inline: the database shows inside the text, where the cursor is. A page can hold any number of these; each one is also a page inside this one (side panel).' : `The page itself holds the database (one per page), ${k === 'bottom' ? 'below' : 'above'} its text. ⋯ (database menu) → Move to the ${k === 'bottom' ? 'top' : 'bottom'} changes it later.`;
 function dbStarterDialog(name, here){
   return new Promise((res) => {
+    const ownOk = here && here !== 'inlineOnly', place0 = ownOk ? 'top' : 'inline';
     modal(`<h3>🗃️ New database · choose fields</h3>
-      ${here ? `<p class="small muted" style="margin-top:0">The database goes into this page (“${esc(name)}”), at the top above its text.</p>` : ''}<label class="small"${here ? ' style="display:none"' : ''}>Name<br><input id="dsName" value="${esc(name || 'New database')}" style="width:100%"></label>
+      ${here ? dbPlaceHTML(place0, ownOk) : ''}<label class="small" id="dsNameL"${here && place0 !== 'inline' ? ' style="display:none"' : ''}>Name<br><input id="dsName" value="${esc(here ? 'New database' : name || 'New database')}" style="width:100%"></label>
       <p class="small muted" style="margin:10px 0 4px">Every row has a <b>Name</b>. Tick the other fields to start with:</p>
       <div class="dragList" id="dsList">${DB_STARTER.map(([k, l, on]) => `<label class="dr"><input type="checkbox" data-k="${k}" ${on ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>
       <div class="btns"><button id="dsCancel">Cancel</button><button id="dsOk" class="on">Create database</button></div>`);
     $('#dsCancel').onclick = () => { closeModal(); res(null); };
-    $('#dsOk').onclick = () => { const fields = [...document.querySelectorAll('#dsList input:checked')].map(i => i.dataset.k); const n = $('#dsName').value.trim() || 'New database'; closeModal(); res({ name: n, fields }); };
+    const pl = $('#dbPlace'); if (pl) { const upd = () => { $('#dbPlaceNote').textContent = dbPlaceNote(pl.value); $('#dsNameL').style.display = pl.value === 'inline' ? '' : 'none'; }; pl.onchange = upd; upd(); }
+    $('#dsOk').onclick = () => { const fields = [...document.querySelectorAll('#dsList input:checked')].map(i => i.dataset.k); const n = $('#dsName').value.trim() || 'New database'; const place = pl ? pl.value : null; closeModal(); res({ name: n, fields, place }); };
     enterSaves('#dsOk'); if (!here) setTimeout(() => { $('#dsName').focus(); $('#dsName').select(); }, 0);
   });
 }
@@ -2595,13 +2748,13 @@ function spaceMenu(anchor){
     { chips: chips(SPACE_OPTS, sa, D.spaceAfter, 'spaceAfter') },
     [`★ Change the default space before (now ${D.spaceBefore} pt)…`, () => pickDefault(anchor, 'spaceBefore', 'space before paragraphs', withVals(SPACE_OPTS, D.spaceBefore), (v) => v, ' pt')],
     [`★ Change the default space after (now ${D.spaceAfter} pt)…`, () => pickDefault(anchor, 'spaceAfter', 'space after paragraphs', withVals(SPACE_OPTS, D.spaceAfter), (v) => v, ' pt')]
-  ]);
+  ], 'Spacing', 'space');
 }
 const ALIGNS = [['left', '⯇ Left'], ['center', '≡ Center'], ['right', '⯈ Right'], ['justify', '☰ Justify']];
 const curAlign = () => ['center', 'right', 'justify'].find(a => editor.isActive({ textAlign: a })) || 'left';
 function alignMenu(anchor){
-  if (titleMode()) { const c = TS().titleAlign || 'left'; openMenu(anchor, ALIGNS.map(([k, l]) => [l, () => setTitleStyle({ titleAlign: k === 'left' ? null : k }), k === c]), 'Page title'); return; }
-  if (!ready()) return; const c = curAlign(); openMenu(anchor, ALIGNS.map(([k, l]) => [l, () => chain().setTextAlign(k).run(), k === c]));
+  if (titleMode()) { const c = TS().titleAlign || 'left'; openMenu(anchor, ALIGNS.map(([k, l]) => [l, () => setTitleStyle({ titleAlign: k === 'left' ? null : k }), k === c]), 'Page title', 'align'); return; }
+  if (!ready()) return; const c = curAlign(); openMenu(anchor, ALIGNS.map(([k, l]) => [l, () => chain().setTextAlign(k).run(), k === c]), 'Align', 'align');
 }
 /* list styles */
 function setListAttr(kind, attrs){
@@ -2629,7 +2782,7 @@ function listMenu(anchor){
   ];
   /* CX-6: 2.2.1 checkboxes in front of bullets and numbers */
   if (top) items.push(null, [(top.node.attrs.checks ? '☑ Checkboxes: on — tap to remove' : '☐ Add checkboxes to this list'), () => { editor.view.dispatch(editor.state.tr.setNodeMarkup(top.pos, undefined, { ...top.node.attrs, checks: top.node.attrs.checks ? null : true })); editor.commands.focus(); }]);
-  openMenu(anchor, items, 'Applies to the whole list (all levels)');
+  openMenu(anchor, items, 'Applies to the whole list (all levels)', 'list');
 }
 const MENUS = { type: typeMenu, size: sizeMenu, space: spaceMenu, align: alignMenu, list: listMenu };
 document.querySelectorAll('[data-menu]').forEach(b => {
@@ -2677,7 +2830,7 @@ function syncToolbar(){
   $('#typeBtn').textContent = (TYPES.find(x => x[0] === t) || TYPES[0])[1] + ' ▾';
   for (const k of ['bold', 'italic', 'underline', 'strike']) document.querySelectorAll(`[data-cmd="${k}"]`).forEach(b => b.classList.toggle('on', e.isActive(k)));
   const ts = e.getAttributes('textStyle');
-  const fam = (ts.fontFamily || '').split(',')[0].replace(/["']/g, '').trim();
+  const fam = (ts.fontFamily || '').split(',')[0].trim().replace(/^["']|["']$/g, '').trim();
   $('#fontBtn').textContent = (fam || 'Default font') + ' ▾';
   const sz = ts.fontSize ? String(Math.round(parseFloat(ts.fontSize) * 10) / 10) : '';
   $('#sizeBtn').textContent = (sz || 'Size') + ' ▾';
@@ -2821,7 +2974,7 @@ function blockMenu(){
   const link = !atom && el.querySelector && el.querySelector('a[href^="#page:"]'), lpid = link ? link.getAttribute('href').slice(6) : null;
   const entries = [];
   if (!atom) {
-    entries.push({ t: 'Turn into', ic: '⟳', sub: () => { const out = []; let g = null; for (const it of turnItems()) { if (g && it.g !== g) out.push(null); g = it.g; out.push({ t: it.l, fn: it.g === 'text' ? () => into(it.k) : () => { caretInto(P() + (isLi ? 2 : 1)); it.fn(); } }); } return out; } });
+    entries.push({ t: 'Turn into', ic: '⟳', cfg: 'turn', sub: () => turnMenuItems().map(it => { if (!it) return null; const k = it[3].slice(5), text = TYPES.some(x => x[0] === k); return { t: it[0], k: it[3], fn: text ? () => into(k) : () => { caretInto(P() + (isLi ? 2 : 1)); it[1](); } }; }) });
     entries.push({ t: 'Color', ic: '🎨', sub: () => [{ h: 'Text color' }, { t: 'Default', icHtml: sw('var(--ink)'), fn: () => paint('fg', null) }, ...BLOCK_COLORS.map(([n, c]) => ({ t: n + ' text', icHtml: sw(c), fn: () => paint('fg', c) })),
       { h: 'Background' }, { t: 'Default background', icHtml: sw('transparent', true), fn: () => paint('bg', null) }, ...BLOCK_BGS.map(([n, c]) => ({ t: n + ' background', icHtml: sw(c, true), fn: () => paint('bg', c) })),
       null, { t: 'More colors…', ic: '🖌', fn: () => { editor.chain().focus().setTextSelection(range()).run(); openColorPop($('#bhDrag'), 'fg'); } }] });
@@ -2840,7 +2993,7 @@ function blockMenu(){
     { t: 'Move down', ic: '↓', fn: () => moveBlock(1) },
     null,
     { t: 'Delete', ic: '🗑', fn: () => { const p = P(), n = N(); editor.chain().deleteRange({ from: p, to: p + n.nodeSize }).run(); hideHandle(); } });
-  richMenu($('#bhDrag'), entries, { title: BLOCK_KIND[node.type.name] || 'Block', foot: blockInfo(node.attrs, node.textContent) });
+  richMenu($('#bhDrag'), entries, { title: BLOCK_KIND[node.type.name] || 'Block', foot: blockInfo(node.attrs, node.textContent), cfg: 'block', cfgTitle: '⠿ Block' });
 }
 /* ⠿: DT click = menu · press and drag = move (the browser's own drag) · MB tap = menu · touch and hold ½ s, then slide = move */
 $('#bhAdd').addEventListener('mousedown', (e) => e.preventDefault());
@@ -2961,7 +3114,7 @@ function renderFontList(q){
     }
   };
   const D = settings.defaults.font, defName = D || 'Segoe UI (system)';
-  const curFam = fontTarget === 'text' && editor && !editor.isDestroyed ? (editor.getAttributes('textStyle').fontFamily || '').split(',')[0].replace(/["']/g, '').trim()
+  const curFam = fontTarget === 'text' && editor && !editor.isDestroyed ? (editor.getAttributes('textStyle').fontFamily || '').split(',')[0].trim().replace(/^["']|["']$/g, '').trim()
     : fontTarget === 'titleLive' ? (TS().titleFont || '') : fontTarget === 'default' ? (D || '') : '';   /* CX-12 add. 3.1.2: the font in use is green */
   if (fontTarget === 'default') html += `<div class="note"><b>Pick the new default font</b> (all pages on this device)</div>`;
   if (!q) html += `<div class="fi${(fontTarget === 'default' && !D) || (fontTarget === 'text' && !curFam) ? ' cur' : ''}" data-f="">★ Default font: ${esc(defName)}</div>`;
@@ -3682,10 +3835,33 @@ const curView = (d) => d.db.views.find(v => v.id === d.db.view) || d.db.views[0]
 const isEmpty = (v) => v == null || v === '' || (Array.isArray(v) && !v.length);
 const isoDate = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
 const toIso = (s) => { s = String(s).trim(); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10); const t = Date.parse(s); return isNaN(t) ? null : isoDate(new Date(t)); };
-const dbState = { sel: new Set(), q: '', qf: '', showFilters: false };
+/* several databases can show on one page (the page's own, plus any inside its text: CX-13: 2.2.1–2.2.2). dbCtx = the one being drawn or used;
+   each keeps its own selection, search and filter bar. A tap or focus inside a database makes it the one in use. */
+const newDbState = () => ({ sel: new Set(), q: '', qf: '', showFilters: false });
+let dbState = newDbState(), dbCtx = null;
+const dbStates = new Map();
+function useDb(id, host){ dbCtx = { id, host }; if (!dbStates.has(id)) dbStates.set(id, newDbState()); dbState = dbStates.get(id); }
+const dbHostEl = () => (dbCtx && dbCtx.host && dbCtx.host.isConnected) ? dbCtx.host : $('#dbHost');
+const dbEl = (s) => dbHostEl().querySelector(s);
+const dbCur = () => pages.get(dbCtx && dbCtx.host.isConnected ? dbCtx.id : currentId);
+const dbShown = (id) => id === currentId || !!document.querySelector(`#editorHost .dbEmbedHost[data-db="${id}"]`);
+['pointerdown', 'focusin'].forEach(t => document.addEventListener(t, (e) => { const h = e.target.closest && e.target.closest('#dbHost, .dbEmbedHost'); if (h && h.dataset.db && !(dbCtx && dbCtx.host === h)) useDb(h.dataset.db, h); }, true));
+/* the page's own database and every database inside its text */
+function renderAllDbs(){
+  const keep = dbCtx && dbCtx.host.isConnected && dbCtx.host.id !== 'dbHost' ? dbCtx : null;
+  useDb(currentId, $('#dbHost')); renderDb();
+  for (const v of dbEmbedViews) if (v.host.isConnected) fillDbEmbed(v);
+  if (keep && keep.host.isConnected) useDb(keep.id, keep.host); else useDb(currentId, $('#dbHost'));
+}
+/* the page's own database sits above its text (default) or below it (CX-13: 2.2.1) */
+function placeDbHost(d){
+  const h = $('#dbHost'), ed = $('#editorHost');
+  if (d && d.dbPos === 'bottom') { if (h.previousElementSibling !== ed) ed.after(h); }
+  else if (h.nextElementSibling !== $('#focusBar')) $('#focusBar').before(h);
+}
 let dbQT = null, csvParent = null;
 /* numbers: plain, currency, percent or date; decimals; thousands separator (prop.nf, CX-10 add. 3.1.2; the older prop.fmt 'usd' still works) */
-const fmtNum = (prop, v) => {
+const fmtNum = (prop, v, html) => {
   const n = +v; if (v === '' || v == null || typeof v === 'boolean' || !isFinite(n)) return '';
   const f = prop.nf || (prop.fmt === 'usd' ? { style: 'currency', cur: 'USD' } : {});
   if (f.style === 'date') { const dt = new Date(n * 86400000); return isNaN(dt) ? '' : dt.toISOString().slice(0, 10); }
@@ -3693,7 +3869,7 @@ const fmtNum = (prop, v) => {
   if (f.style === 'currency') {   /* CX-11: 4.1.2 — also shown in other currencies, converted at the 💱 rates */
     const base = f.cur || 'USD', to = (f.to || []).filter(c => c !== base && FX_NAME[c]);
     const parts = [...(f.only && to.length ? [] : [fmtCur(n, base, f)]), ...to.map(c => fmtCur(fxConv(n, base, c), c, f))];
-    return parts.join(' · ');
+    return curJoin(parts, f, html);
   }
   if (f.style === 'percent') o.style = 'percent';
   if (f.dec != null) { o.minimumFractionDigits = o.maximumFractionDigits = f.dec; } else o.maximumFractionDigits = f.style === 'percent' ? 2 : 4;
@@ -3702,8 +3878,25 @@ const fmtNum = (prop, v) => {
 function fmtCur(n, cur, f){
   const o = { style: 'currency', currency: cur, useGrouping: f.sep !== false }; if (cur === 'THB') o.currencyDisplay = 'narrowSymbol';
   if (f.dec != null) o.minimumFractionDigits = o.maximumFractionDigits = f.dec;
-  if (n == null || !isFinite(n)) return '#N/A'; try { return n.toLocaleString('en-US', o); } catch { return cur + ' ' + n; }
+  if (n == null || !isFinite(n)) return '#N/A';
+  let s; try { s = n.toLocaleString('en-US', o); } catch { return cur + ' ' + n; }
+  if (cur === 'USD') { const u = fxCfg().usd; if (u && u !== '$') s = s.replace('$', u); }   /* CX-13 add. 3.1.2: $ · US$ · USD$ */
+  return s;
 }
+/* CX-13 add. 3.1.1: how the amounts are put together. lay = your own layout: {1} = the first amount, {2} the second…, any other characters as typed
+   (amounts the layout leaves out are added after it with ·); ps = each amount's look (b bold, i italic, c color). html = with the looks. */
+const CUR_LAYS = ['{1} · {2}', '{1} ({2})', '{1} [{2}]', '{1} {{2}}', '{1} / {2}', '{1} – {2}', '{1} ({2}, {3})', '{1} | {2} | {3}'];
+function curJoin(parts, f, html){
+  const P = parts.map((s, i) => { const st = html && (f.ps || {})[i + 1]; if (!html) return s; const css = st ? [st.b ? 'font-weight:800' : '', st.i ? 'font-style:italic' : '', st.c ? 'color:' + st.c : ''].filter(Boolean).join(';') : ''; return css ? `<span style="${css}">${esc(s)}</span>` : esc(s); });
+  const L = f.lay, lit = (s) => html ? esc(s) : s;
+  if (parts.length < 2 || !L || !/\{\d+\}/.test(L)) return P.join(lit(' · '));
+  const bits = L.split(/\{(\d+)\}/), used = new Set();
+  if (bits.some((b, i) => i % 2 && !P[+b - 1])) return P.join(lit(' · '));   /* the layout names an amount that isn't shown */
+  const out = bits.map((b, i) => i % 2 ? (used.add(+b - 1), P[+b - 1]) : lit(b)).join('');
+  const rest = P.filter((_, i) => !used.has(i));
+  return rest.length ? out + lit(' · ') + rest.join(lit(' · ')) : out;
+}
+const curStyled = (p) => { const f = p.nf || {}; return f.style === 'currency' && !!(f.ps && Object.keys(f.ps).length); };
 /* ---------- ƒ Formula fields (CX-10 add. 3.1): spreadsheet-style formulas, e.g.  [Qty] * [Est. price]  or  ROUNDUP(SUM([A], [B]) / 2, 0)
    Fields are named in [square brackets]. Operators + − * / ^ & (joins text) % = <> < > <= >= and ( ). Text in "quotes". ---------- */
 const FX_FUNCS = {
@@ -3712,6 +3905,9 @@ const FX_FUNCS = {
   MEDIAN: (...a) => { const n = fxNums(a).sort((x, y) => x - y); if (!n.length) throw fxE('#NUM!'); const m = n.length >> 1; return n.length % 2 ? n[m] : (n[m - 1] + n[m]) / 2; },
   MIN: (...a) => { const n = fxNums(a); return n.length ? Math.min(...n) : 0; }, MAX: (...a) => { const n = fxNums(a); return n.length ? Math.max(...n) : 0; },
   COUNT: (...a) => fxNums(a).length, COUNTA: (...a) => a.flat().filter(x => !isEmpty(x)).length, COUNTBLANK: (...a) => a.flat().filter(x => isEmpty(x)).length,
+  /* CX-13: 3.4.2 — a [Field] given as the range means that field in every row of the database (the whole column) */
+  RANK: (x, col, ord = 0) => { const v = fxNum(x), n = fxNums([].concat(col)); if (!n.includes(v)) throw fxE('#N/A (the value is not in the list)'); return 1 + n.filter(y => fxNum(ord) ? y < v : y > v).length; },
+  COUNTIF: (col, crit) => { const t = fxCrit(crit); return [].concat(col).filter(t).length; },
   ROUND: (x, d = 0) => fxRound(fxNum(x), fxNum(d), Math.round), ROUNDUP: (x, d = 0) => fxRound(fxNum(x), fxNum(d), (v) => Math.sign(v) * Math.ceil(Math.abs(v) - 1e-9)),
   ROUNDDOWN: (x, d = 0) => fxRound(fxNum(x), fxNum(d), Math.trunc), INT: (x) => Math.floor(fxNum(x)), TRUNC: (x, d = 0) => fxRound(fxNum(x), fxNum(d), Math.trunc),
   CEILING: (x, s = 1) => { s = fxNum(s) || 1; return Math.ceil(fxNum(x) / s) * s; }, FLOOR: (x, s = 1) => { s = fxNum(s) || 1; return Math.floor(fxNum(x) / s) * s; },
@@ -3730,7 +3926,7 @@ const FX_FUNCS = {
   DATE: (y, m, d) => Math.round(Date.UTC(fxNum(y), fxNum(m) - 1, fxNum(d)) / 86400000),
   CURRENCY: (x, from = 'USD', to = 'USD') => { from = fxStr(from).trim().toUpperCase(); to = fxStr(to).trim().toUpperCase(); const r = fxConv(fxNum(x), from, to); if (r == null) throw fxE(`#N/A (no 💱 rate for ${FX_NAME[from] ? to : from})`); return r; }
 };
-const FX_HELP = [['SUM', 'SUM([A], [B], …)'], ['AVERAGE', 'AVERAGE([A], [B])'], ['MEDIAN', 'MEDIAN(…)'], ['MIN', 'MIN(…)'], ['MAX', 'MAX(…)'], ['COUNT', 'COUNT(…) numbers'], ['COUNTA', 'COUNTA(…) filled'], ['ROUND', 'ROUND(x, places)'], ['ROUNDUP', 'ROUNDUP(x, places)'], ['ROUNDDOWN', 'ROUNDDOWN(x, places)'], ['INT', 'INT(x)'], ['CEILING', 'CEILING(x, step)'], ['FLOOR', 'FLOOR(x, step)'], ['ABS', 'ABS(x)'], ['MOD', 'MOD(x, y)'], ['POWER', 'POWER(x, y)'], ['SQRT', 'SQRT(x)'], ['PRODUCT', 'PRODUCT(…)'], ['IF', 'IF(test, yes, no)'], ['IFS', 'IFS(test1, v1, test2, v2…)'], ['IFERROR', 'IFERROR(x, if error)'], ['AND', 'AND(…)'], ['OR', 'OR(…)'], ['NOT', 'NOT(x)'], ['ISBLANK', 'ISBLANK([A])'], ['CONCAT', 'CONCAT(…) or a & b'], ['LEN', 'LEN(text)'], ['UPPER', 'UPPER(text)'], ['LOWER', 'LOWER(text)'], ['PROPER', 'PROPER(text)'], ['TRIM', 'TRIM(text)'], ['LEFT', 'LEFT(text, n)'], ['RIGHT', 'RIGHT(text, n)'], ['MID', 'MID(text, start, n)'], ['VALUE', 'VALUE(text)'], ['TODAY', 'TODAY()'], ['DAYS', 'DAYS(end, start)'], ['YEAR', 'YEAR(date)'], ['MONTH', 'MONTH(date)'], ['DAY', 'DAY(date)'], ['DATE', 'DATE(y, m, d)'], ['CURRENCY', 'CURRENCY(x, "USD", "TWD") converts at the 💱 rates']];
+const FX_HELP = [['SUM', 'SUM([A], [B], …)'], ['AVERAGE', 'AVERAGE([A], [B])'], ['MEDIAN', 'MEDIAN(…)'], ['MIN', 'MIN(…)'], ['MAX', 'MAX(…)'], ['COUNT', 'COUNT(…) numbers'], ['COUNTA', 'COUNTA(…) filled'], ['COUNTIF', 'COUNTIF([Field], "test")'], ['RANK', 'RANK([Field], [Field])'], ['ROUND', 'ROUND(x, places)'], ['ROUNDUP', 'ROUNDUP(x, places)'], ['ROUNDDOWN', 'ROUNDDOWN(x, places)'], ['INT', 'INT(x)'], ['CEILING', 'CEILING(x, step)'], ['FLOOR', 'FLOOR(x, step)'], ['ABS', 'ABS(x)'], ['MOD', 'MOD(x, y)'], ['POWER', 'POWER(x, y)'], ['SQRT', 'SQRT(x)'], ['PRODUCT', 'PRODUCT(…)'], ['IF', 'IF(test, yes, no)'], ['IFS', 'IFS(test1, v1, test2, v2…)'], ['IFERROR', 'IFERROR(x, if error)'], ['AND', 'AND(…)'], ['OR', 'OR(…)'], ['NOT', 'NOT(x)'], ['ISBLANK', 'ISBLANK([A])'], ['CONCAT', 'CONCAT(…) or a & b'], ['LEN', 'LEN(text)'], ['UPPER', 'UPPER(text)'], ['LOWER', 'LOWER(text)'], ['PROPER', 'PROPER(text)'], ['TRIM', 'TRIM(text)'], ['LEFT', 'LEFT(text, n)'], ['RIGHT', 'RIGHT(text, n)'], ['MID', 'MID(text, start, n)'], ['VALUE', 'VALUE(text)'], ['TODAY', 'TODAY()'], ['DAYS', 'DAYS(end, start)'], ['YEAR', 'YEAR(date)'], ['MONTH', 'MONTH(date)'], ['DAY', 'DAY(date)'], ['DATE', 'DATE(y, m, d)'], ['CURRENCY', 'CURRENCY(x, "USD", "TWD") converts at the 💱 rates']];
 /* function help, like Excel's and Google Sheets' (CX-12 add. 4.4.1): what it does, each part (argument), an example and its result.
    a = [part, what it is]; a part ending in “…” may repeat. */
 const FX_DOC = {
@@ -3741,6 +3937,8 @@ const FX_DOC = {
   MAX: { d: 'The largest of the numbers.', a: [['number1', 'a number or field'], ['number2, …', 'more numbers']], ex: 'MAX([Qty], 1)', r: 'Qty 0 → 1 (never less than 1)' },
   COUNT: { d: 'How many of the values are numbers.', a: [['value1', 'a field or value'], ['value2, …', 'more of them']], ex: 'COUNT([A], [B], [C])', r: '5, "x" and 7 → 2' },
   COUNTA: { d: 'How many of the values are filled in (not empty).', a: [['value1', 'a field or value'], ['value2, …', 'more of them']], ex: 'COUNTA([Phone], [Email])', r: 'only Email filled in → 1' },
+  COUNTIF: { d: 'Counts the rows of this database whose field passes a test.', a: [['range', 'a field in [brackets]: that field in every row (the whole column)'], ['criterion', 'what to count: "Costco" · 5 · ">5" · "<>Done" (not Done) · ">=2026-12-01" · "*milk*" (* = any letters, ? = one letter) · "" (empty) · TRUE (ticked)']], ex: 'COUNTIF([Store], [Store])', r: 'how many rows share this row’s store, e.g. Costco → 3' },
+  RANK: { d: 'The place of a number among the same field in every row: 1 = the largest (or the smallest, with order 1). Ties share a place.', a: [['value', 'the number to place, usually this row’s field, e.g. [Score]'], ['range', 'the field to compare with, in [brackets] (the whole column)'], ['order', '0 = largest is 1st (optional; 0 if left out) · 1 = smallest is 1st']], ex: 'RANK([Line total], [Line total])', r: 'the most expensive line → 1' },
   COUNTBLANK: { d: 'How many of the values are empty.', a: [['value1', 'a field or value'], ['value2, …', 'more of them']], ex: 'COUNTBLANK([Phone], [Email])', r: 'only Email filled in → 1' },
   ROUND: { d: 'Rounds to a set number of decimal places (5 and up rounds up).', a: [['number', 'the number, field or calculation to round'], ['places', 'decimal places to keep: 2 = cents, 0 = whole number, −1 = tens (optional; 0 if left out)']], ex: 'ROUND([Price] * 1.13, 2)', r: '12.3456 → 12.35' },
   ROUNDUP: { d: 'Rounds up (away from zero), whatever the next digit is.', a: [['number', 'the number to round'], ['places', 'decimal places to keep (optional; 0 if left out)']], ex: 'ROUNDUP([Hours], 0)', r: '2.1 → 3' },
@@ -3809,6 +4007,23 @@ function fxFnList(){
   return list;
 }
 class FxErr { constructor(c){ this.c = c; } }
+/* COUNTIF's test, as in Excel and Sheets: 5 · "Done" · ">5" · "<>Done" · "<=2026-12-31" · "*milk*" (* = any letters, ? = one letter) · "" = empty */
+function fxCrit(c){
+  if (typeof c === 'boolean') return (x) => fxBool(x) === c;
+  if (typeof c === 'number') return (x) => !isEmpty(x) && !isNaN(+x) && +x === c;
+  const m = /^(<=|>=|<>|=|<|>)?(.*)$/s.exec(String(c ?? '')), op = m[1] || '=', s = m[2];
+  if (s === '') return op === '<>' ? (x) => !isEmpty(x) && x !== false : (x) => isEmpty(x);
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(s.trim()), n = iso ? fxDay(s.trim()) : +s.replace(/[$,\s]/g, '');
+  if (s.trim() !== '' && isFinite(n) && (op !== '=' && op !== '<>' || iso || !isNaN(+s))) {
+    const f = { '=': (a) => a === n, '<>': (a) => a !== n, '<': (a) => a < n, '>': (a) => a > n, '<=': (a) => a <= n, '>=': (a) => a >= n }[op];
+    return (x) => { if (isEmpty(x) || typeof x === 'boolean') return op === '<>'; const v = typeof x === 'number' ? x : /^\d{4}-\d{2}-\d{2}/.test(String(x)) ? fxDay(String(x).slice(0, 10)) : +String(x).replace(/[$,\s]/g, ''); return isFinite(v) ? f(v) : op === '<>'; };
+  }
+  if (/^(true|false)$/i.test(s.trim())) { const b = /^true$/i.test(s.trim()); return (x) => (fxBool(x) === b) === (op !== '<>'); }
+  const re = new RegExp('^' + s.toLowerCase().replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$', 's');
+  const cmp = (x) => fxStr(x).toLowerCase();
+  if (op === '=' || op === '<>') return (x) => re.test(cmp(x)) === (op === '=');
+  return (x) => { if (isEmpty(x)) return false; const r = cmp(x).localeCompare(s.toLowerCase()); return { '<': r < 0, '>': r > 0, '<=': r <= 0, '>=': r >= 0 }[op]; };
+}
 const fxE = (c) => new FxErr(c);
 const fxDay = (iso) => Math.round(Date.parse(iso + 'T00:00:00Z') / 86400000);
 function fxNum(x){
@@ -3868,12 +4083,15 @@ function fxParse(src){
   return tree;
 }
 const fxCache = new Map();
+const FX_COLARG = { RANK: 1, COUNTIF: 0 };
 function fxEval(node, get){
   if ('v' in node) return node.v;
   if (node.f !== undefined) return get(node.f);
   if (node.fn) {
     if (node.fn === 'IFERROR') { try { const r = fxEval(node.args[0], get); if (r instanceof FxErr) throw r; return r; } catch (e) { if (e instanceof FxErr) return node.args[1] ? fxEval(node.args[1], get) : ''; throw e; } }
     if (node.fn === 'IF') { const c = fxEval(node.args[0], get); return fxBool(c) ? (node.args[1] ? fxEval(node.args[1], get) : true) : (node.args[2] ? fxEval(node.args[2], get) : false); }
+    const ci = FX_COLARG[node.fn];   /* RANK / COUNTIF: a [Field] in the range place = the whole column */
+    if (ci !== undefined) return FX_FUNCS[node.fn](...node.args.map((a, i) => i === ci && a.f !== undefined && get.col ? get.col(a.f) : fxEval(a, get)));
     return FX_FUNCS[node.fn](...node.args.map(a => fxEval(a, get)));
   }
   const a = fxEval(node.a, get);
@@ -3888,13 +4106,15 @@ function fxEval(node, get){
   return { '=': cmp === 0, '<>': cmp !== 0, '<': cmp < 0, '>': cmp > 0, '<=': cmp <= 0, '>=': cmp >= 0 }[node.op];
 }
 /* one row's value for a formula field; other fields are read by name ([Name] = the row's title) */
-function fxValue(d, f, r, seen = new Set()){
+const fxCol = new Map();   /* columns read by RANK / COUNTIF, kept for one pass of computeFormulas */
+function fxValue(d, f, r0, seen = new Set()){
+  const r = r0;
   if (!f.formula || !String(f.formula).trim()) return null;
   if (seen.has(f.id)) return '#CYCLE! (formulas use each other)';
   let tree = fxCache.get(f.formula);
   try { if (!tree) { tree = fxParse(f.formula); fxCache.set(f.formula, tree); } } catch (e) { return e instanceof FxErr ? e.c : '#ERROR!'; }
   const byName = (n) => d.db.props.find(p => p.name.toLowerCase() === n.toLowerCase());
-  const get = (n) => {
+  const get = (n, r = r0) => {
     const p = byName(n); if (!p) throw fxE(`#REF! (no field [${n}])`);
     if (p.type === 'title') return r.title || '';
     if (p.type === 'formula') { const s2 = new Set(seen); s2.add(f.id); const v = fxValue(d, p, r, s2); if (typeof v === 'string' && /^#[A-Z]/.test(v)) throw fxE(v); return v; }
@@ -3905,6 +4125,12 @@ function fxValue(d, f, r, seen = new Set()){
     if (p.type === 'multi' || p.type === 'relation') return valText(p, v);
     return isEmpty(v) ? null : String(v);
   };
+  /* the whole column (every row of this database), for RANK and COUNTIF */
+  get.col = (n) => {
+    const key = d.id + '|' + n.toLowerCase(), c = fxCol.get(key); if (c) return c;
+    const all = [...pages.values()].filter(x => live(x) && x.rowOf === d.id).map(x => { try { return get(n, x); } catch (e) { if (e instanceof FxErr && /^#(REF|CYCLE)/.test(e.c)) throw e; return null; } });
+    fxCol.set(key, all); return all;
+  };
   try { const out = fxEval(tree, get); if (out instanceof FxErr) return out.c; if (typeof out === 'number') return isFinite(out) ? +out.toFixed(10) : '#NUM!'; return out; }
   catch (e) { return e instanceof FxErr ? e.c : '#ERROR!'; }
 }
@@ -3913,6 +4139,7 @@ const fxIsErr = (v) => typeof v === 'string' && /^#[A-Z/0!?]/.test(v);
 function computeFormulas(d){
   if (!isDb(d)) return; const fx = d.db.props.filter(p => p.type === 'formula'); if (!fx.length) return;
   const rows = [...pages.values()].filter(r => r.rowOf === d.id);
+  fxCol.clear();
   for (const f of fx) {
     let nums = 0, other = 0;
     for (const r of rows) { const v = fxValue(d, f, r); r.props = r.props || {}; if (v == null || v === '') delete r.props[f.id]; else r.props[f.id] = v; if (typeof v === 'number') nums++; else if (v != null && v !== '') other++; }
@@ -3959,7 +4186,7 @@ async function fxRefresh(force){
     if (j.result !== 'success' || !j.rates) throw new Error('no rates');
     for (const k of Object.keys(FX_NAME)) if (j.rates[k] > 0) f.rates[k] = j.rates[k];
     f.at = Date.now(); f.asOf = j.time_last_update_utc || ''; saveSettings();
-    if (isDb(pages.get(currentId)) || pages.get(currentId)?.rowOf) { renderDb(); renderProps(); }
+    if (isDb(pages.get(currentId)) || pages.get(currentId)?.rowOf || dbEmbedViews.size) { renderAllDbs(); renderProps(); }
     return 'ok';
   } catch (e) { return 'fail'; }
 }
@@ -3972,6 +4199,7 @@ function currencyDialog(back){
       <p class="small muted" style="margin-top:0">Rate = how many of each currency <b>1 US dollar</b> buys. ${f.at ? `Updated ${esc(new Date(f.at).toLocaleString())}.` : 'Built-in rates from 2026-12-09.'} Drag ⠿ to set the order of every currency list (dragging switches the sort to Manual).</p>
       <div class="dragList" id="cuList">${list.map((k, i) => `<div class="dr" data-i="${i}" data-k="${k}"><span class="hd">⠿</span><span style="flex:1"><b>${k}</b> ${esc(FX_NAME[k].replace(/^\S+\s/, ''))} <span class="muted">${esc(FX_NAME[k].split(' ')[0])}</span></span>${k === 'USD' ? '<span class="muted small">1 (base)</span>' : `<input type="number" step="any" min="0" data-rate="${k}" value="${f.rates[k] > 0 ? +(+f.rates[k]).toPrecision(6) : ''}" placeholder="rate?" style="width:110px" title="How many ${k} for 1 US dollar">`}${(f.extra || []).some(x => x[0] === k) ? `<button data-rm="${k}" class="plain" title="Take ${k} out of the list">✕</button>` : ''}</div>`).join('')}</div>
       <label class="tog small" style="margin-top:8px"><input type="checkbox" id="cuAuto" ${f.auto ? 'checked' : ''}> Update the rates by themselves (once a day, when online, while a conversion is in use)</label>
+      <div class="fr small" style="margin-top:6px"><b>US dollar shows as</b> <span class="cuUsd">${['$', 'US$', 'USD$'].map(s => `<button data-usd="${s}" class="${(f.usd || '$') === s ? 'on' : ''}">${s}1,234.50</button>`).join('')}</span> <span class="muted">(CA$, NT$, A$ already show their country)</span></div>
       <div class="cuAdd"><input id="cuNew" list="cuCodes" placeholder="＋ Add a currency: code or name (KRW, Korean won…)" autocomplete="off"><datalist id="cuCodes">${fxAllCodes().filter(([k]) => !FX_NAME[k]).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</datalist><button id="cuAdd">＋ Add</button></div>
       <div class="btns"><button id="cuSort" class="${f.sort ? 'on' : ''}" title="Tap to switch: Manual (drag ⠿) → A → Z → Z → A">${f.sort === 'az' ? '▲ Sort: A → Z' : f.sort === 'za' ? '▼ Sort: Z → A' : '⠿ Sort: Manual'}</button><button id="cuNow">🔄 Update rates now</button><span style="flex:1"></span><button id="cuDone" class="on">Done</button></div>
       <p class="small muted">Rates from <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a> (free; for planning, not for trading). A rate you type stays until the next update; untick “by themselves” to keep it.</p>`, true);
@@ -3979,6 +4207,7 @@ function currencyDialog(back){
     enableDragList(box, (fr, t) => { const l = curList(); const [m] = l.splice(fr, 1); l.splice(t, 0, m); f.order = l; if (f.sort) { delete f.sort; toast('Sort switched to Manual: your drag order is kept.'); } saveSettings(); draw(); });
     box.onchange = (e) => { const k = e.target.dataset.rate; if (!k) return; const v = parseFloat(e.target.value); if (v > 0) { f.rates[k] = v; saveSettings(); } };
     $('#cuAuto').onchange = (e) => { f.auto = e.target.checked; saveSettings(); };
+    $('#modalBox .cuUsd').onclick = (e) => { const b = e.target.closest('[data-usd]'); if (!b) return; f.usd = b.dataset.usd === '$' ? undefined : b.dataset.usd; if (!f.usd) delete f.usd; saveSettings(); draw(); };   /* CX-13 add. 3.1.2 */
     const add = async () => {
       const s = $('#cuNew').value.trim(); if (!s) { $('#cuNew').focus(); return; }
       let k = s.toUpperCase().slice(0, 3);
@@ -3998,15 +4227,31 @@ function currencyDialog(back){
     box.onclick = (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; const k = b.dataset.rm; if (!confirm(`Take ${k} out of the currency list? Formulas that show ${k} will show #N/A until it is added again.`)) return; f.extra = (f.extra || []).filter(x => x[0] !== k); delete FX_NAME[k]; const i = FX_CURS.findIndex(x => x[0] === k); if (i >= 0) FX_CURS.splice(i, 1); if (f.order) f.order = f.order.filter(x => x !== k); saveSettings(); draw(); };
     $('#cuSort').onclick = () => { if (!f.sort && !f.order) f.order = curList(); f.sort = !f.sort ? 'az' : f.sort === 'az' ? 'za' : undefined; if (!f.sort) delete f.sort; saveSettings(); draw(); };
     $('#cuNow').onclick = async () => { $('#cuNow').textContent = '… updating'; const r = await fxRefresh(true); toast(r === 'ok' ? '💱 Rates updated.' : r === 'offline' ? 'No internet: the rates stay as they are.' : '⚠ Could not reach the rate service; the rates stay as they are.'); draw(); };
-    enterSaves('#cuDone'); $('#cuDone').onclick = () => { if (back) back(); else { closeModal(); if (isDb(pages.get(currentId))) renderDb(); } };
+    enterSaves('#cuDone'); $('#cuDone').onclick = () => { if (back) back(); else { closeModal(); renderAllDbs(); } };
   };
   draw();
 }
 /* a renamed field is renamed inside every formula that uses it (CX-11: 4.1.4.1) */
 const fxRename = (src, ren) => String(src).replace(/\[\s*(@?)([^\]]*?)\s*\]/g, (m, at, n) => { const hit = ren.find(([a]) => a.toLowerCase() === n.toLowerCase()); return hit ? '[' + hit[1] + ']' : m; });
+/* date formats (CX-13: 4.3.1): how a date field shows its dates; typing and the calendar stay year-month-day.
+   Tokens: YYYY 2026 · YY 26 · MMMM December · MMM Dec · MM 12 · M 12 · DD 05 · D 5 · Do 5th · dddd Friday · ddd Fri · DDDD FRIDAY · DDD FRI · [text] shown as typed */
+const DATE_FMT_DEF = 'YYYY-MM-DD';
+const DATE_PRESETS = ['YYYY-MM-DD', 'MM/DD/YYYY', 'DD/MM/YYYY', 'DD.MM.YYYY', 'YY/MM/DD', 'MMM D, YYYY', 'MMMM D, YYYY', 'D MMM YYYY', 'MMMM Do, YYYY', 'ddd, MMM D, YYYY', 'dddd, MMMM D, YYYY', 'DDD YYYY-MM-DD', 'DDDD, YYYY-MM-DD', 'YYYY-MM-DD (ddd)', 'MMM D (ddd)'];
+const DATE_TOKENS = [['YYYY', 'year, 4 digits'], ['YY', 'year, 2 digits'], ['MMMM', 'month name'], ['MMM', 'short month'], ['MM', 'month, 2 digits'], ['M', 'month number'], ['DD', 'day, 2 digits'], ['D', 'day number'], ['Do', 'day with st, nd, rd, th'], ['dddd', 'day name'], ['ddd', 'short day name'], ['DDDD', 'DAY NAME in capitals'], ['DDD', 'SHORT DAY NAME in capitals']];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], WDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const ordSfx = (n) => n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th';
+function fmtDate(v, f){
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v ?? '')); if (!m) return String(v ?? '');
+  f = f || DATE_FMT_DEF; if (f === DATE_FMT_DEF) return m[0];
+  const y = +m[1], mo = +m[2], d = +m[3], wd = WDAYS[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()], p2 = (n) => String(n).padStart(2, '0');
+  const T = { YYYY: m[1], YY: m[1].slice(2), MMMM: MONTHS[mo - 1], MMM: MONTHS[mo - 1].slice(0, 3), MM: m[2], M: String(mo), DD: p2(d), D: String(d), Do: d + ordSfx(d), dddd: wd, ddd: wd.slice(0, 3), DDDD: wd.toUpperCase(), DDD: wd.slice(0, 3).toUpperCase() };
+  return f.replace(/\[([^\]]*)\]|YYYY|YY|MMMM|MMM|MM|M|DDDD|DDD|DD|Do|D|dddd|ddd/g, (t, lit) => lit !== undefined ? lit : T[t]);
+}
+const fmtDateP = (prop, v) => fmtDate(v, prop && prop.df);
 function valText(prop, v){
   if (isEmpty(v)) return '';
   switch (prop.type) {
+    case 'date': return fmtDateP(prop, v);
     case 'number': return fmtNum(prop, v);
     case 'formula': return typeof v === 'number' ? fmtNum(prop, v) : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : String(v);
     case 'check': return v ? 'Yes' : '';
@@ -4029,8 +4274,9 @@ function valHTML(prop, v){
     case 'multi': return [].concat(v).map(n => chip(prop, n)).join('');
     case 'url': return `<a class="cellLink" href="${esc(v)}" target="_blank" rel="noopener">${esc(String(v).replace(/^https?:\/\/(www\.)?/, ''))}</a>`;
     case 'relation': return [].concat(v).map(id => pages.get(id)).filter(live).map(x => `<a class="relChip" data-open="${x.id}">${iconHTML(x)} ${esc(titleOf(x))}</a>`).join('');
-    case 'number': return `<span class="num">${esc(fmtNum(prop, v))}</span>`;
-    case 'formula': return fxIsErr(v) ? `<span class="fxErr" title="${esc(v)}">⚠ ${esc(v)}</span>` : typeof v === 'number' ? `<span class="num">${esc(fmtNum(prop, v))}</span>` : typeof v === 'boolean' ? (v ? '✓ TRUE' : '✗ FALSE') : esc(v);
+    case 'number': return `<span class="num">${fmtNum(prop, v, true)}</span>`;
+    case 'date': return esc(fmtDateP(prop, v));
+    case 'formula': return fxIsErr(v) ? `<span class="fxErr" title="${esc(v)}">⚠ ${esc(v)}</span>` : typeof v === 'number' ? `<span class="num">${fmtNum(prop, v, true)}</span>` : typeof v === 'boolean' ? (v ? '✓ TRUE' : '✗ FALSE') : esc(v);
     default: return esc(v);
   }
 }
@@ -4109,6 +4355,7 @@ function sortKey(prop, r){
   if (prop.type === 'formula' && typeof v === 'number') return v;
   if (prop.type === 'check') return v ? 1 : 0;
   if (prop.type === 'select') { const i = (prop.opts || []).findIndex(o => o.n === v); return i < 0 ? null : i; }
+  if (prop.type === 'date') return isEmpty(v) ? null : String(v);   /* dates sort by the date, whatever the format */
   return valText(prop, v).toLowerCase() || null;
 }
 function dbList(d, v){
@@ -4150,9 +4397,9 @@ function cellHTML(x, r, depth, kidsN, filtering){
 const CALCS = { none: 'None', count: 'Count all', filled: 'Count filled', empty: 'Count empty', pct: 'Percent filled', uniq: 'Count unique', sum: 'Sum', avg: 'Average', med: 'Median', min: 'Smallest', max: 'Largest', range: 'Range', minmax: 'Min – Max', early: 'Earliest date', late: 'Latest date', ticked: 'Ticked', unticked: 'Not ticked', pctT: 'Percent ticked' };
 const calcOpts = (p) => fxIsNum(p) ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'sum', 'avg', 'med', 'min', 'max', 'range', 'minmax'] : p.type === 'date' ? ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'early', 'late', 'minmax'] : p.type === 'check' ? ['none', 'count', 'ticked', 'unticked', 'pctT'] : ['none', 'count', 'filled', 'empty', 'pct', 'uniq', 'minmax'];
 const calcOf = (v, p) => (v.calc || {})[p.id] || (p.type === 'title' ? 'count' : p.type === 'number' ? 'sum' : p.type === 'check' ? 'ticked' : 'none');
-function calcText(p, rows, fn){
+function calcText(p, rows, fn, html){
   const vals = rows.map(r => fieldVal(p, r)), isE = (x) => isEmpty(x) || (p.type === 'check' && !x), filled = vals.filter(x => !isE(x)), n = rows.length;
-  const nums = filled.map(Number).filter(isFinite).sort((a, b) => a - b), f = (x) => fmtNum(p, x), pc = (k) => n ? Math.round(k / n * 100) + '%' : '—';
+  const nums = filled.map(Number).filter(isFinite).sort((a, b) => a - b), f = (x) => fmtNum(p, x, html), pc = (k) => n ? Math.round(k / n * 100) + '%' : '—';
   switch (fn) {
     case 'count': return p.type === 'title' ? `${n} row${n === 1 ? '' : 's'} shown` : `Count ${n}`;
     case 'filled': return `Filled ${filled.length}`;
@@ -4167,12 +4414,12 @@ function calcText(p, rows, fn){
     case 'range': return nums.length ? `Range ${f(nums[nums.length - 1] - nums[0])}` : 'Range —';
     case 'minmax': {   /* CX-11: 4.2.1 — smallest – largest (numbers), earliest – latest (dates), first – last A → Z (text and choices) */
       if (fxIsNum(p)) return nums.length ? `${f(nums[0])} – ${f(nums[nums.length - 1])}` : 'Min – Max —';
-      if (p.type === 'date') { const s = filled.map(String).sort(); return s.length ? `${s[0]} – ${s[s.length - 1]}` : 'Min – Max —'; }
+      if (p.type === 'date') { const s = filled.map(String).sort(); return s.length ? `${fmtDateP(p, s[0])} – ${fmtDateP(p, s[s.length - 1])}` : 'Min – Max —'; }
       const t = filled.flatMap(x => p.type === 'multi' ? [].concat(x) : [p.type === 'title' ? x : valText(p, x)]).map(String).filter(Boolean).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
       return t.length ? `${t[0]} – ${t[t.length - 1]}` : 'Min – Max —';
     }
-    case 'early': return filled.length ? `Earliest ${[...filled].sort()[0]}` : 'Earliest —';
-    case 'late': return filled.length ? `Latest ${[...filled].sort().pop()}` : 'Latest —';
+    case 'early': return filled.length ? `Earliest ${fmtDateP(p, [...filled].sort()[0])}` : 'Earliest —';
+    case 'late': return filled.length ? `Latest ${fmtDateP(p, [...filled].sort().pop())}` : 'Latest —';
     case 'ticked': return `☑ ${filled.length}`;
     case 'unticked': return `☐ ${n - filled.length}`;
     case 'pctT': return `☑ ${pc(filled.length)}`;
@@ -4192,6 +4439,7 @@ function groupLabel(p, k){
   if (p.type === 'select' || p.type === 'multi') return chip(p, k);
   if (p.type === 'relation') { const x = pages.get(k); return x ? `${iconHTML(x)} ${esc(titleOf(x))}` : esc(k); }
   if (p.type === 'number') return esc(fmtNum(p, k));
+  if (p.type === 'date') return esc(fmtDateP(p, k));
   return esc(k);
 }
 function groupOut(d, v, out){
@@ -4206,8 +4454,10 @@ function groupOut(d, v, out){
   return { p, groups: keys.map(k => ({ k, units: map.get(k) })) };
 }
 function renderDb(){
-  const host = $('#dbHost'); const d = pages.get(currentId);
-  if (!isDb(d)) { host.innerHTML = ''; host.style.display = 'none'; $('#tbDel').disabled = true; return; }
+  if (!dbCtx || !dbCtx.host.isConnected || (dbCtx.host.id === 'dbHost' && dbCtx.id !== currentId)) useDb(currentId, $('#dbHost'));
+  const host = dbCtx.host, own = host.id === 'dbHost', d = pages.get(dbCtx.id);
+  if (own) { placeDbHost(d); host.dataset.db = currentId || ''; }
+  if (!isDb(d)) { host.innerHTML = ''; if (own) host.style.display = 'none'; $('#tbDel').disabled = true; return; }
   computeFormulas(d);
   host.style.display = '';
   const oldWrap = host.querySelector('.dbWrap'), sl = oldWrap ? oldWrap.scrollLeft : 0, st = oldWrap ? oldWrap.scrollTop : 0;
@@ -4242,7 +4492,7 @@ function renderDb(){
   const G = v.group ? groupOut(d, v, out) : null;
   const gfold = new Set(v.gfold || []);
   const rowsHtml = G ? G.groups.map(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); return `<tr class="grp"><td colspan="${cols.length + 2}"><span class="gIn"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></span></td></tr>` + (f ? '' : g.units.flat().map(rowHTML).join('')); }).join('') : out.map(rowHTML).join('');
-  const foot = cols.map(x => { const fn = calcOf(v, x.p); return `<td data-calc="${x.p.id}" class="${fn === 'none' ? '' : 'calcOn'}" title="Tap to choose a calculation (${esc(CALCS[fn])})">${fn === 'none' ? '<span style="opacity:.45">Calculate ▾</span>' : esc(calcText(x.p, shown.map(o => o.r), fn))}</td>`; }).join('');
+  const foot = cols.map(x => { const fn = calcOf(v, x.p); return `<td data-calc="${x.p.id}" class="${fn === 'none' ? '' : 'calcOn'}" title="Tap to choose a calculation (${esc(CALCS[fn])})">${fn === 'none' ? '<span style="opacity:.45">Calculate ▾</span>' : fxIsNum(x.p) && curStyled(x.p) ? calcText(x.p, shown.map(o => o.r), fn, true) : esc(calcText(x.p, shown.map(o => o.r), fn))}</td>`; }).join('');
   const CKW = isTouch ? 58 : 72;   /* the tick column also holds ＋ and ⠿ (CX-9: 2.3.1) */
   const tw = CKW + 44 + cols.reduce((a, x) => a + cw(x), 0);
   const qp = dbState.qf && propOf(d, dbState.qf);
@@ -4268,7 +4518,7 @@ function renderDb(){
   <tfoot><tr><td></td>${foot}<td></td></tr></tfoot></table></div>
   <button class="newRowLine" data-act="newRow">＋ New row</button>`;
   const wrapEl = host.querySelector('.dbWrap'); wrapEl.scrollLeft = sl; wrapEl.scrollTop = st;
-  const all = $('#dbAll'); all.checked = sel.size > 0 && shown.length > 0 && shown.every(o => sel.has(o.r.id)); all.indeterminate = sel.size > 0 && !all.checked;
+  const all = dbEl('#dbAll'); all.checked = sel.size > 0 && shown.length > 0 && shown.every(o => sel.has(o.r.id)); all.indeterminate = sel.size > 0 && !all.checked;
   /* freeze (CX-8: 4.1.2.1): the tick column and every column up to the chosen one stay put while the table scrolls sideways */
   const fi = v.freeze ? cols.findIndex(x => x.c.id === v.freeze) : -1;
   if (fi >= 0) {
@@ -4282,10 +4532,10 @@ function renderDb(){
   host.onpointerdown = (e) => rowDragStart(e, d, v, out);
   $('#tbDel').disabled = !sel.size;
   host.onchange = async (e) => {
-    if (e.target.id === 'dbQf') { dbState.qf = e.target.value; renderDb(); $('#dbQ').focus(); return; }
+    if (e.target.id === 'dbQf') { dbState.qf = e.target.value; renderDb(); dbEl('#dbQ').focus(); return; }
     const f = e.target.closest('[data-filter]'); if (!f) return; if (f.value) v.filters[f.dataset.filter] = f.value; else delete v.filters[f.dataset.filter]; await saveDb(d); renderDb();
   };
-  const q = $('#dbQ');
+  const q = dbEl('#dbQ');
   q.oninput = () => { q.classList.toggle('active', !!q.value.trim()); clearTimeout(dbQT); dbQT = setTimeout(() => { dbState.q = q.value.trim(); renderDb(); }, 220); };
   q.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); dbState.q = ''; renderDb(); } };
   if (qFocus) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
@@ -4308,7 +4558,7 @@ async function dbClick(e, d, v, cols, out){
   const fe = t.closest('[data-fedit]'); if (fe) { filterDialog(d, v, propOf(d, fe.dataset.fedit)); return; }
   const cm = t.closest('[data-colmenu]'); if (cm) { colMenu(cm, d, v, cols, +cm.dataset.colmenu); return; }
   const gf = t.closest('[data-gfold]'); if (gf) { const k = gf.dataset.gfold, s = new Set(v.gfold || []); s.has(k) ? s.delete(k) : s.add(k); v.gfold = [...s]; await saveDb(d); renderDb(); return; }
-  const cc = t.closest('[data-calc]'); if (cc) { const p = propOf(d, cc.dataset.calc); openMenu(cc, calcOpts(p).map(k => [CALCS[k], async () => { v.calc = { ...(v.calc || {}), [p.id]: k }; await saveDb(d); renderDb(); }, calcOf(v, p) === k]), 'Calculate · ' + p.name); return; }
+  const cc = t.closest('[data-calc]'); if (cc) { const p = propOf(d, cc.dataset.calc); openMenu(cc, calcOpts(p).map(k => [CALCS[k], async () => { v.calc = { ...(v.calc || {}), [p.id]: k }; await saveDb(d); renderDb(); }, calcOf(v, p) === k]), 'Calculate · ' + p.name, 'calc'); return; }
   switch (act) {
     case 'filters': dbState.showFilters = !dbState.showFilters; renderDb(); return;
     case 'clearFilters': v.filters = {}; await saveDb(d); renderDb(); return;
@@ -4355,7 +4605,7 @@ function colMenu(anchor, d, v, cols, i){
     null,
     { t: 'Filter…', ic: '⚲', fn: () => filterDialog(d, v, p) },
     ...(!isEmpty(f) ? [{ t: 'Clear filter', ic: '✕', fn: () => { delete v.filters[p.id]; save(); } }] : []),
-    { t: 'Search in this field', ic: '🔍', fn: () => { dbState.qf = p.id; renderDb(); $('#dbQ').focus(); } },
+    { t: 'Search in this field', ic: '🔍', fn: () => { dbState.qf = p.id; renderDb(); dbEl('#dbQ').focus(); } },
     { t: v.group === p.id ? 'Stop grouping' : 'Group by this', ic: '▤', fn: () => { v.group = v.group === p.id ? null : p.id; v.gfold = []; save(); } },
     null,
     { t: c.wrap ? 'Clip' : 'Wrap', ic: '↵', fn: () => { c.wrap = !c.wrap; save(); } },
@@ -4371,7 +4621,7 @@ function colMenu(anchor, d, v, cols, i){
     ...(p.type === 'select' || p.type === 'multi' ? [{ t: 'Edit choices…', ic: '▾', fn: () => choicesOnly(d, p.id) }] : []),
     { t: 'Calculate', ic: 'Σ', sub: () => calcOpts(p).map(k => ({ t: CALCS[k], cur: calcOf(v, p) === k, fn: async () => { v.calc = { ...(v.calc || {}), [p.id]: k }; save(); } })) },
     ...(isT ? [] : [null, { t: 'Delete field', ic: '🗑', fn: () => { if (!confirm(`Delete the field “${p.name}” and its values in every row?`)) return; saveProps(d, workProps(d).filter(w => w.id !== p.id)); } }])
-  ], { title: p.name });
+  ], { title: p.name, cfg: "col", cfgTitle: "Column ▾" });
 }
 /* filter any field (CX-8: 4.1): choice fields pick a value, other fields get a condition */
 function filterDialog(d, v, p){
@@ -4420,7 +4670,7 @@ async function dupField(d, p){
 /* CX-12 add. 5.1 — DT: drag the right border of any cell (rows and footer, not only the heading) = that column's width;
    drag the bottom border of any row = that row's height (double-click the border: back to its natural height) */
 function wireResize(d, v, cols){
-  const wrap = $('#dbHost .dbWrap'); if (!wrap) return;
+  const wrap = dbEl('.dbWrap'); if (!wrap) return;
   const table = wrap.querySelector('table'), colEls = [...wrap.querySelectorAll('colgroup col')], E = 5;
   let drag = null, eat = false;
   const hit = (e) => {
@@ -4462,7 +4712,7 @@ function wireResize(d, v, cols){
 }
 /* column headers: click = sort · drag = move (the table scrolls by itself near its edges) · drag the right edge = width */
 function wireHeader(d, v, cols){
-  const wrap = $('#dbHost .dbWrap'), ths = [...document.querySelectorAll('#dbHost thead th[data-i]')], colEls = [...document.querySelectorAll('#dbHost colgroup col')];
+  const wrap = dbEl('.dbWrap'), ths = [...dbHostEl().querySelectorAll('thead th[data-i]')], colEls = [...dbHostEl().querySelectorAll('colgroup col')];
   ths.forEach(th => th.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || e.target.closest('button,input')) return;
     const i = +th.dataset.i, col = cols[i].c, sx = e.clientX;
@@ -4610,9 +4860,9 @@ async function addRow(d, parentId, startEdit = true, at = null){   /* at = { id,
   const ch = [r]; if (parentId) { const par = pages.get(parentId); par.open = true; ch.push(par); }
   if (at) { const sib = rowKids(pid); const k = sib.findIndex(x => x.id === at.id); sib.splice(k < 0 ? sib.length : k + (at.above ? 0 : 1), 0, r); sib.forEach((x, i) => { x.order = i; }); ch.push(...sib.filter(x => x !== r)); }
   await savePages(ch);
-  if (currentId === d.id) {
+  if (dbShown(d.id)) {
     renderDb();
-    const td = document.querySelector(`#dbHost tr[data-id="${r.id}"] td.cell.t`);
+    const td = dbHostEl().querySelector(`tr[data-id="${r.id}"] td.cell.t`);
     if (startEdit && td) { td.scrollIntoView({ block: 'nearest' }); editValue(d, titleProp(d), r, td, renderDb); }
   } else renderProps();
   return r;
@@ -4665,12 +4915,12 @@ function rowMenu(anchor, d, r, out){
     { t: 'Change icon…', ic: '🙂', fn: () => openIconPicker(r.id) },
     { t: 'Color tag', ic: '🏷', sub: () => tagEntries(r.id) },
     null,
-    { t: 'Delete (move to Trash)', ic: '🗑', fn: () => { if (confirm(`Delete “${titleOf(r)}”${rowKids(r.id).length ? ' and its sub-items' : ''}? It goes to the 🗑 Trash, where you can restore it.`)) trashRows([r.id]); } }
-  ], { title: titleOf(r), foot: pageInfo(r) });
+    { t: 'Move to Trash', ic: '🗑', fn: () => { if (confirm(`Move “${titleOf(r)}”${rowKids(r.id).length ? ' and its sub-items' : ''} to the 🗑 Trash? You can restore it from there.`)) trashRows([r.id]); } }
+  ], { title: titleOf(r), foot: pageInfo(r), cfg: "row", cfgTitle: "Row ⋯" });
 }
 function deleteSelectedRows(){
   const ids = [...dbState.sel].filter(id => live(pages.get(id))); if (!ids.length) return;
-  if (!confirm(`Delete ${ids.length} selected row${ids.length > 1 ? 's' : ''}${ids.some(id => rowKids(id).length) ? ' (with their sub-items)' : ''}?\nThey go to the 🗑 Trash, where you can restore them.`)) return;
+  if (!confirm(`Move ${ids.length} selected row${ids.length > 1 ? 's' : ''}${ids.some(id => rowKids(id).length) ? ' (with their sub-items)' : ''} to the 🗑 Trash?\nYou can restore them from there.`)) return;
   trashRows(ids);
 }
 /* move a row by hand (CX-9: 2.3.1): DT = drag ⠿ · MB = touch and hold ⠿ ½ s, then slide · a short click or tap opens the row menu */
@@ -4678,11 +4928,11 @@ function rowDragStart(e, d, v, out){
   const h = e.target.closest('[data-rowh]'); if (!h || (e.pointerType === 'mouse' && e.button !== 0)) return;
   const tr = h.closest('tr[data-id]'), r = tr && pages.get(tr.dataset.id); if (!r) return;
   e.preventDefault(); try { h.setPointerCapture(e.pointerId); } catch {}
-  const touch = e.pointerType !== 'mouse', wrap = $('#dbHost .dbWrap'), line = $('#bhLine'), pv = $('#pageView');
+  const touch = e.pointerType !== 'mouse', wrap = dbEl('.dbWrap'), line = $('#bhLine'), pv = $('#pageView');
   const st = { x: e.clientX, y: e.clientY, on: false, moved: false, target: null }; let lastY = e.clientY, raf = 0;
   const own = new Set([r.id, ...descendants(r.id).map(x => x.id)]);
   const target = (y) => {
-    let best = null; for (const row of document.querySelectorAll('#dbHost tbody tr[data-id]')) { const rr = row.getBoundingClientRect(); if (y >= rr.top && y <= rr.bottom) { best = row; break; } }
+    let best = null; for (const row of dbHostEl().querySelectorAll('tbody tr[data-id]')) { const rr = row.getBoundingClientRect(); if (y >= rr.top && y <= rr.bottom) { best = row; break; } }
     if (!best || own.has(best.dataset.id)) { line.style.display = 'none'; return null; }
     const rr = best.getBoundingClientRect(), wr = wrap.getBoundingClientRect(), before = y < rr.top + rr.height / 2;
     Object.assign(line.style, { display: 'block', left: wr.left + 'px', width: wr.width + 'px', top: (before ? rr.top - 2 : rr.bottom - 1) + 'px' });
@@ -4750,7 +5000,7 @@ function viewMenu(anchor, d, v){
     ...(i > 0 ? [['← Move it left', () => move(-1)]] : []),
     ...(i < d.db.views.length - 1 ? [['→ Move it right', () => move(1)]] : []),
     ...(d.db.views.length > 1 ? [null, ['🗑 Delete this view', async () => { if (!confirm(`Delete the view “${v.name}”? (Rows are not deleted.)`)) return; d.db.views.splice(i, 1); d.db.view = d.db.views[0].id; await saveDb(d); renderDb(); }]] : [])
-  ], 'View: ' + v.name);
+  ], 'View: ' + v.name, 'view');
 }
 function dbMoreMenu(anchor, d, v, cols, out){
   richMenu(anchor, [
@@ -4766,8 +5016,9 @@ function dbMoreMenu(anchor, d, v, cols, out){
     null,
     { t: 'Export this view as CSV', ic: '⤓', fn: () => exportCsv(d, cols, out) },
     { t: 'Paste rows from a table…', ic: '📋', fn: () => pasteGridDialog(`📋 Paste rows into “${esc(titleOf(d))}”`, (g) => mapGridDialog(g, d, (res) => addGridRows(res, d))) },
-    { t: 'Import a CSV as a new database…', ic: '⤒', fn: () => { csvParent = d.parentId || null; $('#csvFile').click(); } }
-  ], { title: titleOf(d) });
+    { t: 'Import a CSV as a new database…', ic: '⤒', fn: () => { csvParent = d.parentId || null; $('#csvFile').click(); } },
+    ...(d.id === currentId && dbHostEl().id === 'dbHost' ? [null, { t: d.dbPos === 'bottom' ? 'Move to the top of the page (above the text)' : 'Move to the bottom of the page (below the text)', ic: '↕', k: 'dbPos', fn: async () => { d.dbPos = d.dbPos === 'bottom' ? undefined : 'bottom'; await saveDb(d); renderDb(); toast(`The database is now at the ${d.dbPos === 'bottom' ? 'bottom of the page, below' : 'top of the page, above'} the text.`); } }] : [])
+  ], { title: titleOf(d), cfg: "dbMore", cfgTitle: "Database ⋯" });
 }
 /* Edit this view (CX-7 additional 1.7.1, CX-8: 4.1.1): name, fields shown + order, sort levels, group, freeze */
 function viewDialog(d, v, focus){
@@ -4848,6 +5099,7 @@ function fieldsDialog(d, o = {}){
     const extra = (p) => (p.type === 'select' || p.type === 'multi') ? `<button data-choices>Choices (${(p.opts || []).length})…</button>`
       : p.type === 'number' ? `<select data-k="fmt"><option value="">1,234.5</option><option value="usd" ${p.fmt === 'usd' ? 'selected' : ''}>$1,234.50</option></select>`
       : p.type === 'formula' ? `<button data-formula title="${esc(p.formula || 'No formula yet')}">ƒ Formula…</button>`
+      : p.type === 'date' ? `<button data-datefmt title="How the dates show (typing stays year-month-day)">📅 ${esc(fmtDate(todayIso(), p.df))}…</button>`
       : p.type === 'relation' ? `<select data-k="target"><option value="">→ pick a database</option>${dbs.map(x => `<option value="${x.id}" ${p.target === x.id ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}</select>` : '';   /* CX-9: 5.6.1 — each box only as wide as its words */
     const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? '<span class="small muted" style="padding:0 6px">Aa each row\'s name</span>' : `<select data-k="type" title="Field type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l.replace(/ \(.*\)$/, ''))}</option>`).join('')}</select>${extra(p)}<button data-del title="Delete this field">🗑</button>`}</div>`; };
     modal(`<h3>⚙ DB Fields · ${esc(titleOf(d))}</h3>
@@ -4870,6 +5122,7 @@ function fieldsDialog(d, o = {}){
       if (e.target.closest('[data-del]')) { if (!p._new && !confirm(`Delete the field “${p.name}” and its values in every row?`)) return; work.splice(work.indexOf(p), 1); draw(); }
       else if (e.target.closest('[data-choices]')) choicesDialog(p, () => draw());
       else if (e.target.closest('[data-formula]')) formulaDialog(p, d, () => draw());
+      else if (e.target.closest('[data-datefmt]')) dateFmtDialog(p, work, () => draw());
     };
     $('#pdAdd').onclick = () => { const np = { id: newId(), name: 'New field', type: 'text', _new: true, _vhide: false }; work.push(np); focusId = np.id; draw(); };
     $('#pdCancel').onclick = closeModal;
@@ -4879,6 +5132,30 @@ function fieldsDialog(d, o = {}){
   draw();
 }
 const propsDialog = (d, addNew) => fieldsDialog(d, { addNew });
+const todayIso = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+/* 📅 Date format window (CX-13: 4.3.1): a common format, or your own made from the tokens */
+function dateFmtDialog(p, work, back){
+  let f = p.df || DATE_FMT_DEF; const t = todayIso();
+  const draw = () => {
+    modal(`<h3>📅 Date format · ${esc(p.name)}</h3>
+      <p class="small muted" style="margin-top:0">How the dates in this field show. Typing a date and the 📅 calendar stay year-month-day. Today shows as:</p>
+      <div class="dfPrev" id="dfPrev">${esc(fmtDate(t, f))}</div>
+      <div class="dfList" id="dfList">${DATE_PRESETS.map(x => `<button data-f="${esc(x)}" class="${x === f ? 'on' : ''}"><b>${esc(fmtDate(t, x))}</b><span class="muted small">${esc(x)}${x === DATE_FMT_DEF ? ' · default' : ''}</span></button>`).join('')}</div>
+      <label class="small"><b>Your own format</b> (tap a part to add it; any other text in [brackets])<br><input id="dfOwn" value="${esc(f)}" style="width:100%;font-family:Consolas,monospace"></label>
+      <div class="dfTok">${DATE_TOKENS.map(([k, l]) => `<button data-tok="${k}" title="${esc(l)}"><code>${k}</code> ${esc(fmtDate(t, k))}</button>`).join('')}<button data-tok="[ ]" title="Text in brackets is shown as typed, e.g. [Week of ]"><code>[text]</code> as typed</button></div>
+      <label class="tog small" style="margin-top:8px"><input type="checkbox" id="dfAll"> Use it for every date field in this database (${work.filter(x => x.type === 'date').length})</label>
+      <div class="btns"><button id="dfDef">⟲ Default (${esc(fmtDate(t, DATE_FMT_DEF))})</button><span style="flex:1"></span><button id="dfCancel">Cancel</button><button id="dfOk" class="on">Done</button></div>`);
+    const own = $('#dfOwn'), prev = () => { $('#dfPrev').textContent = fmtDate(t, own.value.trim() || DATE_FMT_DEF); document.querySelectorAll('#dfList button').forEach(b => b.classList.toggle('on', b.dataset.f === own.value.trim())); };
+    own.oninput = prev;
+    $('#dfList').onclick = (e) => { const b = e.target.closest('[data-f]'); if (!b) return; own.value = b.dataset.f; prev(); };
+    $('#modalBox .dfTok').onclick = (e) => { const b = e.target.closest('[data-tok]'); if (!b) return; const s = own.selectionStart ?? own.value.length, k = b.dataset.tok; own.value = own.value.slice(0, s) + k + own.value.slice(own.selectionEnd ?? s); own.focus(); const at = s + (k === '[ ]' ? 1 : k.length); own.setSelectionRange(at, at); prev(); };
+    $('#dfDef').onclick = () => { own.value = DATE_FMT_DEF; prev(); };
+    $('#dfCancel').onclick = back;
+    $('#dfOk').onclick = () => { f = own.value.trim() || DATE_FMT_DEF; (($('#dfAll').checked) ? work.filter(x => x.type === 'date') : [p]).forEach(x => { x.df = f; }); back(); };
+    enterSaves('#dfOk');
+  };
+  draw();
+}
 function choicesDialog(p, back, saveLabel){
   p.opts = p.opts || [];
   const draw = () => {
@@ -4919,7 +5196,11 @@ function formulaDialog(p, d, back, saveLabel, st){
       <label class="tog" title="Thousands separator"><input type="checkbox" id="fxSep"> 1,000</label>
       <div id="fxConvW" style="width:100%"><span class="small"><b>💱 Also show in</b> (converted at today's rates):</span>
         <div class="fxChips" id="fxTo">${curList().map(k => `<button data-to="${k}" title="${esc(FX_NAME[k])}">${k}</button>`).join('')}</div>
-        <label class="tog small"><input type="checkbox" id="fxOnly"> Show only the converted amounts</label> <button id="fxRates" class="small">💱 Rates and order…</button></div></div>
+        <label class="tog small"><input type="checkbox" id="fxOnly"> Show only the converted amounts</label> <button id="fxRates" class="small">💱 Rates, order, US$…</button>
+        <div id="fxLayW"><span class="small"><b>Layout</b>: {1} = the first amount, {2} the second… Any other characters show as typed; amounts left out are added after a ·</span>
+          <div class="fxChips" id="fxLays">${CUR_LAYS.map(l => `<button data-lay="${esc(l)}">${esc(l)}</button>`).join('')}</div>
+          <input id="fxLayC" placeholder="Your own, e.g. {1} ≈ {2} or ({2}) {1}" style="width:100%;font-family:Consolas,monospace">
+          <span class="small"><b>Look of each amount</b>:</span><div id="fxParts"></div></div></div></div>
     <div class="btns"><button id="fxCancel">Cancel</button><button id="fxOk" class="on">${saveLabel || 'Done'}</button></div>`, true);
   const ta = $('#fxT');
   /* the help card follows the function the cursor is in (its current part in green), or the one under the mouse in the list */
@@ -4950,6 +5231,10 @@ function formulaDialog(p, d, back, saveLabel, st){
     $('#fxSt').value = nf.style || ''; $('#fxCur').value = nf.cur || 'USD'; $('#fxCur').style.display = $('#fxConvW').style.display = nf.style === 'currency' ? '' : 'none';
     document.querySelectorAll('#fxTo [data-to]').forEach(b => { const k = b.dataset.to, base = k === (nf.cur || 'USD'); b.classList.toggle('on', !base && (nf.to || []).includes(k)); b.disabled = base; });
     $('#fxOnly').checked = !!nf.only;
+    { const base = nf.cur || 'USD', codes = [...(nf.only && (nf.to || []).length ? [] : [base]), ...(nf.to || []).filter(k => k !== base)];   /* CX-13 add. 3.1.1 */
+      if (document.activeElement !== $('#fxLayC')) $('#fxLayC').value = nf.lay || '';
+      document.querySelectorAll('#fxLays [data-lay]').forEach(b => b.classList.toggle('on', b.dataset.lay === (nf.lay || CUR_LAYS[0])));
+      $('#fxParts').innerHTML = codes.map((k, i) => { const s = (nf.ps || {})[i + 1] || {}; return `<div class="fxPart" data-n="${i + 1}"><code>{${i + 1}}</code> <b>${k}</b> <span class="muted small">${esc(fmtCur(1234.5, k, nf))}</span><button data-ps="b" class="${s.b ? 'on' : ''}" title="Bold"><b>B</b></button><button data-ps="i" class="${s.i ? 'on' : ''}" title="Italic"><i>I</i></button><label class="small" title="Text color">Color <input type="color" data-ps="c" value="${s.c || '#888888'}"></label>${s.c ? `<span class="fxSw" style="background:${esc(s.c)}"></span><button data-ps="cx" title="Back to the normal text color">✕ Color</button>` : ''}</div>`; }).join(''); }
     $('#fxDecV').textContent = nf.dec == null ? 'Auto' : nf.dec + ' dp'; $('#fxSep').checked = nf.sep !== false;
     const tmp = { ...p, formula: ta.value, nf };
     if (!ta.value.trim()) { $('#fxOut').innerHTML = '<span class="muted">Type a formula; the first rows show its result here.</span>'; return; }
@@ -4962,6 +5247,11 @@ function formulaDialog(p, d, back, saveLabel, st){
   $('#fxCur').onchange = (e) => { nf.cur = e.target.value; show(); };
   $('#fxTo').onclick = (e) => { const b = e.target.closest('[data-to]'); if (!b || b.disabled) return; const k = b.dataset.to, l = (nf.to || []).filter(x => x !== k); if (l.length === (nf.to || []).length) l.push(k); nf.to = curList().filter(x => l.includes(x)); if (!nf.to.length) delete nf.to; show(); };
   $('#fxOnly').onchange = (e) => { nf.only = e.target.checked || undefined; show(); };
+  $('#fxLays').onclick = (e) => { const b = e.target.closest('[data-lay]'); if (!b) return; nf.lay = b.dataset.lay === CUR_LAYS[0] ? undefined : b.dataset.lay; show(); };
+  $('#fxLayC').oninput = (e) => { nf.lay = e.target.value.trim() || undefined; show(); };
+  const setPs = (n, fn) => { const ps = nf.ps = { ...(nf.ps || {}) }; const s = { ...(ps[n] || {}) }; fn(s); Object.keys(s).forEach(k => { if (!s[k]) delete s[k]; }); if (Object.keys(s).length) ps[n] = s; else delete ps[n]; if (!Object.keys(ps).length) delete nf.ps; show(); };
+  $('#fxParts').onclick = (e) => { const b = e.target.closest('button[data-ps]'); if (!b) return; const n = +b.closest('.fxPart').dataset.n, k = b.dataset.ps; setPs(n, (s) => { if (k === 'cx') delete s.c; else s[k] = !s[k]; }); };
+  $('#fxParts').onchange = (e) => { if (e.target.dataset.ps !== 'c') return; const n = +e.target.closest('.fxPart').dataset.n; setPs(n, (s) => { s.c = e.target.value; }); };
   $('#fxRates').onclick = () => { const s = { text: ta.value, nf, name: $('#fxName').value }; currencyDialog(() => formulaDialog(p, d, back, saveLabel, s)); };
   $('#fxDecM').onclick = () => { nf.dec = Math.max(0, (nf.dec ?? 2) - 1); show(); };
   $('#fxDecP').onclick = () => { nf.dec = Math.min(10, (nf.dec ?? 1) + 1); show(); };
@@ -4969,8 +5259,8 @@ function formulaDialog(p, d, back, saveLabel, st){
   $('#fxCancel').onclick = back;
   $('#fxOk').onclick = () => {
     const nm = $('#fxName').value.trim(); if (nm) p.name = nm;
-    p.formula = ta.value.trim(); const c = {}; for (const k of ['style', 'cur', 'dec', 'sep', 'to', 'only']) if (nf[k] != null) c[k] = nf[k];
-    if (c.style !== 'currency') { delete c.cur; delete c.to; delete c.only; } else if (c.to) c.to = c.to.filter(k => k !== (c.cur || 'USD'));
+    p.formula = ta.value.trim(); const c = {}; for (const k of ['style', 'cur', 'dec', 'sep', 'to', 'only', 'lay', 'ps']) if (nf[k] != null) c[k] = nf[k];
+    if (c.style !== 'currency') { delete c.cur; delete c.to; delete c.only; delete c.lay; delete c.ps; } else if (c.to) c.to = c.to.filter(k => k !== (c.cur || 'USD'));
     if (c.to && !c.to.length) { delete c.to; delete c.only; }
     if (Object.keys(c).length) p.nf = c; else delete p.nf;
     if (c.to || /CURRENCY\s*\(/i.test(p.formula)) { const f = fxCfg(); if (!f.used) { f.used = true; saveSettings(); fxRefresh(false); } }
@@ -5164,7 +5454,7 @@ async function saveProps(d, work, vw){
     }
     r.props = pr;
   }
-  d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
+  d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'date' || q.df === DATE_FMT_DEF) delete q.df; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
   const ren = d.db.props.map(p => [old.get(p.id)?.name, p.name]).filter(([a, b]) => a && a !== b);   /* CX-11: 4.1.4.1 — formulas follow renamed fields */
   if (ren.length) for (const p of d.db.props) if (p.type === 'formula' && p.formula) p.formula = fxRename(p.formula, ren);
   for (const p of d.db.props) if (p.type === 'select' || p.type === 'multi') for (const r of rows) { const v = (r.props || {})[p.id]; [].concat(v ?? []).forEach(n => addOpt(p, String(n))); }
@@ -5202,7 +5492,7 @@ function exportCsv(d, cols, out){
   const lines = [[...cols.map(x => x.p.name), 'Parent item'].map(q).join(',')];
   for (const o of out) if (!o.dim) {
     const r = o.r, par = r.parentId !== d.id ? pages.get(r.parentId) : null;
-    lines.push([...cols.map(x => { const v = x.p.type === 'title' ? titleOf(r) : (r.props || {})[x.p.id]; return x.p.type === 'number' ? (isEmpty(v) ? '' : String(v)) : x.p.type === 'check' ? (v ? 'Yes' : 'No') : x.p.type === 'title' ? v : valText(x.p, v); }), par ? titleOf(par) : ''].map(s => q(String(s))).join(','));
+    lines.push([...cols.map(x => { const v = x.p.type === 'title' ? titleOf(r) : (r.props || {})[x.p.id]; return x.p.type === 'number' ? (isEmpty(v) ? '' : String(v)) : x.p.type === 'check' ? (v ? 'Yes' : 'No') : x.p.type === 'title' ? v : x.p.type === 'date' ? String(v ?? '') : valText(x.p, v); }), par ? titleOf(par) : ''].map(s => q(String(s))).join(','));
   }
   download(safeName(`${titleOf(d)} (${stamp()}).csv`), '﻿' + lines.join('\r\n'), 'text/csv');
   toast('CSV saved (opens in Excel or Google Sheets).');
@@ -5301,7 +5591,8 @@ function mapGridDialog(grid, d, done, place){
   const width = Math.max(...grid.rows.map(r => r.length));
   const numLike = (x) => /^[-+$€£¥₫฿\d.,%\s]+$/.test(x);
   const pg = place && pages.get(place.id), canHere = !!(pg && live(pg) && !isDb(pg) && !pg.rowOf);   /* CX-12 add. 7.1: this page, or a new page */
-  const st = { head: grid.head ?? (grid.rows.length > 1 && grid.rows[0].every(x => x && !numLike(x))), map: [], name: 'New database', newPg: !canHere };
+  const canInline = !!(pg && live(pg) && !pg.rowOf && pg.id === currentId && editor && !editor.isDestroyed);   /* CX-13: 2.2.1 — or inside the text */
+  const st = { head: grid.head ?? (grid.rows.length > 1 && grid.rows[0].every(x => x && !numLike(x))), map: [], name: 'New database', where: canHere ? 'top' : canInline ? 'inline' : 'newpg' };
   const fields = d ? d.db.props.filter(p => p.type !== 'formula') : [];
   const build = () => ({
     hdr: Array.from({ length: width }, (_, i) => (st.head && (grid.rows[0][i] || '').trim()) || 'Column ' + (i + 1)),
@@ -5321,9 +5612,13 @@ function mapGridDialog(grid, d, done, place){
   const draw = () => {
     const { hdr, data } = build(), tn = d ? titleProp(d).name : 'Name';
     modal(`<h3>${d ? `📋 Paste rows into “${esc(titleOf(d))}”` : '🗃️ New database from a table'}</h3>
-      ${!d && pg ? `<div class="mgPlace"><label class="tog"><input type="checkbox" id="mgNewPg" ${st.newPg ? 'checked' : ''} ${canHere ? '' : 'disabled'}> 📄 Make it in a new page (inside “${esc(titleOf(pg))}”)</label>
-        <div class="small muted">${!canHere ? 'This page already holds a database, so the new one gets its own page.' : st.newPg ? (place.fromTable ? 'The table’s place becomes a link to the new page.' : 'A new page inside this one.') : `Unticked: the database goes into this page, at the top above its text${place.fromTable ? ', and the table is taken out' : ''}.`}</div></div>` : ''}
-      ${d || (pg && !st.newPg) ? '' : `<label class="small">Database name<br><input id="mgName" value="${esc(st.name)}" style="width:100%"></label>`}
+      ${!d && pg ? `<div class="mgPlace"><label class="small"><b>Where the database goes</b><br><select id="mgWhere" style="width:100%">
+          <option value="top" ${canHere ? '' : 'disabled'}>⬆ This page, at the top (above the text) · default</option>
+          <option value="bottom" ${canHere ? '' : 'disabled'}>⬇ This page, at the bottom (below the text)</option>
+          <option value="inline" ${canInline ? '' : 'disabled'}>↔ Inline: ${place.fromTable ? 'in the text, where the table is' : 'in the text, at the cursor'}</option>
+          <option value="newpg">📄 A new page inside “${esc(titleOf(pg))}”</option></select></label>
+        <div class="small muted">${st.where === 'newpg' ? (place.fromTable ? 'The table’s place becomes a link to the new page.' : 'A new page inside this one.') : st.where === 'inline' ? `The database shows inside the text${place.fromTable ? ' in place of the table' : ''}; it is also a page inside this one (side panel). A page can hold any number of these.` : `The page itself holds the database (one per page)${place.fromTable ? '; the table is taken out' : ''}.`}${!canHere ? ' Top and Bottom: this page already holds a database.' : ''}</div></div>` : ''}
+      ${d || (pg && (st.where === 'top' || st.where === 'bottom')) ? '' : `<label class="small">Database name<br><input id="mgName" value="${esc(st.name)}" style="width:100%"></label>`}
       <label class="tog small" style="margin:8px 0"><input type="checkbox" id="mgHead" ${st.head ? 'checked' : ''}> The first row is headings (field names)</label>
       <p class="small muted" style="margin:4px 0">${data.length} row${data.length === 1 ? '' : 's'} · ${width} column${width === 1 ? '' : 's'}. Match each column to a field:</p>
       <div class="mgList">${hdr.map((h, i) => { const m = st.map[i], ex = data.map(r => r[i]).filter(Boolean).slice(0, 3).join(' · ');
@@ -5334,7 +5629,7 @@ function mapGridDialog(grid, d, done, place){
     document.querySelectorAll('.mgRow').forEach(r => { const m = st.map[+r.dataset.i]; r.querySelector('[data-to]').value = m.to; r.classList.toggle('skip', m.to === 'skip'); });
     const keep = () => { if ($('#mgName')) st.name = $('#mgName').value; };
     $('#mgHead').onchange = (e) => { keep(); st.head = e.target.checked; defaults(); draw(); };
-    if ($('#mgNewPg')) $('#mgNewPg').onchange = (e) => { keep(); st.newPg = e.target.checked; draw(); };
+    if ($('#mgWhere')) { $('#mgWhere').value = st.where; $('#mgWhere').onchange = (e) => { keep(); st.where = e.target.value; draw(); }; }
     $('#modalBox .mgList').onchange = (e) => {
       const r = e.target.closest('.mgRow'); if (!r) return; const m = st.map[+r.dataset.i];
       if (e.target.matches('[data-to]')) { const v = e.target.value; if (v === 'title' || v !== 'new' && v !== 'skip') st.map.forEach(x => { if (x !== m && x.to === v) x.to = v === 'title' ? 'new' : 'skip'; }); m.to = v; keep(); draw(); }
@@ -5346,7 +5641,8 @@ function mapGridDialog(grid, d, done, place){
       keep(); if (!data.length) { toast('There are no rows to add.'); return; }
       if (st.map.some(m => m.to === 'new' && !m.name.trim())) { toast('Every new field needs a name.'); return; }
       if (!st.map.some(m => m.to !== 'skip')) { toast('Match at least one column to a field.'); return; }
-      closeModal(); done({ name: st.name.trim() || 'New database', hdr, data, map: st.map, here: !!(pg && canHere && !st.newPg) });
+      const where = pg ? st.where : 'newpg';
+      closeModal(); done({ name: st.name.trim() || 'New database', hdr, data, map: st.map, where, here: where === 'top' || where === 'bottom' });
     };
   };
   defaults(); draw();
@@ -5379,23 +5675,24 @@ async function gridToDb(res, d, parentId){
 }
 async function addGridRows(res, d){
   const { made } = await gridToDb(res, d);
-  if (currentId === d.id) { dbState.sel = new Set(made.map(x => x.id)); renderDb(); renderTree(); }
+  if (dbShown(d.id)) { dbState.sel = new Set(made.map(x => x.id)); renderDb(); renderTree(); }
   toast(`Added ${made.length} row${made.length === 1 ? '' : 's'}. They are ticked: 🗑 Move to Trash (in the bar) takes them out again.`, 7000);
 }
 /* the open page itself becomes the database (it shows at the top, above the page's text) */
 async function gridIntoPage(res, p){
   const v = { id: newId(), name: 'All', filters: {}, sort: [], cols: [] }, tm = res.map.find(m => m.to === 'title');
   p.db = { props: [{ id: 'title', name: tm ? tm.name.trim() || 'Name' : 'Name', type: 'title' }], views: [v], view: v.id };
-  p.style = { ...(p.style || {}), width: (p.style || {}).width || 'wide' };
+  p.style = { ...(p.style || {}), width: (p.style || {}).width || 'wide' }; p.dbPos = res.where === 'bottom' ? 'bottom' : undefined;
   return gridToDb(res, p);
 }
 async function newDbFromGrid(res, parentId){
   if (res.here && parentId) {
     const p = pages.get(parentId); if (currentId === parentId) await flushSave();
     const { made } = await gridIntoPage(res, p); renderTree(); await openPage(p.id, undefined, currentId === p.id ? { navI: nav.i } : {});
-    toast(`This page now holds the database (${made.length} rows), at the top above its text. ⚙ DB Fields changes names and types.`, 6500);
+    toast(`This page now holds the database (${made.length} rows), ${p.dbPos === 'bottom' ? 'at the bottom below' : 'at the top above'} its text. ⚙ DB Fields changes names and types.`, 6500);
     return p;
   }
+  if (res.where === 'inline' && parentId && parentId === currentId && editor) return dbInlineAt(pages.get(parentId), null, res.at ?? editor.state.selection.from, res);
   const { d, made } = await gridToDb(res, null, parentId);
   renderTree(); await openPage(d.id);
   toast(`New database “${titleOf(d)}”: ${made.length} rows. ⚙ DB Fields changes names and types.`, 6000);
@@ -5435,7 +5732,14 @@ function tableToDb(pos){
       if (at != null) editor.chain().deleteRange({ from: at, to: at + node.nodeSize }).run();
       await flushSave(); const p = pages.get(srcId), { made } = await gridIntoPage(res, p);
       renderTree(); await openPage(p.id, undefined, { navI: nav.i });
-      toast(`The table is now this page's database (${made.length} rows), at the top above the text.`, 7000);
+      toast(`The table is now this page's database (${made.length} rows), ${p.dbPos === 'bottom' ? 'at the bottom below' : 'at the top above'} the text.`, 7000);
+      return;
+    }
+    if (res.where === 'inline') {   /* CX-13: 2.2.1 — the database takes the table's place in the text */
+      const p = pages.get(srcId), { d, made } = await gridToDb(res, null, srcId);
+      if (currentId === srcId && editor) { if (at != null) editor.chain().insertContentAt({ from: at, to: at + node.nodeSize }, { type: 'dbEmbed', attrs: { db: d.id } }).run(); else insertBlockAt(editor.state.selection.from, { type: 'dbEmbed', attrs: { db: d.id } }); }
+      p.open = true; await savePages([p]); await flushSave(); renderTree();
+      toast(`The table is now the database “${titleOf(d)}” (${made.length} rows), in its place in the text.`, 7000);
       return;
     }
     const { d, made } = await gridToDb(res, null, srcId);
@@ -5510,7 +5814,7 @@ async function createSamples(){
   add(0, '💡', 'Light bulbs (LED)', 0, 'Household', 'Hardware Depot', 1, 'pack', 8.99, 'As needed', 'Low');
   add(0, '🫒', 'Olive oil', 0, 'Pantry', 'Online order', 1, 'bottle', 11.49, 'Monthly', 'Normal', null, ['organic']);
   await savePages([shop, stores, ...storeRows, ...rows], 0);
-  await db.putDoc(shop.id, await seedDoc(`<p>A <b>sample database</b> for W03, made with dummy data. Delete it any time (side panel ⋯ → Move to Trash).</p><ul><li><p><b>Views:</b> “All items” and “This week's list” (filtered to ☑ On list, sorted by Category).</p></li><li><p><b>Sub-items:</b> “Taco night kit”, “Cleaning supplies” (with “Trash bags” inside it) and “Pharmacy run” open with ▸.</p></li><li><p><b>Relation:</b> the Store column links to the <a href="#page:${stores.id}">Stores (sample)</a> database.</p></li><li><p>Tap a cell to edit it; ↗ opens a row as a full page with its own notes.</p></li></ul>`));
+  await db.putDoc(shop.id, await seedDoc(`<p>A <b>sample database</b> for W03, made with dummy data. Move it to the Trash any time (side panel ⋯ → Move to Trash).</p><ul><li><p><b>Views:</b> “All items” and “This week's list” (filtered to ☑ On list, sorted by Category).</p></li><li><p><b>Sub-items:</b> “Taco night kit”, “Cleaning supplies” (with “Trash bags” inside it) and “Pharmacy run” open with ▸.</p></li><li><p><b>Relation:</b> the Store column links to the <a href="#page:${stores.id}">Stores (sample)</a> database.</p></li><li><p>Tap a cell to edit it; ↗ opens a row as a full page with its own notes.</p></li></ul>`));
   return shop;
 }
 async function seedDoc(html){
@@ -5638,7 +5942,7 @@ async function syncOnce(cfg){
   for (const [path, sha] of finalSha) if (after.has(path)) baseOut[path] = sha;   /* what GitHub now holds; a file written differently here is simply sent once next time */
   await db.putMeta('syncBase', baseOut);
   if (nDown) {
-    renderTree(); renderCrumbs(); renderFoot(); renderPageBar(); renderProps(); renderDb();
+    renderTree(); renderCrumbs(); renderFoot(); renderPageBar(); renderProps(); renderAllDbs();
     const cp = pages.get(currentId); if (cp) { $('#pageTitle').value = cp.title || ''; renderHeadIcon(); }
     if (!live(cp)) { const first = kids(null)[0]; if (first) await openPage(first.id); }
   }
@@ -5717,7 +6021,7 @@ async function settingsDialog(section){
     ${s.bulletSchemes.length ? `<div class="fr"><label>Your bullet schemes</label>${s.bulletSchemes.map(x => `<button data-edit="${x.id}">✎ ${esc(x.name)}</button>`).join('')}</div>` : ''}
     <div class="fr"><label></label><button id="stNewBul">＋ New bullet scheme…</button></div>
     <h4>Turn into menu</h4>
-    <div class="fr"><label>Items shown and their order</label><button id="stTurn" title="Opens in place of Settings: save your other Settings changes first">⚙ Choose items…</button><span class="small muted">${(settings.turn?.off || []).length ? `${settings.turn.off.length} hidden` : 'All shown'}</span></div>
+    <div class="fr"><label>Items shown and their order</label><button id="stTurn" title="Opens in place of Settings: save your other Settings changes first">⚙ Configure this menu…</button><span class="small muted">${(settings.menus?.turn?.off || settings.turn?.off || []).length ? `${(settings.menus?.turn?.off || settings.turn?.off).length} hidden` : 'All shown'} · every other menu: ⚙ Configure this menu… at its bottom</span></div>
     <h4>Backups</h4>
     ${canFolder ? `<div class="fr"><label>Backup folder</label><span id="stDir"><b>${dir ? '📁 ' + esc(dir.name) : 'Downloads (no folder chosen)'}</b></span><button id="stDirPick">📁 Choose folder…</button>${dir ? '<button id="stDirForget">Forget</button>' : ''}</div>`
       : `<p class="small muted">Backups go to Downloads: this browser can't choose a folder (phones never can).</p>`}
@@ -5812,13 +6116,17 @@ async function aboutDialog(){
       <li>Column ▾ menu: sort (＋ Add as next sort level; DT: Shift+click a heading), filter, search in this field, group, freeze, hide, insert, calculate. ⚙ DB Fields lists every field and brings hidden ones back.</li>
       <li>Tick rows for ✏️ Bulk edit (several fields at once) or ✂ Change text (replace, add, remove, capitals, numbering) with a live preview and ↶ Undo.</li>
       <li>Rows: point at a row (DT) for ＋ and ⠿ left of its tick box. Click ⠿ for the row menu, drag ⠿ to move the row (MB: tap ⠿ for the menu; touch and hold ½ second, then slide). A sorted view asks before it drops its sort.</li>
-      <li>Delete rows: tick them, then 🗑 in the top toolbar, 🗑 in the selection bar, or (DT) the Delete key. They go to the Trash.</li>
+      <li>Move rows to the Trash: tick them, then 🗑 in the top toolbar, 🗑 in the selection bar, or (DT) the Delete key.</li>
+      <li>Words (CX-13 add. 2): <b>Move to Trash</b> = it goes to the 🗑 Trash and can be restored (pages, rows, databases). <b>Delete</b> = gone at once, with no Trash (a field, a view, a choice, a comment, a block of text: ↶ Undo brings a block back). <b>Delete forever</b> = only inside the Trash.</li>
       <li>Page bar (top right of every page and record): 🔗 copy its link · ☆ add to Favorites · ⋯ copy, duplicate (with or without content), move, layout, 🔒 lock, present, import, export.</li>
       <li>← Back / → Forward (left end of the top bar; DT: Alt+← / Alt+→): the pages you opened, in order, like a web browser. Not Undo.</li>
       <li>Tables → databases: on a database page, DT Ctrl+V with a copied table (Excel, Sheets, a web page, a Cortex table) adds its rows; ⋯ → 📋 Paste rows from a table… works on MB too. ⠿ on a Cortex table → 🗃️ Turn into a database…; ⋯ (top right) → 📋 New database from a table…. A window matches each column to a field or makes a new one. A new database goes into the same page (at the top) unless you tick “Make it in a new page”.</li>
       <li>Database tables (DT): drag the border between two cells anywhere (rows or footer) to change a column's width; drag the line under a row to change its height (double-click that line: back to normal; ⋯ → Reset row heights).</li>
       <li>ƒ Formulas: the help card shows how to use the function the cursor is in, as in Excel. Example of a condition: <code>IF([On List], [Qty] * [Unit $], "N/A")</code>. Enter saves most windows; Shift+Enter makes a new line in a formula.</li>
-      <li>Turn into menu: ⚙ Choose what this menu shows… (at its bottom, or ⚙ Settings) picks and orders its items. 💱 Currencies and rates… → ＋ Add a currency adds any other currency.</li>
+      <li>⚙ Configure this menu… (at the bottom of every action menu, and ⚙ Settings → Turn into menu): tick what it shows, drag ⠿ to order, ＋ Add a line (as many as you like) to group items. One layout per menu, used wherever it opens. 💱 Currencies and rates… → ＋ Add a currency adds any other currency; US dollar shows as $, US$ or USD$.</li>
+      <li>Databases in a page: 🗃️ Database (inside this page) asks where: ⬆ Top (default) or ⬇ Bottom of the page (the page's own database, one per page; database ⋯ → Move to the top / bottom changes it), or ↔ Inline: in the text at the cursor (any number per page; each is also a page inside this one). A table → database can go Inline, in the table's place.</li>
+      <li>Dates: ⚙ DB Fields → 📅 next to a date field picks how its dates show (2026-12-25, 12/25/2026, Fri, Dec 25, 2026…, or your own with YYYY MM DD, dddd = Friday, ddd = Fri, DDDD = FRIDAY, DDD = FRI…). Typing and the calendar stay year-month-day.</li>
+      <li>Currency formulas: Layout puts the amounts together your way ({1} ({2}), {1} [{2}]…), and each amount can be bold, italic or colored. Functions: RANK and COUNTIF read a whole column.</li>
       <li>💱 Currencies: a ƒ Formula in $ Currency can also show other currencies, converted at daily rates (⋯ → 💱 Currencies and rates… sets the order and the rates). CURRENCY(x, "USD", "TWD") converts inside a formula. Renaming a field renames it inside formulas.</li>
       <li>🔁 Linked blocks: ⠿ → Copy link to block, then paste the link into any page. The copy edits like any block, and every change goes back to the source (hover the 🔁 tag to see where it comes from; ↗ Source opens it; 🔗 Plain link turns it back into a link). Opening a block link shows its page and flashes the block.</li>
       <li>Turn into (Text ▾ or ⠿): Heading 4, 📄 Page (the line becomes a link to a new page inside this one), 📂 Page in… (pick where it goes), 🗃️ Database (choose its first fields).</li>
