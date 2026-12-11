@@ -533,6 +533,7 @@ button.kn:hover{border-color:#ff7a00;background:var(--hover)}
 @media (hover:hover){ .dbt tr:hover .tcell .addIc{display:inline-block} .tcell .addIc:hover{border-color:var(--green);color:var(--ink)} }
 #dbFiltBtn .fx{margin-left:6px;padding:0 6px;border-left:1px solid rgba(0,0,0,.35);font-weight:800}
 .dbt tfoot td.calcOn{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+.dbt tfoot .calcK{display:block;text-align:center;color:#0a2a8c;font-weight:700;font-size:11px;margin-top:1px}
 #typoPanel{position:fixed;z-index:90;display:none;width:min(300px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px}
 #typoPanel.show{display:block}
 #typoPanel h4{margin:0 26px 8px 0;font-size:13.5px;overflow-wrap:anywhere}
@@ -765,7 +766,7 @@ td.cell.roll{position:relative}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06k</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06l</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -901,7 +902,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06k';
+const BUILD = 'W06l';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -2431,7 +2432,7 @@ function renderFoot(){
   };
   const body = (t) => {
     if (t.dataset.tipk !== 'pill') return esc(t.dataset.tip);
-    const o = t.dataset.open === '1', ks = +t.dataset.ks, kt = +t.dataset.kt, kl = +t.dataset.kl, kf = t.dataset.kf === '1';
+    const o = t.dataset.ko === '1', ks = +t.dataset.ks, kt = +t.dataset.kt, kl = +t.dataset.kl, kf = t.dataset.kf === '1';
     return `<span class="pl">${o ? 'Shown' : 'Folded'}: ${kf && ks !== kt ? `${ks} of ${kt}` : kt} DIRECT sub-items <span class="o">[orange]</span></span>`
       + `<span class="pl">${kl} ALL lowest sub-items, including nested sub-sub-items <span class="bl">[blue]</span></span>`
       + `<span class="pl c">(totals fields count ALL lowest sub-items)</span>`
@@ -5109,7 +5110,7 @@ function cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown = kidsN){
     const own = r.noIcon ? false : !!(r.icon || (r.icons && r.icons.length)), lowN = kidsN ? leafCount(r) : 0;
     /* W06k (CX-21: 1.1–2.1) — the tip is drawn by the tip code from these numbers; DT: move onto it, click to keep it; MB: touch and hold the pill */
     const kS = filtering ? kidsShown : kidsN;
-    const pill = kidsN ? `<button class="kn" data-act="fold" data-tip="pill" data-tipk="pill" data-tiphold data-open="${open ? 1 : 0}" data-ks="${kS}" data-kt="${kidsN}" data-kl="${lowN}" data-kf="${filtering ? 1 : 0}">${open ? '▾' : '▸'}<b class="knD">${kS}</b>${lowN !== kS ? `<b class="knL">${lowN}</b>` : ''}</button>` : '';
+    const pill = kidsN ? `<button class="kn" data-act="fold" data-tip="pill" data-tipk="pill" data-tiphold data-ko="${open ? 1 : 0}" data-ks="${kS}" data-kt="${kidsN}" data-kl="${lowN}" data-kf="${filtering ? 1 : 0}">${open ? '▾' : '▸'}<b class="knD">${kS}</b>${lowN !== kS ? `<b class="knL">${lowN}</b>` : ''}</button>` : '';
     return `<td class="cell t${wrap}" data-p="${x.p.id}"${cellCss(x.p)}><div class="tcell" style="padding-left:${depth * 18}px"><span class="tt${r.title ? '' : ' muted'}">${own ? `<span class="ricon" title="Change icon">${iconHTML(r)}</span>` : ''}${esc(titleOf(r))}${inParent ? `<span class="inPar" title="A sub-item of “${esc(titleOf(inParent))}”"> ↰ ${esc(titleOf(inParent))}</span>` : ''}</span>${pill}${own ? "" : `<span class="ricon addIc" title="Add an icon">☺＋</span>`}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
   }
   const ro = rollOf(x.p, r);
@@ -5212,13 +5213,13 @@ function renderDb(){
   const sorts = (v.sort || []).filter(s => propOf(d, s.p));
   const th = cols.map((x, i) => {
     const si = sorts.findIndex(s => s.p === x.p.id), s = sorts[si];
-    return `<th data-i="${i}" class="${x.c.wrap ? 'wrapH' : ''}"><div class="thIn"><div class="thTop">${x.p.type === 'title' && parents.length ? `<button class="foldAll" data-act="foldAll" title="${anyClosed ? 'Expand all sub-items' : 'Collapse all sub-items'}">${anyClosed ? '▾▾' : '▸▸'}</button>` : ''}<span class="thName" title="${esc(x.p.name)} · click to sort · drag to move · ▾ for more">${esc(x.p.name)}</span></div><div class="thBot"><span class="pic" title="Field type: ${esc((PTYPES.find(t => t[0] === x.p.type) || [0, 'Aa 🔑 Primary field: each row’s name (the title of its page)'])[1])}">${PICON[x.p.type] || ''}</span>${s ? `<span class="sortMk" title="Sort level ${si + 1}">${s.d === 'desc' ? '▼' : '▲'}${sorts.length > 1 ? si + 1 : ''}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button><button class="thMenu" data-colmenu="${i}" title="Sort, filter, group, hide, freeze, insert… (shortcut menu)">▾</button></div></div><span class="grip" title="Drag to change the width"></span></th>`;
+    return `<th data-i="${i}" class="${x.c.wrap ? 'wrapH' : ''}"${x.p.look && !x.p.look.noHead && fieldLookCss(x.p) ? ` style="${esc(fieldLookCss(x.p))}"` : ''}><div class="thIn"><div class="thTop">${x.p.type === 'title' && parents.length ? `<button class="foldAll" data-act="foldAll" title="${anyClosed ? 'Expand all sub-items' : 'Collapse all sub-items'}">${anyClosed ? '▾▾' : '▸▸'}</button>` : ''}<span class="thName" title="${esc(x.p.name)} · click to sort · drag to move · ▾ for more">${esc(x.p.name)}</span></div><div class="thBot"><span class="pic" title="Field type: ${esc((PTYPES.find(t => t[0] === x.p.type) || [0, 'Aa 🔑 Primary field: each row’s name (the title of its page)'])[1])}">${PICON[x.p.type] || ''}</span>${s ? `<span class="sortMk" title="Sort level ${si + 1}">${s.d === 'desc' ? '▼' : '▲'}${sorts.length > 1 ? si + 1 : ''}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button><button class="thMenu" data-colmenu="${i}" title="Sort, filter, group, hide, freeze, insert… (shortcut menu)">▾</button></div></div><span class="grip" title="Drag to change the width"></span></th>`;
   }).join('');
   const rowHTML = ({ r, depth, dim, kidsN, kidsShown, inParent }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"${(v.rowH || {})[r.id] ? ` style="height:${v.rowH[r.id]}px"` : ''}><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a row below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: row menu · touch and hold ½ s, then slide: move' : 'Click: row menu · drag: move this row'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
   const G = v.group ? groupOut(d, v, out) : null;
   const gfold = new Set(v.gfold || []);
   const rowsHtml = G ? G.groups.map(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); return `<tr class="grp"><td colspan="${cols.length + 2}"><span class="gIn"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></span></td></tr>` + (f ? '' : g.units.flat().map(rowHTML).join('')); }).join('') : out.map(rowHTML).join('');
-  const foot = cols.map(x => { const fn = calcOf(v, x.p); return `<td data-calc="${x.p.id}" class="${fn === 'none' ? '' : 'calcOn'}" title="Tap to choose a calculation (${esc(CALCS[fn])})">${fn === 'none' ? '<span style="opacity:.45">Calculate ▾</span>' : fxIsNum(x.p) && curStyled(x.p) ? calcText(x.p, rollRows(x.p, shown.map(o => o.r)), fn, true) : esc(calcText(x.p, rollRows(x.p, shown.map(o => o.r)), fn))}</td>`; }).join('');
+  const foot = cols.map(x => { const fn = calcOf(v, x.p); return `<td data-calc="${x.p.id}" class="${fn === 'none' ? '' : 'calcOn'}" title="Tap to choose a calculation (${esc(CALCS[fn])})">${fn === 'none' ? '<span style="opacity:.45">Calculate ▾</span>' : fxIsNum(x.p) && curStyled(x.p) ? calcText(x.p, rollRows(x.p, shown.map(o => o.r)), fn, true) : esc(calcText(x.p, rollRows(x.p, shown.map(o => o.r)), fn))}${fn === 'none' ? '' : `<span class="calcK">[${esc(CALCS[fn])}]</span>`}</td>`; }).join('');   /* W06l (CX-22: 6.2.1) — the calculation's name, centered below */
   const CKW = isTouch ? 58 : 72;   /* the tick column also holds ＋ and ⠿ (CX-9: 2.3.1) */
   const tw = CKW + 44 + cols.reduce((a, x) => a + cw(x), 0);
   const qp = dbState.qf && propOf(d, dbState.qf);
@@ -5236,7 +5237,7 @@ function renderDb(){
       <button data-act="more" title="Edit view, sort levels, layout, CSV">⋯</button>
       <span class="dbCount${filtering ? ' on' : ''}" title="${filtering ? 'Rows that match the search and filters' : 'Every row in this database'}">${filtering ? `${matched} of ${total} rows` : `${total} row${total === 1 ? '' : 's'}`}</span>
     </div>
-    <div class="dbFilters${dbState.showFilters ? ' open' : ''}">${ff}<button data-act="addFilter" class="plain" title="Filter any field: contains, starts with, is empty, greater than…">＋ Filter…</button>${nAct > 1 ? '<button data-act="clearFilters" class="plain">✕ Clear all</button>' : ''}</div>
+    <div class="dbFilters${dbState.showFilters ? ' open' : ''}">${ff}<button data-act="addFilter" class="plain" title="Filter any field: contains, starts with, is empty, greater than…">＋ Filter…</button>${nAct ? '<button data-act="clearFilters" class="plain" title="Clear every filter">✕ Clear all filters</button>' : ''}</div>
   </div>
   <div class="dbSelBar${sel.size ? ' show' : ''}"><button data-act="selClear" class="on" title="Clear the selection (Esc)">✕ ${sel.size} selected</button><button data-act="bulk" title="Change several fields in every selected row">✏️ Bulk edit…</button><button data-act="btext" title="Replace, add or remove text in one field of every selected row, like a file renamer">✂ Change text…</button><button data-act="selSet">✎ Set a field…</button><button data-act="selDup">⧉ Duplicate</button><button data-act="selTrash">🗑 Move to Trash</button>${lastBulk && lastBulk.dbId === d.id ? `<button data-act="undoBulk" title="${esc(lastBulk.label)}">↶ Undo bulk edit</button>` : ''}</div>
   <div class="dbWrap"><table class="dbt" style="width:${tw}px"><colgroup><col style="width:${CKW}px">${cols.map(x => `<col style="width:${cw(x)}px">`).join('')}<col style="width:44px"></colgroup>
@@ -5363,7 +5364,8 @@ function typoPanel(anchor, d, p){
       <div class="row"><label>Size</label><select data-sz style="flex:1"><option value="">Default</option>${[10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28].map(n => `<option value="${n}" ${L.size === n ? 'selected' : ''}>${n} px</option>`).join('')}</select></div>
       <div class="row"><label>A Text color</label><input type="color" data-cc="fg" value="${hex(L.fg) ? L.fg : '#c0392b'}" title="Custom color"><button data-none="fg" class="${L.fg ? '' : 'on'}">✕ None</button><div class="sw">${sw('fg')}</div></div>
       <div class="row"><label>🖍 Background</label><input type="color" data-cc="bg" value="${hex(L.bg) ? L.bg : '#fff2cc'}" title="Custom color"><button data-none="bg" class="${L.bg ? '' : 'on'}">✕ None</button><div class="sw">${sw('bg')}</div></div>
-      <div class="row" style="margin-bottom:0"><button data-reset style="flex:1">⌫ Reset: plain text, no background</button></div>`;
+      <div class="row"><label style="min-width:0;color:var(--ink);font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-hd ${L.noHead ? '' : 'checked'}> Also style the column heading</label></div>
+      <div class="row" style="margin-bottom:0"><button data-reset style="flex:1">⌫ Reset: plain text, no background</button></div>`;   /* W06l (CX-22: 3.1.1) — the heading matches its cells unless unticked */
   };
   pn.onclick = (e) => {
     const t = e.target;
@@ -5374,7 +5376,7 @@ function typoPanel(anchor, d, p){
     if (t.closest('[data-reset]')) { delete p.look; saveDb(d).then(() => { renderDb(); draw(); }); return; }
     const f = t.closest('[data-font]'); if (f) { fontFieldCb = (nm) => set('font', nm); fontFieldCur = (p.look || {}).font || ''; openFontPop(f, 'field'); }
   };
-  pn.onchange = (e) => { const t = e.target; if (t.matches('[data-sz]')) set('size', t.value ? +t.value : null); else if (t.matches('[data-cc]')) set(t.dataset.cc, t.value); };
+  pn.onchange = (e) => { const t = e.target; if (t.matches('[data-hd]')) set('noHead', t.checked ? null : true); else if (t.matches('[data-sz]')) set('size', t.value ? +t.value : null); else if (t.matches('[data-cc]')) set(t.dataset.cc, t.value); };
   draw(); pn.classList.add('show');
   const r = anchor.getBoundingClientRect(), w = pn.offsetWidth, h = pn.offsetHeight;
   pn.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
@@ -7125,6 +7127,7 @@ async function aboutDialog(){
       <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo whichever you changed last: the page text (typing, new lines, block moves) or a database table (a cell, a tick, a row's name or icon, a new row, a move, Move to Trash). Each one shows a pop-up naming what was undone or redone. With the cursor in the title or in a cell being typed in, they undo that box's typing. The table history lasts until the app is closed.</li>
       <li>W06i: the side panel's edge has a handle (drag it; double-click resets), now also on phones and narrow windows. Tab icons: size and backing (⚙ Settings, or the tab menu → Tab icons); Auto backing puts a plate behind an icon only where it would blend into its tab.</li>
       <li>W06i: in a table, a row's icon sits right before its name (rows with no icon of their own keep no space for one). The sub-item pill folds and opens the row (▸ / ▾): orange = direct sub-items; violet, when different = the lowest rows, which the totals count.</li>
+      <li>W06l: the sub-item pill folds again on click or tap. Aa Typography can also style the column heading (ticked by default). Each footer total shows its calculation's name on its own line, e.g. [Sum]. "✕ Clear all filters" shows whenever a filter is on.</li>
       <li>W06k: the sub-item pill's tip has 4 lines (direct sub-items in orange, all lowest sub-items in blue, what totals count); DT: move onto the tip and click it to keep it open; MB: touch and hold the pill. With a search or filter on, the orange number counts only the sub-items still showing.</li>
       <li>W06k: Column ▾ → Aa Typography opens a panel that stays open for several changes (click outside, ✕ or Esc closes it). DT: hover a row with no icon for ☺＋ (the name does not move). Bulk edit can set or remove icons. The Filters button has a ✕ that clears every filter. Footer totals wrap.</li>
       <li>W06k: find ticks with the table's search box: choose a tick field in ALL FIELDS and type T or F, or type the field's name, a colon and T or F (e.g. on list:t); capitals don't matter. Icon nicknames and groups now sync between devices. Empty pages say "Add content here…".</li>
