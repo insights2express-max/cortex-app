@@ -189,6 +189,8 @@ body.touch #bhAdd{display:none}
 .dbViews{display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px}
 .dbViews button{min-height:28px}
 .dbTools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dbUR{display:inline-flex}.dbUR button{padding-left:9px;padding-right:9px}.dbUR button:first-child{border-radius:6px 0 0 6px}.dbUR button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}.dbUR button:disabled{opacity:.4}
+.swI{display:inline-block;width:14px;height:14px;border:1px solid var(--muted);border-radius:3px;vertical-align:-2px}
 .dbSearch{position:relative;flex:1;min-width:150px;max-width:330px;display:flex}
 #dbQ{width:100%;padding-right:28px}
 #dbQ.active{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
@@ -354,7 +356,26 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
 .icCell .em{font-size:29px;line-height:36px;height:36px}
 .icCell .cap{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.15;margin-top:3px;overflow-wrap:anywhere;display:none}
 #icGrid.names .cap{display:block}
-.icCell.sel{border-color:var(--accent);background:var(--sel)}
+.icCell.sel{border-color:var(--green);background:var(--sel);box-shadow:inset 0 0 0 1px var(--green)}
+/* W06j (CX-19: 3.1.2) — current icons, sections, back to top, nicknames */
+#icCur{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--hover)}
+#icCur .lb{font-size:12.5px;font-weight:700;align-self:center;margin-right:2px}
+.icCurIt{display:inline-flex;align-items:flex-end;gap:1px}
+.icJump{display:flex;flex-direction:column;align-items:center;min-height:0;padding:3px 6px;border-radius:8px;background:var(--panel)}
+.icJump img{width:30px;height:30px;object-fit:contain}.icJump > span:not(.nk){font-size:24px;line-height:30px}
+.icNickB{min-height:0;padding:2px 6px;font-size:13px;border:1px solid var(--muted)!important;background:var(--panel)!important;color:var(--ink)!important;border-radius:6px}
+.icCell .nk,.icJump .nk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%;font-size:10px;font-weight:700;line-height:1.2;color:var(--ink);background:var(--line);border-radius:4px;padding:0 4px;margin-bottom:2px;overflow:hidden;overflow-wrap:anywhere;text-align:center}
+#icQ::-webkit-search-cancel-button{display:none}
+#icFly .nkB{display:inline-block;font-size:14px;font-weight:700;background:var(--line);border-radius:6px;padding:1px 8px;margin-bottom:4px;overflow-wrap:anywhere}
+#icGridWrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+#icGridWrap #icGrid{min-height:0}
+.icSec{grid-column:1/-1;position:sticky;top:-4px;z-index:1;background:var(--panel);font-size:12px;font-weight:700;padding:5px 6px;margin:0;border-bottom:1px solid var(--line)}
+#icTop{position:absolute;right:18px;bottom:14px;display:none;border-radius:50%;width:42px;height:42px;min-height:0;padding:0;font-size:18px;box-shadow:var(--shadow);background:var(--panel);z-index:2}
+#icTop.show{display:block}
+#icQx{min-height:0;padding:2px 8px;display:none}#icQx.show{display:inline-block}
+.icCell.flash{animation:icFlash 1.2s ease-out 3}
+@keyframes icFlash{0%{box-shadow:0 0 0 4px var(--green);background:var(--green)}100%{box-shadow:0 0 0 4px transparent}}
+.tcell .tt .ricon{cursor:pointer;border-radius:4px}.tcell .tt .ricon:hover{outline:2px solid var(--green)}
 .icCell .num{position:absolute;top:2px;right:2px;background:var(--accent);color:var(--accent-ink);border-radius:50%;width:18px;height:18px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
 #icBox .foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #icBox .foot .grow{flex:1}
@@ -461,7 +482,8 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 #tabBar.tm-icon .ptab:not(.cur):not(:hover) .x,.ptab.pin .x{display:none}
 .ptab.pin{padding-right:8px;box-shadow:inset 0 -3px 0 var(--accent)}
 @media (hover:none){ #tabBar.tm-icon .ptab.cur:not(.pin) .tt{max-width:120px} }
-.ptab.cur{background:var(--green);color:#000;font-weight:700;border-color:var(--green)}
+.ptab.cur{font-weight:700;border-color:var(--green);box-shadow:inset 0 0 0 3px var(--green)}   /* W06j (CX-19: 2.1.1.1) — the open tab gets a thick green border, not a green fill */
+.ptab.cur.pin{box-shadow:inset 0 0 0 3px var(--green),inset 0 -6px 0 var(--accent)}
 .ptab .tic{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;padding:1px;flex:none}
 .ptab .tic.pl-light{background:#f2f2f2;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .ptab .tic.pl-dark{background:#1b1d22;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
@@ -721,7 +743,7 @@ td.cell.roll{position:relative}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06i</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06j</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -857,7 +879,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06i';
+const BUILD = 'W06j';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1027,22 +1049,66 @@ function rowState(p){
   if (o.props) o.props = Object.fromEntries(Object.entries(o.props).filter(([k]) => !fx.has(k)));
   return JSON.stringify(o);
 }
-function histSeed(dbId){ for (const r of pages.values()) if (r.rowOf === dbId) rowShadow.set(r.id, rowState(r)); }
+/* W06j (CX-19: 10.2) — the database's own settings (fields and views) are undone too; which view is open is not a step */
+const dbSetState = (d) => { const { view, ...o } = d.db; return JSON.stringify(o); };
+function histSeed(dbId){ const d = pages.get(dbId); if (d && d.db) rowShadow.set(dbId, dbSetState(d)); for (const r of pages.values()) if (r.rowOf === dbId) rowShadow.set(r.id, rowState(r)); }
 function histNote(list){
   const items = [];
   for (const p of list) {
-    if (!p || !p.rowOf) continue;
+    if (!p) continue;
+    if (p.db && !p.rowOf) {
+      const now = dbSetState(p), was = rowShadow.get(p.id); rowShadow.set(p.id, now);
+      if (!histMute && was !== undefined && was !== now) items.unshift({ id: p.id, db: 1, before: was, after: now });
+      continue;
+    }
+    if (!p.rowOf) continue;
     const now = rowState(p), was = rowShadow.get(p.id); rowShadow.set(p.id, now);
     if (histMute || was === now) continue;
     if (was === undefined && !(Date.now() - (p.created || 0) < 20000)) continue;   /* a row not seen yet (e.g. from a sync): nothing to compare */
     items.push({ id: p.id, before: was === undefined ? null : was, after: now });
   }
   if (!items.length) return;
-  dbHist.undo.push({ items, label: histLabel(items) }); if (dbHist.undo.length > 300) dbHist.undo.shift();
-  dbHist.redo = []; dbHist.t = Date.now(); histBtns();
+  const dbs = [...new Set(items.map(it => it.db ? it.id : pages.get(it.id)?.rowOf).filter(Boolean))];
+  dbHist.undo.push({ items, dbs, label: histLabel(items) }); if (dbHist.undo.length > 300) dbHist.undo.shift();
+  dbHist.redo = dbHist.redo.filter(e => !e.dbs.some(x => dbs.includes(x))); dbHist.t = Date.now(); histBtns();
+}
+function dbChgLabel(a, b){
+  const pa = new Map((a.props || []).map(p => [p.id, p])), pb = new Map((b.props || []).map(p => [p.id, p])), s = histShort;
+  const add = (b.props || []).filter(p => !pa.has(p.id)), del = (a.props || []).filter(p => !pb.has(p.id));
+  if (add.length) return add.length > 1 ? `${add.length} fields added` : `field “${s(add[0].name)}” added`;
+  if (del.length) return del.length > 1 ? `${del.length} fields deleted` : `field “${s(del[0].name)}” deleted`;
+  for (const p of b.props || []) {
+    const o = pa.get(p.id); if (JSON.stringify(o) === JSON.stringify(p)) continue;
+    if (o.name !== p.name) return `field renamed “${s(o.name)}” → “${s(p.name)}”`;
+    if (o.type !== p.type) return `type of field “${s(p.name)}”`;
+    if (!!o.hidden !== !!p.hidden) return `field “${s(p.name)}” ${p.hidden ? 'hidden' : 'shown again'}`;
+    if (JSON.stringify(o.look) !== JSON.stringify(p.look)) return `text and background of “${s(p.name)}”`;
+    return `settings of field “${s(p.name)}”`;
+  }
+  if ((a.props || []).map(p => p.id).join() !== (b.props || []).map(p => p.id).join()) return 'field order';
+  const va = new Map((a.views || []).map(v => [v.id, v])), vb = b.views || [];
+  const vadd = vb.filter(v => !va.has(v.id)), vdel = (a.views || []).filter(v => !vb.some(x => x.id === v.id));
+  if (vadd.length) return `view “${s(vadd[0].name)}” added`;
+  if (vdel.length) return `view “${s(vdel[0].name)}” deleted`;
+  const KN = { sort: 'sort', filters: 'filters', cols: 'columns (show, hide, order, width, wrap)', group: 'grouping', gfold: 'folded groups', calc: 'totals', freeze: 'frozen columns', rowH: 'row heights', flat: 'flat list' };
+  for (const v of vb) {
+    const o = va.get(v.id); if (JSON.stringify(o) === JSON.stringify(v)) continue;
+    const ks = [...new Set([...Object.keys(o), ...Object.keys(v)])].filter(k => JSON.stringify(o[k]) !== JSON.stringify(v[k]));
+    if (ks.length === 1 && ks[0] === 'name') return `view renamed “${s(o.name)}” → “${s(v.name)}”`;
+    if (ks.length === 1 && ks[0] === 'cols') {   /* name the column change exactly */
+      const oc = o.cols || [], nc = v.cols || [], fn = (id) => s((pb.get(id) || pa.get(id) || {}).name || 'a column');
+      if (oc.map(c => c.id).join() !== nc.map(c => c.id).join()) return `column order of view “${s(v.name)}”`;
+      for (const c of nc) { const x = oc.find(y => y.id === c.id) || {}; if (!!x.hide !== !!c.hide) return `column “${fn(c.id)}” ${c.hide ? 'hidden' : 'shown'}`; if (x.w !== c.w) return `width of column “${fn(c.id)}”`; if (!!x.wrap !== !!c.wrap) return `column “${fn(c.id)}” ${c.wrap ? 'wrapped' : 'clipped'}`; }
+    }
+    return `${ks.map(k => KN[k] || 'settings').filter((x, i, l) => l.indexOf(x) === i).join(', ')} of view “${s(v.name)}”`;
+  }
+  if (a.name !== b.name) return `database name → “${s(b.name || '')}”`;
+  return 'database settings';
 }
 const histShort = (s) => { s = String(s ?? ''); return s.length > 28 ? s.slice(0, 27) + '…' : s; };
 function histLabel(items){
+  const dbi = items.find(x => x.db);
+  if (dbi) { const l = dbChgLabel(JSON.parse(dbi.before), JSON.parse(dbi.after)), nr = items.length - 1; return nr ? `${l} (with ${nr} row${nr === 1 ? '' : 's'})` : l; }
   if (items.length > 1) { const nw = items.filter(x => x.before == null).length; return nw === items.length ? `${nw} new rows` : `changes in ${items.length} rows`; }
   const it = items[0], p = pages.get(it.id), d = p && pages.get(p.rowOf), nm = `“${histShort(titleOf(p))}”`;
   if (it.before == null) return `new row ${nm}`;
@@ -1061,12 +1127,20 @@ function histBtns(){
   const u = dbHist.undo[dbHist.undo.length - 1], r = dbHist.redo[dbHist.redo.length - 1];
   document.querySelectorAll('[data-cmd="undo"]').forEach(b => { b.title = 'Undo (Ctrl+Z)' + (u ? ` · last table change: ${u.label}` : ''); });
   document.querySelectorAll('[data-cmd="redo"]').forEach(b => { b.title = 'Redo (Ctrl+Y)' + (r ? ` · ${r.label}` : ''); });
+  /* W06j (CX-19: 10.2.1) — each database's own ↶ ↷ (its steps only) */
+  document.querySelectorAll('[data-act="dbUndo"],[data-act="dbRedo"]').forEach(b => {
+    const u = b.dataset.act === 'dbUndo', e = histLast(u ? 'undo' : 'redo', b.dataset.db);
+    b.disabled = !e; b.title = (u ? 'Undo in this table' : 'Redo in this table') + (e ? `: ${e.label}` : ' (nothing yet)');
+  });
 }
-async function histApply(kind){
-  const from = kind === 'undo' ? dbHist.undo : dbHist.redo, to = kind === 'undo' ? dbHist.redo : dbHist.undo, e = from.pop(); if (!e) return false;
+const histLast = (kind, dbId) => { const st = kind === 'undo' ? dbHist.undo : dbHist.redo; for (let i = st.length - 1; i >= 0; i--) if (!dbId || st[i].dbs.includes(dbId)) return st[i]; return null; };
+async function histApply(kind, dbId){
+  const from = kind === 'undo' ? dbHist.undo : dbHist.redo, to = kind === 'undo' ? dbHist.redo : dbHist.undo, e = histLast(kind, dbId); if (!e) return false;
+  from.splice(from.lastIndexOf(e), 1);
   const list = [];
   for (const it of e.items) {
     const p = pages.get(it.id); if (!p) continue; const st = kind === 'undo' ? it.before : it.after;
+    if (it.db) { const o = JSON.parse(st), cv = p.db.view; p.db = o; p.db.view = (o.views || []).some(v => v.id === cv) ? cv : ((o.views || [])[0] || {}).id; p.updated = Date.now(); list.push(p); continue; }
     if (st == null) { p.trashed = Date.now(); p.trashRoot = true; }   /* undoing a new row: it goes to the 🗑 Trash */
     else {
       const o = JSON.parse(st), cur = p.props || {}, d = pages.get(p.rowOf), fx = new Set(d && d.db ? d.db.props.filter(x => x.type === 'formula').map(x => x.id) : []);
@@ -1077,7 +1151,7 @@ async function histApply(kind){
   }
   histMute++; try { await savePages(list, list.length); } finally { histMute--; }
   to.push(e); dbHist.t = Date.now(); histBtns();
-  renderAllDbs(); if (typeof renderTree === 'function') renderTree();
+  renderAllDbs(); if (typeof renderTree === 'function') renderTree(); if (e.items.some(it => it.db) && typeof renderProps === 'function') renderProps();
   toast(`${kind === 'undo' ? '↶ Undone' : '↷ Redone'} (table): ${e.label}`, 4000);
   return true;
 }
@@ -2334,7 +2408,7 @@ function renderFoot(){
   };
   const show = (el, pin) => {
     tip.querySelector('.tb').textContent = el.closest('[data-tip]').dataset.tip;
-    tip.querySelector('.hint').textContent = pin ? '' : (isTouch ? '' : 'Click the corner flag to keep this open.');
+    const hh = el.closest('[data-tip]').dataset.tiphint; tip.querySelector('.hint').textContent = pin || isTouch ? '' : hh != null ? hh : 'Click the corner flag to keep this open.';
     tip.classList.toggle('pin', !!pin); pinned = pin ? el : null; place(el);
   };
   const hide = () => { tip.classList.remove('show', 'pin'); pinned = null; };
@@ -3491,7 +3565,7 @@ function renderFontList(q){
   };
   const D = settings.defaults.font, defName = D || 'Segoe UI (system)';
   const curFam = fontTarget === 'text' && editor && !editor.isDestroyed ? (editor.getAttributes('textStyle').fontFamily || '').split(',')[0].trim().replace(/^["']|["']$/g, '').trim()
-    : fontTarget === 'titleLive' ? (TS().titleFont || '') : fontTarget === 'default' ? (D || '') : '';   /* CX-12 add. 3.1.2: the font in use is green */
+    : fontTarget === 'titleLive' ? (TS().titleFont || '') : fontTarget === 'default' ? (D || '') : fontTarget === 'field' ? fontFieldCur : '';   /* CX-12 add. 3.1.2: the font in use is green */
   if (fontTarget === 'default') html += `<div class="note"><b>Pick the new default font</b> (all pages on this device)</div>`;
   if (!q) html += `<div class="fi${(fontTarget === 'default' && !D) || (fontTarget === 'text' && !curFam) ? ' cur' : ''}" data-f="">★ Default font: ${esc(defName)}</div>`;
   if (!q && fontTarget === 'text') html += `<div class="fi" data-act="setdef" style="font-size:13.5px">★ Change the default font…</div>`;
@@ -3526,6 +3600,7 @@ function applyFont(name){
   closePops();
   if (fontTarget === 'page' || fontTarget === 'title') { const inp = $(fontTarget === 'page' ? '#psFont' : '#psTFont'); if (inp) inp.value = name; return; }
   if (fontTarget === 'titleLive') { setTitleStyle({ titleFont: name || null }); return; }
+  if (fontTarget === 'field') { if (fontFieldCb) fontFieldCb(name); fontFieldCb = null; return; }   /* W06j — a table field's font */
   if (fontTarget === 'default') { settings.defaults.font = name; saveSettings(); applyDefaults(); syncToolbar(); toast(`Default font: ${name || 'Segoe UI (system)'} (all pages on this device).`); return; }
   if (!ready()) return;
   if (name) {
@@ -3727,7 +3802,7 @@ let IC = null;  /* picker state */
 async function openIconPicker(pid){
   const p = pages.get(pid); if (!p) return;
   closePops(); if (isNarrow()) closeSidebar();
-  await loadFluent(); await loadGroups();
+  await loadFluent(); await loadGroups(); await loadNicks();
   const cur = (p.icons && p.icons.length) ? [...p.icons] : [];
   IC = { pid, multi: cur.length > 1, sel: cur.length > 1 ? cur : [], names: ls.get('cx-ic-names', false), group: ls.get('cx-ic-group', 'all'), q: '' };
   $('#icBox').innerHTML = `
@@ -3736,10 +3811,11 @@ async function openIconPicker(pid){
       <label class="tog" title="Show each icon's name under it"><input type="checkbox" id="icNames" ${IC.names ? 'checked' : ''}> Names</label>
       <button id="icRemove" title="Show no icon on this page (side panel, tabs, title)">🚫 Remove icon</button>
       <button id="icClose" class="plain" title="Close">✕</button></div>
+    <div id="icCur"></div>
     <div class="top"><button id="icImport" title="Add your own icons (PNG, JPG, WebP, SVG, GIF)">⤒ Import icon</button><input type="file" id="icFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" multiple hidden>
-      <input type="search" id="icQ" placeholder="🔍 Search icons by name">
+      <input type="search" id="icQ" placeholder="🔍 Search names and nicknames" title="? = one letter · * = any letters · &quot;quotes&quot; = whole word · =word or =&quot;two words&quot; = the whole name or nickname exactly · several words must all match · ~? ~* ~= = a real ? * =" value="${esc(IC.q)}"><button id="icQx" class="plain" title="Clear the search">✕</button>
       <select id="icGroup" title="Icon group"></select><button id="icManage" title="Add, rename, reorder or delete groups">⚙ Groups</button></div>
-    <div id="icGrid"></div>
+    <div id="icGridWrap"><div id="icGrid"></div><button id="icTop" title="Back to the top">⤒</button></div>
     <div class="foot"><span id="icCount"></span><span class="grow"></span>
       <input type="text" id="icType" placeholder="or type/paste an emoji" style="width:150px"><button id="icUseTyped">Use typed</button>
       <button id="icNone" title="Back to the plain page icon">Reset to 📄</button><button id="icUse" class="on" style="display:none">Use selected</button></div>`;
@@ -3748,7 +3824,13 @@ async function openIconPicker(pid){
   $('#icClose').onclick = closeIconPicker;
   $('#icMulti').onchange = (e) => { IC.multi = e.target.checked; if (!IC.multi) IC.sel = []; renderIconGrid(); };
   $('#icNames').onchange = (e) => { IC.names = e.target.checked; ls.set('cx-ic-names', IC.names); $('#icGrid').classList.toggle('names', IC.names); };
-  $('#icQ').oninput = (e) => { IC.q = e.target.value.trim().toLowerCase(); $('#icQ').classList.toggle('active', !!IC.q); renderIconGrid(); };
+  const setQ = (s) => { IC.q = s.trim(); $('#icQ').classList.toggle('active', !!IC.q); $('#icQx').classList.toggle('show', !!IC.q); renderIconGrid(); };
+  $('#icQ').oninput = (e) => setQ(e.target.value);
+  $('#icQx').onclick = () => { $('#icQ').value = ''; setQ(''); };
+  $('#icTop').onclick = () => { $('#icGrid').scrollTop = 0; };
+  $('#icGrid').onscroll = () => $('#icTop').classList.toggle('show', $('#icGrid').scrollTop > 240);
+  $('#icCur').onclick = (e) => { const n = e.target.closest('[data-nk]'); if (n) { nickDialog(n.dataset.nk); return; } const j = e.target.closest('[data-jr]'); if (j) icJump(j.dataset.jr); };
+  renderIcCur();
   $('#icGroup').onchange = (e) => { IC.group = e.target.value; ls.set('cx-ic-group', IC.group); renderIconGrid(); };
   $('#icManage').onclick = manageGroupsDialog;
   $('#icImport').onclick = () => $('#icFile').click();
@@ -3775,22 +3857,72 @@ function iconList(){
   else if (IC.group === 'recent') refs = ls.get('cx-recent-icons', []);
   else if (IC.group === 'imported') refs = [...customIcons.keys()].map(id => 'c:' + id);
   else { const g = iconGroups.find(x => x.id === IC.group); refs = g ? groupMembers(g) : []; }
-  if (IC.q) {
-    const words = IC.q.split(/\s+/);
-    refs = refs.filter(r => { let hay = refName(r).toLowerCase(); if (r.startsWith('f:')) hay += ' ' + (FL_BY_H.get(r.slice(2))?.t || ''); hay += ' ' + iconGroups.filter(g => inGroup(g, r)).map(g => g.name.toLowerCase()).join(' '); return words.every(w => hay.includes(w)); });
+  if (IC.q) {   /* W06j (CX-19: 3.1.2.2.1) — KeyCuts search rules; nicknames are searched too */
+    const toks = kcTokens(IC.q);
+    refs = refs.filter(r => {
+      const x = r.startsWith('f:') ? FL_BY_H.get(r.slice(2)) : null;
+      const f = [icNick(r), refName(r), x ? x.t : '', x ? x.e : (r.startsWith('c:') ? '' : r), ...iconGroups.filter(g => inGroup(g, r)).map(g => g.name)].filter(Boolean);
+      const all = f.join(' \n ');
+      return toks.every(t => t.exact ? f.some(s => t.re.test(s)) : t.re.test(all));
+    });
   }
   return refs;
+}
+/* KeyCuts search rules: ? = one letter, * = any letters, "quotes" = whole word, =word / ="two words" = the whole field exactly,
+   ~? ~* ~= ~~ = a real ? * = ~; several words must all match; capitals don't matter */
+function kcTokens(q){
+  const out = [], re = /(=?)"([^"]*)"|(\S+)/g; let m;
+  const rx = (raw, exact) => { let s = ''; for (let i = 0; i < raw.length; i++) { const c = raw[i]; if (c === '~' && /[?*=~]/.test(raw[i + 1] || '')) { s += raw[++i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); continue; } s += c === '?' ? '.' : c === '*' ? (exact ? '.*' : '\\S*?') : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); } return s; };
+  while ((m = re.exec(q))) {
+    const quoted = m[2] != null; let raw = quoted ? m[2] : m[3], exact = !!m[1];
+    if (!quoted && raw.length > 1 && raw[0] === '=') { exact = true; raw = raw.slice(1); }
+    if (!raw) continue;
+    const s = rx(raw, exact);
+    out.push({ exact, re: exact ? new RegExp('^' + s + '$', 'iu') : quoted ? new RegExp('(^|[^\\p{L}\\p{N}_])' + s + '(?=$|[^\\p{L}\\p{N}_])', 'iu') : new RegExp(s, 'iu') });
+  }
+  return out;
+}
+/* nicknames (CX-19: 3.1.2.2): your own name tag for any icon; shown above it, searchable, kept in backups */
+let iconNicks = null;
+async function loadNicks(){ if (!iconNicks) iconNicks = (await db.meta('iconNicks')) || {}; return iconNicks; }
+/* a typed emoji and its 3D twin in the gallery share one nickname */
+const icCanon = (r) => { if (!r || r.startsWith('f:') || r.startsWith('c:')) return r; const bare = (s) => s.replace(/️/g, ''); const x = FL.find(x => bare(x.e) === bare(r)); return x ? 'f:' + x.h : r; };
+const icNick = (r) => (iconNicks && (iconNicks[icCanon(r)] || iconNicks[r])) || '';
+async function nickDialog(r){
+  await loadNicks(); await loadFluent(); const orig = r; r = icCanon(r);
+  const v = prompt(`Nickname for “${refName(r)}” (shown above the icon and found by the search). Leave empty to remove it:`, icNick(r));
+  if (v == null) return;
+  const s = v.trim(); if (s) iconNicks[r] = s; else delete iconNicks[r]; if (orig !== r) delete iconNicks[orig];
+  await db.putMeta('iconNicks', iconNicks); noteChange(100);
+  hideFly(); if (IC) { renderIcCur(); renderIconGrid(); }
+  toast(s ? `Nickname “${s}” saved.` : 'Nickname removed.');
+}
+function renderIcCur(){
+  const box = $('#icCur'), p = IC && pages.get(IC.pid); if (!box || !p) return;
+  const refs = (p.icons && p.icons.length) ? p.icons : (!p.noIcon && p.icon) ? [p.icon] : [];
+  box.innerHTML = `<span class="lb">Current icon${refs.length === 1 ? '' : 's'}:</span>` + (refs.length ? refs.map(r => `<span class="icCurIt"><button class="icJump" data-jr="${esc(r)}" title="“${esc(refName(r))}” · tap to find it in ALL ICONS">${icNick(r) ? `<span class="nk">${esc(icNick(r))}</span>` : ''}${refHTML(r)}</button><button class="icNickB plain" data-nk="${esc(r)}" title="${icNick(r) ? 'Change the nickname' : 'Give this icon a nickname'}">✎</button></span>`).join('') : '<span class="muted small">None</span>') + '<span class="muted small" style="align-self:center">Tap one to find it below · ✎ = nickname</span>';
+}
+function icJump(r){
+  const ref = icCanon(r);
+  IC.group = 'all'; ls.set('cx-ic-group', 'all'); IC.q = ''; $('#icQ').value = ''; $('#icQ').classList.remove('active'); $('#icQx').classList.remove('show');
+  fillGroupSelect(); renderIconGrid();
+  const cell = [...$('#icGrid').querySelectorAll('.icCell')].find(c => c.dataset.r === ref);
+  if (!cell) { toast('That icon was typed or pasted, so it has no place in ALL ICONS.'); return; }
+  cell.scrollIntoView({ block: 'center' }); cell.classList.remove('flash'); void cell.offsetWidth; cell.classList.add('flash');
 }
 let icObserver = null;
 function renderIconGrid(){
   const grid = $('#icGrid'); grid.classList.toggle('names', IC.names);
   $('#icGroup').classList.toggle('active', IC.group !== 'all');
   const refs = iconList();
+  const secs = IC.group === 'all' && !IC.q, secName = (r) => r.startsWith('c:') ? 'My imported icons' : r.startsWith('f:') ? ((STD_GROUPS.find(([g]) => g === FL_BY_H.get(r.slice(2))?.g) || [0, 'Other'])[1]) : 'Other';
+  let lastSec = null;
   grid.innerHTML = refs.map(r => {
     const isImg = !r.startsWith('f:') && !r.startsWith('c:');
     const inner = r.startsWith('f:') ? `<img data-src="${flUrl(esc(r.slice(2)))}" alt="">` : r.startsWith('c:') ? (customIcons.get(r.slice(2)) ? `<img src="${customIcons.get(r.slice(2)).data}" alt="">` : '<span class="em">🖼</span>') : `<span class="em">${esc(r)}</span>`;
-    const n = IC.sel.indexOf(r);
-    return `<button class="icCell${n >= 0 ? ' sel' : ''}" data-r="${esc(r)}" title="${isImg ? esc(r) : ''}">${inner}<span class="cap">${esc(refName(r))}</span>${n >= 0 ? `<span class="num">${n + 1}</span>` : ''}</button>`;
+    const n = IC.sel.indexOf(r), nk = icNick(r);
+    let head = ''; if (secs) { const s = secName(r); if (s !== lastSec) { head = `<h5 class="icSec">${esc(s)}</h5>`; lastSec = s; } }   /* W06j (CX-19: 3.1.2.1) — ALL ICONS in sections */
+    return `${head}<button class="icCell${n >= 0 ? ' sel' : ''}" data-r="${esc(r)}" title="${isImg ? esc(r) : ''}">${nk ? `<span class="nk">${esc(nk)}</span>` : ''}${inner}<span class="cap">${esc(refName(r))}</span>${n >= 0 ? `<span class="num">${n + 1}</span>` : ''}</button>`;
   }).join('') || '<p class="muted" style="grid-column:1/-1;padding:10px">No icons here yet.' + (IC.group === 'imported' ? ' Use ⤒ Import icon to add your own.' : '') + '</p>';
   $('#icCount').textContent = `${refs.length} icon${refs.length === 1 ? '' : 's'}` + (IC.multi ? ` · ${IC.sel.length}/4 picked` : '');
   $('#icUse').style.display = IC.multi ? '' : 'none';
@@ -3812,6 +3944,7 @@ async function setIcons(pid, refs){
   for (const r of refs) { const rec = ls.get('cx-recent-icons', []); ls.set('cx-recent-icons', [r, ...rec.filter(x => x !== r)].slice(0, 40)); }
   await savePages([p]);
   renderTree(); renderCrumbs(); renderFoot(); if (pid === currentId) renderHeadIcon();
+  if (p.rowOf) renderAllDbs();   /* W06j (CX-19: 3.1.1) — a row's icon changed from its table cell */
 }
 /* click = pick; DT hover = 300% preview with name; DT right-click / MB long-press = preview + group actions */
 let flyTimer = null, longPressed = false;
@@ -3819,8 +3952,9 @@ function showFly(cell, touch){
   const r = cell.dataset.r, fly = $('#icFly');
   const big = r.startsWith('f:') ? `<img src="${flUrl(esc(r.slice(2)))}" alt="">` : r.startsWith('c:') ? `<img src="${customIcons.get(r.slice(2))?.data || ''}" alt="">` : `<span class="em">${esc(r)}</span>`;
   const groups = iconGroups.filter(g => inGroup(g, r)).map(g => g.name);
-  fly.innerHTML = `<div class="big">${big}</div><div class="nm">${esc(refName(r))}</div>${groups.length ? `<div class="small muted">${esc(groups.join(' · '))}</div>` : ''}` +
-    (touch ? `<div class="row"><button id="flyUse" class="on">Use</button><button id="flyGroup">＋ Groups…</button>${r.startsWith('c:') ? '<button id="flyDel">🗑</button>' : ''}<button id="flyX">✕</button></div>` : '');
+  const nk = icNick(r);
+  fly.innerHTML = `${nk ? `<div class="nkB">${esc(nk)}</div>` : ''}<div class="big">${big}</div><div class="nm">${esc(refName(r))}</div>${groups.length ? `<div class="small muted">${esc(groups.join(' · '))}</div>` : ''}` +
+    (touch ? `<div class="row"><button id="flyUse" class="on">Use</button><button id="flyNick">✎ Nickname</button><button id="flyGroup">＋ Groups…</button>${r.startsWith('c:') ? '<button id="flyDel">🗑</button>' : ''}<button id="flyX">✕</button></div>` : '');
   fly.classList.toggle('touch', !!touch);
   fly.classList.add('show');
   const cr = cell.getBoundingClientRect(), w = fly.offsetWidth, h = fly.offsetHeight;
@@ -3830,6 +3964,7 @@ function showFly(cell, touch){
   if (touch) {
     $('#flyUse').onclick = () => { hideFly(); pickCell(r); };
     $('#flyGroup').onclick = (e) => iconGroupMenu(e.currentTarget, r);
+    $('#flyNick').onclick = () => nickDialog(r);
     $('#flyX').onclick = hideFly;
     if ($('#flyDel')) $('#flyDel').onclick = () => deleteCustomIcon(r);
   }
@@ -3841,6 +3976,7 @@ function pickCell(r){
 }
 function iconGroupMenu(anchor, r){
   const items = iconGroups.map(g => [`${inGroup(g, r) ? '✓ ' : '　'}${g.name}`, async () => { const on = toggleInGroup(g, r); await saveGroups(); toast(on ? `Added to “${g.name}”.` : `Removed from “${g.name}”.`); hideFly(); renderIconGrid(); }]);
+  items.unshift([icNick(r) ? `✎ Nickname: ${icNick(r)}…` : '✎ Give it a nickname…', () => nickDialog(r)], null);
   items.push(null, ['＋ New group with this icon…', async () => { const n = (prompt('Name of the new group:') || '').trim(); if (!n) return; iconGroups.push({ id: 'g' + newId(), name: n, cat: null, add: [r], rem: [] }); await saveGroups(); fillGroupSelect(); hideFly(); toast(`Group “${n}” created.`); }]);
   if (r.startsWith('c:')) items.push(null, ['🗑 Delete this imported icon', () => deleteCustomIcon(r)]);
   openMenu(anchor, items, refName(r) + ' · groups');
@@ -3952,7 +4088,7 @@ function download(name, text, type){
 }
 async function backupText(){
   if (saveTimer) await flushSave();
-  const out = { app: 'Cortex', kind: 'backup', format: 3, build: BUILD, made: new Date().toISOString(), dev: devId(), devKind: isTouch ? 'phone or tablet' : 'computer', pages: [], docs: {}, icons: [...customIcons.values()], iconGroups: await db.meta('iconGroups') || null, files: [] };
+  const out = { app: 'Cortex', kind: 'backup', format: 3, build: BUILD, made: new Date().toISOString(), dev: devId(), devKind: isTouch ? 'phone or tablet' : 'computer', pages: [], docs: {}, icons: [...customIcons.values()], iconGroups: await db.meta('iconGroups') || null, iconNicks: await db.meta('iconNicks') || null, files: [] };
   for (const p of pages.values()) { out.pages.push(p); const u = await db.doc(p.id); if (u) out.docs[p.id] = b64(u); }
   /* files and images in pages travel inside the backup */
   const used = new Set([...pages.values()].flatMap(p => p.files || []));
@@ -4117,6 +4253,7 @@ async function restoreBackup(mode, list, docs, data, t01){
   if (mode === 'replace') await db.clearAll();
   for (const f of (data.files || [])) if (f && f.id && !(await db.file(f.id))) await db.putFile({ id: f.id, name: f.name, mime: f.mime, size: f.size, added: f.added || Date.now(), blob: new Blob([unb64(f.data)], { type: f.mime || '' }) });
   if (data.iconGroups && (mode === 'replace' || !(await db.meta('iconGroups')))) { iconGroups = data.iconGroups; await db.putMeta('iconGroups', iconGroups); }
+  if (data.iconNicks) { const had = mode === 'replace' ? {} : ((await db.meta('iconNicks')) || {}); iconNicks = { ...data.iconNicks, ...had }; await db.putMeta('iconNicks', iconNicks); }   /* W06j — your own nicknames win */
   let msg, openId = null;
   if (mode === 'replace') {
     pages = new Map();
@@ -4256,7 +4393,7 @@ const isoDate = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStar
 const toIso = (s) => { s = String(s).trim(); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10); const t = Date.parse(s); return isNaN(t) ? null : isoDate(new Date(t)); };
 /* several databases can show on one page (the page's own, plus any inside its text: CX-13: 2.2.1–2.2.2). dbCtx = the one being drawn or used;
    each keeps its own selection, search and filter bar. A tap or focus inside a database makes it the one in use. */
-const newDbState = () => ({ sel: new Set(), q: '', qf: '', showFilters: false });
+const newDbState = () => ({ sel: new Set(), q: '', qf: '', showFilters: false, fShut: new Set() });   /* fShut: rows folded while a search or filter is on (W06j, CX-19: 10.1) */
 let dbState = newDbState(), dbCtx = null;
 const dbStates = new Map();
 function useDb(id, host){ dbCtx = { id, host }; if (!dbStates.has(id)) dbStates.set(id, newDbState()); dbState = dbStates.get(id); }
@@ -4853,6 +4990,8 @@ function sortKey(prop, r){
   if (prop.type === 'date') return isEmpty(v) ? null : String(v);   /* dates sort by the date, whatever the format */
   return valText(prop, v).toLowerCase() || null;
 }
+/* W06j (CX-19: 10.1) — while a search or filter is on, rows start open (so matches show) and the pill folds them for this visit only */
+const rowOpen = (r, filtering) => filtering ? !dbState.fShut.has(r.id) : !!r.open;
 function dbList(d, v){
   const all = [...pages.values()].filter(r => live(r) && r.rowOf === d.id);
   const by = new Map(); all.forEach(r => { if (!by.has(r.parentId)) by.set(r.parentId, []); by.get(r.parentId).push(r); });
@@ -4872,7 +5011,7 @@ function dbList(d, v){
       const own = rowMatch(d, v, r, res); if (own) matched++;
       const kidsN = (by.get(r.id) || []).length;
       out.push({ r, depth, dim: !own, kidsN });
-      if (kidsN && (r.open || filtering)) walk(r.id, depth + 1);
+      if (kidsN && rowOpen(r, filtering)) walk(r.id, depth + 1);
     }
   };
   if (v.flat && all.some(r => r.parentId !== d.id)) {   /* CX-14: 4.3.1.1.1 — Flat: every row sorted together; sub-items keep a note of their parent */
@@ -4890,17 +5029,17 @@ function dbList(d, v){
 function cellHTML(x, r, depth, kidsN, filtering, inParent){
   const wrap = x.c.wrap ? ' wrap' : '';
   if (x.p.type === 'title') {
-    const open = r.open || filtering;
+    const open = rowOpen(r, filtering);
     /* W06i (CX-18: 8.1, 8.2a, 9.2) — the icon sits right before the name (rows with no icon of their own keep no space for one); the sub-item
        pill is the fold button: ▸ folded / ▾ open, direct sub-items in orange, the lowest rows (what totals count) in blue when they differ */
     const own = r.noIcon ? false : !!(r.icon || (r.icons && r.icons.length)), lowN = kidsN ? leafCount(r) : 0;
-    const pill = kidsN ? `<button class="kn" data-act="fold" title="${open ? 'Fold' : 'Show'} the sub-items · ${kidsN} direct sub-item(s)${lowN !== kidsN ? ` · ${lowN} lowest row(s): the ones totals count` : ''}">${open ? '▾' : '▸'}<b class="knD">${kidsN}</b>${lowN !== kidsN ? `<b class="knL">${lowN}</b>` : ''}</button>` : '';
-    return `<td class="cell t${wrap}" data-p="${x.p.id}"${alignCss(x.p)}><div class="tcell" style="padding-left:${depth * 18}px"><span class="tt${r.title ? '' : ' muted'}">${own ? `<span class="ricon">${iconHTML(r)}</span>` : ''}${esc(titleOf(r))}${inParent ? `<span class="inPar" title="A sub-item of “${esc(titleOf(inParent))}”"> ↰ ${esc(titleOf(inParent))}</span>` : ''}</span>${pill}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
+    const pill = kidsN ? `<button class="kn" data-act="fold" data-tiphint="${open ? 'Click to fold them.' : 'Click to show them.'}" data-tip="${open ? '▾ Shown' : '▸ Folded'}: ${kidsN} direct sub-item${kidsN === 1 ? '' : 's'} (orange)${lowN !== kidsN ? ` · ${lowN} lowest row${lowN === 1 ? '' : 's'} (violet): the rows at the bottom of the tree, the ones totals count` : ''}">${open ? '▾' : '▸'}<b class="knD">${kidsN}</b>${lowN !== kidsN ? `<b class="knL">${lowN}</b>` : ''}</button>` : '';
+    return `<td class="cell t${wrap}" data-p="${x.p.id}"${cellCss(x.p)}><div class="tcell" style="padding-left:${depth * 18}px"><span class="tt${r.title ? '' : ' muted'}">${own ? `<span class="ricon" title="Change icon">${iconHTML(r)}</span>` : ''}${esc(titleOf(r))}${inParent ? `<span class="inPar" title="A sub-item of “${esc(titleOf(inParent))}”"> ↰ ${esc(titleOf(inParent))}</span>` : ''}</span>${pill}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
   }
   const ro = rollOf(x.p, r);
-  if (ro) return `<td class="cell ${x.p.type}${wrap} roll ${x.p.rollShown ? 'rollS' : 'rollA'}" data-p="${x.p.id}"${alignCss(x.p)} data-tip="${esc(rollTip(x.p, ro))}"><span class="rollM">${ROLL_SYM[x.p.roll] || '∑'}</span><i class="rollF" data-tippin></i>${valHTML(x.p, ro.v)}</td>`;
+  if (ro) return `<td class="cell ${x.p.type}${wrap} roll ${x.p.rollShown ? 'rollS' : 'rollA'}" data-p="${x.p.id}"${cellCss(x.p)} data-tip="${esc(rollTip(x.p, ro))}"><span class="rollM">${ROLL_SYM[x.p.roll] || '∑'}</span><i class="rollF" data-tippin></i>${valHTML(x.p, ro.v)}</td>`;
   const ia = r.iconAside && r.iconAside[x.p.id];   /* CX-17: 1.1.1 — icons that came with the names after a 🔑 swap */
-  return `<td class="cell ${x.p.type}${wrap}" data-p="${x.p.id}"${alignCss(x.p)}>${ia ? `<span class="ricon">${iconHTML(ia)}</span> ` : ''}${valHTML(x.p, (r.props || {})[x.p.id])}</td>`;
+  return `<td class="cell ${x.p.type}${wrap}" data-p="${x.p.id}"${cellCss(x.p)}>${ia ? `<span class="ricon">${iconHTML(ia)}</span> ` : ''}${valHTML(x.p, (r.props || {})[x.p.id])}</td>`;
 }
 /* totals in the footer (CX-8: 4.1 Calculate): tap a footer cell to choose */
 const CALCS = { none: 'None', count: 'Count all', filled: 'Count filled', empty: 'Count empty', pct: 'Percent filled', uniq: 'Count unique', sum: 'Sum', avg: 'Average', med: 'Median', min: 'Smallest', max: 'Largest', range: 'Range', minmax: 'Min – Max', early: 'Earliest date', late: 'Latest date', ticked: 'Ticked', unticked: 'Not ticked', pctT: 'Percent ticked' };
@@ -4985,7 +5124,7 @@ function renderDb(){
   const shown = out.filter(x => !x.dim);
   const allRows = [...pages.values()].filter(r => live(r) && r.rowOf === d.id);
   const parents = allRows.filter(r => allRows.some(k => k.parentId === r.id));
-  const anyClosed = parents.some(r => !r.open);
+  const anyClosed = parents.some(r => !rowOpen(r, filtering));
   const ff = fprops.map(p => {
     const val = typeof v.filters[p.id] === 'string' ? v.filters[p.id] : '';
     let opts = p.type === 'check' ? [['yes', '☑ Ticked'], ['no', '☐ Not ticked']]
@@ -5017,6 +5156,7 @@ function renderDb(){
       ${parents.length ? `<button data-act="foldAll" title="Show or hide every sub-item">${anyClosed ? '▾▾ Expand all' : '▸▸ Collapse all'}</button>` : ''}
       <button data-act="newRow" class="on">＋ New</button>
       <button data-act="props" title="DB Fields: add, rename, reorder, show or hide, change type, edit choices">⚙ DB Fields</button>
+      <span class="dbUR">${(() => { const u = histLast('undo', d.id), rd = histLast('redo', d.id); return `<button data-act="dbUndo" data-db="${d.id}" ${u ? '' : 'disabled'} title="${esc(u ? 'Undo in this table: ' + u.label : 'Undo in this table (nothing yet)')}">↶</button><button data-act="dbRedo" data-db="${d.id}" ${rd ? '' : 'disabled'} title="${esc(rd ? 'Redo in this table: ' + rd.label : 'Redo in this table (nothing yet)')}">↷</button>`; })()}</span>
       <button data-act="more" title="Edit view, sort levels, layout, CSV">⋯</button>
       <span class="dbCount${filtering ? ' on' : ''}" title="${filtering ? 'Rows that match the search and filters' : 'Every row in this database'}">${filtering ? `${matched} of ${total} rows` : `${total} row${total === 1 ? '' : 's'}`}</span>
     </div>
@@ -5074,7 +5214,7 @@ async function dbClick(e, d, v, cols, out){
     case 'filters': dbState.showFilters = !dbState.showFilters; renderDb(); return;
     case 'clearFilters': v.filters = {}; await saveDb(d); renderDb(); return;
     case 'addFilter': openMenu(actEl, d.db.props.filter(p => !p.hidden).map(p => [`${PICON[p.type]} ${p.name}`, () => filterDialog(d, v, p)]), 'Filter which field?'); return;
-    case 'foldAll': foldAll(d); return;
+    case 'foldAll': foldAll(d, v); return;
     case 'newRow': dbState.q = ''; addRow(d, null); return;
     case 'props': fieldsDialog(d); return;
     case 'addProp': fieldsDialog(d, { addNew: true }); return;
@@ -5090,23 +5230,57 @@ async function dbClick(e, d, v, cols, out){
     case 'bulk': bulkDialog(d, [...dbState.sel]); return;
     case 'btext': textDialog(d, [...dbState.sel]); return;
     case 'undoBulk': undoBulk(); return;
+    case 'dbUndo': case 'dbRedo': if (!(await histApply(act === 'dbUndo' ? 'undo' : 'redo', d.id))) toast(act === 'dbUndo' ? '↶ Nothing left to undo in this table' : '↷ Nothing to redo in this table', 2200); return;
   }
   if (!r) return;
-  if (act === 'fold') { r.open = !r.open; await savePages([r], 0); renderDb(); return; }
+  if (act === 'fold') { if (dbFiltering(d, v)) { const s = dbState.fShut; s.has(r.id) ? s.delete(r.id) : s.add(r.id); renderDb(); return; } r.open = !r.open; await savePages([r], 0); renderDb(); return; }
   if (act === 'open') { openPage(r.id); return; }
   if (act === 'rowAdd') { addRow(d, r.parentId === d.id ? null : r.parentId, true, { id: r.id, above: e.altKey }); return; }
   if (act === 'rowMenu') { rowMenu(actEl, d, r, out); return; }
+  if (t.closest('.tcell .ricon')) { openIconPicker(r.id); return; }   /* W06j (CX-19: 3.1.1) — tap the icon to change it */
   const td = t.closest('td.cell');
   if (td) { const p = propOf(d, td.dataset.p); if (p) editValue(d, p, r, td, renderDb); }
 }
-async function foldAll(d){
+const dbFiltering = (d, v) => !!(dbState.q || activeFilters(d, v).length);
+async function foldAll(d, v){
   const rows = [...pages.values()].filter(r => live(r) && r.rowOf === d.id), par = rows.filter(r => rows.some(k => k.parentId === r.id));
+  if (v && dbFiltering(d, v)) { const s = dbState.fShut, open = par.some(r => s.has(r.id)); par.forEach(r => open ? s.delete(r.id) : s.add(r.id)); renderDb(); toast(open ? 'Every sub-item is shown (while this search or filter is on).' : 'Every sub-item is folded (while this search or filter is on).'); return; }
   const open = par.some(r => !r.open); par.forEach(r => { r.open = open; });
   await savePages(par, 0); renderDb(); toast(open ? 'Every sub-item is shown.' : 'Every sub-item is folded.');
 }
 /* the ▾ shortcut menu on each column heading (CX-7 additional 1.4, CX-8: 4.1) */
 const FIELD_ALIGNS = [['', 'Auto (text left, numbers right)'], ['left', '⯇ Left'], ['center', '≡ Center'], ['right', '⯈ Right'], ['justify', '☰ Justify (wrapped text)']];
 const alignCss = (p) => p.align ? ` style="text-align:${p.align}"` : '';
+/* W06j (CX-19 add. 1.1) — a field's own text and background look (bold, italic, underline, strikethrough, font, size, colors) */
+const fieldLookCss = (p) => {
+  const l = p.look; if (!l) return ''; let s = '';
+  if (l.b) s += 'font-weight:700;'; if (l.i) s += 'font-style:italic;';
+  const dec = [l.u && 'underline', l.s && 'line-through'].filter(Boolean).join(' '); if (dec) s += `text-decoration:${dec};`;
+  if (l.font) s += `font-family:"${String(l.font).replace(/["<>]/g, '')}",${FONT_STACK};`; if (l.size) s += `font-size:${+l.size}px;`;
+  if (l.fg) s += `color:${l.fg};`; if (l.bg) s += `background-color:${l.bg};`;
+  if (l.bg && !l.fg) { const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(l.bg); if (m) { const [r, g, b] = m.slice(1).map(h => parseInt(h, 16) / 255); s += `color:${0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55 ? '#1f2328' : '#ffffff'};`; } }   /* readable on its background in Light and Dark */
+  return s;
+};
+const cellCss = (p) => { const s = (p.align ? `text-align:${p.align};` : '') + fieldLookCss(p); return s ? ` style="${esc(s)}"` : ''; };
+let fontFieldCb = null, fontFieldCur = '';
+function typoMenu(anchor, d, p, save){
+  const L = p.look || {};
+  const set = async (k, val) => { const l = { ...(p.look || {}) }; if (val == null || val === '' || val === false) delete l[k]; else l[k] = val; if (Object.keys(l).length) p.look = l; else delete p.look; await save(); };
+  const sw = (c) => `<i class="swI" style="background:${c ? esc(c) : 'transparent'}"></i>`;
+  return [
+    { t: 'Bold', icHtml: '<b>B</b>', cur: !!L.b, fn: () => set('b', !L.b) },
+    { t: 'Italic', icHtml: '<i>I</i>', cur: !!L.i, fn: () => set('i', !L.i) },
+    { t: 'Underline', icHtml: '<u>U</u>', cur: !!L.u, fn: () => set('u', !L.u) },
+    { t: 'Strikethrough', icHtml: '<s>S</s>', cur: !!L.s, fn: () => set('s', !L.s) },
+    null,
+    { t: `Font: ${L.font || 'Default'}…`, ic: '𝐅', cur: !!L.font, fn: () => { fontFieldCb = (n) => set('font', n); fontFieldCur = L.font || ''; openFontPop(anchor, 'field'); } },
+    { t: `Size: ${L.size ? L.size + ' px' : 'Default'}`, ic: '↕', cur: !!L.size, sub: () => [{ t: 'Default', cur: !L.size, fn: () => set('size', null) }, ...[10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28].map(n => ({ t: n + ' px', cur: L.size === n, fn: () => set('size', n) }))] },
+    { t: `Text color${L.fg ? ': ' + L.fg : ''}…`, icHtml: sw(L.fg), cur: !!L.fg, fn: () => colorPick(anchor, L.fg, (c) => set('fg', c), `A · Text color · ${p.name}`, 'fg') },
+    { t: `Background color${L.bg ? ': ' + L.bg : ''}…`, icHtml: sw(L.bg), cur: !!L.bg, fn: () => colorPick(anchor, L.bg, (c) => set('bg', c), `🖍 Background color · ${p.name}`, 'bg') },
+    null,
+    { t: 'Reset: plain text, no background', ic: '⌫', fn: async () => { delete p.look; await save(); } }
+  ];
+}
 const PRIM_OK = ['text', 'number', 'select', 'multi', 'date', 'url', 'relation'];   /* CX-15 add. 2.1 — fields that can become the 🔑 primary field */
 function colMenu(anchor, d, v, cols, i){
   const x = cols[i], p = x.p, c = x.c, isT = p.type === 'title', inSort = (v.sort || []).some(s => s.p === p.id), f = v.filters[p.id];
@@ -5126,6 +5300,7 @@ function colMenu(anchor, d, v, cols, i){
       null,
       ...FIELD_ALIGNS.map(([k, l]) => ({ t: 'Align: ' + l, cur: (p.align || '') === k, fn: () => setAlign(k) }))
     ] },
+    { t: 'Typography: text and background', ic: 'Aa', k: 'typo', cur: !!p.look, sub: () => typoMenu(anchor, d, p, save) },   /* W06j (CX-19 add. 1.1) */
     null,
     { t: 'Sort A → Z, 1 → 9', ic: '▲', fn: () => setSort('asc') },
     { t: 'Sort Z → A, 9 → 1', ic: '▼', fn: () => setSort('desc') },
@@ -6827,6 +7002,9 @@ async function aboutDialog(){
       <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo whichever you changed last: the page text (typing, new lines, block moves) or a database table (a cell, a tick, a row's name or icon, a new row, a move, Move to Trash). Each one shows a pop-up naming what was undone or redone. With the cursor in the title or in a cell being typed in, they undo that box's typing. The table history lasts until the app is closed.</li>
       <li>W06i: the side panel's edge has a handle (drag it; double-click resets), now also on phones and narrow windows. Tab icons: size and backing (⚙ Settings, or the tab menu → Tab icons); Auto backing puts a plate behind an icon only where it would blend into its tab.</li>
       <li>W06i: in a table, a row's icon sits right before its name (rows with no icon of their own keep no space for one). The sub-item pill folds and opens the row (▸ / ▾): orange = direct sub-items; violet, when different = the lowest rows, which the totals count.</li>
+      <li>W06j: the open tab has a thick green border instead of a green fill. In a table, tap a row's icon to change it. The sub-item pill's tip wraps like the corner flag's, and the pill also folds rows while a search or filter is on (for that visit only).</li>
+      <li>W06j: each table has its own ↶ ↷ (left of its ⋯): they undo that table's steps, now including fields and views (add, rename, delete, hide, sort, filters, columns, totals). Column ▾ → Aa Typography: bold, italic, underline, strikethrough, font, size, text color and background for one field.</li>
+      <li>W06j: the icon window shows the Current icons at the top (tap one to find it in ALL ICONS, which now has sections), a ⤒ button back to the top, and nicknames (✎, or right-click / touch and hold an icon). Nicknames show above the icon and are found by the search, which uses the KeyCuts rules: ? = one letter, * = any letters, "quotes" = whole word, =word = the whole name exactly.</li>
       <li>W06i: totals can count only the sub-items where another field is ticked or has a number (Column ▾ → ⚙ DB Field, or ⚙ DB Fields). The corner flag's tip wraps inside the window; click (DT) or tap (MB) the flag to keep it open, and click anywhere or Esc to close it.</li>
       <li>💬 Comments: GREEN = new (not seen yet, or no reply yet) · YELLOW = open (has a reply) · GRAY = resolved. Reply nests under the comment.</li>
       <li>Title: put the cursor in the page title and the toolbar styles the whole title.</li></ul></details>
