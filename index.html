@@ -448,6 +448,13 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 .ptab{display:flex;align-items:center;gap:4px;padding:2px 3px 2px 8px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--bg);cursor:pointer;font-size:13px;flex:none;user-select:none;min-height:30px}
 .ptab .tt{display:inline-block;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:max-width .25s;vertical-align:middle}
 .ptab:hover .tt{max-width:420px}
+/* CX-17 add. 2 — tab modes and 📌 pinned tabs */
+#tabBar.tm-full .ptab:not(.pin) .tt{max-width:none;transition:none}
+#tabBar.tm-icon .ptab .tt,#tabBar .ptab.pin .tt{max-width:0}
+#tabBar.tm-icon .ptab:hover .tt,#tabBar .ptab.pin:hover .tt{max-width:420px}
+#tabBar.tm-icon .ptab:not(.cur):not(:hover) .x,.ptab.pin .x{display:none}
+.ptab.pin{padding-right:8px;box-shadow:inset 0 -3px 0 var(--accent)}
+@media (hover:none){ #tabBar.tm-icon .ptab.cur:not(.pin) .tt{max-width:120px} }
 .ptab.cur{background:var(--green);color:#000;font-weight:700;border-color:var(--green)}
 .ptab .x{min-height:22px;height:22px;width:22px;padding:0;border:0;background:transparent;font-size:12px;border-radius:4px;color:inherit}
 .ptab .x:hover{background:var(--line)}
@@ -456,6 +463,7 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 .favHead{display:flex;align-items:center;gap:4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 4px 2px;cursor:pointer;user-select:none;border-radius:6px}
 .favHead.drop-inside{outline:2px dashed var(--accent);outline-offset:-2px}
 .tpar{font-weight:400;color:var(--muted);font-size:11.5px}
+.trow.cur .tpar{color:#1d3b1f;font-weight:600}   /* CX-17: 1.3.1 — readable on the green (highlighted) row */
 .cntPill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:11.5px;font-weight:700;color:var(--ink);background:var(--hover);text-transform:none;letter-spacing:0;line-height:20px;white-space:nowrap}
 .treeSortBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:4px 4px 3px}
 .treeSortBar .pill{border-radius:999px;min-height:24px;padding:0 10px;font-size:12px;text-transform:none;letter-spacing:0}
@@ -632,6 +640,9 @@ input.cellEd.dateEd::placeholder{color:#999}
 .cAmt{white-space:nowrap}
 td.cell.roll{background:color-mix(in srgb, var(--green) 10%, transparent)}
 .rollM{float:left;font-weight:800;color:var(--green);margin-right:4px;font-size:12px}
+td.cell.roll{position:relative}
+.rollF{position:absolute;top:0;right:0;width:0;height:0;border-top:10px solid #ff3b30;border-left:10px solid transparent;pointer-events:none}   /* CX-17: 1.5.1.1 — 🔴 counts hidden sub-items too */
+.rollS .rollF{border-top-color:var(--green)}   /* 1.5.1.2 — 🟢 only the sub-items the view shows */
 .fxPart button{min-height:28px;min-width:30px;padding:0 7px}
 .fxPart button.on{background:var(--green);color:#000;border-color:var(--green)}
 .fxPart .fxPS{min-width:120px;font-size:15px}
@@ -641,8 +652,8 @@ td.cell.roll{background:color-mix(in srgb, var(--green) 10%, transparent)}
 .fxLays button.on code{opacity:1}
 /* CX-15: 4.1.1 — the chosen layout: green frame and a green [1] [2] label; its sample keeps the normal background, so your colors stay readable */
 #modalBox .fxLays button code{background:var(--hover);color:var(--ink);padding:0 4px;border-radius:4px;opacity:1}
-#modalBox .fxLays button.on{background:var(--panel);color:var(--ink);border:2px solid var(--green);font-weight:400}
-#modalBox .fxLays button.on code{background:var(--green);color:#000;font-weight:800}
+#modalBox .fxLays button.on{background:var(--panel);color:var(--ink);border:3px solid var(--green);box-shadow:0 0 0 2px var(--green);font-weight:400}   /* CX-17 (CX-16: 2.1.1) — a bright green frame only, no green fill */
+#modalBox .fxLays button.on code{background:var(--hover);color:var(--ink);font-weight:800}
 .fxLayL{display:flex;gap:6px;align-items:center;margin:4px 0}
 .fxPrev{font-size:18px;padding:6px 10px;margin:4px 0 8px;border:1px dashed var(--line);border-radius:8px;background:var(--bg)}
 .fxPart input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);vertical-align:middle}
@@ -686,7 +697,7 @@ td.cell.roll{background:color-mix(in srgb, var(--green) 10%, transparent)}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06g</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06h</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -822,7 +833,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06g';
+const BUILD = 'W06h';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1895,8 +1906,52 @@ function tagEntries(id){
   return [{ t: 'No color tag', ic: '○', cur: !p.tag, fn: () => set(null) }, ...TAG_COLORS.map(([n, c]) => ({ t: n, icHtml: dot(c), cur: p.tag === c, fn: () => set(c) }))];
 }
 /* ---------- page tabs (CX-8: 5.2.1.1): each open page shows as a tab above the toolbar (when 2 or more are open) ---------- */
-const tabs = { list: [], cur: 0, ...ls.get('cx-tabs', {}) };
-const saveTabs = () => ls.set('cx-tabs', { list: tabs.list, cur: tabs.cur });
+const tabs = { list: [], cur: 0, pin: [], ...ls.get('cx-tabs', {}) };
+const saveTabs = () => ls.set('cx-tabs', { list: tabs.list, cur: tabs.cur, pin: tabs.pin });
+/* CX-17 add. 2 — how tabs show (⚙ Settings, or right-click a tab on DT / tap the current tab or long-press on MB) and 📌 pinned tabs (always first, icon only) */
+const TAB_MODES = [['icon', 'Icons only (title on hover)', '▫'], ['clip', 'Clipped titles (full title on hover)', '▭'], ['full', 'Full titles', '▬']];
+let tabsClosed = [];
+function orderTabs(){
+  const cur = tabs.list[tabs.cur]; tabs.pin = (tabs.pin || []).filter(x => tabs.list.includes(x));
+  tabs.list = [...tabs.list.filter(x => tabs.pin.includes(x)), ...tabs.list.filter(x => !tabs.pin.includes(x))];
+  tabs.cur = Math.max(0, tabs.list.indexOf(cur));
+}
+function closeTabs(ids, keepId){
+  const curId = tabs.list[tabs.cur], gone = new Set(ids), i0 = tabs.cur;
+  if (!ids.length || tabs.list.every(x => gone.has(x))) return;   /* one tab always stays */
+  tabsClosed = [...tabsClosed, ...ids].slice(-25);
+  tabs.list = tabs.list.filter(x => !gone.has(x)); tabs.pin = (tabs.pin || []).filter(x => !gone.has(x));
+  if (gone.has(curId)) { const k = keepId ? tabs.list.indexOf(keepId) : -1; tabs.cur = k >= 0 ? k : Math.min(i0, tabs.list.length - 1); saveTabs(); openPage(tabs.list[tabs.cur], null, { tab: true }); }
+  else { tabs.cur = tabs.list.indexOf(curId); saveTabs(); renderTabs(); }
+}
+function reopenTab(){
+  while (tabsClosed.length) { const id = tabsClosed.pop(); if (live(pages.get(id))) { openPage(id, null, { newTab: true }); return; } }
+  toast('No closed tab to reopen.');
+}
+function pinTab(id, on){
+  tabs.pin = (tabs.pin || []).filter(x => x !== id); if (on) tabs.pin.push(id);
+  orderTabs(); saveTabs(); renderTabs();
+  toast(on ? `📌 “${titleOf(pages.get(id))}” pinned: it stays first, as an icon.` : `“${titleOf(pages.get(id))}” unpinned.`);
+}
+function tabMenu(anchor, i){
+  const id = tabs.list[i], p = pages.get(id); if (!live(p)) return;
+  const pinned = (tabs.pin || []).includes(id), free = (x) => !(tabs.pin || []).includes(x);
+  const others = tabs.list.filter((x, j) => j !== i && free(x)), left = tabs.list.slice(0, i).filter(free), right = tabs.list.slice(i + 1).filter(free);
+  const mode = settings.tabMode || 'clip';
+  richMenu(anchor, [
+    { t: pinned ? 'Unpin tab' : 'Pin tab', ic: '📌', fn: () => pinTab(id, !pinned) },
+    null, { h: 'Tabs show' },
+    ...TAB_MODES.map(([k, l, ic]) => ({ t: l, ic, cur: mode === k, fn: () => { settings.tabMode = k; saveSettings(); renderTabs(); } })),
+    null,
+    { t: 'Copy link', ic: '🔗', fn: () => copyText(appLink(id), `Link to “${titleOf(p)}” copied.`) },
+    { t: 'Refresh tab', ic: '⟳', fn: async () => { if (id === currentId) await flushSave(); openPage(id, null, { tab: true }); } },
+    ...(tabsClosed.length ? [{ t: 'Reopen last closed tab', ic: '↶', fn: reopenTab }] : []),
+    ...(tabs.list.length > 1 ? [null, { t: 'Close tab', ic: '✕', fn: () => closeTabs([id]) }] : []),
+    ...(others.length ? [{ t: 'Close other tabs (pinned tabs stay)', ic: '⊠', fn: () => closeTabs(others, id) }] : []),
+    ...(left.length ? [{ t: 'Close tabs to the left', ic: '⇤', fn: () => closeTabs(left, id) }] : []),
+    ...(right.length ? [{ t: 'Close tabs to the right', ic: '⇥', fn: () => closeTabs(right, id) }] : [])
+  ], { title: (pinned ? '📌 ' : '') + titleOf(p) });
+}
 let tabDrag = null;
 function cleanTabs(){
   const cur = tabs.list[tabs.cur];
@@ -1908,28 +1963,25 @@ function tabsOnOpen(id, o = {}){
   if (o.tab && tabs.list.includes(id)) tabs.cur = tabs.list.indexOf(id);
   else if (!tabs.list.length) { tabs.list = [id]; tabs.cur = 0; }
   else if (tabs.list.includes(id)) tabs.cur = tabs.list.indexOf(id);   /* CX-15 add. 1.1 — already open in a tab: go to that tab (it used to replace the current tab, which then vanished) */
-  else if (o.newTab) { tabs.cur = Math.min(tabs.cur, tabs.list.length - 1) + 1; tabs.list.splice(tabs.cur, 0, id); }
+  else if (o.newTab || (tabs.pin || []).includes(tabs.list[tabs.cur])) { tabs.cur = Math.min(tabs.cur, tabs.list.length - 1) + 1; tabs.list.splice(tabs.cur, 0, id); }   /* a pinned tab keeps its page: another page opens beside it */
   else tabs.list[tabs.cur] = id;
   saveTabs(); renderTabs();
 }
 const openInNewTab = (id) => openPage(id, null, { newTab: true });
-function closeTab(i){
-  if (tabs.list.length < 2) return;
-  const wasCur = i === tabs.cur; tabs.list.splice(i, 1);
-  if (i < tabs.cur) tabs.cur--;
-  if (wasCur) { tabs.cur = Math.min(i, tabs.list.length - 1); saveTabs(); openPage(tabs.list[tabs.cur], null, { tab: true }); }
-  else { saveTabs(); renderTabs(); }
-}
+function closeTab(i){ if (tabs.list.length > 1) closeTabs([tabs.list[i]]); }
 function renderTabs(){
   const bar = $('#tabBar'); if (!bar) return;
+  orderTabs(); saveTabs();
+  bar.classList.remove('tm-icon', 'tm-clip', 'tm-full'); bar.classList.add('tm-' + (settings.tabMode || 'clip'));
   const list = tabs.list.filter(x => live(pages.get(x)));
   bar.classList.toggle('show', list.length > 1);
-  bar.innerHTML = tabs.list.map((id, i) => { const p = pages.get(id); if (!live(p)) return ''; return `<div class="ptab${i === tabs.cur ? ' cur' : ''}" data-i="${i}" draggable="${!isTouch}" title="${esc(titleOf(p))}" role="tab"><span>${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span><button class="x" data-x="${i}" title="Close this tab (or click it with the mouse wheel)">✕</button></div>`; }).join('');
+  bar.innerHTML = tabs.list.map((id, i) => { const p = pages.get(id); if (!live(p)) return ''; return `<div class="ptab${i === tabs.cur ? ' cur' : ''}${(tabs.pin || []).includes(id) ? ' pin' : ''}" data-i="${i}" draggable="${!isTouch}" title="${(tabs.pin || []).includes(id) ? '📌 ' : ''}${esc(titleOf(p))}${isTouch ? '' : ' (right-click: tab menu)'}" role="tab"><span>${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span><button class="x" data-x="${i}" title="Close this tab (or click it with the mouse wheel)">✕</button></div>`; }).join('');
   const cur = bar.querySelector('.ptab.cur'); if (cur && bar.classList.contains('show')) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 (() => {
   const bar = $('#tabBar');
-  bar.onclick = (e) => { const x = e.target.closest('[data-x]'); if (x) { const i = +x.dataset.x; if (isTouch && !confirm(`Close the tab “${titleOf(pages.get(tabs.list[i]))}”?`)) return; closeTab(i); return; }   /* CX-9: 4.2.1 — MB asks first */ const t = e.target.closest('.ptab'); if (t && +t.dataset.i !== tabs.cur) openPage(tabs.list[+t.dataset.i], null, { tab: true }); };
+  bar.onclick = (e) => { const x = e.target.closest('[data-x]'); if (x) { const i = +x.dataset.x; if (isTouch && !confirm(`Close the tab “${titleOf(pages.get(tabs.list[i]))}”?`)) return; closeTab(i); return; }   /* CX-9: 4.2.1 — MB asks first */ const t = e.target.closest('.ptab'); if (t && +t.dataset.i !== tabs.cur) openPage(tabs.list[+t.dataset.i], null, { tab: true }); else if (t && isTouch) tabMenu(t, +t.dataset.i); };   /* CX-17 add. 2.2.1 — MB: tap the current tab for its menu */
+  bar.addEventListener('contextmenu', (e) => { const t = e.target.closest('.ptab'); if (!t) return; e.preventDefault(); tabMenu(t, +t.dataset.i); });   /* DT right-click; Android long-press */
   bar.addEventListener('auxclick', (e) => { const t = e.target.closest('.ptab'); if (t && e.button === 1) { e.preventDefault(); closeTab(+t.dataset.i); } });
   bar.addEventListener('dragstart', (e) => { const t = e.target.closest('.ptab'); if (!t) return; tabDrag = +t.dataset.i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'tab'); });
   bar.addEventListener('dragover', (e) => { if (tabDrag == null) return; const t = e.target.closest('.ptab'); if (!t) return; e.preventDefault(); bar.querySelectorAll('.ptab').forEach(x => x.classList.remove('dropL', 'dropR')); const r = t.getBoundingClientRect(); t.classList.add(e.clientX < r.left + r.width / 2 ? 'dropL' : 'dropR'); });
@@ -1977,7 +2029,7 @@ function pageMenu(id, anchor, fromFav){
     { t: 'Add a page inside', ic: '＋', fn: () => addPage(id) },
     { t: 'Add a database inside', ic: '🗃️', fn: () => addDatabase(id) },
     { t: 'Move to…', ic: '↪', fn: () => moveDialog(id) },
-    { t: 'Duplicate', ic: '⧉', fn: () => duplicatePage(id) },
+    { t: 'Duplicate', ic: '⧉', sub: () => dupEntries(id) },
     null,
     { t: 'Move to Trash', ic: '🗑', fn: () => trashPage(id) }
   ], { title: titleOf(p), foot: pageInfo(p), cfg: "pageList", cfgTitle: "Page (side panel)" });
@@ -1995,15 +2047,25 @@ function moveDialog(id){
   $('#mvQ').oninput = (e) => { const q = e.target.value.toLowerCase(); document.querySelectorAll('#mvList div').forEach(d => { d.style.display = d.textContent.toLowerCase().includes(q) ? '' : 'none'; }); };
   $('#mvList').onclick = (e) => { const d = e.target.closest('div[data-v]'); if (!d) return; closeModal(); movePage(id, d.dataset.v || null, 'inside'); toast('Moved.'); };
 }
-async function duplicatePage(id, empty){   /* empty = without content (CX-9 additional 1.3.4) */
+/* CX-17: 9.1 — the copy goes right below the original, or inside a page you pick */
+const dupEntries = (id) => [
+  { t: 'Duplicate with content (right below)', ic: '⧉', fn: () => duplicatePage(id) },
+  { t: 'Duplicate without content (title and fields only)', ic: '⬚', fn: () => duplicatePage(id, true) },
+  null,
+  { t: 'Duplicate with content into a page…', ic: '📂', fn: () => pickPageFor(`Duplicate “${titleOf(pages.get(id))}” into…`, (pid) => duplicatePage(id, false, { into: pid || '' })) },
+  { t: 'Duplicate without content into a page…', ic: '📂', fn: () => pickPageFor(`Duplicate “${titleOf(pages.get(id))}” (without content) into…`, (pid) => duplicatePage(id, true, { into: pid || '' })) }
+];
+async function duplicatePage(id, empty, o = {}){   /* empty = without content (CX-9 additional 1.3.4) */
   if (id === currentId) await flushSave();
   const src = pages.get(id);
   if (src.rowOf) { const c = await dupRow(pages.get(src.rowOf), src, empty); if (id === currentId && c) await openPage(c.id, null, { newTab: true }); return; }
-  const copy = { ...makePage(src.parentId, titleOf(src) + ' (copy)'), icon: src.icon, icons: src.icons ? [...src.icons] : null, style: { ...(src.style || {}) }, text: empty ? '' : src.text, links: empty ? [] : [...(src.links || [])], files: empty ? [] : src.files };
+  const into = o.into !== undefined, par = into ? (o.into || null) : src.parentId;
+  const copy = { ...makePage(par, titleOf(src) + ' (copy)'), icon: src.icon, icons: src.icons ? [...src.icons] : null, style: { ...(src.style || {}) }, text: empty ? '' : src.text, links: empty ? [] : [...(src.links || [])], files: empty ? [] : src.files };
   if (src.db) copy.db = JSON.parse(JSON.stringify(src.db));   /* a copied database keeps its fields and views; with content, its rows too (CX-16: 1.4.1.1) */
-  const sib = kids(src.parentId);
-  const at = sib.findIndex(s => s.id === id);
+  const sib = kids(par).filter(s => s.id !== copy.id);
+  const at = into ? sib.length - 1 : sib.findIndex(s => s.id === id);
   sib.splice(at + 1, 0, copy); sib.forEach((s, i) => { s.order = i; });
+  if (into && par) { const pp = pages.get(par); if (pp && !pp.open) { pp.open = true; sib.push(pp); } }
   if (!empty) { const u = await db.doc(id); if (u) await db.putDoc(copy.id, u); }
   const rowsC = [];
   if (src.db && !empty) {
@@ -2020,7 +2082,7 @@ async function duplicatePage(id, empty){   /* empty = without content (CX-9 addi
   }
   await savePages([...sib, ...rowsC]);
   await openPage(copy.id, null, { newTab: true });   /* CX-16: 1.4.1.2 — the copy opens in its own tab; the original keeps its tab */
-  toast(`Duplicated in a new tab${rowsC.length ? ` with its ${rowsC.length} rows` : ''}${empty ? ' (without content)' : ''}; sub-pages are not copied.`, 6000);
+  toast(`Duplicated${into ? ` into “${par ? titleOf(pages.get(par)) : 'the top level'}”` : ''} in a new tab${rowsC.length ? ` with its ${rowsC.length} rows` : ''}${empty ? ' (without content)' : ''}; sub-pages are not copied.`, 6000);
 }
 
 /* ================= trash ================= */
@@ -2127,7 +2189,7 @@ function showView(id){ document.querySelectorAll('.view').forEach(v => v.classLi
 function openSidebar(){ $('#sidebar').classList.add('open'); $('#backdrop').classList.add('show'); }
 function closeSidebar(){ $('#sidebar').classList.remove('open'); $('#backdrop').classList.remove('show'); }
 function applySide(){
-  document.documentElement.style.setProperty('--side-w', settings.sideW + 'px');
+  document.documentElement.style.setProperty('--side-w', Math.max(150, Math.min(settings.sideW, innerWidth - 120)) + 'px');
   document.body.classList.toggle('sideHidden', !!settings.sideHidden);
   $('#menuBtn').title = isNarrow() ? 'Pages' : 'Show the side panel';
   setTimeout(fitTitle, 0);
@@ -2146,7 +2208,7 @@ window.addEventListener('resize', () => { if (!isNarrow()) closeSidebar(); apply
 (() => {  /* drag the side panel's right edge to change its width */
   const g = $('#sideGrip'); let startX = 0, startW = 0;
   g.addEventListener('pointerdown', (e) => { e.preventDefault(); g.setPointerCapture(e.pointerId); g.classList.add('drag'); startX = e.clientX; startW = settings.sideW; });
-  g.addEventListener('pointermove', (e) => { if (!g.classList.contains('drag')) return; settings.sideW = Math.round(Math.min(620, Math.max(190, startW + e.clientX - startX))); document.documentElement.style.setProperty('--side-w', settings.sideW + 'px'); });
+  g.addEventListener('pointermove', (e) => { if (!g.classList.contains('drag')) return; settings.sideW = Math.round(Math.min(innerWidth - 120, Math.max(150, startW + e.clientX - startX)));   /* CX-17 add. 1 — any width (the page keeps at least a strip) */ document.documentElement.style.setProperty('--side-w', settings.sideW + 'px'); });
   const end = () => { if (!g.classList.contains('drag')) return; g.classList.remove('drag'); saveSettings(); fitTitle(); };
   g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
   g.addEventListener('dblclick', () => { settings.sideW = 270; saveSettings(); applySide(); });
@@ -2414,7 +2476,7 @@ function pageFullMenu(anchor){
   richMenu(anchor, [
     { t: 'Copy link', ic: '🔗', fn: () => copyText(appLink(id), `Link to “${titleOf(p)}” copied.`) },
     { t: 'Copy page contents', ic: '📋', fn: copyPageContents },
-    { t: 'Duplicate', ic: '⧉', sub: () => [{ t: 'Duplicate with content', ic: '⧉', fn: () => duplicatePage(id) }, { t: 'Duplicate without content (title and fields only)', ic: '⬚', fn: () => duplicatePage(id, true) }] },
+    { t: 'Duplicate', ic: '⧉', sub: () => dupEntries(id) },
     { t: 'Move to…', ic: '↪', fn: () => p.rowOf ? moveRowDialog(id) : moveDialog(id) },
     null,
     { t: 'Appearance & layout', ic: 'Aa', sub: () => [{ t: 'Page style… (font, size, width, title look)', ic: 'Aa', fn: pageStyleDialog }, { t: 'Edit icon', ic: '🙂', fn: () => openIconPicker(id) }, { t: 'Color tag', ic: '🏷', sub: () => tagEntries(id) }] },
@@ -4354,7 +4416,7 @@ const fxIsErr = (v) => typeof v === 'string' && /^#[A-Z/0!?]/.test(v);
 /* formula values are worked out fresh (kept with the rows, so sort, filter, search and totals use them) */
 function computeFormulas(d){
   if (!isDb(d)) return;
-  rollV.set(d.id, new Map()); computeRolls(d, ['number']);   /* CX-16: 8.1 — parents' totals: Number fields first, formulas use them */
+  rollView = null; rollV.set(d.id, new Map()); computeRolls(d, ['number']);   /* CX-16: 8.1 — parents' totals: Number fields first, formulas use them */
   const fx = d.db.props.filter(p => p.type === 'formula');
   if (fx.length) {
     const rows = [...pages.values()].filter(r => r.rowOf === d.id);
@@ -4370,9 +4432,14 @@ function computeFormulas(d){
 /* CX-16: 8.1 — ⚙ DB Fields → ∑ on a # Number or ƒ Formula field: a parent row shows the total of its sub-items (Sum, Average, Min, Max
    or Count, of the lowest rows under it, through every level). 8.1.1a: while it has sub-items the parent's own typed value is set aside
    (kept, not shown, not used). The totals live only in memory (rollV) and are worked out again on every change. */
-const ROLLS = [['', 'Parents: their own value'], ['sum', '∑ Parents: Sum of sub-items'], ['avg', '∑ Parents: Average of sub-items'], ['min', '∑ Parents: Min of sub-items'], ['max', '∑ Parents: Max of sub-items'], ['count', '∑ Parents: Count of sub-items with a value']];
+const ROLLS = [['', 'Parents: their own value'], ['sum', '∑ Parents: Sum of sub-items'], ['avg', 'x̄ Parents: Average of sub-items'], ['min', '↓ Parents: Min of sub-items'], ['max', '↑ Parents: Max of sub-items'], ['count', 'n Parents: Count of sub-items with a value']];
+const ROLL_SYM = { sum: '∑', avg: 'x̄', min: '↓', max: '↑', count: 'n' }, ROLL_NAME = { sum: 'Sum', avg: 'Average', min: 'Min', max: 'Max', count: 'Count' };   /* CX-17: 1.4.2 — each operation has its own sign */
 const rollV = new Map();
-const rollOf = (p, r) => { if (!p.roll || !r) return null; const m = rollV.get(r.rowOf), k = r.id + '|' + p.id; return m && m.has(k) ? { v: m.get(k) } : null; };
+let rollView = null;   /* CX-17: 1.5.1 — the totals of the table being drawn: { db, m: rowId|fieldId → { v, n counted, h hidden by the view } } */
+const rollOf = (p, r) => { if (!p.roll || !r) return null; const k = r.id + '|' + p.id; if (rollView && rollView.db === r.rowOf && rollView.m.has(k)) return rollView.m.get(k); const m = rollV.get(r.rowOf); return m && m.has(k) ? { v: m.get(k) } : null; };
+const rollTip = (p, x) => { const s = `${ROLL_SYM[p.roll]} ${ROLL_NAME[p.roll]}`; if (!x || x.n == null) return `${s} of the sub-items`;
+  return p.rollShown ? `🟢 ${s} of the ${x.n} sub-item(s) with a value that this view shows${x.h ? ` (${x.h} hidden by the view's filters or search: not counted)` : ' (none hidden)'}`
+    : `🔴 ${s} of all ${x.n + 0} sub-item(s) with a value${x.h ? `, including ${x.h} that this view hides` : ' (none hidden by this view)'}`; };
 const rv = (p, r) => { const x = rollOf(p, r); return x ? x.v : (r.props || {})[p.id]; };
 const rollAgg = (k, L) => k === 'count' ? L.length : !L.length ? null : k === 'sum' ? L.reduce((a, x) => a + x, 0) : k === 'avg' ? L.reduce((a, x) => a + x, 0) / L.length : k === 'min' ? Math.min(...L) : Math.max(...L);
 function computeRolls(d, types){
@@ -4383,6 +4450,21 @@ function computeRolls(d, types){
     const leaves = (r) => { const ks = kidsOf.get(r.id); if (ks && ks.length) return ks.flatMap(leaves); const v = (r.props || {})[p.id], n = typeof v === 'number' ? v : isEmpty(v) || v === '' || typeof v === 'boolean' ? NaN : +v; return isFinite(n) ? [n] : []; };
     for (const r of rows) if ((kidsOf.get(r.id) || []).length) m.set(r.id + '|' + p.id, rollAgg(p.roll, leaves(r)));
   }
+}
+/* CX-17: 1.5.1 — the totals as this view sees them: 🔴 every sub-item (default) or 🟢 only the sub-items the view shows (⚙ DB Fields) */
+function viewRolls(d, match){
+  const props = d.db.props.filter(p => p.roll && (p.type === 'number' || p.type === 'formula')); if (!props.length) return null;
+  const rows = [...pages.values()].filter(r => live(r) && r.rowOf === d.id), kidsOf = new Map(), m = new Map();
+  rows.forEach(r => { if (!kidsOf.has(r.parentId)) kidsOf.set(r.parentId, []); kidsOf.get(r.parentId).push(r); });
+  const leaves = (r) => { const ks = kidsOf.get(r.id); return ks && ks.length ? ks.flatMap(leaves) : [r]; };
+  for (const p of props) {
+    const num = (r) => { const v = (r.props || {})[p.id], n = typeof v === 'number' ? v : isEmpty(v) || v === '' || typeof v === 'boolean' ? NaN : +v; return isFinite(n) ? n : null; };
+    for (const r of rows) if ((kidsOf.get(r.id) || []).length) {
+      const L = leaves(r).map(x => ({ n: num(x), s: match(x) })).filter(x => x.n != null), use = p.rollShown ? L.filter(x => x.s) : L;
+      m.set(r.id + '|' + p.id, { v: rollAgg(p.roll, use.map(x => x.n)), n: use.length, h: L.filter(x => !x.s).length });
+    }
+  }
+  return { db: d.id, m };
 }
 /* the footer of a field with parents' totals counts only the lowest rows, so nothing is counted twice (CX-16: 8.1.2) */
 const rollRows = (p, rows) => { if (!p.roll || !rows.length) return rows; const db = rows[0].rowOf, par = new Set([...pages.values()].filter(k => live(k) && k.rowOf === db).map(k => k.parentId)); return rows.filter(r => !par.has(r.id)); };
@@ -4626,10 +4708,10 @@ function dbList(d, v){
       const own = rowMatch(d, v, r, res); if (!own) continue; matched++;
       out.push({ r, depth: 0, dim: false, kidsN: 0, inParent: r.parentId !== d.id ? pages.get(r.parentId) : null });
     }
-    return { out, total: all.length, matched, filtering, flat: true };
+    return { out, total: all.length, matched, filtering, flat: true, match: (r) => rowMatch(d, v, r, res) };
   }
   walk(d.id, 0);
-  return { out, total: all.length, matched, filtering };
+  return { out, total: all.length, matched, filtering, match: (r) => rowMatch(d, v, r, res) };
 }
 
 /* ---------- the table ---------- */
@@ -4640,8 +4722,9 @@ function cellHTML(x, r, depth, kidsN, filtering, inParent){
     return `<td class="cell t${wrap}" data-p="${x.p.id}"${alignCss(x.p)}><div class="tcell" style="padding-left:${depth * 22}px">${kidsN ? `<button class="cec" data-act="fold" title="${open ? 'Fold' : 'Show'} the sub-items">${open ? '▾' : '▸'}</button>` : '<span class="cec0"></span>'}<span class="ricon">${iconHTML(r)}</span><span class="tt${r.title ? '' : ' muted'}">${esc(titleOf(r))}${inParent ? `<span class="inPar" title="A sub-item of “${esc(titleOf(inParent))}”"> ↰ ${esc(titleOf(inParent))}</span>` : ''}</span>${kidsN ? `<span class="kn" title="${kidsN} sub-item(s)">${kidsN}</span>` : ''}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
   }
   const ro = rollOf(x.p, r);
-  if (ro) return `<td class="cell ${x.p.type}${wrap} roll" data-p="${x.p.id}"${alignCss(x.p)} title="${esc((ROLLS.find(k => k[0] === x.p.roll) || ['', ''])[1].replace('∑ Parents: ', ''))}: worked out from the sub-items"><span class="rollM">∑</span>${valHTML(x.p, ro.v)}</td>`;
-  return `<td class="cell ${x.p.type}${wrap}" data-p="${x.p.id}"${alignCss(x.p)}>${valHTML(x.p, (r.props || {})[x.p.id])}</td>`;
+  if (ro) return `<td class="cell ${x.p.type}${wrap} roll ${x.p.rollShown ? 'rollS' : 'rollA'}" data-p="${x.p.id}"${alignCss(x.p)} title="${esc(rollTip(x.p, ro))}"><span class="rollM">${ROLL_SYM[x.p.roll] || '∑'}</span><i class="rollF"></i>${valHTML(x.p, ro.v)}</td>`;
+  const ia = r.iconAside && r.iconAside[x.p.id];   /* CX-17: 1.1.1 — icons that came with the names after a 🔑 swap */
+  return `<td class="cell ${x.p.type}${wrap}" data-p="${x.p.id}"${alignCss(x.p)}>${ia ? `<span class="ricon">${iconHTML(ia)}</span> ` : ''}${valHTML(x.p, (r.props || {})[x.p.id])}</td>`;
 }
 /* totals in the footer (CX-8: 4.1 Calculate): tap a footer cell to choose */
 const CALCS = { none: 'None', count: 'Count all', filled: 'Count filled', empty: 'Count empty', pct: 'Percent filled', uniq: 'Count unique', sum: 'Sum', avg: 'Average', med: 'Median', min: 'Smallest', max: 'Largest', range: 'Range', minmax: 'Min – Max', early: 'Earliest date', late: 'Latest date', ticked: 'Ticked', unticked: 'Not ticked', pctT: 'Percent ticked' };
@@ -4716,7 +4799,8 @@ function renderDb(){
   if (dbState.qf && !propOf(d, dbState.qf)) dbState.qf = '';
   const cols = v.cols.filter(c => !c.hide).map(c => ({ c, p: propOf(d, c.id) })).filter(x => x.p && !x.p.hidden);
   const cw = (x) => x.p.type === 'title' && innerWidth < 600 ? Math.min(x.c.w || 150, 170) : (x.c.w || 150);   /* MB: a narrower title column */
-  const { out, total, matched, filtering } = dbList(d, v);
+  const { out, total, matched, filtering, match } = dbList(d, v);
+  rollView = viewRolls(d, match);
   const sel = dbState.sel; [...sel].forEach(id => { if (!live(pages.get(id))) sel.delete(id); });
   const fprops = d.db.props.filter(p => isChoiceType(p) && !p.hidden);
   const conds = activeFilters(d, v).filter(([, f]) => typeof f === 'object');
@@ -4857,7 +4941,8 @@ function colMenu(anchor, d, v, cols, i){
       { t: 'Edit field…', ic: '✎', fn: () => fieldsDialog(d, { focus: p.id }) },
       ...(p.type === 'number' ? [{ t: 'Number format… (decimals, currency, %)', ic: '🔢', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); numFmtDialog(wp, () => saveProps(d, work)); } }] : []),
       ...(p.type === 'date' ? [{ t: 'Date format…', ic: '📅', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); dateFmtDialog(wp, work, () => saveProps(d, work)); } }] : []),
-      ...(p.type === 'number' || p.type === 'formula' ? [null, ...ROLLS.map(([k, l]) => ({ t: l, cur: (p.roll || '') === k, fn: async () => { if (k) p.roll = k; else delete p.roll; await save(); if (k) toast(`Parent rows now show the ${l.replace('∑ Parents: ', '').toLowerCase()} in “${p.name}”; their own values are kept aside.`, 6000); } }))] : []),
+      ...(p.type === 'number' || p.type === 'formula' ? [null, ...ROLLS.map(([k, l]) => ({ t: l, cur: (p.roll || '') === k, fn: async () => { if (k) p.roll = k; else { delete p.roll; delete p.rollShown; } await save(); if (k) toast(`Parent rows now show the ${ROLL_NAME[k].toLowerCase()} of their sub-items in “${p.name}”; their own values are kept aside.`, 6000); } })),
+        ...(p.roll ? [{ t: '🔴 Count every sub-item (also those the view hides)', cur: !p.rollShown, fn: async () => { delete p.rollShown; await save(); } }, { t: '🟢 Count only the sub-items the view shows', cur: !!p.rollShown, fn: async () => { p.rollShown = '1'; await save(); } }] : [])] : []),
       null,
       ...FIELD_ALIGNS.map(([k, l]) => ({ t: 'Align: ' + l, cur: (p.align || '') === k, fn: () => setAlign(k) }))
     ] },
@@ -5028,7 +5113,7 @@ async function setVal(prop, r, v){
   r.updated = Date.now(); await savePages([r], String(v ?? '').length + 1);
 }
 function editValue(d, prop, r, anchor, done){
-  if (rollOf(prop, r)) { toast(`“${prop.name}” on this row is worked out from its sub-items (${(ROLLS.find(k => k[0] === prop.roll) || ['', ''])[1].replace('∑ Parents: ', '')}). Change the sub-items, or ⚙ DB Fields → ∑ for this field.`, 7000); return; }
+  if (rollOf(prop, r)) { toast(`“${prop.name}” on this row is worked out from its sub-items: ${rollTip(prop, rollOf(prop, r))}. Change the sub-items, or ⚙ DB Fields → ${ROLL_SYM[prop.roll]} for this field.`, 8000); return; }
   const cur = prop.type === 'title' ? r.title : (r.props || {})[prop.id];
   const set = async (v) => { await setVal(prop, r, v); done(); };
   if (prop.type === 'formula') { formulaOnly(d, prop.id); return; }   /* a formula is worked out, not typed: tapping it edits the formula */
@@ -5411,7 +5496,7 @@ function fieldsDialog(d, o = {}){
       : p.type === 'formula' ? `<button data-formula title="${esc(p.formula || 'No formula yet')}">ƒ Formula…</button>`
       : p.type === 'date' ? `<button data-datefmt title="How the dates show (typing stays year-month-day)">📅 ${esc(fmtDate(todayIso(), p.df))}…</button>`
       : p.type === 'relation' ? `<select data-k="target"><option value="">→ pick a database</option>${dbs.map(x => `<option value="${x.id}" ${p.target === x.id ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}</select>` : '';   /* CX-9: 5.6.1 — each box only as wide as its words */
-    const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? `<span class="small" style="padding:0 6px" title="The primary field names each row: it is the title of the row's own page. It is always text and cannot be deleted. 🔑 on another field makes that one the primary field.">🔑 <b>Primary field</b> · each row's name</span><select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>` : `${PRIM_OK.includes(p.type) && !p._new ? `<button data-prim title="Make this the primary field: its values become the rows' names, and the names move into this field">🔑</button>` : ''}<select data-k="type" title="Field type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l.replace(/ \(.*\)$/, ''))}</option>`).join('')}</select>${extra(p)}${p.type === 'number' || p.type === 'formula' ? `<select data-k="roll" title="What a parent row shows in this field (CX-16: 8.1)" class="${p.roll ? 'on' : ''}">${ROLLS.map(([k, l]) => `<option value="${k}" ${(p.roll || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>` : ''}<select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select><button data-del title="Delete this field">🗑</button>`}</div>`; };
+    const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? `<span class="small" style="padding:0 6px" title="The primary field names each row: it is the title of the row's own page. It is always text and cannot be deleted. 🔑 on another field makes that one the primary field.">🔑 <b>Primary field</b> · each row's name</span><select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>` : `${PRIM_OK.includes(p.type) && !p._new ? `<button data-prim title="Make this the primary field: its values become the rows' names, and the names move into this field">🔑</button>` : ''}<select data-k="type" title="Field type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l.replace(/ \(.*\)$/, ''))}</option>`).join('')}</select>${extra(p)}${p.type === 'number' || p.type === 'formula' ? `<select data-k="roll" title="What a parent row shows in this field (CX-16: 8.1)" class="${p.roll ? 'on' : ''}">${ROLLS.map(([k, l]) => `<option value="${k}" ${(p.roll || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${p.roll ? `<select data-k="rollShown" title="CX-17: 1.5.1 — which sub-items the parents' totals count"><option value="" ${p.rollShown ? '' : 'selected'}>🔴 Count every sub-item</option><option value="1" ${p.rollShown ? 'selected' : ''}>🟢 Only the sub-items the view shows</option></select>` : ''}` : ''}<select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select><button data-del title="Delete this field">🗑</button>`}</div>`; };
     modal(`<h3>⚙ DB Fields · ${esc(titleOf(d))}</h3>
       <p class="small muted" style="margin-top:0">Top to bottom = left to right in the view “${esc(v.name)}”. Drag ⠿ to change the order. <b>View</b>: shown in this view. <b>Database</b>: untick to hide a field in every view (tick it again to bring it back). A new type converts the values where it can.</p>
       <div class="dragList" id="pdList">${work.map(row).join('')}</div>
@@ -5424,7 +5509,7 @@ function fieldsDialog(d, o = {}){
       const rowEl = e.target.closest('.dr'); if (!rowEl) return; const p = work[+rowEl.dataset.i];
       if (e.target.hasAttribute('data-vis')) p._vhide = !e.target.checked;
       else if (e.target.hasAttribute('data-dbv')) p.hidden = !e.target.checked;
-      else if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; p[k] = e.target.value; if (k === 'type') { if ((p.type === 'select' || p.type === 'multi') && !p.opts) p.opts = []; if (p.type === 'formula' && !p.formula) { formulaDialog(p, d, () => draw()); return; } draw(); return; } }
+      else if (e.target.tagName === 'SELECT') { const k = e.target.dataset.k; p[k] = e.target.value; if (k === 'roll') { draw(); return; } if (k === 'type') { if ((p.type === 'select' || p.type === 'multi') && !p.opts) p.opts = []; if (p.type === 'formula' && !p.formula) { formulaDialog(p, d, () => draw()); return; } draw(); return; } }
       rowEl.classList.toggle('off', !!(p.hidden || p._vhide));
     };
     box.onclick = (e) => {
@@ -5818,16 +5903,23 @@ function convertVal(v, from, to){
     default: return null;
   }
 }
+const ICON_K = ['icon', 'icons', 'noIcon'];
 async function saveProps(d, work, vw){
   for (const p of work) { if (!String(p.name || '').trim()) { toast('Every field needs a name.'); return; } if (p.type === 'relation' && !p.target) { toast(`Pick the database for “${p.name}”.`); return; } }
   closeModal();
   const old = new Map(d.db.props.map(p => [p.id, p])), keep = new Set(work.map(p => p.id));
   const rows = [...pages.values()].filter(r => r.rowOf === d.id), changed = new Set();
-  const snap = { db: JSON.stringify(d.db), rows: rows.map(r => [r, JSON.stringify(r.props || {}), r.title]) };   /* CX-14: 3.5.1 — ↶ Undo after deleting a field or choice (or a primary field swap) */
+  const snap = { db: JSON.stringify(d.db), rows: rows.map(r => [r, JSON.stringify(r.props || {}), r.title, JSON.stringify([...ICON_K, 'iconAside'].reduce((o, k) => (r[k] != null && (o[k] = r[k]), o), {}))]) };   /* CX-14: 3.5.1 — ↶ Undo after deleting a field or choice (or a primary field swap) */
   const sw = work.find(p => p._swap), swOld = sw && old.get(sw.id), swT = sw && work.find(p => p.type === 'title');
   if (sw && swOld) for (const r of rows) {   /* CX-15 add. 2.1 — the field's values become the names; the names move into the field */
     const nt = fieldText(swOld, r), ot = r.title || '';
     r.props = { ...(r.props || {}) }; if (ot) r.props[sw.id] = ot; else delete r.props[sw.id];
+    /* CX-17: 1.1.1 — the row's icons go with the old names into the field (shown there); icons kept from an earlier swap come back */
+    const ia = { ...(r.iconAside || {}) }, back = ia[sw.id], mine = {};
+    ICON_K.forEach(k => { if (r[k] != null) mine[k] = r[k]; delete r[k]; });
+    if (back) Object.assign(r, back);
+    if (Object.keys(mine).length && ot) ia[sw.id] = mine; else delete ia[sw.id];
+    if (Object.keys(ia).length) r.iconAside = ia; else delete r.iconAside;
     r.title = nt; r.updated = Date.now(); changed.add(r);
   }
   const nOpts = (list) => list.reduce((n, p) => n + (p.opts || []).length, 0);
@@ -5848,7 +5940,7 @@ async function saveProps(d, work, vw){
     }
     r.props = pr;
   }
-  d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, _swap, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'date' || !q.df) delete q.df; if (!q.align) delete q.align; if (!q.roll || (q.type !== 'number' && q.type !== 'formula')) delete q.roll; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
+  d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, _swap, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'date' || !q.df) delete q.df; if (!q.align) delete q.align; if (!q.roll || (q.type !== 'number' && q.type !== 'formula')) delete q.roll; if (!q.roll || !q.rollShown) delete q.rollShown; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
   const ren = d.db.props.filter(p => !sw || (p.id !== sw.id && p.type !== 'title')).map(p => [old.get(p.id)?.name, p.name]).filter(([a, b]) => a && a !== b);   /* a primary swap moves names with their values: formulas stay right */   /* CX-11: 4.1.4.1 — formulas follow renamed fields */
   if (ren.length) for (const p of d.db.props) if (p.type === 'formula' && p.formula) p.formula = fxRename(p.formula, ren);
   for (const p of d.db.props) if (p.type === 'select' || p.type === 'multi') for (const r of rows) { const v = (r.props || {})[p.id]; [].concat(v ?? []).forEach(n => addOpt(p, String(n))); }
@@ -5858,7 +5950,7 @@ async function saveProps(d, work, vw){
     vw.cols.forEach(c => { const w = work.find(p => p.id === c.id); if (w) c.hide = w.type !== 'title' && !!w._vhide; });
   }
   await savePages([d, ...changed], 5); renderDb(); renderProps();
-  if (lost || lostOpts || sw) toast(`DB Fields saved: ${sw ? `🔑 “${swT ? swT.name : ''}” is now the primary field` : ''}${sw && (lost || lostOpts) ? '; ' : ''}${lost ? `${lost} field(s) deleted` : lostOpts ? 'choice(s) deleted' : ''}.`, 9000, async () => { d.db = JSON.parse(snap.db); snap.rows.forEach(([r, s, t]) => { r.props = JSON.parse(s); r.title = t; }); await savePages([d, ...snap.rows.map(x => x[0])], 5); renderDb(); renderProps(); toast('↶ DB Fields are back as they were.'); });
+  if (lost || lostOpts || sw) toast(`DB Fields saved: ${sw ? `🔑 “${swT ? swT.name : ''}” is now the primary field` : ''}${sw && (lost || lostOpts) ? '; ' : ''}${lost ? `${lost} field(s) deleted` : lostOpts ? 'choice(s) deleted' : ''}.`, 9000, async () => { d.db = JSON.parse(snap.db); snap.rows.forEach(([r, s, t, ic]) => { r.props = JSON.parse(s); r.title = t; [...ICON_K, 'iconAside'].forEach(k => delete r[k]); Object.assign(r, JSON.parse(ic)); }); await savePages([d, ...snap.rows.map(x => x[0])], 5); renderDb(); renderProps(); toast('↶ DB Fields are back as they were.'); });
   else toast('DB Fields saved.');
 }
 
@@ -6398,7 +6490,7 @@ async function settingsDialog(section){
   let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch {}
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`;
   let av = { ...(profile.avatar || { t: 'ini' }) };
-  modal(`<h3>⚙ Settings <span class="small muted">(this device)</span></h3>
+  modal(`<h3>⚙ Settings <span class="small muted">(this device and this browser only: Opera and Chrome each keep their own)</span></h3>
     <h4 id="stYouH">You <span style="text-transform:none;letter-spacing:0">— shown on edits, comments and the top bar</span></h4>
     <div class="fr"><label>Your name</label><input type="text" id="stName" value="${esc(profile.name || '')}" placeholder="Me" style="flex:1;min-width:140px"></div>
     <div class="fr"><label>This device</label><input type="text" id="stDev" value="${esc(profile.device || '')}" placeholder="${esc(guessDevice())}" style="flex:1;min-width:140px"></div>
@@ -6410,6 +6502,7 @@ async function settingsDialog(section){
     <div class="fr"><label>Page titles</label><select id="stTitle">${opt('wrap', 'Wrap onto more lines', s.titleWrap ? 'wrap' : 'clip')}${opt('clip', 'Clip to one line', s.titleWrap ? 'wrap' : 'clip')}</select></div>
     <div class="fr"><label>Page names in the side panel</label><select id="stTree">${opt('wrap', 'Wrap', s.treeWrap ? 'wrap' : 'clip')}${opt('clip', 'Clip to one line', s.treeWrap ? 'wrap' : 'clip')}</select></div>
     <div class="fr"><label>A page tapped in the side panel opens</label><select id="stSideTab" title="CX-16: 9.1">${opt('same', 'In the tab you are in (default)', s.sideNewTab ? 'new' : 'same')}${opt('new', 'In a new tab', s.sideNewTab ? 'new' : 'same')}</select></div>
+    <div class="fr"><label>Tabs show</label><select id="stTabMode" title="CX-17 add. 2 — also: right-click a tab (DT), or tap the current tab (MB)">${TAB_MODES.map(([k, l]) => opt(k, l, s.tabMode || 'clip')).join('')}</select></div>
     <div class="fr"><label>Path line</label><select id="stPath">${opt('above', 'Above the title', s.pathPos)}${opt('below', 'Below the title', s.pathPos)}${opt('off', 'Off', s.pathPos)}</select></div>
     <div class="fr"><label>Clicking a web link</label><select id="stLink">${opt('card', 'Shows a link card first', s.linkClick)}${opt('open', 'Opens it at once', s.linkClick)}</select></div>
     <h4>Lists</h4>
@@ -6435,7 +6528,7 @@ async function settingsDialog(section){
     <div class="fr"><label>3D icons offline</label><button id="stIcons">💾 Save all icons for offline (about 10 MB)</button></div>
     <div class="btns"><button id="stCancel">Cancel</button><button id="stOk" class="on">Save</button></div>`, true);
   const read = () => ({
-    titleWrap: $('#stTitle').value === 'wrap', treeWrap: $('#stTree').value === 'wrap', sideNewTab: $('#stSideTab').value === 'new', pathPos: $('#stPath').value, linkClick: $('#stLink').value,
+    titleWrap: $('#stTitle').value === 'wrap', treeWrap: $('#stTree').value === 'wrap', sideNewTab: $('#stSideTab').value === 'new', tabMode: $('#stTabMode').value, pathPos: $('#stPath').value, linkClick: $('#stLink').value,
     numDefault: $('#stNum').value, bulletDefault: $('#stBul').value,
     bk: { ...b, auto: $('#stAuto').value, threshold: $('#stThr') ? Math.max(100, +$('#stThr').value || 2000) : b.threshold, keep: $('#stKeep') ? Math.max(1, +$('#stKeep').value || 20) : b.keep,
       prefix: $('#stPre').value.trim() || 'Cortex backup', dateFmt: $('#stDate').value, timeFmt: $('#stTime').value, tz: $('#stTz').value }
@@ -6482,7 +6575,7 @@ async function settingsDialog(section){
     Object.assign(settings, read()); saveSettings();
     Object.assign(profile, { name: $('#stName').value.trim(), device: $('#stDev').value.trim(), avatar: av, bg: avBg, size: +$('#stAvSz').value || 1 }); saveProfile(); renderAvatar();
     closeModal();
-    renderTree(); renderCrumbs(); fitTitle(); redrawLists(); renderBackupAge();
+    renderTree(); renderTabs(); renderCrumbs(); fitTitle(); redrawLists(); renderBackupAge();
     if (settings.bk.auto === 'change' && bk.dirty) noteChange(0.0001);
     toast('Settings saved.');
   };
@@ -6532,7 +6625,11 @@ async function aboutDialog(){
       <li>Enter at the end of a heading or a toggle line starts another one of the same kind (lists already do this). Enter or Backspace on an empty one turns it back into text.</li>
       <li>Side panel: the ⇅ Sort pill sorts the pages A → Z or Z → A (Favorites keep their order); dragging a page while sorted makes the sorted order your own. ↰ Nested / ☰ Flat: Flat lists every page on its own line, sorted with all pages, with ↰ its parent (dragging is off in Flat). ▾ Expand all / ▸ Collapse all unfolds or folds every page.</li>
       <li>Tabs: opening a page that is already in a tab goes to that tab (it no longer replaces the tab you are in). A plain click opens a page in the current tab; Ctrl+click opens a new tab; ⚙ Settings → "A page tapped in the side panel opens: In a new tab" makes every side-panel tap open a new tab. Duplicate opens the copy in a new tab.</li>
-      <li>Duplicate a database (page ⋯ → Duplicate → with content): the copy has every row and sub-item too (with their page text); "without content" copies only the fields and views.</li>
+      <li>Duplicate a database (page ⋯ → Duplicate → with content): the copy has every row and sub-item too (with their page text); "without content" copies only the fields and views. "… into a page…" puts the copy inside a page you pick instead of right below the original.</li>
+      <li>Tabs: right-click a tab (DT), or tap the current tab or long-press (MB), for its menu: 📌 Pin / Unpin (a pinned tab stays first, as an icon), Tabs show (Icons only · Clipped titles · Full titles, also in ⚙ Settings), Copy link, Refresh, Reopen last closed tab, Close tab / other tabs / tabs to the left / right.</li>
+      <li>Parents' totals: each operation has its own sign (∑ Sum, x̄ Average, ↓ Min, ↑ Max, n Count). A small corner flag says which sub-items count: 🔴 every sub-item (also those the view hides; default) or 🟢 only the sub-items the view shows (⚙ DB Fields, or Column ▾ → ⚙ DB Field). Hover (DT) or tap (MB) the cell for the details.</li>
+      <li>🔑 Primary field swap: the rows' icons go with the old names into their field, and come back if you swap back.</li>
+      <li>The side panel can be as wide as you like (drag its right edge; double-click the edge for the normal width).</li>
       <li>∑ Parents' totals: ⚙ DB Fields (or Column ▾ → ⚙ DB Field) on a # Number or ƒ Formula field → ∑ Parents: Sum / Average / Min / Max / Count of sub-items. A parent row then shows the total of the lowest rows under it (∑, light green, can't be typed in); its own value is kept aside. The footer then counts only the lowest rows.</li>
       <li>📄 and ★ pills in the side panel count the pages (all levels; database rows are listed in the 📄 tip) and the Favorites.</li>
       <li>📅 Date format window: ★ Make it my default date format: every date without a format of its own uses it (on this device).</li>
