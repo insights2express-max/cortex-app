@@ -61,10 +61,14 @@ input:not([type]),input[type=password],textarea{background:var(--panel);color:va
 /* layout */
 #app{flex:1;display:flex;min-height:0;position:relative}
 #sidebar{width:var(--side-w);flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;position:relative}
-#sideGrip{position:absolute;top:0;right:-4px;bottom:0;width:8px;cursor:col-resize;z-index:6;touch-action:none}
-#sideGrip:hover,#sideGrip.drag{background:linear-gradient(90deg,transparent 3px,var(--accent) 3px,var(--accent) 5px,transparent 5px)}
+#sideGrip{position:absolute;top:0;right:-7px;bottom:0;width:14px;cursor:col-resize;z-index:6;touch-action:none}
+#sideGrip::after{content:'';position:absolute;top:50%;left:4px;width:6px;height:56px;margin-top:-28px;border-radius:4px;background:var(--line);border:1px solid var(--muted);box-sizing:border-box}   /* W06i (CX-18: 3.2.1): a handle you can see */
+#sideGrip:hover::after,#sideGrip.drag::after{background:var(--green);border-color:var(--green)}
+#sideGrip:hover,#sideGrip.drag{background:linear-gradient(90deg,transparent 6px,var(--green) 6px,var(--green) 8px,transparent 8px)}
+@media (hover:none){ #sideGrip{right:-12px;width:24px} #sideGrip::after{left:7px;width:10px;height:64px;margin-top:-32px} }
 #sideHead{display:flex;align-items:center;gap:4px;padding:8px 8px 6px 10px}
-#sideHead b{font-size:15px;white-space:nowrap}
+#sideHead b{font-size:15px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#sideHead > *:not(b){flex:none}
 .pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer;min-height:0;border:0;line-height:1.5}
 #sideHead .grow{flex:1}
 #sideHead button.plain{min-height:28px;padding:0 6px}
@@ -364,9 +368,11 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
 #icFly .row{display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap}
 /* phones and narrow windows */
 @media (max-width:820px){
-  #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:50;width:min(var(--side-w),88vw);transform:translateX(-105%);transition:transform .2s;box-shadow:var(--shadow)}
+  #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:50;width:min(var(--side-w),calc(100vw - 44px));transform:translateX(-105%);transition:transform .2s;box-shadow:var(--shadow)}
   #sidebar.open{transform:none}
-  #sideGrip{display:none}
+  #sidebar:not(.open) #sideGrip{display:none}
+  #sideHead{gap:1px;padding-right:4px}
+  #sideHead button.plain{min-width:34px}
   #backdrop.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:45}
   #crumbs{display:none}
   .searchBox{flex:1;min-width:0}
@@ -456,6 +462,11 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 .ptab.pin{padding-right:8px;box-shadow:inset 0 -3px 0 var(--accent)}
 @media (hover:none){ #tabBar.tm-icon .ptab.cur:not(.pin) .tt{max-width:120px} }
 .ptab.cur{background:var(--green);color:#000;font-weight:700;border-color:var(--green)}
+.ptab .tic{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;padding:1px;flex:none}
+.ptab .tic.pl-light{background:#f2f2f2;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.ptab .tic.pl-dark{background:#1b1d22;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+#tabBar.ti-m .ptab .tic{font-size:20px} #tabBar.ti-l .ptab .tic{font-size:27px;padding:2px}
+#tabBar.ti-m .ptab,#tabBar.ti-l .ptab{padding-top:3px;padding-bottom:3px}
 .ptab .x{min-height:22px;height:22px;width:22px;padding:0;border:0;background:transparent;font-size:12px;border-radius:4px;color:inherit}
 .ptab .x:hover{background:var(--line)}
 .ptab.dropL{box-shadow:inset 3px 0 0 var(--accent)}.ptab.dropR{box-shadow:inset -3px 0 0 var(--accent)}
@@ -486,6 +497,11 @@ body.bhDragging [class*="dropcursor"]{display:none!important}
 #focusBar.show{display:flex}
 #focusBar span{flex:1;min-width:200px}
 .kn{font-size:16px;line-height:1.35;padding:0 8px;border-radius:12px}   /* CX-10: 4.6.1 — midway between W04 (22px) and W05 (11px) */
+button.kn{border:1px solid transparent;min-height:0;display:inline-flex;align-items:center;gap:3px;cursor:pointer;white-space:nowrap}   /* W06i (CX-18: 8.2a): the pill folds and shows the sub-items */
+button.kn:hover{border-color:#ff7a00;background:var(--hover)}
+.kn .knD{color:#ff7a00;font-weight:800}
+.kn .knL{color:#b07cff;font-weight:800;padding-left:5px;border-left:2px solid var(--line);margin-left:2px}   /* CX-18: 9.2.1 — the lowest rows, in a contrasting violet */
+.tcell .tt .ricon{margin-right:5px;display:inline-flex;vertical-align:-2px}
 td.wrap .tcell{flex-wrap:wrap;align-items:flex-start}   /* CX-9 additional 1.5: wrapped text uses the cell's full width */
 td.wrap .tcell .tt{flex:1 1 auto;min-width:min(6em,100%)}
 .dbt td.cell.t:not(.frz){position:relative}   /* CX-10: 4.8.1 — a frozen Item cell must stay sticky (sticky also holds the ↗ corner button) */
@@ -641,8 +657,16 @@ input.cellEd.dateEd::placeholder{color:#999}
 td.cell.roll{background:color-mix(in srgb, var(--green) 10%, transparent)}
 .rollM{float:left;font-weight:800;color:var(--green);margin-right:4px;font-size:12px}
 td.cell.roll{position:relative}
-.rollF{position:absolute;top:0;right:0;width:0;height:0;border-top:10px solid #ff3b30;border-left:10px solid transparent;pointer-events:none}   /* CX-17: 1.5.1.1 — 🔴 counts hidden sub-items too */
-.rollS .rollF{border-top-color:var(--green)}   /* 1.5.1.2 — 🟢 only the sub-items the view shows */
+.rollF{position:absolute;top:0;right:0;width:22px;height:22px;cursor:help;font-style:normal}   /* CX-17: 1.5.1.1 — 🔴 counts hidden sub-items too; W06i: a bigger spot to click */
+.rollF::before{content:'';position:absolute;top:0;right:0;width:0;height:0;border-top:11px solid #ff3b30;border-left:11px solid transparent}
+.rollS .rollF::before{border-top-color:var(--green)}   /* 1.5.1.2 — 🟢 only the sub-items the view shows */
+/* W06i (CX-18 add. 1) — tips that wrap inside the window; click (DT) or tap (MB) a flag to keep its tip open */
+#cxTip{position:fixed;z-index:95;display:none;max-width:min(340px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:7px 10px;font-size:13px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;pointer-events:none}
+#cxTip.show{display:block}
+#cxTip.pin{border:2px solid var(--green);pointer-events:auto;padding-right:30px}
+#cxTip .tx{position:absolute;top:2px;right:2px;min-height:0;width:24px;height:24px;padding:0;border:0;background:transparent;display:none}
+#cxTip.pin .tx{display:block}
+#cxTip .hint{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
 .fxPart button{min-height:28px;min-width:30px;padding:0 7px}
 .fxPart button.on{background:var(--green);color:#000;border-color:var(--green)}
 .fxPart .fxPS{min-width:120px;font-size:15px}
@@ -697,7 +721,7 @@ td.cell.roll{position:relative}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06h</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06i</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -833,7 +857,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06h';
+const BUILD = 'W06i';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -992,7 +1016,86 @@ function makePage(parentId, title = ''){
   const sib = kids(parentId);
   return { id: newId(), parentId: parentId || null, order: sib.length ? sib[sib.length - 1].order + 1 : 0, title, icon: '📄', icons: null, created: Date.now(), updated: Date.now(), cby: me(), eby: me(), trashed: 0, open: false, links: [], text: '', style: {} };
 }
-async function savePages(list, change = 10){ list.forEach(p => pages.set(p.id, p)); await db.putPages(list); noteChange(change); }
+async function savePages(list, change = 10){ histNote(list); list.forEach(p => pages.set(p.id, p)); await db.putPages(list); noteChange(change); }
+/* W06i (CX-18 add. 2) — ↶ Undo / ↷ Redo for database rows: every saved change to a row (a cell, a tick, a name, an icon, a new row, a move, the Trash)
+   is one step. The toolbar's ↶ ↷ and Ctrl+Z / Ctrl+Y undo whichever you changed last: the table or the page text. A pop-up says what was undone. */
+const dbHist = { undo: [], redo: [], t: 0 }; let histMute = 0, lastEd = 0; const rowShadow = new Map();
+const ROW_K = ['title', 'props', 'icon', 'icons', 'noIcon', 'iconAside', 'parentId', 'order', 'trashed', 'trashRoot'];
+function rowState(p){
+  const d = pages.get(p.rowOf), fx = new Set(d && d.db ? d.db.props.filter(x => x.type === 'formula').map(x => x.id) : []);   /* formulas are worked out, not typed */
+  const o = {}; for (const k of ROW_K) if (p[k] != null) o[k] = p[k];
+  if (o.props) o.props = Object.fromEntries(Object.entries(o.props).filter(([k]) => !fx.has(k)));
+  return JSON.stringify(o);
+}
+function histSeed(dbId){ for (const r of pages.values()) if (r.rowOf === dbId) rowShadow.set(r.id, rowState(r)); }
+function histNote(list){
+  const items = [];
+  for (const p of list) {
+    if (!p || !p.rowOf) continue;
+    const now = rowState(p), was = rowShadow.get(p.id); rowShadow.set(p.id, now);
+    if (histMute || was === now) continue;
+    if (was === undefined && !(Date.now() - (p.created || 0) < 20000)) continue;   /* a row not seen yet (e.g. from a sync): nothing to compare */
+    items.push({ id: p.id, before: was === undefined ? null : was, after: now });
+  }
+  if (!items.length) return;
+  dbHist.undo.push({ items, label: histLabel(items) }); if (dbHist.undo.length > 300) dbHist.undo.shift();
+  dbHist.redo = []; dbHist.t = Date.now(); histBtns();
+}
+const histShort = (s) => { s = String(s ?? ''); return s.length > 28 ? s.slice(0, 27) + '…' : s; };
+function histLabel(items){
+  if (items.length > 1) { const nw = items.filter(x => x.before == null).length; return nw === items.length ? `${nw} new rows` : `changes in ${items.length} rows`; }
+  const it = items[0], p = pages.get(it.id), d = p && pages.get(p.rowOf), nm = `“${histShort(titleOf(p))}”`;
+  if (it.before == null) return `new row ${nm}`;
+  const a = JSON.parse(it.before), b = JSON.parse(it.after);
+  if (!a.trashed !== !b.trashed) return b.trashed ? `row ${nm} moved to the Trash` : `row ${nm} restored`;
+  if ((a.title || '') !== (b.title || '')) return `name “${histShort(a.title) || '(empty)'}” → “${histShort(b.title) || '(empty)'}”`;
+  const pa = a.props || {}, pb = b.props || {}, ks = [...new Set([...Object.keys(pa), ...Object.keys(pb)])].filter(k => JSON.stringify(pa[k]) !== JSON.stringify(pb[k]));
+  if (ks.length === 1) {
+    const f = d && d.db && d.db.props.find(x => x.id === ks[0]), tx = (v) => v == null || v === '' ? '(empty)' : histShort(f ? valText(f, v) : v);
+    return `“${f ? f.name : 'a field'}” on ${nm}: ${tx(pa[ks[0]])} → ${tx(pb[ks[0]])}`;
+  }
+  if (a.parentId !== b.parentId || a.order !== b.order) return `row ${nm} moved`;
+  return ks.length ? `${ks.length} fields on ${nm}` : `icon of ${nm}`;
+}
+function histBtns(){
+  const u = dbHist.undo[dbHist.undo.length - 1], r = dbHist.redo[dbHist.redo.length - 1];
+  document.querySelectorAll('[data-cmd="undo"]').forEach(b => { b.title = 'Undo (Ctrl+Z)' + (u ? ` · last table change: ${u.label}` : ''); });
+  document.querySelectorAll('[data-cmd="redo"]').forEach(b => { b.title = 'Redo (Ctrl+Y)' + (r ? ` · ${r.label}` : ''); });
+}
+async function histApply(kind){
+  const from = kind === 'undo' ? dbHist.undo : dbHist.redo, to = kind === 'undo' ? dbHist.redo : dbHist.undo, e = from.pop(); if (!e) return false;
+  const list = [];
+  for (const it of e.items) {
+    const p = pages.get(it.id); if (!p) continue; const st = kind === 'undo' ? it.before : it.after;
+    if (st == null) { p.trashed = Date.now(); p.trashRoot = true; }   /* undoing a new row: it goes to the 🗑 Trash */
+    else {
+      const o = JSON.parse(st), cur = p.props || {}, d = pages.get(p.rowOf), fx = new Set(d && d.db ? d.db.props.filter(x => x.type === 'formula').map(x => x.id) : []);
+      for (const k of ROW_K) { if (k === 'props') continue; if (k in o) p[k] = o[k]; else delete p[k]; }
+      p.props = { ...Object.fromEntries(Object.entries(cur).filter(([k]) => fx.has(k))), ...(o.props || {}) };   /* formulas are worked out again */
+    }
+    p.updated = Date.now(); list.push(p);
+  }
+  histMute++; try { await savePages(list, list.length); } finally { histMute--; }
+  to.push(e); dbHist.t = Date.now(); histBtns();
+  renderAllDbs(); if (typeof renderTree === 'function') renderTree();
+  toast(`${kind === 'undo' ? '↶ Undone' : '↷ Redone'} (table): ${e.label}`, 4000);
+  return true;
+}
+async function routeUndo(kind){
+  const st = kind === 'undo' ? dbHist.undo : dbHist.redo;
+  const edCan = !!(editor && !editor.isDestroyed && (kind === 'undo' ? editor.can().undo() : editor.can().redo()));
+  if (st.length && (!edCan || dbHist.t >= lastEd)) { await histApply(kind); return; }
+  if (edCan) { kind === 'undo' ? editor.chain().focus().undo().run() : editor.chain().focus().redo().run(); toast(kind === 'undo' ? '↶ Undone (page text)' : '↷ Redone (page text)', 1600); return; }
+  toast(kind === 'undo' ? '↶ Nothing left to undo' : '↷ Nothing to redo', 2200);
+}
+document.addEventListener('keydown', (e) => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+  const k = e.key.toLowerCase(), kind = k === 'z' ? (e.shiftKey ? 'redo' : 'undo') : k === 'y' ? 'redo' : null; if (!kind) return;
+  const t = e.target; if (!t.closest || t.closest('input, textarea, select, #pageTitle')) return;   /* typing in a box: the box's own undo */
+  const pm = t.closest('.ProseMirror');
+  if (pm && !pm.closest('#editorHost')) return;   /* a linked block's small editor keeps its own undo */
+  e.preventDefault(); e.stopPropagation(); routeUndo(kind);
+}, true);
 
 /* ================= icons: emoji, Fluent Emoji 3D, imported ================= */
 const FL_VER = '1.1.0';
@@ -1658,6 +1761,7 @@ function makeEditor(el, ydoc){
       syncToolbar();
       if (tr.docChanged) { clearTimeout(cmT); cmT = setTimeout(renderCommentMarks, 300); if (linkedViews.size && el.id === 'editorHost') refreshLinkedHere(); }
       if (tr.docChanged && !tr.getMeta('y-sync$')) {
+        if (el.id === 'editorHost') lastEd = Date.now();   /* CX-18 add. 2 — when the page text last changed */
         let n = 0; for (const s of tr.steps) { if (s.slice) n += Math.max(1, (s.to - s.from) + s.slice.size); else n += 1; }
         noteChange(n);
       }
@@ -1942,6 +2046,8 @@ function tabMenu(anchor, i){
     { t: pinned ? 'Unpin tab' : 'Pin tab', ic: '📌', fn: () => pinTab(id, !pinned) },
     null, { h: 'Tabs show' },
     ...TAB_MODES.map(([k, l, ic]) => ({ t: l, ic, cur: mode === k, fn: () => { settings.tabMode = k; saveSettings(); renderTabs(); } })),
+    { t: 'Tab icons', ic: '🔍', sub: () => [{ h: 'Size' }, ...TAB_IC.map(([k, l]) => ({ t: l, cur: (settings.tabIcon || 's') === k, fn: () => { settings.tabIcon = k; saveSettings(); renderTabs(); } })),
+      null, { h: 'Backing' }, ...TAB_PLATE.map(([k, l]) => ({ t: l, cur: (settings.tabPlate || 'auto') === k, fn: () => { settings.tabPlate = k; saveSettings(); renderTabs(); } }))] },   /* CX-18: 3.4.1 */
     null,
     { t: 'Copy link', ic: '🔗', fn: () => copyText(appLink(id), `Link to “${titleOf(p)}” copied.`) },
     { t: 'Refresh tab', ic: '⟳', fn: async () => { if (id === currentId) await flushSave(); openPage(id, null, { tab: true }); } },
@@ -1975,8 +2081,40 @@ function renderTabs(){
   bar.classList.remove('tm-icon', 'tm-clip', 'tm-full'); bar.classList.add('tm-' + (settings.tabMode || 'clip'));
   const list = tabs.list.filter(x => live(pages.get(x)));
   bar.classList.toggle('show', list.length > 1);
-  bar.innerHTML = tabs.list.map((id, i) => { const p = pages.get(id); if (!live(p)) return ''; return `<div class="ptab${i === tabs.cur ? ' cur' : ''}${(tabs.pin || []).includes(id) ? ' pin' : ''}" data-i="${i}" draggable="${!isTouch}" title="${(tabs.pin || []).includes(id) ? '📌 ' : ''}${esc(titleOf(p))}${isTouch ? '' : ' (right-click: tab menu)'}" role="tab"><span>${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span><button class="x" data-x="${i}" title="Close this tab (or click it with the mouse wheel)">✕</button></div>`; }).join('');
+  bar.innerHTML = tabs.list.map((id, i) => { const p = pages.get(id); if (!live(p)) return ''; return `<div class="ptab${i === tabs.cur ? ' cur' : ''}${(tabs.pin || []).includes(id) ? ' pin' : ''}" data-i="${i}" draggable="${!isTouch}" title="${(tabs.pin || []).includes(id) ? '📌 ' : ''}${esc(titleOf(p))}${isTouch ? '' : ' (right-click: tab menu)'}" role="tab"><span class="tic">${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span><button class="x" data-x="${i}" title="Close this tab (or click it with the mouse wheel)">✕</button></div>`; }).join('');
   const cur = bar.querySelector('.ptab.cur'); if (cur && bar.classList.contains('show')) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  bar.classList.remove('ti-s', 'ti-m', 'ti-l'); bar.classList.add('ti-' + (settings.tabIcon || 's'));
+  plateTabs(bar);
+}
+/* W06i (CX-18: 3.4.1) — tab icon size and backing. Auto backing: each icon's brightness is measured once; when it is too close to its tab's
+   color, the icon gets a plate in the opposite brightness (light plate for a dark icon, dark plate for a light one). */
+const TAB_IC = [['s', 'Small (default)'], ['m', 'Medium'], ['l', 'Large']];
+const TAB_PLATE = [['auto', 'Auto: only where the icon would blend in (default)'], ['light', 'Always a light plate'], ['dark', 'Always a dark plate'], ['none', 'None']];
+const icLumCache = new Map();
+function refLum(r){
+  if (icLumCache.has(r)) return icLumCache.get(r);
+  const pr = new Promise((res) => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 32; const cx = cv.getContext('2d', { willReadFrequently: true });
+    const read = () => { try { const d = cx.getImageData(0, 0, 32, 32).data; let s = 0, n = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 128) continue; s += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255; n++; } res(n ? s / n : null); } catch (e) { res(null); } };
+    if (r.startsWith('f:') || r.startsWith('c:')) {
+      const src = r.startsWith('f:') ? flUrl(r.slice(2)) : customIcons.get(r.slice(2))?.data; if (!src) { res(null); return; }
+      const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { cx.drawImage(im, 0, 0, 32, 32); read(); }; im.onerror = () => res(null); im.src = src;
+    } else { cx.font = '28px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; cx.textBaseline = 'middle'; cx.textAlign = 'center'; cx.fillText(r, 16, 17); read(); }
+  });
+  icLumCache.set(r, pr); return pr;
+}
+async function plateTabs(bar){
+  const mode = settings.tabPlate || 'auto';
+  for (const t of bar.querySelectorAll('.ptab')) {
+    const box = t.querySelector('.tic'); if (!box) continue;
+    box.classList.remove('pl-light', 'pl-dark');
+    if (mode === 'light' || mode === 'dark') { box.classList.add('pl-' + mode); continue; }
+    if (mode !== 'auto') continue;
+    const p = pages.get(tabs.list[+t.dataset.i]); const ls = (await Promise.all(iconRefs(p).map(refLum))).filter(x => x != null);
+    if (!ls.length || !t.isConnected) continue;
+    const il = ls.reduce((a, b) => a + b, 0) / ls.length, bg = lum(getComputedStyle(t).backgroundColor) ?? 0.1;
+    if (Math.abs(il - bg) < 0.32) box.classList.add(il < 0.5 ? 'pl-light' : 'pl-dark');
+  }
 }
 (() => {
   const bar = $('#tabBar');
@@ -2184,12 +2322,36 @@ function renderFoot(){
   from.forEach(x => { const a = document.createElement('a'); a.innerHTML = iconHTML(x) + ' ' + esc(titleOf(x)); a.onclick = () => openPage(x.id); bl.appendChild(a); });
 }
 
+/* ================= W06i (CX-18 add. 1): wrapped tips; click a flag to keep its tip open ================= */
+(() => {
+  const tip = document.createElement('div'); tip.id = 'cxTip'; tip.innerHTML = '<span class="tb"></span><span class="hint"></span><button class="tx" title="Close">✕</button>'; document.body.appendChild(tip);
+  let pinned = null, timer = 0;
+  const place = (el) => {
+    const r = el.getBoundingClientRect(); tip.style.left = '0px'; tip.style.top = '0px'; tip.classList.add('show');
+    const w = tip.offsetWidth, h = tip.offsetHeight; let x = Math.min(r.right - w, innerWidth - w - 8); x = Math.max(8, x);
+    let y = r.bottom + 6; if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 6);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  };
+  const show = (el, pin) => {
+    tip.querySelector('.tb').textContent = el.closest('[data-tip]').dataset.tip;
+    tip.querySelector('.hint').textContent = pin ? '' : (isTouch ? '' : 'Click the corner flag to keep this open.');
+    tip.classList.toggle('pin', !!pin); pinned = pin ? el : null; place(el);
+  };
+  const hide = () => { tip.classList.remove('show', 'pin'); pinned = null; };
+  tip.querySelector('.tx').onclick = hide;
+  document.addEventListener('mouseover', (e) => { if (pinned || isTouch) return; const el = e.target.closest && e.target.closest('[data-tip]'); clearTimeout(timer); if (!el) { tip.classList.remove('show'); return; } timer = setTimeout(() => { if (el.isConnected) show(el, false); }, 250); });
+  document.addEventListener('click', (e) => { const f = e.target.closest && e.target.closest('[data-tippin]'); if (f) { e.preventDefault(); e.stopPropagation(); if (pinned === f) hide(); else show(f, true); return; } if (pinned && !tip.contains(e.target)) hide(); }, true);
+  document.addEventListener('pointerdown', (e) => { if (e.target.closest && e.target.closest('[data-tippin]')) e.stopPropagation(); }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tip.classList.contains('show')) hide(); });
+  document.addEventListener('scroll', () => { if (!pinned) tip.classList.remove('show'); else if (pinned.isConnected) place(pinned); else hide(); }, true);
+})();
+
 /* ================= views + side panel ================= */
 function showView(id){ document.querySelectorAll('.view').forEach(v => v.classList.toggle('show', v.id === id)); $('#toolbar').style.display = id === 'pageView' ? '' : 'none'; hideBubble(); }
 function openSidebar(){ $('#sidebar').classList.add('open'); $('#backdrop').classList.add('show'); }
 function closeSidebar(){ $('#sidebar').classList.remove('open'); $('#backdrop').classList.remove('show'); }
 function applySide(){
-  document.documentElement.style.setProperty('--side-w', Math.max(150, Math.min(settings.sideW, innerWidth - 120)) + 'px');
+  document.documentElement.style.setProperty('--side-w', Math.max(150, Math.min(settings.sideW, innerWidth - (isNarrow() ? 44 : 120))) + 'px');
   document.body.classList.toggle('sideHidden', !!settings.sideHidden);
   $('#menuBtn').title = isNarrow() ? 'Pages' : 'Show the side panel';
   setTimeout(fitTitle, 0);
@@ -2207,9 +2369,9 @@ $('#settingsBtn').onclick = () => { if (isNarrow()) closeSidebar(); settingsDial
 window.addEventListener('resize', () => { if (!isNarrow()) closeSidebar(); applySide(); });
 (() => {  /* drag the side panel's right edge to change its width */
   const g = $('#sideGrip'); let startX = 0, startW = 0;
-  g.addEventListener('pointerdown', (e) => { e.preventDefault(); g.setPointerCapture(e.pointerId); g.classList.add('drag'); startX = e.clientX; startW = settings.sideW; });
-  g.addEventListener('pointermove', (e) => { if (!g.classList.contains('drag')) return; settings.sideW = Math.round(Math.min(innerWidth - 120, Math.max(150, startW + e.clientX - startX)));   /* CX-17 add. 1 — any width (the page keeps at least a strip) */ document.documentElement.style.setProperty('--side-w', settings.sideW + 'px'); });
-  const end = () => { if (!g.classList.contains('drag')) return; g.classList.remove('drag'); saveSettings(); fitTitle(); };
+  g.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); g.setPointerCapture(e.pointerId); g.classList.add('drag'); startX = e.clientX; startW = Math.round($('#sidebar').getBoundingClientRect().width); $('#sidebar').style.transition = 'none'; });
+  g.addEventListener('pointermove', (e) => { if (!g.classList.contains('drag')) return; settings.sideW = Math.round(Math.min(innerWidth - (isNarrow() ? 44 : 120), Math.max(150, startW + e.clientX - startX)));   /* W06i (CX-18: 3.2.1): also on phones and narrow windows */   /* CX-17 add. 1 — any width (the page keeps at least a strip) */ document.documentElement.style.setProperty('--side-w', settings.sideW + 'px'); });
+  const end = () => { if (!g.classList.contains('drag')) return; g.classList.remove('drag'); $('#sidebar').style.transition = ''; saveSettings(); fitTitle(); };
   g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
   g.addEventListener('dblclick', () => { settings.sideW = 270; saveSettings(); applySide(); });
 })();
@@ -3013,7 +3175,7 @@ const CMDS = {
   rowAdd: () => chain().addRowAfter().run(), colAdd: () => chain().addColumnAfter().run(),
   rowDel: () => chain().deleteRow().run(), colDel: () => chain().deleteColumn().run(), tableDel: () => chain().deleteTable().run(),
   clear: () => chain().unsetAllMarks().unsetTextAlign().run(),
-  undo: () => chain().undo().run(), redo: () => chain().redo().run(),
+  undo: () => routeUndo('undo'), redo: () => routeUndo('redo'),   /* CX-18 add. 2 — the table or the page text, whichever changed last */
   pageStyle: () => pageStyleDialog()
 };
 document.querySelectorAll('[data-cmd]').forEach(b => {
@@ -4437,9 +4599,9 @@ const ROLL_SYM = { sum: '∑', avg: 'x̄', min: '↓', max: '↑', count: 'n' },
 const rollV = new Map();
 let rollView = null;   /* CX-17: 1.5.1 — the totals of the table being drawn: { db, m: rowId|fieldId → { v, n counted, h hidden by the view } } */
 const rollOf = (p, r) => { if (!p.roll || !r) return null; const k = r.id + '|' + p.id; if (rollView && rollView.db === r.rowOf && rollView.m.has(k)) return rollView.m.get(k); const m = rollV.get(r.rowOf); return m && m.has(k) ? { v: m.get(k) } : null; };
-const rollTip = (p, x) => { const s = `${ROLL_SYM[p.roll]} ${ROLL_NAME[p.roll]}`; if (!x || x.n == null) return `${s} of the sub-items`;
-  return p.rollShown ? `🟢 ${s} of the ${x.n} sub-item(s) with a value that this view shows${x.h ? ` (${x.h} hidden by the view's filters or search: not counted)` : ' (none hidden)'}`
-    : `🔴 ${s} of all ${x.n + 0} sub-item(s) with a value${x.h ? `, including ${x.h} that this view hides` : ' (none hidden by this view)'}`; };
+const rollTip = (p, x, d) => { const s = `${ROLL_SYM[p.roll]} ${ROLL_NAME[p.roll]}`, c = rollIfName(d || (x && x.d), p), cc = c ? ` (${c})` : ''; if (!x || x.n == null) return `${s} of the sub-items${cc}`;
+  return p.rollShown ? `🟢 ${s} of the ${x.n} sub-item(s) with a value that this view shows${cc}${x.h ? `. ${x.h} hidden by the view's filters or search: not counted.` : '. None hidden.'}`
+    : `🔴 ${s} of all ${x.n + 0} sub-item(s) with a value${cc}${x.h ? `, including ${x.h} that this view hides.` : '. None hidden by this view.'}`; };
 const rv = (p, r) => { const x = rollOf(p, r); return x ? x.v : (r.props || {})[p.id]; };
 const rollAgg = (k, L) => k === 'count' ? L.length : !L.length ? null : k === 'sum' ? L.reduce((a, x) => a + x, 0) : k === 'avg' ? L.reduce((a, x) => a + x, 0) / L.length : k === 'min' ? Math.min(...L) : Math.max(...L);
 function computeRolls(d, types){
@@ -4447,7 +4609,7 @@ function computeRolls(d, types){
   const m = rollV.get(d.id), rows = [...pages.values()].filter(r => live(r) && r.rowOf === d.id), kidsOf = new Map();
   rows.forEach(r => { if (!kidsOf.has(r.parentId)) kidsOf.set(r.parentId, []); kidsOf.get(r.parentId).push(r); });
   for (const p of props) {
-    const leaves = (r) => { const ks = kidsOf.get(r.id); if (ks && ks.length) return ks.flatMap(leaves); const v = (r.props || {})[p.id], n = typeof v === 'number' ? v : isEmpty(v) || v === '' || typeof v === 'boolean' ? NaN : +v; return isFinite(n) ? [n] : []; };
+    const leaves = (r) => { const ks = kidsOf.get(r.id); if (ks && ks.length) return ks.flatMap(leaves); if (!rollOk(d, p, r)) return []; const v = (r.props || {})[p.id], n = typeof v === 'number' ? v : isEmpty(v) || v === '' || typeof v === 'boolean' ? NaN : +v; return isFinite(n) ? [n] : []; };
     for (const r of rows) if ((kidsOf.get(r.id) || []).length) m.set(r.id + '|' + p.id, rollAgg(p.roll, leaves(r)));
   }
 }
@@ -4460,12 +4622,22 @@ function viewRolls(d, match){
   for (const p of props) {
     const num = (r) => { const v = (r.props || {})[p.id], n = typeof v === 'number' ? v : isEmpty(v) || v === '' || typeof v === 'boolean' ? NaN : +v; return isFinite(n) ? n : null; };
     for (const r of rows) if ((kidsOf.get(r.id) || []).length) {
-      const L = leaves(r).map(x => ({ n: num(x), s: match(x) })).filter(x => x.n != null), use = p.rollShown ? L.filter(x => x.s) : L;
-      m.set(r.id + '|' + p.id, { v: rollAgg(p.roll, use.map(x => x.n)), n: use.length, h: L.filter(x => !x.s).length });
+      const L = leaves(r).filter(x => rollOk(d, p, x)).map(x => ({ n: num(x), s: match(x) })).filter(x => x.n != null), use = p.rollShown ? L.filter(x => x.s) : L;
+      m.set(r.id + '|' + p.id, { v: rollAgg(p.roll, use.map(x => x.n)), n: use.length, h: L.filter(x => !x.s).length, d });
     }
   }
   return { db: d.id, m };
 }
+/* W06i (CX-18: 9.2) — how many lowest rows sit under a row (a sub-item with sub-items of its own counts as its sub-items) */
+function leafCount(r){ const ks = [...pages.values()].filter(k => live(k) && k.rowOf === r.rowOf && k.parentId === r.id); return ks.length ? ks.reduce((a, k) => a + leafCount(k), 0) : 1; }
+/* W06i (CX-18: 9.1) — "count only sub-items where [field] is ticked / has a number" */
+function rollOk(d, p, r){
+  if (!p.rollIf) return true; const q = d.db.props.find(x => x.id === p.rollIf); if (!q) return true;
+  const v = (r.props || {})[q.id]; if (q.type === 'check') return !!v;
+  const n = typeof v === 'number' ? v : isEmpty(v) || v === '' || typeof v === 'boolean' ? NaN : +v; return isFinite(n);
+}
+const rollIfName = (d, p) => { const q = p.rollIf && d && d.db.props.find(x => x.id === p.rollIf); return q ? `only where “${q.name}” ${q.type === 'check' ? 'is ticked' : 'has a number'}` : ''; };
+const rollIfOk = (q) => q.type === 'check' || q.type === 'number' || q.type === 'formula';
 /* the footer of a field with parents' totals counts only the lowest rows, so nothing is counted twice (CX-16: 8.1.2) */
 const rollRows = (p, rows) => { if (!p.roll || !rows.length) return rows; const db = rows[0].rowOf, par = new Set([...pages.values()].filter(k => live(k) && k.rowOf === db).map(k => k.parentId)); return rows.filter(r => !par.has(r.id)); };
 const fxIsNum = (p) => p.type === 'number' || (p.type === 'formula' && p._rt === 'number');
@@ -4719,10 +4891,14 @@ function cellHTML(x, r, depth, kidsN, filtering, inParent){
   const wrap = x.c.wrap ? ' wrap' : '';
   if (x.p.type === 'title') {
     const open = r.open || filtering;
-    return `<td class="cell t${wrap}" data-p="${x.p.id}"${alignCss(x.p)}><div class="tcell" style="padding-left:${depth * 22}px">${kidsN ? `<button class="cec" data-act="fold" title="${open ? 'Fold' : 'Show'} the sub-items">${open ? '▾' : '▸'}</button>` : '<span class="cec0"></span>'}<span class="ricon">${iconHTML(r)}</span><span class="tt${r.title ? '' : ' muted'}">${esc(titleOf(r))}${inParent ? `<span class="inPar" title="A sub-item of “${esc(titleOf(inParent))}”"> ↰ ${esc(titleOf(inParent))}</span>` : ''}</span>${kidsN ? `<span class="kn" title="${kidsN} sub-item(s)">${kidsN}</span>` : ''}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
+    /* W06i (CX-18: 8.1, 8.2a, 9.2) — the icon sits right before the name (rows with no icon of their own keep no space for one); the sub-item
+       pill is the fold button: ▸ folded / ▾ open, direct sub-items in orange, the lowest rows (what totals count) in blue when they differ */
+    const own = r.noIcon ? false : !!(r.icon || (r.icons && r.icons.length)), lowN = kidsN ? leafCount(r) : 0;
+    const pill = kidsN ? `<button class="kn" data-act="fold" title="${open ? 'Fold' : 'Show'} the sub-items · ${kidsN} direct sub-item(s)${lowN !== kidsN ? ` · ${lowN} lowest row(s): the ones totals count` : ''}">${open ? '▾' : '▸'}<b class="knD">${kidsN}</b>${lowN !== kidsN ? `<b class="knL">${lowN}</b>` : ''}</button>` : '';
+    return `<td class="cell t${wrap}" data-p="${x.p.id}"${alignCss(x.p)}><div class="tcell" style="padding-left:${depth * 18}px"><span class="tt${r.title ? '' : ' muted'}">${own ? `<span class="ricon">${iconHTML(r)}</span>` : ''}${esc(titleOf(r))}${inParent ? `<span class="inPar" title="A sub-item of “${esc(titleOf(inParent))}”"> ↰ ${esc(titleOf(inParent))}</span>` : ''}</span>${pill}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
   }
   const ro = rollOf(x.p, r);
-  if (ro) return `<td class="cell ${x.p.type}${wrap} roll ${x.p.rollShown ? 'rollS' : 'rollA'}" data-p="${x.p.id}"${alignCss(x.p)} title="${esc(rollTip(x.p, ro))}"><span class="rollM">${ROLL_SYM[x.p.roll] || '∑'}</span><i class="rollF"></i>${valHTML(x.p, ro.v)}</td>`;
+  if (ro) return `<td class="cell ${x.p.type}${wrap} roll ${x.p.rollShown ? 'rollS' : 'rollA'}" data-p="${x.p.id}"${alignCss(x.p)} data-tip="${esc(rollTip(x.p, ro))}"><span class="rollM">${ROLL_SYM[x.p.roll] || '∑'}</span><i class="rollF" data-tippin></i>${valHTML(x.p, ro.v)}</td>`;
   const ia = r.iconAside && r.iconAside[x.p.id];   /* CX-17: 1.1.1 — icons that came with the names after a 🔑 swap */
   return `<td class="cell ${x.p.type}${wrap}" data-p="${x.p.id}"${alignCss(x.p)}>${ia ? `<span class="ricon">${iconHTML(ia)}</span> ` : ''}${valHTML(x.p, (r.props || {})[x.p.id])}</td>`;
 }
@@ -4801,6 +4977,7 @@ function renderDb(){
   const cw = (x) => x.p.type === 'title' && innerWidth < 600 ? Math.min(x.c.w || 150, 170) : (x.c.w || 150);   /* MB: a narrower title column */
   const { out, total, matched, filtering, match } = dbList(d, v);
   rollView = viewRolls(d, match);
+  histSeed(d.id);   /* CX-18 add. 2 — what each row looks like now, for ↶ Undo */
   const sel = dbState.sel; [...sel].forEach(id => { if (!live(pages.get(id))) sel.delete(id); });
   const fprops = d.db.props.filter(p => isChoiceType(p) && !p.hidden);
   const conds = activeFilters(d, v).filter(([, f]) => typeof f === 'object');
@@ -4941,8 +5118,11 @@ function colMenu(anchor, d, v, cols, i){
       { t: 'Edit field…', ic: '✎', fn: () => fieldsDialog(d, { focus: p.id }) },
       ...(p.type === 'number' ? [{ t: 'Number format… (decimals, currency, %)', ic: '🔢', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); numFmtDialog(wp, () => saveProps(d, work)); } }] : []),
       ...(p.type === 'date' ? [{ t: 'Date format…', ic: '📅', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); dateFmtDialog(wp, work, () => saveProps(d, work)); } }] : []),
-      ...(p.type === 'number' || p.type === 'formula' ? [null, ...ROLLS.map(([k, l]) => ({ t: l, cur: (p.roll || '') === k, fn: async () => { if (k) p.roll = k; else { delete p.roll; delete p.rollShown; } await save(); if (k) toast(`Parent rows now show the ${ROLL_NAME[k].toLowerCase()} of their sub-items in “${p.name}”; their own values are kept aside.`, 6000); } })),
-        ...(p.roll ? [{ t: '🔴 Count every sub-item (also those the view hides)', cur: !p.rollShown, fn: async () => { delete p.rollShown; await save(); } }, { t: '🟢 Count only the sub-items the view shows', cur: !!p.rollShown, fn: async () => { p.rollShown = '1'; await save(); } }] : [])] : []),
+      ...(p.type === 'number' || p.type === 'formula' ? [null, ...ROLLS.map(([k, l]) => ({ t: l, cur: (p.roll || '') === k, fn: async () => { if (k) p.roll = k; else { delete p.roll; delete p.rollShown; delete p.rollIf; } await save(); if (k) toast(`Parent rows now show the ${ROLL_NAME[k].toLowerCase()} of their sub-items in “${p.name}”; their own values are kept aside.`, 6000); } })),
+        ...(p.roll ? [{ t: '🔴 Count every sub-item (also those the view hides)', cur: !p.rollShown, fn: async () => { delete p.rollShown; await save(); } }, { t: '🟢 Count only the sub-items the view shows', cur: !!p.rollShown, fn: async () => { p.rollShown = '1'; await save(); } },
+          { t: p.rollIf ? `Count ${rollIfName(d, p)}` : 'Count only sub-items where… (a field is ticked / has a number)', ic: '⛃', cur: !!p.rollIf, sub: () => [   /* CX-18: 9.1 */
+            { t: 'Every sub-item (no condition)', cur: !p.rollIf, fn: async () => { delete p.rollIf; await save(); } }, null,
+            ...d.db.props.filter(q => q.id !== p.id && rollIfOk(q)).map(q => ({ t: `“${q.name}” ${q.type === 'check' ? 'is ticked' : 'has a number'}`, cur: p.rollIf === q.id, fn: async () => { p.rollIf = q.id; await save(); } }))] }] : [])] : []),
       null,
       ...FIELD_ALIGNS.map(([k, l]) => ({ t: 'Align: ' + l, cur: (p.align || '') === k, fn: () => setAlign(k) }))
     ] },
@@ -5496,7 +5676,7 @@ function fieldsDialog(d, o = {}){
       : p.type === 'formula' ? `<button data-formula title="${esc(p.formula || 'No formula yet')}">ƒ Formula…</button>`
       : p.type === 'date' ? `<button data-datefmt title="How the dates show (typing stays year-month-day)">📅 ${esc(fmtDate(todayIso(), p.df))}…</button>`
       : p.type === 'relation' ? `<select data-k="target"><option value="">→ pick a database</option>${dbs.map(x => `<option value="${x.id}" ${p.target === x.id ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}</select>` : '';   /* CX-9: 5.6.1 — each box only as wide as its words */
-    const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? `<span class="small" style="padding:0 6px" title="The primary field names each row: it is the title of the row's own page. It is always text and cannot be deleted. 🔑 on another field makes that one the primary field.">🔑 <b>Primary field</b> · each row's name</span><select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>` : `${PRIM_OK.includes(p.type) && !p._new ? `<button data-prim title="Make this the primary field: its values become the rows' names, and the names move into this field">🔑</button>` : ''}<select data-k="type" title="Field type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l.replace(/ \(.*\)$/, ''))}</option>`).join('')}</select>${extra(p)}${p.type === 'number' || p.type === 'formula' ? `<select data-k="roll" title="What a parent row shows in this field (CX-16: 8.1)" class="${p.roll ? 'on' : ''}">${ROLLS.map(([k, l]) => `<option value="${k}" ${(p.roll || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${p.roll ? `<select data-k="rollShown" title="CX-17: 1.5.1 — which sub-items the parents' totals count"><option value="" ${p.rollShown ? '' : 'selected'}>🔴 Count every sub-item</option><option value="1" ${p.rollShown ? 'selected' : ''}>🟢 Only the sub-items the view shows</option></select>` : ''}` : ''}<select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select><button data-del title="Delete this field">🗑</button>`}</div>`; };
+    const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? `<span class="small" style="padding:0 6px" title="The primary field names each row: it is the title of the row's own page. It is always text and cannot be deleted. 🔑 on another field makes that one the primary field.">🔑 <b>Primary field</b> · each row's name</span><select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>` : `${PRIM_OK.includes(p.type) && !p._new ? `<button data-prim title="Make this the primary field: its values become the rows' names, and the names move into this field">🔑</button>` : ''}<select data-k="type" title="Field type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l.replace(/ \(.*\)$/, ''))}</option>`).join('')}</select>${extra(p)}${p.type === 'number' || p.type === 'formula' ? `<select data-k="roll" title="What a parent row shows in this field (CX-16: 8.1)" class="${p.roll ? 'on' : ''}">${ROLLS.map(([k, l]) => `<option value="${k}" ${(p.roll || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${p.roll ? `<select data-k="rollShown" title="CX-17: 1.5.1 — which sub-items the parents' totals count"><option value="" ${p.rollShown ? '' : 'selected'}>🔴 Count every sub-item</option><option value="1" ${p.rollShown ? 'selected' : ''}>🟢 Only the sub-items the view shows</option></select><select data-k="rollIf" title="CX-18: 9.1 — count only the sub-items where another field is ticked or has a number" class="${p.rollIf ? 'on' : ''}"><option value="">Every sub-item (no condition)</option>${work.filter(q => q.id !== p.id && rollIfOk(q)).map(q => `<option value="${q.id}" ${p.rollIf === q.id ? 'selected' : ''}>Only where “${esc(q.name)}” ${q.type === 'check' ? 'is ticked' : 'has a number'}</option>`).join('')}</select>` : ''}` : ''}<select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select><button data-del title="Delete this field">🗑</button>`}</div>`; };
     modal(`<h3>⚙ DB Fields · ${esc(titleOf(d))}</h3>
       <p class="small muted" style="margin-top:0">Top to bottom = left to right in the view “${esc(v.name)}”. Drag ⠿ to change the order. <b>View</b>: shown in this view. <b>Database</b>: untick to hide a field in every view (tick it again to bring it back). A new type converts the values where it can.</p>
       <div class="dragList" id="pdList">${work.map(row).join('')}</div>
@@ -5940,7 +6120,7 @@ async function saveProps(d, work, vw){
     }
     r.props = pr;
   }
-  d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, _swap, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'date' || !q.df) delete q.df; if (!q.align) delete q.align; if (!q.roll || (q.type !== 'number' && q.type !== 'formula')) delete q.roll; if (!q.roll || !q.rollShown) delete q.rollShown; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
+  d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, _swap, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'date' || !q.df) delete q.df; if (!q.align) delete q.align; if (!q.roll || (q.type !== 'number' && q.type !== 'formula')) delete q.roll; if (!q.roll || !q.rollShown) delete q.rollShown; if (!q.roll || !q.rollIf || !work.some(w => w.id === q.rollIf)) delete q.rollIf; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
   const ren = d.db.props.filter(p => !sw || (p.id !== sw.id && p.type !== 'title')).map(p => [old.get(p.id)?.name, p.name]).filter(([a, b]) => a && a !== b);   /* a primary swap moves names with their values: formulas stay right */   /* CX-11: 4.1.4.1 — formulas follow renamed fields */
   if (ren.length) for (const p of d.db.props) if (p.type === 'formula' && p.formula) p.formula = fxRename(p.formula, ren);
   for (const p of d.db.props) if (p.type === 'select' || p.type === 'multi') for (const r of rows) { const v = (r.props || {})[p.id]; [].concat(v ?? []).forEach(n => addOpt(p, String(n))); }
@@ -6503,6 +6683,8 @@ async function settingsDialog(section){
     <div class="fr"><label>Page names in the side panel</label><select id="stTree">${opt('wrap', 'Wrap', s.treeWrap ? 'wrap' : 'clip')}${opt('clip', 'Clip to one line', s.treeWrap ? 'wrap' : 'clip')}</select></div>
     <div class="fr"><label>A page tapped in the side panel opens</label><select id="stSideTab" title="CX-16: 9.1">${opt('same', 'In the tab you are in (default)', s.sideNewTab ? 'new' : 'same')}${opt('new', 'In a new tab', s.sideNewTab ? 'new' : 'same')}</select></div>
     <div class="fr"><label>Tabs show</label><select id="stTabMode" title="CX-17 add. 2 — also: right-click a tab (DT), or tap the current tab (MB)">${TAB_MODES.map(([k, l]) => opt(k, l, s.tabMode || 'clip')).join('')}</select></div>
+    <div class="fr"><label>Tab icon size</label><select id="stTabIc" title="CX-18: 3.4.1">${TAB_IC.map(([k, l]) => opt(k, l, s.tabIcon || 's')).join('')}</select></div>
+    <div class="fr"><label>Tab icon backing</label><select id="stTabPl" title="CX-18: 3.4.1.1 — a small plate behind the icon">${TAB_PLATE.map(([k, l]) => opt(k, l, s.tabPlate || 'auto')).join('')}</select></div>
     <div class="fr"><label>Path line</label><select id="stPath">${opt('above', 'Above the title', s.pathPos)}${opt('below', 'Below the title', s.pathPos)}${opt('off', 'Off', s.pathPos)}</select></div>
     <div class="fr"><label>Clicking a web link</label><select id="stLink">${opt('card', 'Shows a link card first', s.linkClick)}${opt('open', 'Opens it at once', s.linkClick)}</select></div>
     <h4>Lists</h4>
@@ -6528,7 +6710,7 @@ async function settingsDialog(section){
     <div class="fr"><label>3D icons offline</label><button id="stIcons">💾 Save all icons for offline (about 10 MB)</button></div>
     <div class="btns"><button id="stCancel">Cancel</button><button id="stOk" class="on">Save</button></div>`, true);
   const read = () => ({
-    titleWrap: $('#stTitle').value === 'wrap', treeWrap: $('#stTree').value === 'wrap', sideNewTab: $('#stSideTab').value === 'new', tabMode: $('#stTabMode').value, pathPos: $('#stPath').value, linkClick: $('#stLink').value,
+    titleWrap: $('#stTitle').value === 'wrap', treeWrap: $('#stTree').value === 'wrap', sideNewTab: $('#stSideTab').value === 'new', tabMode: $('#stTabMode').value, tabIcon: $('#stTabIc').value, tabPlate: $('#stTabPl').value, pathPos: $('#stPath').value, linkClick: $('#stLink').value,
     numDefault: $('#stNum').value, bulletDefault: $('#stBul').value,
     bk: { ...b, auto: $('#stAuto').value, threshold: $('#stThr') ? Math.max(100, +$('#stThr').value || 2000) : b.threshold, keep: $('#stKeep') ? Math.max(1, +$('#stKeep').value || 20) : b.keep,
       prefix: $('#stPre').value.trim() || 'Cortex backup', dateFmt: $('#stDate').value, timeFmt: $('#stTime').value, tz: $('#stTz').value }
@@ -6642,7 +6824,10 @@ async function aboutDialog(){
       <li>Turn into (Text ▾ or ⠿): Heading 4, 📄 Page (the line becomes a link to a new page inside this one), 📂 Page in… (pick where it goes), 🗃️ Database (choose its first fields).</li>
       <li>ƒ Formula fields: ⚙ DB Fields → type ƒ Formula → ƒ Formula…, written like a spreadsheet with field names in [brackets], e.g. [Qty] * [Est. price]. Format the result as a number, currency, percent or date, with − / + decimals.</li>
       <li>🔄 Sync (test): ⋯ (top right) → Sync between devices… links this device to your private GitHub repository. Then 🔄 Sync in the side panel swaps changes; text edited on two devices merges.</li>
-      <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo typing, new lines and block moves in the page text; with the cursor in the title they undo the title's typing. Each page keeps its own undo history while it is open.</li>
+      <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo whichever you changed last: the page text (typing, new lines, block moves) or a database table (a cell, a tick, a row's name or icon, a new row, a move, Move to Trash). Each one shows a pop-up naming what was undone or redone. With the cursor in the title or in a cell being typed in, they undo that box's typing. The table history lasts until the app is closed.</li>
+      <li>W06i: the side panel's edge has a handle (drag it; double-click resets), now also on phones and narrow windows. Tab icons: size and backing (⚙ Settings, or the tab menu → Tab icons); Auto backing puts a plate behind an icon only where it would blend into its tab.</li>
+      <li>W06i: in a table, a row's icon sits right before its name (rows with no icon of their own keep no space for one). The sub-item pill folds and opens the row (▸ / ▾): orange = direct sub-items; violet, when different = the lowest rows, which the totals count.</li>
+      <li>W06i: totals can count only the sub-items where another field is ticked or has a number (Column ▾ → ⚙ DB Field, or ⚙ DB Fields). The corner flag's tip wraps inside the window; click (DT) or tap (MB) the flag to keep it open, and click anywhere or Esc to close it.</li>
       <li>💬 Comments: GREEN = new (not seen yet, or no reply yet) · YELLOW = open (has a reply) · GRAY = resolved. Reply nests under the comment.</li>
       <li>Title: put the cursor in the page title and the toolbar styles the whole title.</li></ul></details>
     <details class="about"><summary>▸ Building blocks and credits</summary><p>TipTap 3.34 editor (MIT), Yjs 13.6 (MIT), Google Fonts (open licenses). 3D icons: Fluent Emoji 3D © Microsoft (MIT license), served from the @lobehub/fluent-emoji-3d package. Icon names: Emojibase (MIT).</p></details>
