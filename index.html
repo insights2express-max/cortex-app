@@ -280,7 +280,7 @@ td.cell[style*="text-align"] .tcell .tt, td.cell[style*="text-align"] .num{text-
 /* popovers */
 .pop{position:fixed;z-index:76;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);display:none;padding:8px}
 .pop.show{display:block}
-#fontPop{width:300px}
+#fontPop{width:300px;z-index:92}
 #fontQ{width:100%}
 #fontList{max-height:320px;overflow:auto;margin-top:6px}
 #fontList .grp{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:8px 4px 3px}
@@ -519,10 +519,32 @@ body.bhDragging [class*="dropcursor"]{display:none!important}
 #focusBar.show{display:flex}
 #focusBar span{flex:1;min-width:200px}
 .kn{font-size:16px;line-height:1.35;padding:0 8px;border-radius:12px}   /* CX-10: 4.6.1 — midway between W04 (22px) and W05 (11px) */
-button.kn{border:1px solid transparent;min-height:0;display:inline-flex;align-items:center;gap:3px;cursor:pointer;white-space:nowrap}   /* W06i (CX-18: 8.2a): the pill folds and shows the sub-items */
+button.kn{-webkit-touch-callout:none;user-select:none;border:1px solid transparent;min-height:0;display:inline-flex;align-items:center;gap:3px;cursor:pointer;white-space:nowrap}   /* W06i (CX-18: 8.2a): the pill folds and shows the sub-items */
 button.kn:hover{border-color:#ff7a00;background:var(--hover)}
 .kn .knD{color:#ff7a00;font-weight:800}
-.kn .knL{color:#b07cff;font-weight:800;padding-left:5px;border-left:2px solid var(--line);margin-left:2px}   /* CX-18: 9.2.1 — the lowest rows, in a contrasting violet */
+.kn .knL{color:#3d9bff;font-weight:800;padding-left:5px;border-left:2px solid var(--line);margin-left:2px}   /* CX-18: 9.2.1; W06j→W06k (CX-21: 1.2a) — the lowest rows, in blue */
+/* W06k (CX-21) — pill tip lines, the ☺＋ spot, ✕ inside Filters, footers that wrap, the Typography panel */
+#cxTip .pl{display:block}#cxTip .pl.c{text-align:center;color:var(--muted);font-size:12px}#cxTip .pl.k{margin-top:4px}
+#cxTip .o{color:#ff7a00;font-weight:700}#cxTip .bl{color:#3d9bff;font-weight:700}
+#cxTip.keep{pointer-events:auto;cursor:pointer}
+#cxTip.wide{max-width:min(460px,calc(100vw - 16px))}
+.dbt td.cell.t .tcell{position:relative}
+.tcell .addIc{display:none;flex:none;margin-left:2px;font-size:11px;line-height:1;padding:3px 4px;border-radius:5px;background:var(--panel);border:1px dashed var(--muted);color:var(--muted);cursor:pointer;opacity:.95}
+@media (hover:hover){ .dbt tr:hover .tcell .addIc{display:inline-block} .tcell .addIc:hover{border-color:var(--green);color:var(--ink)} }
+#dbFiltBtn .fx{margin-left:6px;padding:0 6px;border-left:1px solid rgba(0,0,0,.35);font-weight:800}
+.dbt tfoot td.calcOn{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+#typoPanel{position:fixed;z-index:90;display:none;width:min(300px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px}
+#typoPanel.show{display:block}
+#typoPanel h4{margin:0 26px 8px 0;font-size:13.5px;overflow-wrap:anywhere}
+#typoPanel .x{position:absolute;top:6px;right:6px;min-height:0;width:26px;height:26px;padding:0;border:0;background:transparent}
+#typoPanel .row{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+#typoPanel .row > label{font-size:12px;color:var(--muted);min-width:76px}
+#typoPanel .tg{min-width:36px;font-size:15px}
+#typoPanel .tg.on{background:var(--green);color:#000;border-color:var(--green);font-weight:800}
+#typoPanel .sw{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:100%}
+#typoPanel .sw button{min-height:0;height:20px;padding:0;border:1px solid var(--line);border-radius:3px}
+#typoPanel .sw button.cur{outline:2px solid var(--green);outline-offset:1px}
+#typoPanel .prev{border:1px dashed var(--line);border-radius:6px;padding:6px 8px;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tcell .tt .ricon{margin-right:5px;display:inline-flex;vertical-align:-2px}
 td.wrap .tcell{flex-wrap:wrap;align-items:flex-start}   /* CX-9 additional 1.5: wrapped text uses the cell's full width */
 td.wrap .tcell .tt{flex:1 1 auto;min-width:min(6em,100%)}
@@ -743,7 +765,7 @@ td.cell.roll{position:relative}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06j</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06k</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -879,7 +901,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06j';
+const BUILD = 'W06k';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1801,7 +1823,7 @@ function cxExtensions(mini){
     Details.configure({ persist: true, HTMLAttributes: { class: 'details' } }), DetailsSummary, DetailsContent,
     TableKit.configure({ table: { resizable: true } }),
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
-    Placeholder.configure({ placeholder: mini ? '' : 'Write here…' }),
+    Placeholder.configure({ placeholder: mini ? '' : 'Add content here…' }),
     RepeatBlock, BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, FileBlock, LinkedBlock, DbEmbed, BlockMeta
   ];
 }
@@ -2397,29 +2419,57 @@ function renderFoot(){
 }
 
 /* ================= W06i (CX-18 add. 1): wrapped tips; click a flag to keep its tip open ================= */
+/* W06k (CX-21: 1.1–1.5) — the pill's tip: 4 lines; DT: move onto the tip and click it to keep it open; MB: touch and hold the pill */
 (() => {
   const tip = document.createElement('div'); tip.id = 'cxTip'; tip.innerHTML = '<span class="tb"></span><span class="hint"></span><button class="tx" title="Close">✕</button>'; document.body.appendChild(tip);
-  let pinned = null, timer = 0;
+  let pinned = null, timer = 0, hideT = 0, cur = null, swallow = false, holdT = 0;
   const place = (el) => {
     const r = el.getBoundingClientRect(); tip.style.left = '0px'; tip.style.top = '0px'; tip.classList.add('show');
     const w = tip.offsetWidth, h = tip.offsetHeight; let x = Math.min(r.right - w, innerWidth - w - 8); x = Math.max(8, x);
     let y = r.bottom + 6; if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 6);
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
   };
-  const show = (el, pin) => {
-    tip.querySelector('.tb').textContent = el.closest('[data-tip]').dataset.tip;
-    const hh = el.closest('[data-tip]').dataset.tiphint; tip.querySelector('.hint').textContent = pin || isTouch ? '' : hh != null ? hh : 'Click the corner flag to keep this open.';
-    tip.classList.toggle('pin', !!pin); pinned = pin ? el : null; place(el);
+  const body = (t) => {
+    if (t.dataset.tipk !== 'pill') return esc(t.dataset.tip);
+    const o = t.dataset.open === '1', ks = +t.dataset.ks, kt = +t.dataset.kt, kl = +t.dataset.kl, kf = t.dataset.kf === '1';
+    return `<span class="pl">${o ? 'Shown' : 'Folded'}: ${kf && ks !== kt ? `${ks} of ${kt}` : kt} DIRECT sub-items <span class="o">[orange]</span></span>`
+      + `<span class="pl">${kl} ALL lowest sub-items, including nested sub-sub-items <span class="bl">[blue]</span></span>`
+      + `<span class="pl c">(totals fields count ALL lowest sub-items)</span>`
+      + `<span class="pl k">* Click to ${o ? 'fold' : 'show'} them</span>`;
   };
-  const hide = () => { tip.classList.remove('show', 'pin'); pinned = null; };
+  const show = (el, pin) => {
+    const t = el.closest('[data-tip]'); cur = t; clearTimeout(hideT);
+    const keep = t.hasAttribute('data-tiphold'), hh = t.dataset.tiphint;
+    tip.querySelector('.tb').innerHTML = body(t);
+    tip.querySelector('.hint').textContent = pin || isTouch || keep ? '' : hh != null ? hh : 'Click the corner flag to keep this open.';
+    tip.classList.toggle('wide', t.dataset.tipk === 'pill'); tip.classList.toggle('pin', !!pin); tip.classList.toggle('keep', keep && !pin); pinned = pin ? el : null; place(el);
+  };
+  const hide = () => { tip.classList.remove('show', 'pin', 'keep'); pinned = null; cur = null; };
+  const softHide = () => { clearTimeout(hideT); hideT = setTimeout(() => { if (!pinned) hide(); }, cur && cur.hasAttribute('data-tiphold') ? 400 : 0); };   /* time to move onto a pill's tip */
   tip.querySelector('.tx').onclick = hide;
-  document.addEventListener('mouseover', (e) => { if (pinned || isTouch) return; const el = e.target.closest && e.target.closest('[data-tip]'); clearTimeout(timer); if (!el) { tip.classList.remove('show'); return; } timer = setTimeout(() => { if (el.isConnected) show(el, false); }, 250); });
-  document.addEventListener('click', (e) => { const f = e.target.closest && e.target.closest('[data-tippin]'); if (f) { e.preventDefault(); e.stopPropagation(); if (pinned === f) hide(); else show(f, true); return; } if (pinned && !tip.contains(e.target)) hide(); }, true);
-  document.addEventListener('pointerdown', (e) => { if (e.target.closest && e.target.closest('[data-tippin]')) e.stopPropagation(); }, true);
+  document.addEventListener('mouseover', (e) => {
+    if (pinned || isTouch) return;
+    if (tip.contains(e.target)) { clearTimeout(hideT); clearTimeout(timer); return; }
+    const el = e.target.closest && e.target.closest('[data-tip]'); clearTimeout(timer);
+    if (!el) { softHide(); return; }
+    clearTimeout(hideT); timer = setTimeout(() => { if (el.isConnected) show(el, false); }, 250);
+  });
+  document.addEventListener('click', (e) => {
+    if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); return; }   /* the tap that ended a touch-and-hold does not fold */
+    const f = e.target.closest && e.target.closest('[data-tippin]'); if (f) { e.preventDefault(); e.stopPropagation(); if (pinned === f) hide(); else show(f, true); return; }
+    if (!pinned && cur && tip.classList.contains('keep') && tip.contains(e.target)) { e.stopPropagation(); show(cur, true); return; }   /* click the tip: it stays open */
+    if (pinned && !tip.contains(e.target)) hide();
+  }, true);
+  document.addEventListener('pointerdown', (e) => {
+    if (e.target.closest && e.target.closest('[data-tippin]')) e.stopPropagation();
+    const h = e.pointerType !== 'mouse' && e.target.closest && e.target.closest('[data-tiphold]');
+    clearTimeout(holdT); if (h) holdT = setTimeout(() => { swallow = true; show(h, true); setTimeout(() => { swallow = false; }, 1500); }, 500);
+  }, true);
+  ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => clearTimeout(holdT), true));
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('[data-tiphold]')) e.preventDefault(); }, true);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tip.classList.contains('show')) hide(); });
-  document.addEventListener('scroll', () => { if (!pinned) tip.classList.remove('show'); else if (pinned.isConnected) place(pinned); else hide(); }, true);
+  document.addEventListener('scroll', () => { if (!pinned) tip.classList.remove('show', 'keep'); else if (pinned.isConnected) place(pinned); else hide(); }, true);
 })();
-
 /* ================= views + side panel ================= */
 function showView(id){ document.querySelectorAll('.view').forEach(v => v.classList.toggle('show', v.id === id)); $('#toolbar').style.display = id === 'pageView' ? '' : 'none'; hideBubble(); }
 function openSidebar(){ $('#sidebar').classList.add('open'); $('#backdrop').classList.add('show'); }
@@ -3786,7 +3836,7 @@ const STD_GROUPS = [[0, 'Smileys & Emotion'], [1, 'People & Body'], [3, 'Animals
 const stdGroups = () => STD_GROUPS.map(([g, name]) => ({ id: 'std' + g, name, cat: g, add: [], rem: [] }));
 let iconGroups = null;
 async function loadGroups(){ if (!iconGroups) iconGroups = (await db.meta('iconGroups')) || stdGroups(); return iconGroups; }
-const saveGroups = () => db.putMeta('iconGroups', iconGroups);
+const saveGroups = async () => { await db.putMeta('iconGroups', iconGroups); await db.putMeta('iconGroupsT', Date.now()); noteChange(20); };
 function groupMembers(g){
   const base = g.cat != null ? FL.filter(x => x.g === g.cat).map(x => 'f:' + x.h) : [];
   const rem = new Set(g.rem || []);
@@ -3799,14 +3849,18 @@ function toggleInGroup(g, ref){
   g.rem = g.rem.filter(r => r !== ref); if (!(g.cat != null && ref.startsWith('f:') && FL_BY_H.get(ref.slice(2))?.g === g.cat)) g.add.push(ref); return true;
 }
 let IC = null;  /* picker state */
-async function openIconPicker(pid){
+/* onPick (W06k, CX-20 add. 1.1): the picker hands back the chosen icons instead of setting them on one page (Bulk edit) */
+const icApply = (refs) => { if (IC.onPick) IC.onPick(refs); else setIcons(IC.pid, refs); };
+async function openIconPicker(pid, onPick, label){
   const p = pages.get(pid); if (!p) return;
+  $('#icModal').style.zIndex = onPick ? '75' : '';
   closePops(); if (isNarrow()) closeSidebar();
   await loadFluent(); await loadGroups(); await loadNicks();
   const cur = (p.icons && p.icons.length) ? [...p.icons] : [];
-  IC = { pid, multi: cur.length > 1, sel: cur.length > 1 ? cur : [], names: ls.get('cx-ic-names', false), group: ls.get('cx-ic-group', 'all'), q: '' };
+  IC = { pid, multi: cur.length > 1, sel: cur.length > 1 ? cur : [], names: ls.get('cx-ic-names', false), group: ls.get('cx-ic-group', 'all'), q: '', onPick: onPick || null };
+  if (onPick) IC.sel = [], IC.multi = false;
   $('#icBox').innerHTML = `
-    <div class="top"><h3>${iconHTML(p)} Page icon · ${esc(titleOf(p))}</h3>
+    <div class="top"><h3>${label ? esc(label) : `${iconHTML(p)} Page icon · ${esc(titleOf(p))}`}</h3>
       <label class="tog" title="Pick up to 4 icons that show side by side"><input type="checkbox" id="icMulti" ${IC.multi ? 'checked' : ''}> Multi</label>
       <label class="tog" title="Show each icon's name under it"><input type="checkbox" id="icNames" ${IC.names ? 'checked' : ''}> Names</label>
       <button id="icRemove" title="Show no icon on this page (side panel, tabs, title)">🚫 Remove icon</button>
@@ -3835,10 +3889,10 @@ async function openIconPicker(pid){
   $('#icManage').onclick = manageGroupsDialog;
   $('#icImport').onclick = () => $('#icFile').click();
   $('#icFile').onchange = (e) => importIcons([...e.target.files]).finally(() => { e.target.value = ''; });
-  $('#icNone').onclick = () => { setIcons(IC.pid, []); closeIconPicker(); };
-  $('#icRemove').onclick = () => { setIcons(IC.pid, 'none'); closeIconPicker(); };
-  $('#icUseTyped').onclick = () => { const v = $('#icType').value.trim(); if (!v) return; if (IC.multi) toggleSel(v); else { setIcons(IC.pid, [v]); closeIconPicker(); } };
-  $('#icUse').onclick = () => { setIcons(IC.pid, IC.sel); closeIconPicker(); };
+  $('#icNone').onclick = () => { icApply([]); closeIconPicker(); };
+  $('#icRemove').onclick = () => { icApply('none'); closeIconPicker(); };
+  $('#icUseTyped').onclick = () => { const v = $('#icType').value.trim(); if (!v) return; if (IC.multi) toggleSel(v); else { icApply([v]); closeIconPicker(); } };
+  $('#icUse').onclick = () => { icApply(IC.sel); closeIconPicker(); };
   $('#icModal').onmousedown = (e) => { if (e.target.id === 'icModal') closeIconPicker(); };
   renderIconGrid();
   if (!isTouch) setTimeout(() => $('#icQ').focus(), 0);
@@ -3893,12 +3947,13 @@ async function nickDialog(r){
   const v = prompt(`Nickname for “${refName(r)}” (shown above the icon and found by the search). Leave empty to remove it:`, icNick(r));
   if (v == null) return;
   const s = v.trim(); if (s) iconNicks[r] = s; else delete iconNicks[r]; if (orig !== r) delete iconNicks[orig];
-  await db.putMeta('iconNicks', iconNicks); noteChange(100);
+  await db.putMeta('iconNicks', iconNicks); await db.putMeta('iconNicksT', Date.now()); noteChange(100);
   hideFly(); if (IC) { renderIcCur(); renderIconGrid(); }
   toast(s ? `Nickname “${s}” saved.` : 'Nickname removed.');
 }
 function renderIcCur(){
   const box = $('#icCur'), p = IC && pages.get(IC.pid); if (!box || !p) return;
+  box.style.display = IC.onPick ? 'none' : ''; if (IC.onPick) return;   /* Bulk edit: several rows, no single current icon */
   const refs = (p.icons && p.icons.length) ? p.icons : (!p.noIcon && p.icon) ? [p.icon] : [];
   box.innerHTML = `<span class="lb">Current icon${refs.length === 1 ? '' : 's'}:</span>` + (refs.length ? refs.map(r => `<span class="icCurIt"><button class="icJump" data-jr="${esc(r)}" title="“${esc(refName(r))}” · tap to find it in ALL ICONS">${icNick(r) ? `<span class="nk">${esc(icNick(r))}</span>` : ''}${refHTML(r)}</button><button class="icNickB plain" data-nk="${esc(r)}" title="${icNick(r) ? 'Change the nickname' : 'Give this icon a nickname'}">✎</button></span>`).join('') : '<span class="muted small">None</span>') + '<span class="muted small" style="align-self:center">Tap one to find it below · ✎ = nickname</span>';
 }
@@ -3935,13 +3990,16 @@ function toggleSel(r){
   if (i >= 0) IC.sel.splice(i, 1); else { if (IC.sel.length >= 4) { toast('Up to 4 icons. Untick one first.'); return; } IC.sel.push(r); }
   renderIconGrid();
 }
-async function setIcons(pid, refs){
-  const p = pages.get(pid); if (!p) return;
+function putIcons(p, refs){
   const none = refs === 'none'; if (none) refs = [];   /* CX-10: 4.15.1 — 'none' = no icon at all */
   p.icons = refs.length ? refs.slice(0, 4) : null;
   p.icon = none ? '' : refs.length ? refText(refs[0]) : '📄';
   if (none) p.noIcon = true; else delete p.noIcon;
   for (const r of refs) { const rec = ls.get('cx-recent-icons', []); ls.set('cx-recent-icons', [r, ...rec.filter(x => x !== r)].slice(0, 40)); }
+}
+async function setIcons(pid, refs){
+  const p = pages.get(pid); if (!p) return;
+  putIcons(p, refs);
   await savePages([p]);
   renderTree(); renderCrumbs(); renderFoot(); if (pid === currentId) renderHeadIcon();
   if (p.rowOf) renderAllDbs();   /* W06j (CX-19: 3.1.1) — a row's icon changed from its table cell */
@@ -3972,7 +4030,7 @@ function showFly(cell, touch){
 function hideFly(){ $('#icFly').classList.remove('show', 'touch'); }
 function pickCell(r){
   if (IC.multi) { toggleSel(r); return; }
-  setIcons(IC.pid, [r]); closeIconPicker();
+  icApply([r]); closeIconPicker();
 }
 function iconGroupMenu(anchor, r){
   const items = iconGroups.map(g => [`${inGroup(g, r) ? '✓ ' : '　'}${g.name}`, async () => { const on = toggleInGroup(g, r); await saveGroups(); toast(on ? `Added to “${g.name}”.` : `Removed from “${g.name}”.`); hideFly(); renderIconGrid(); }]);
@@ -4992,11 +5050,27 @@ function sortKey(prop, r){
 }
 /* W06j (CX-19: 10.1) — while a search or filter is on, rows start open (so matches show) and the pill folds them for this visit only */
 const rowOpen = (r, filtering) => filtering ? !dbState.fShut.has(r.id) : !!r.open;
+/* W06k (CX-20 add. 1.2; CX-21: 5.1b) — ticks from the search box: with a tick field chosen in ALL FIELDS, type T or F;
+   with ALL FIELDS, type the field's name, a colon and T or F (e.g. on list:t). Capitals don't matter. */
+const TICK_V = { t: true, true: true, y: true, yes: true, '✓': true, '☑': true, f: false, false: false, n: false, no: false, '✗': false, '☐': false };
+const rowMatchQ = (d, v, r, res) => rowMatch(d, v, r, res);   /* the plain match (dbList adds the tick conditions on top) */
+function tickQuery(d, q){
+  const ticks = [], qp = dbState.qf && propOf(d, dbState.qf);
+  if (qp) { const k = q.trim().toLowerCase(); return qp.type === 'check' && k in TICK_V ? { rest: '', ticks: [{ p: qp, want: TICK_V[k] }] } : { rest: q, ticks }; }
+  let rest = q;
+  for (const p of d.db.props.filter(p => p.type === 'check' && p.name.trim()).sort((a, b) => b.name.length - a.name.length)) {
+    const re = new RegExp('(^|\\s)' + p.name.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*:\\s*(\\S+)', 'i'); let m;
+    while ((m = re.exec(rest)) && m[2].toLowerCase() in TICK_V) { ticks.push({ p, want: TICK_V[m[2].toLowerCase()] }); rest = rest.slice(0, m.index) + ' ' + rest.slice(m.index + m[0].length); }
+  }
+  return { rest: rest.trim(), ticks };
+}
 function dbList(d, v){
   const all = [...pages.values()].filter(r => live(r) && r.rowOf === d.id);
   const by = new Map(); all.forEach(r => { if (!by.has(r.parentId)) by.set(r.parentId, []); by.get(r.parentId).push(r); });
-  const res = dbState.q ? toRegex(dbState.q) : null;
-  const filtering = !!(res || activeFilters(d, v).length);
+  const tq = dbState.q ? tickQuery(d, dbState.q) : { rest: '', ticks: [] };
+  const res = tq.rest ? toRegex(tq.rest) : null;
+  const rowMatch = (d, v, r, res) => tq.ticks.every(t => !!fieldVal(t.p, r) === t.want) && rowMatchQ(d, v, r, res);
+  const filtering = !!(res || tq.ticks.length || activeFilters(d, v).length);
   const sorts = (v.sort || []).map(s => ({ s, p: propOf(d, s.p) })).filter(x => x.p);   /* CX-8: 4.1.1 — sort levels */
   const cmp = (a, b) => {
     for (const { s, p } of sorts) { const x = sortKey(p, a), y = sortKey(p, b); if (x !== y) { if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : 1) * (s.d === 'desc' ? -1 : 1); } }
@@ -5009,8 +5083,8 @@ function dbList(d, v){
     for (const r of (by.get(pid) || []).sort(cmp)) {
       if (!hit(r)) continue;
       const own = rowMatch(d, v, r, res); if (own) matched++;
-      const kidsN = (by.get(r.id) || []).length;
-      out.push({ r, depth, dim: !own, kidsN });
+      const kids = by.get(r.id) || [], kidsN = kids.length, kidsShown = filtering ? kids.filter(hit).length : kidsN;   /* W06k (CX-21: 2.1) — orange counts the sub-items still showing */
+      out.push({ r, depth, dim: !own, kidsN, kidsShown });
       if (kidsN && rowOpen(r, filtering)) walk(r.id, depth + 1);
     }
   };
@@ -5026,15 +5100,17 @@ function dbList(d, v){
 }
 
 /* ---------- the table ---------- */
-function cellHTML(x, r, depth, kidsN, filtering, inParent){
+function cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown = kidsN){
   const wrap = x.c.wrap ? ' wrap' : '';
   if (x.p.type === 'title') {
     const open = rowOpen(r, filtering);
     /* W06i (CX-18: 8.1, 8.2a, 9.2) — the icon sits right before the name (rows with no icon of their own keep no space for one); the sub-item
        pill is the fold button: ▸ folded / ▾ open, direct sub-items in orange, the lowest rows (what totals count) in blue when they differ */
     const own = r.noIcon ? false : !!(r.icon || (r.icons && r.icons.length)), lowN = kidsN ? leafCount(r) : 0;
-    const pill = kidsN ? `<button class="kn" data-act="fold" data-tiphint="${open ? 'Click to fold them.' : 'Click to show them.'}" data-tip="${open ? '▾ Shown' : '▸ Folded'}: ${kidsN} direct sub-item${kidsN === 1 ? '' : 's'} (orange)${lowN !== kidsN ? ` · ${lowN} lowest row${lowN === 1 ? '' : 's'} (violet): the rows at the bottom of the tree, the ones totals count` : ''}">${open ? '▾' : '▸'}<b class="knD">${kidsN}</b>${lowN !== kidsN ? `<b class="knL">${lowN}</b>` : ''}</button>` : '';
-    return `<td class="cell t${wrap}" data-p="${x.p.id}"${cellCss(x.p)}><div class="tcell" style="padding-left:${depth * 18}px"><span class="tt${r.title ? '' : ' muted'}">${own ? `<span class="ricon" title="Change icon">${iconHTML(r)}</span>` : ''}${esc(titleOf(r))}${inParent ? `<span class="inPar" title="A sub-item of “${esc(titleOf(inParent))}”"> ↰ ${esc(titleOf(inParent))}</span>` : ''}</span>${pill}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
+    /* W06k (CX-21: 1.1–2.1) — the tip is drawn by the tip code from these numbers; DT: move onto it, click to keep it; MB: touch and hold the pill */
+    const kS = filtering ? kidsShown : kidsN;
+    const pill = kidsN ? `<button class="kn" data-act="fold" data-tip="pill" data-tipk="pill" data-tiphold data-open="${open ? 1 : 0}" data-ks="${kS}" data-kt="${kidsN}" data-kl="${lowN}" data-kf="${filtering ? 1 : 0}">${open ? '▾' : '▸'}<b class="knD">${kS}</b>${lowN !== kS ? `<b class="knL">${lowN}</b>` : ''}</button>` : '';
+    return `<td class="cell t${wrap}" data-p="${x.p.id}"${cellCss(x.p)}><div class="tcell" style="padding-left:${depth * 18}px"><span class="tt${r.title ? '' : ' muted'}">${own ? `<span class="ricon" title="Change icon">${iconHTML(r)}</span>` : ''}${esc(titleOf(r))}${inParent ? `<span class="inPar" title="A sub-item of “${esc(titleOf(inParent))}”"> ↰ ${esc(titleOf(inParent))}</span>` : ''}</span>${pill}${own ? "" : `<span class="ricon addIc" title="Add an icon">☺＋</span>`}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
   }
   const ro = rollOf(x.p, r);
   if (ro) return `<td class="cell ${x.p.type}${wrap} roll ${x.p.rollShown ? 'rollS' : 'rollA'}" data-p="${x.p.id}"${cellCss(x.p)} data-tip="${esc(rollTip(x.p, ro))}"><span class="rollM">${ROLL_SYM[x.p.roll] || '∑'}</span><i class="rollF" data-tippin></i>${valHTML(x.p, ro.v)}</td>`;
@@ -5138,7 +5214,7 @@ function renderDb(){
     const si = sorts.findIndex(s => s.p === x.p.id), s = sorts[si];
     return `<th data-i="${i}" class="${x.c.wrap ? 'wrapH' : ''}"><div class="thIn"><div class="thTop">${x.p.type === 'title' && parents.length ? `<button class="foldAll" data-act="foldAll" title="${anyClosed ? 'Expand all sub-items' : 'Collapse all sub-items'}">${anyClosed ? '▾▾' : '▸▸'}</button>` : ''}<span class="thName" title="${esc(x.p.name)} · click to sort · drag to move · ▾ for more">${esc(x.p.name)}</span></div><div class="thBot"><span class="pic" title="Field type: ${esc((PTYPES.find(t => t[0] === x.p.type) || [0, 'Aa 🔑 Primary field: each row’s name (the title of its page)'])[1])}">${PICON[x.p.type] || ''}</span>${s ? `<span class="sortMk" title="Sort level ${si + 1}">${s.d === 'desc' ? '▼' : '▲'}${sorts.length > 1 ? si + 1 : ''}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button><button class="thMenu" data-colmenu="${i}" title="Sort, filter, group, hide, freeze, insert… (shortcut menu)">▾</button></div></div><span class="grip" title="Drag to change the width"></span></th>`;
   }).join('');
-  const rowHTML = ({ r, depth, dim, kidsN, inParent }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"${(v.rowH || {})[r.id] ? ` style="height:${v.rowH[r.id]}px"` : ''}><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a row below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: row menu · touch and hold ½ s, then slide: move' : 'Click: row menu · drag: move this row'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering, inParent)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
+  const rowHTML = ({ r, depth, dim, kidsN, kidsShown, inParent }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"${(v.rowH || {})[r.id] ? ` style="height:${v.rowH[r.id]}px"` : ''}><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a row below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: row menu · touch and hold ½ s, then slide: move' : 'Click: row menu · drag: move this row'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
   const G = v.group ? groupOut(d, v, out) : null;
   const gfold = new Set(v.gfold || []);
   const rowsHtml = G ? G.groups.map(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); return `<tr class="grp"><td colspan="${cols.length + 2}"><span class="gIn"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></span></td></tr>` + (f ? '' : g.units.flat().map(rowHTML).join('')); }).join('') : out.map(rowHTML).join('');
@@ -5151,8 +5227,8 @@ function renderDb(){
     <div class="dbViews">${d.db.views.map(x => `<button data-view="${x.id}" class="${x.id === v.id ? 'on' : ''}">${esc(x.name)}</button>`).join('')}<button data-act="newView" class="plain" title="Add a view: its own filters, sort and columns">＋ View</button><button data-act="viewMenu" class="plain" title="Edit, rename, copy or delete this view">⋯</button></div>
     <div class="dbTools">
       <span class="dbQf"><select id="dbQf" class="${qp ? 'on' : ''}" title="Search in one field, or in all of them"><option value="">ALL FIELDS</option>${qfOpts.map(p => `<option value="${p.id}" ${qp && qp.id === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>${qp ? '<button class="x" id="dbQfx" title="Back to ALL FIELDS">✕</button>' : ''}</span>
-      <span class="dbSearch"><input type="search" id="dbQ" placeholder="🔍 Search ${qp ? 'in ' + esc(qp.name) : 'this table'}" value="${esc(dbState.q)}" class="${dbState.q ? 'active' : ''}" title="? = one letter · * = any letters · &quot;quotes&quot; = whole word"><button id="dbQx" class="${dbState.q ? 'show' : ''}" title="Clear the search">✕</button></span>
-      <button data-act="filters" id="dbFiltBtn" class="${nAct ? 'green' : ''}">${dbState.showFilters ? '▾' : '▸'} Filters${nAct ? ' (' + nAct + ')' : ''}</button>
+      <span class="dbSearch"><input type="search" id="dbQ" placeholder="🔍 Search ${qp ? 'in ' + esc(qp.name) : 'this table'}" value="${esc(dbState.q)}" class="${dbState.q ? 'active' : ''}" title="? = one letter · * = any letters · &quot;quotes&quot; = whole word · Ticks: choose a tick field in ALL FIELDS, then type T (ticked) or F (not ticked); or, with ALL FIELDS, type the field’s name, a colon and T or F, e.g. on list:t (capitals don’t matter)"><button id="dbQx" class="${dbState.q ? 'show' : ''}" title="Clear the search">✕</button></span>
+      <button data-act="filters" id="dbFiltBtn" class="${nAct ? 'green' : ''}">${dbState.showFilters ? '▾' : '▸'} Filters${nAct ? ' (' + nAct + ')' : ''}${nAct ? '<span class="fx" data-act="clearFilters" title="Clear every filter">✕</span>' : ''}</button>
       ${parents.length ? `<button data-act="foldAll" title="Show or hide every sub-item">${anyClosed ? '▾▾ Expand all' : '▸▸ Collapse all'}</button>` : ''}
       <button data-act="newRow" class="on">＋ New</button>
       <button data-act="props" title="DB Fields: add, rename, reorder, show or hide, change type, edit choices">⚙ DB Fields</button>
@@ -5263,23 +5339,46 @@ const fieldLookCss = (p) => {
 };
 const cellCss = (p) => { const s = (p.align ? `text-align:${p.align};` : '') + fieldLookCss(p); return s ? ` style="${esc(s)}"` : ''; };
 let fontFieldCb = null, fontFieldCur = '';
-function typoMenu(anchor, d, p, save){
-  const L = p.look || {};
-  const set = async (k, val) => { const l = { ...(p.look || {}) }; if (val == null || val === '' || val === false) delete l[k]; else l[k] = val; if (Object.keys(l).length) p.look = l; else delete p.look; await save(); };
-  const sw = (c) => `<i class="swI" style="background:${c ? esc(c) : 'transparent'}"></i>`;
-  return [
-    { t: 'Bold', icHtml: '<b>B</b>', cur: !!L.b, fn: () => set('b', !L.b) },
-    { t: 'Italic', icHtml: '<i>I</i>', cur: !!L.i, fn: () => set('i', !L.i) },
-    { t: 'Underline', icHtml: '<u>U</u>', cur: !!L.u, fn: () => set('u', !L.u) },
-    { t: 'Strikethrough', icHtml: '<s>S</s>', cur: !!L.s, fn: () => set('s', !L.s) },
-    null,
-    { t: `Font: ${L.font || 'Default'}…`, ic: '𝐅', cur: !!L.font, fn: () => { fontFieldCb = (n) => set('font', n); fontFieldCur = L.font || ''; openFontPop(anchor, 'field'); } },
-    { t: `Size: ${L.size ? L.size + ' px' : 'Default'}`, ic: '↕', cur: !!L.size, sub: () => [{ t: 'Default', cur: !L.size, fn: () => set('size', null) }, ...[10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28].map(n => ({ t: n + ' px', cur: L.size === n, fn: () => set('size', n) }))] },
-    { t: `Text color${L.fg ? ': ' + L.fg : ''}…`, icHtml: sw(L.fg), cur: !!L.fg, fn: () => colorPick(anchor, L.fg, (c) => set('fg', c), `A · Text color · ${p.name}`, 'fg') },
-    { t: `Background color${L.bg ? ': ' + L.bg : ''}…`, icHtml: sw(L.bg), cur: !!L.bg, fn: () => colorPick(anchor, L.bg, (c) => set('bg', c), `🖍 Background color · ${p.name}`, 'bg') },
-    null,
-    { t: 'Reset: plain text, no background', ic: '⌫', fn: async () => { delete p.look; await save(); } }
-  ];
+/* W06k (CX-21: 3.1) — a Typography panel that stays open for several changes; it closes on a click outside it, ✕ or Esc */
+const TYPO_SW = [...PALETTE.slice(0, 10), ...PALETTE.slice(10, 20), ...PALETTE.slice(20, 30), ...PALETTE.slice(40, 50)];
+function typoPanel(anchor, d, p){
+  let pn = $('#typoPanel');
+  if (!pn) {
+    pn = document.createElement('div'); pn.id = 'typoPanel'; document.body.appendChild(pn);
+    document.addEventListener('pointerdown', (e) => { if (pn.classList.contains('show') && !pn.contains(e.target) && !(e.target.closest && e.target.closest('#fontPop'))) pn.classList.remove('show'); }, true);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pn.classList.contains('show') && !$('#fontPop').classList.contains('show')) pn.classList.remove('show'); });
+  }
+  const set = async (k, val) => {
+    const l = { ...(p.look || {}) }; if (val == null || val === '' || val === false) delete l[k]; else l[k] = val;
+    if (Object.keys(l).length) p.look = l; else delete p.look;
+    await saveDb(d); renderDb(); draw();
+  };
+  const draw = () => {
+    const L = p.look || {}, hex = (c) => /^#[0-9a-f]{6}$/i.test(c || '');
+    const sw = (k) => TYPO_SW.map(c => `<button data-c="${c}" data-k="${k}" style="background:${c}" title="${c}" class="${String(L[k] || '').toLowerCase() === c ? 'cur' : ''}"></button>`).join('');
+    pn.innerHTML = `<button class="x" data-close title="Close (Esc)">✕</button><h4>Aa Typography · ${esc(p.name)}</h4>
+      <div class="prev" style="${esc(fieldLookCss(p))}">Sample text 123</div>
+      <div class="row">${[['b', '<b>B</b>', 'Bold'], ['i', '<i>I</i>', 'Italic'], ['u', '<u>U</u>', 'Underline'], ['s', '<s>S</s>', 'Strikethrough']].map(([k, h, t]) => `<button class="tg${L[k] ? ' on' : ''}" data-t="${k}" title="${t}">${h}</button>`).join('')}</div>
+      <div class="row"><label>Font</label><button data-font style="flex:1;text-align:left">${esc(L.font || 'Default')} ▾</button></div>
+      <div class="row"><label>Size</label><select data-sz style="flex:1"><option value="">Default</option>${[10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28].map(n => `<option value="${n}" ${L.size === n ? 'selected' : ''}>${n} px</option>`).join('')}</select></div>
+      <div class="row"><label>A Text color</label><input type="color" data-cc="fg" value="${hex(L.fg) ? L.fg : '#c0392b'}" title="Custom color"><button data-none="fg" class="${L.fg ? '' : 'on'}">✕ None</button><div class="sw">${sw('fg')}</div></div>
+      <div class="row"><label>🖍 Background</label><input type="color" data-cc="bg" value="${hex(L.bg) ? L.bg : '#fff2cc'}" title="Custom color"><button data-none="bg" class="${L.bg ? '' : 'on'}">✕ None</button><div class="sw">${sw('bg')}</div></div>
+      <div class="row" style="margin-bottom:0"><button data-reset style="flex:1">⌫ Reset: plain text, no background</button></div>`;
+  };
+  pn.onclick = (e) => {
+    const t = e.target;
+    if (t.closest('[data-close]')) { pn.classList.remove('show'); return; }
+    const tg = t.closest('[data-t]'); if (tg) { set(tg.dataset.t, !(p.look || {})[tg.dataset.t]); return; }
+    const c = t.closest('[data-c]'); if (c) { set(c.dataset.k, c.dataset.c); return; }
+    const n = t.closest('[data-none]'); if (n) { set(n.dataset.none, null); return; }
+    if (t.closest('[data-reset]')) { delete p.look; saveDb(d).then(() => { renderDb(); draw(); }); return; }
+    const f = t.closest('[data-font]'); if (f) { fontFieldCb = (nm) => set('font', nm); fontFieldCur = (p.look || {}).font || ''; openFontPop(f, 'field'); }
+  };
+  pn.onchange = (e) => { const t = e.target; if (t.matches('[data-sz]')) set('size', t.value ? +t.value : null); else if (t.matches('[data-cc]')) set(t.dataset.cc, t.value); };
+  draw(); pn.classList.add('show');
+  const r = anchor.getBoundingClientRect(), w = pn.offsetWidth, h = pn.offsetHeight;
+  pn.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+  pn.style.top = Math.max(8, Math.min(r.bottom + 6, innerHeight - h - 8)) + 'px';
 }
 const PRIM_OK = ['text', 'number', 'select', 'multi', 'date', 'url', 'relation'];   /* CX-15 add. 2.1 — fields that can become the 🔑 primary field */
 function colMenu(anchor, d, v, cols, i){
@@ -5300,7 +5399,7 @@ function colMenu(anchor, d, v, cols, i){
       null,
       ...FIELD_ALIGNS.map(([k, l]) => ({ t: 'Align: ' + l, cur: (p.align || '') === k, fn: () => setAlign(k) }))
     ] },
-    { t: 'Typography: text and background', ic: 'Aa', k: 'typo', cur: !!p.look, sub: () => typoMenu(anchor, d, p, save) },   /* W06j (CX-19 add. 1.1) */
+    { t: 'Typography: text and background…', ic: 'Aa', k: 'typo', cur: !!p.look, fn: () => typoPanel(anchor, d, p) },   /* W06j (CX-19 add. 1.1); W06k: a panel that stays open */
     null,
     { t: 'Sort A → Z, 1 → 9', ic: '▲', fn: () => setSort('asc') },
     { t: 'Sort Z → A, 9 → 1', ic: '▼', fn: () => setSort('desc') },
@@ -6140,19 +6239,26 @@ function bulkDialog(d, ids){
   modal(`<h3>✏️ Bulk edit · ${rows.length} row${rows.length === 1 ? '' : 's'}</h3>
     <p class="small muted" style="margin-top:0">Change as many fields as you like. A field you change gets a green tick, and only ticked fields are written, to all ${rows.length} selected row(s). Untick a field to leave it alone.</p>
     <p><button id="bkTx">✂ Change text inside a field… <span class="small muted">(replace, add, remove, spaces, capitals, numbering)</span></button></p>
-    <div id="bkList">${fields.map(p => `<div class="bkRow" data-p="${p.id}"><input type="checkbox" data-on title="Change this field"><span>${PICON[p.type]} ${esc(p.name)}</span><div class="v">${ed(p)}</div></div>`).join('')}</div>
+    <div id="bkList"><div class="bkRow" data-icon><input type="checkbox" data-on title="Change the icons"><span>🖼 Icon</span><div class="v"><button id="bkIcPick" title="Choose the icon for every selected row">Choose icon…</button><span id="bkIcShow" class="small muted">not chosen yet</span></div></div>${fields.map(p => `<div class="bkRow" data-p="${p.id}"><input type="checkbox" data-on title="Change this field"><span>${PICON[p.type]} ${esc(p.name)}</span><div class="v">${ed(p)}</div></div>`).join('')}</div>
     <div class="btns"><button id="bkCancel">Cancel</button><button id="bkOk" class="on">Apply to ${rows.length} row${rows.length === 1 ? '' : 's'}</button></div>`, true);
   const list = $('#bkList');
   const tick = (row, on) => { row.querySelector('[data-on]').checked = on; row.classList.toggle('on', on); };
   list.addEventListener('input', (e) => { const row = e.target.closest('.bkRow'); if (!row) return; if (e.target.hasAttribute('data-on')) { row.classList.toggle('on', e.target.checked); return; } tick(row, true); });
   list.addEventListener('change', (e) => { const row = e.target.closest('.bkRow'); if (!row) return; if (e.target.hasAttribute('data-on')) { row.classList.toggle('on', e.target.checked); return; } tick(row, true); });
   $('#bkTx').onclick = () => textDialog(d, ids);
+  let bkIc = null;   /* W06k (CX-20 add. 1.1) — the icon chosen for every selected row: refs, [] = plain 📄, 'none' = no icon */
+  $('#bkIcPick').onclick = () => openIconPicker(rows[0].id, (refs) => {
+    bkIc = refs; tick(list.querySelector('[data-icon]'), true);
+    $('#bkIcShow').innerHTML = refs === 'none' ? '🚫 no icon' : refs.length ? refs.slice(0, 4).map(refHTML).join('') : 'plain 📄';
+  }, `🖼 Icon for ${rows.length} selected row${rows.length === 1 ? '' : 's'}`);
   $('#bkCancel').onclick = closeModal;
   $('#bkOk').onclick = async () => {
     const todo = [...list.querySelectorAll('.bkRow')].filter(r => r.querySelector('[data-on]').checked);
     if (!todo.length) { toast('Change a field first (it gets a green tick).'); return; }
     snapRows(d, rows, `bulk edit of ${rows.length} row(s)`);
+    if (todo.some(r => r.hasAttribute('data-icon')) && bkIc == null) { toast('Choose the icon first (or untick 🖼 Icon).'); return; }
     for (const rowEl of todo) {
+      if (rowEl.hasAttribute('data-icon')) { rows.forEach(r => putIcons(r, bkIc)); continue; }
       const p = propOf(d, rowEl.dataset.p), inp = rowEl.querySelector('[data-v]');
       if (p.type === 'multi' || p.type === 'relation') {
         const mode = rowEl.querySelector('[data-m]').value, picked = [...rowEl.querySelectorAll('[data-o]:checked')].map(x => x.dataset.o);
@@ -6688,6 +6794,7 @@ async function gitSha(bytes){   /* the id GitHub gives a file: SHA-1 of "blob <s
   return [...new Uint8Array(await crypto.subtle.digest('SHA-1', all))].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 const SYNC_SKIP = new Set(['open']);   /* side-panel fold state stays per device */
+const SYNC_META = ['iconNicks', 'iconGroups'];
 const pageOut = (p) => { const o = {}; for (const k of Object.keys(p)) if (!SYNC_SKIP.has(k) && !k.startsWith('_')) o[k] = p[k]; return o; };
 /* everything on this device, as files: cx/p/<id>.json page · cx/d/<id>.json page text · cx/f/<id>.json file · cx/i/<id>.json icon */
 async function syncLocal(){
@@ -6701,6 +6808,7 @@ async function syncLocal(){
   const used = new Set([...pages.values()].flatMap(p => p.files || []));
   for (const f of await db.files()) if (used.has(f.id)) await put(`cx/f/${f.id}.json`, { id: f.id, name: f.name, mime: f.mime, size: f.size, added: f.added, data: b64(new Uint8Array(await f.blob.arrayBuffer())) });
   for (const ic of customIcons.values()) await put(`cx/i/${ic.id}.json`, ic);
+  for (const k of SYNC_META) { const v = await db.meta(k); if (v) await put(`cx/m/${k}.json`, { v, t: (await db.meta(k + 'T')) || 0 }); }   /* W06k (CX-20: 10.1) — nicknames and icon groups */
   return out;
 }
 const pageStamp = (o) => (o && (o.m || o.updated)) || 0;
@@ -6735,6 +6843,7 @@ async function syncOnce(cfg){
     if (R === B) { if (L) up.push(path); else drop.push(path); continue; }        /* only this device changed it */
     if (L === B) { down.push(path); continue; }                                    /* only GitHub changed it */
     if (path.startsWith('cx/d/') && L && R) { merge.push(path); continue; }        /* both changed the text: merge */
+    if (path.startsWith('cx/m/') && L && R) { merge.push(path); continue; }        /* both changed nicknames or icon groups: merge */
     if (!L) { down.push(path); continue; } if (!R) { up.push(path); continue; }     /* a change beats a delete */
     if (path.startsWith('cx/p/')) { merge.push(path); continue; }                  /* page settings: newest wins */
     down.push(path);
@@ -6760,6 +6869,20 @@ async function syncOnce(cfg){
     } else if (kind === 'd') { await applyDoc(id, unb64(obj.y)); nDown++; if (merge.includes(path)) up.push(path); }
     else if (kind === 'f') { await db.putFile({ id: obj.id, name: obj.name, mime: obj.mime, size: obj.size, added: obj.added, blob: new Blob([unb64(obj.data)], { type: obj.mime || 'application/octet-stream' }) }); nDown++; }
     else if (kind === 'i') { customIcons.set(obj.id, obj); await db.putIcon(obj); nDown++; }
+    else if (kind === 'm' && SYNC_META.includes(id)) {
+      let val = obj.v, t = obj.t || 0;
+      if (merge.includes(path)) {   /* nicknames: icon by icon (a change beats no change; both changed = the newer device wins); icon groups: the newer list wins */
+        const mine = local.get(path).obj;
+        if (id === 'iconNicks') {
+          const B = base.get(path), bo = B ? (JSON.parse(await blob(B)).v || {}) : {}, lo = mine.v || {}, ro = obj.v || {}; val = {};
+          for (const k of new Set([...Object.keys(lo), ...Object.keys(ro), ...Object.keys(bo)])) { const l = lo[k], r = ro[k], b = bo[k], pick = l === b ? r : r === b ? l : ((mine.t || 0) > (obj.t || 0) ? l : r); if (pick) val[k] = pick; }
+        } else val = (mine.t || 0) > (obj.t || 0) ? mine.v : obj.v;
+        t = Date.now(); up.push(path);
+      }
+      await db.putMeta(id, val); await db.putMeta(id + 'T', t);
+      if (id === 'iconNicks') iconNicks = val; else iconGroups = val;
+      nDown++;
+    }
   }
   if (gotPages.length) { await idb('pages', 'readwrite', s => { gotPages.forEach(p => s.put(p)); }); gotPages.forEach(p => pages.set(p.id, p)); }
   if (openTextChanged.v) await flushSave();
@@ -7002,6 +7125,9 @@ async function aboutDialog(){
       <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo whichever you changed last: the page text (typing, new lines, block moves) or a database table (a cell, a tick, a row's name or icon, a new row, a move, Move to Trash). Each one shows a pop-up naming what was undone or redone. With the cursor in the title or in a cell being typed in, they undo that box's typing. The table history lasts until the app is closed.</li>
       <li>W06i: the side panel's edge has a handle (drag it; double-click resets), now also on phones and narrow windows. Tab icons: size and backing (⚙ Settings, or the tab menu → Tab icons); Auto backing puts a plate behind an icon only where it would blend into its tab.</li>
       <li>W06i: in a table, a row's icon sits right before its name (rows with no icon of their own keep no space for one). The sub-item pill folds and opens the row (▸ / ▾): orange = direct sub-items; violet, when different = the lowest rows, which the totals count.</li>
+      <li>W06k: the sub-item pill's tip has 4 lines (direct sub-items in orange, all lowest sub-items in blue, what totals count); DT: move onto the tip and click it to keep it open; MB: touch and hold the pill. With a search or filter on, the orange number counts only the sub-items still showing.</li>
+      <li>W06k: Column ▾ → Aa Typography opens a panel that stays open for several changes (click outside, ✕ or Esc closes it). DT: hover a row with no icon for ☺＋ (the name does not move). Bulk edit can set or remove icons. The Filters button has a ✕ that clears every filter. Footer totals wrap.</li>
+      <li>W06k: find ticks with the table's search box: choose a tick field in ALL FIELDS and type T or F, or type the field's name, a colon and T or F (e.g. on list:t); capitals don't matter. Icon nicknames and groups now sync between devices. Empty pages say "Add content here…".</li>
       <li>W06j: the open tab has a thick green border instead of a green fill. In a table, tap a row's icon to change it. The sub-item pill's tip wraps like the corner flag's, and the pill also folds rows while a search or filter is on (for that visit only).</li>
       <li>W06j: each table has its own ↶ ↷ (left of its ⋯): they undo that table's steps, now including fields and views (add, rename, delete, hide, sort, filters, columns, totals). Column ▾ → Aa Typography: bold, italic, underline, strikethrough, font, size, text color and background for one field.</li>
       <li>W06j: the icon window shows the Current icons at the top (tap one to find it in ALL ICONS, which now has sections), a ⤒ button back to the top, and nicknames (✎, or right-click / touch and hold an icon). Nicknames show above the icon and are found by the search, which uses the KeyCuts rules: ? = one letter, * = any letters, "quotes" = whole word, =word = the whole name exactly.</li>
