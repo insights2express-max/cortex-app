@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex</title>
+<title>Cortex W06m</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -533,6 +533,14 @@ button.kn:hover{border-color:#ff7a00;background:var(--hover)}
 @media (hover:hover){ .dbt tr:hover .tcell .addIc{display:inline-block} .tcell .addIc:hover{border-color:var(--green);color:var(--ink)} }
 #dbFiltBtn .fx{margin-left:6px;padding:0 6px;border-left:1px solid rgba(0,0,0,.35);font-weight:800}
 .dbt tfoot td.calcOn{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+.cellImg{display:block;max-width:100%;max-height:68px;border-radius:5px;object-fit:cover}
+#propsHost .pCover{display:block;margin:0 0 10px;max-width:480px}
+.clPic img{display:block;max-width:100%;max-height:200px;margin:0 auto 8px;border-radius:8px;border:1px solid var(--line)}
+.clMulti{display:flex;flex-wrap:wrap;gap:4px 10px;flex:1;min-width:140px;max-height:120px;overflow:auto}
+.clMulti label{display:flex;gap:4px;align-items:center;cursor:pointer}
+.clFields .fr label:first-child{min-width:110px}
+.clBm{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--green);color:#000;font-weight:700;text-decoration:none;cursor:grab}
+#propsHost .pCover img{display:block;width:100%;max-height:270px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .dbt tfoot .calcK{display:block;text-align:center;color:#0a2a8c;font-weight:700;font-size:11px;margin-top:1px}
 #typoPanel{position:fixed;z-index:90;display:none;width:min(300px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px}
 #typoPanel.show{display:block}
@@ -766,7 +774,7 @@ td.cell.roll{position:relative}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06l</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06m</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -867,7 +875,7 @@ td.cell.roll{position:relative}
 <div id="blockHandle"><button id="bhAdd" title="Add a line below (Alt+click: above)">＋</button><button id="bhDrag" draggable="true" title="Click: menu · press and drag: move this block (MB: tap = menu · touch and hold, then slide = move)">⠿</button></div>
 <div id="bhLine"></div>
 <div id="bhGhost"></div>
-<input type="file" id="fileIn" multiple hidden>
+<input type="file" id="fileIn" multiple hidden><input type="file" id="photoIn" accept="image/*" capture="environment" hidden><input type="file" id="picIn" accept="image/*" multiple hidden>
 <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
 <input type="file" id="importIn" accept=".txt,.md,.markdown,.html,.htm,text/plain,text/markdown,text/html" hidden>
 <button id="presentX" class="on">✕ Exit presentation (Esc)</button>
@@ -902,7 +910,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06l';
+const BUILD = 'W06m'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1711,7 +1719,7 @@ function insertBlockAt(pos, node){
 async function dbInlineAt(p, cfg, pos, res){
   let d, made = [];
   if (res) ({ d, made } = await gridToDb(res, null, p.id));
-  else { d = { ...makePage(p.id, cfg.name || 'New database'), icon: '🗃️', db: newDbDef(cfg.fields), style: { width: 'wide' } }; p.open = true; await savePages([d, p]); }
+  else { d = { ...makePage(p.id, cfg.name || 'New database'), icon: '🗃️', db: newDbDef(cfg.fields, cfg.px), style: { width: 'wide' } }; p.open = true; await savePages([d, p]); }
   if (currentId !== p.id || !editor) { toast('The database was made inside the page, but the page was closed: open it to place it.'); renderTree(); return d; }
   insertBlockAt(pos, { type: 'dbEmbed', attrs: { db: d.id } });
   await flushSave(); renderTree();
@@ -1813,6 +1821,9 @@ async function addFiles(files, pos){
   toast(`${nodes.length} file${nodes.length > 1 ? 's' : ''} added to this page.`);
 }
 function pickFiles(){ $('#fileIn').click(); }
+/* W06m (CX-24 add. 2) — MB: the camera opens straight away (DT: a file window); pictures from the phone's gallery or files */
+function takePhoto(){ if (!ready()) return; $('#photoIn').click(); }
+function pickPics(){ if (!ready()) return; $('#picIn').click(); }
 
 /* the editor's building blocks; a linked block's small editor (mini) keeps its own undo instead of the shared one */
 function cxExtensions(mini){
@@ -2971,7 +2982,7 @@ $('#modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal') 
 $('#moreBtn').onclick = (e) => {
   const p = pages.get(currentId);
   richMenu(e.currentTarget, [
-    ...(p && live(p) ? [{ h: 'This page' }, ...pageActions(currentId), { t: 'Color tag', ic: '🏷', sub: () => tagEntries(currentId) }, { t: 'Page style…', ic: 'Aa', fn: pageStyleDialog }, { t: 'Add a file or image to this page…', ic: '📎', fn: pickFiles }, { t: 'Export this page (HTML)', ic: '⤓', fn: exportPage }, null] : []),
+    ...(p && live(p) ? [{ h: 'This page' }, ...pageActions(currentId), { t: 'Color tag', ic: '🏷', sub: () => tagEntries(currentId) }, { t: 'Page style…', ic: 'Aa', fn: pageStyleDialog }, { t: 'Add a file or image to this page…', ic: '📎', fn: pickFiles }, { t: 'Take a photo (camera)…', ic: '📷', k: 'photo', fn: takePhoto }, { t: 'Add pictures from this device…', ic: '🖼', k: 'pics', fn: pickPics }, { t: 'Export this page (HTML)', ic: '⤓', fn: exportPage }, null] : []),
     { h: 'New' },   /* CX-12: 4.4.1 — moved up: it was below the fold */
     { t: 'New database from a table (paste)…', ic: '📋', fn: () => { const c = pages.get(currentId), par = c && live(c) && !c.rowOf ? c.id : null; pasteGridDialog('🗃️ New database from a table', (g) => mapGridDialog(g, null, (res) => newDbFromGrid(res, par), par ? { id: par } : null)); } },
     { t: 'New database (top level)', ic: '🗃️', fn: () => addDatabase(null) },
@@ -2984,6 +2995,8 @@ $('#moreBtn').onclick = (e) => {
     { t: 'Trash', ic: '🗑', fn: () => $('#trashBtn').click() },
     { t: 'Sync between devices…', ic: '🔄', fn: syncDialog },
     { t: 'Currencies and rates…', ic: '💱', fn: () => currencyDialog() },
+    { t: 'Save a web page as a database row…', ic: '🔗', k: 'clip', fn: () => clipDialog({}) },
+    { t: 'Get the “Save to Cortex” button…', ic: '🔖', k: 'clipHelp', fn: () => clipHelpDialog() },
     { t: 'Settings', ic: '⚙', fn: settingsDialog },
     { t: 'About Cortex ' + BUILD, ic: 'ℹ', fn: aboutDialog }
   ], { foot: p && live(p) ? pageInfo(p) : '', cfg: 'more', cfgTitle: '⋯ (top right)' });
@@ -3113,7 +3126,7 @@ const PAGE_TYPES = [['page', '📄 Page (inside this page)', () => turnIntoPage(
 /* every Turn into item, in the order chosen in ⚙ Settings → Turn into menu (CX-12 add. 2.1); hidden ones left out */
 const TURN_ALL = () => [...TYPES.map(([k, l]) => ({ k, l, g: 'text', fn: () => setBlock(k) })), ...PAGE_TYPES.map(([k, l, fn]) => ({ k, l, g: 'page', fn })),
   { k: 'table', l: '▦ Table', g: 'other', fn: insertTableHere },   /* CX-12 add. 2.3 */
-  { k: 'crumb', l: '⤷ Breadcrumb (page path)', g: 'other', fn: () => setBlock('crumb') }, { k: 'file', l: '📎 File or image…', g: 'other', fn: pickFiles }];
+  { k: 'crumb', l: '⤷ Breadcrumb (page path)', g: 'other', fn: () => setBlock('crumb') }, { k: 'file', l: '📎 File or image…', g: 'other', fn: pickFiles }, { k: 'photo', l: '📷 Take a photo', g: 'other', fn: () => takePhoto() }, { k: 'pics', l: '🖼 Pictures from this device…', g: 'other', fn: () => pickPics() }];
 /* an empty line becomes the table; a line with text keeps it and gets the table below */
 function insertTableHere(){
   if (!ready() || lockedNow()) return;
@@ -3141,7 +3154,7 @@ async function dbInThisPage(){
   const at = editor.state.selection.from;
   const cfg = await dbStarterDialog(titleOf(p), isDb(p) ? 'inlineOnly' : true); if (!cfg || currentId !== p.id) return;
   if (cfg.place === 'inline') { await dbInlineAt(p, cfg, at); return; }
-  p.db = newDbDef(cfg.fields); p.dbPos = cfg.place === 'bottom' ? 'bottom' : undefined; p.style = { ...(p.style || {}), width: p.style?.width || 'wide' }; p.updated = Date.now();
+  p.db = newDbDef(cfg.fields, cfg.px); p.dbPos = cfg.place === 'bottom' ? 'bottom' : undefined; p.style = { ...(p.style || {}), width: p.style?.width || 'wide' }; p.updated = Date.now();
   await savePages([p]); await flushSave(); await openPage(p.id, undefined, { navI: nav.i }); renderTree();
   toast(`This page now holds a database, ${p.dbPos === 'bottom' ? 'at the bottom below' : 'at the top above'} its text. ＋ New adds rows; ⚙ DB Fields changes the fields.`, 6500);
 }
@@ -3153,7 +3166,7 @@ async function turnIntoPage(parentId, asDb){
   const from = swap ? $f.before() : ($f.depth > 0 ? $f.after(1) : sel.from), to = swap ? $f.after() : from;
   const title = swap ? tb.textContent.trim().slice(0, 200) : '';
   let np;
-  if (asDb) { const cfg = await dbStarterDialog(title); if (!cfg) return; np = { ...makePage(host, cfg.name), icon: '🗃️', db: newDbDef(cfg.fields), style: { width: 'wide' } }; }
+  if (asDb) { const cfg = await dbStarterDialog(title); if (!cfg) return; np = { ...makePage(host, cfg.name), icon: '🗃️', db: newDbDef(cfg.fields, cfg.px), style: { width: 'wide' } }; }
   else np = makePage(host, title);
   if (!editor || currentId !== srcId) return;
   const ch = [np]; const par = host && pages.get(host); if (par) { par.open = true; ch.push(par); }
@@ -3174,7 +3187,9 @@ function pickPageFor(head, done){
   if (!isTouch) setTimeout(() => $('#ppQ').focus(), 0);
 }
 /* the starter for a new database: its name and which fields it begins with (more any time in ⚙ DB Fields) */
-const DB_STARTER = [['status', '▾ Status (Not started / In progress / Done)', 1], ['tags', '☰ Tags', 1], ['date', '📅 Date', 1], ['notes', '≡ Notes', 1], ['number', '# Number', 0], ['check', '☑ Done (tick box)', 0], ['url', '🔗 Web link', 0], ['priority', '▾ Priority (High / Normal / Low)', 0]];
+const DB_STARTER = [['status', '▾ Status (Not started / In progress / Done)', 1], ['tags', '☰ Tags', 1], ['date', '📅 Date', 1], ['notes', '≡ Notes', 1], ['number', '# Number', 0], ['check', '☑ Done (tick box)', 0], ['url', '🔗 Web link', 0], ['priority', '▾ Priority (High / Normal / Low)', 0], ['thumb', '🖼 Thumbnail (a picture from the web)', 0], ['desc', '≡ Description', 0]];
+/* W06m (CX-24: 4.1) — the starter list in your order (⠿), with your ticks, if you saved them as the default */
+const starterList = () => { const nd = settings.newDb; if (!nd || !nd.order) return DB_STARTER.map(([k, l, on]) => ({ k, l, on: !!on })); const L = new Map(DB_STARTER.map(x => [x[0], x[1]])), on = new Set(nd.keys || []); return [...nd.order.filter(k => L.has(k)), ...DB_STARTER.map(x => x[0]).filter(k => !nd.order.includes(k))].map(k => ({ k, l: L.get(k), on: on.has(k) })); };
 /* where a database goes in the open page (CX-13: 2.2.1): the page's own (top or bottom; one per page) or inside the text (any number) */
 const DB_PLACES = [['top', '⬆ Top of the page (above the text)'], ['bottom', '⬇ Bottom of the page (below the text)'], ['inline', '↔ Inline: in the text, at the cursor']];
 function dbPlaceHTML(sel, ownOk, inlineLabel){
@@ -3182,18 +3197,32 @@ function dbPlaceHTML(sel, ownOk, inlineLabel){
     <div class="small muted" id="dbPlaceNote"></div></div>`;
 }
 const dbPlaceNote = (k) => k === 'inline' ? 'Inline: the database shows inside the text, where the cursor is. A page can hold any number of these; each one is also a page inside this one (side panel).' : `The page itself holds the database (one per page), ${k === 'bottom' ? 'below' : 'above'} its text. ⋯ (database menu) → Move to the ${k === 'bottom' ? 'top' : 'bottom'} changes it later.`;
-function dbStarterDialog(name, here){
+function dbStarterDialog(name, here, defOnly){   /* defOnly (⚙ Settings): only sets the defaults, makes no database */
   return new Promise((res) => {
     const ownOk = here && here !== 'inlineOnly', place0 = ownOk ? 'top' : 'inline';
-    modal(`<h3>🗃️ New database · choose fields</h3>
-      ${here ? dbPlaceHTML(place0, ownOk) : ''}<label class="small" id="dsNameL"${here && place0 !== 'inline' ? ' style="display:none"' : ''}>Name<br><input id="dsName" value="${esc(here ? 'New database' : name || 'New database')}" style="width:100%"></label>
-      <p class="small muted" style="margin:10px 0 4px">Every row has a <b>Name</b>. Tick the other fields to start with:</p>
-      <div class="dragList" id="dsList">${DB_STARTER.map(([k, l, on]) => `<label class="dr"><input type="checkbox" data-k="${k}" ${on ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>
-      <div class="btns"><button id="dsCancel">Cancel</button><button id="dsOk" class="on">Create database</button></div>`);
+    let list = starterList();
+    const keep = () => { const on = new Set([...document.querySelectorAll('#dsList input:checked')].map(i => i.dataset.k)); list.forEach(x => { x.on = on.has(x.k); }); };
+    const rows = () => list.map((x, i) => `<div class="dr" data-i="${i}"><span class="hd" title="Drag to change the order">⠿</span><label style="flex:1;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-k="${x.k}" ${x.on ? 'checked' : ''}> ${esc(x.l)}</label></div>`).join('');
+    modal(`<h3>🗃️ ${defOnly ? 'New databases start with…' : 'New database · choose fields'}</h3>
+      ${defOnly ? '<p class="small muted" style="margin-top:0">The fields every new database starts with, on this device. You can still change the ticks each time you make one.</p>' : ''}
+      ${here && !defOnly ? dbPlaceHTML(place0, ownOk) : ''}${defOnly ? '' : `<label class="small" id="dsNameL"${here && place0 !== 'inline' ? ' style="display:none"' : ''}>Name<br><input id="dsName" value="${esc(here ? 'New database' : name || 'New database')}" style="width:100%"></label>`}
+      <p class="small muted" style="margin:10px 0 4px">Every row has a <b>Name</b>. Tick the other fields to start with (⠿ drag = their order):</p>
+      <div class="dragList" id="dsList">${rows()}</div>
+      <p class="small muted" style="margin:6px 0">Always added, hidden (👁 ⚙ DB Fields shows them): <b>📅 Created</b> · <b>🕓 Last edited</b> · <b>#️⃣ ID #</b> (1, 2, 3…).</p>
+      <div class="fr"><label class="small" for="dsPx">ID # prefix</label><input id="dsPx" value="${esc((settings.newDb || {}).px || '')}" placeholder="none (e.g. SHOP- makes SHOP-1, SHOP-2…)" style="flex:1;min-width:140px" maxlength="16"></div>
+      ${defOnly ? '' : '<label class="tog small" style="margin:6px 0"><input type="checkbox" id="dsDef"> ★ Also make these ticks, order and prefix the default for new databases</label>'}
+      <div class="btns"><button id="dsCancel">Cancel</button>${defOnly ? '<button id="dsReset" title="The list as it came">⟲ Reset</button>' : ''}<button id="dsOk" class="on">${defOnly ? 'Save as the default' : 'Create database'}</button></div>`);
+    const redraw = () => { $('#dsList').innerHTML = rows(); };
+    enableDragList($('#dsList'), (f, to) => { keep(); const [m] = list.splice(f, 1); list.splice(to, 0, m); redraw(); });
     $('#dsCancel').onclick = () => { closeModal(); res(null); };
+    if ($('#dsReset')) $('#dsReset').onclick = () => { list = DB_STARTER.map(([k, l, on]) => ({ k, l, on: !!on })); $('#dsPx').value = ''; redraw(); };
     const pl = $('#dbPlace'); if (pl) { const upd = () => { $('#dbPlaceNote').textContent = dbPlaceNote(pl.value); $('#dsNameL').style.display = pl.value === 'inline' ? '' : 'none'; }; pl.onchange = upd; upd(); }
-    $('#dsOk').onclick = () => { const fields = [...document.querySelectorAll('#dsList input:checked')].map(i => i.dataset.k); const n = $('#dsName').value.trim() || 'New database'; const place = pl ? pl.value : null; closeModal(); res({ name: n, fields, place }); };
-    enterSaves('#dsOk'); if (!here) setTimeout(() => { $('#dsName').focus(); $('#dsName').select(); }, 0);
+    $('#dsOk').onclick = () => {
+      keep(); const fields = list.filter(x => x.on).map(x => x.k), px = $('#dsPx').value.trim();
+      if (defOnly || ($('#dsDef') && $('#dsDef').checked)) { settings.newDb = { keys: fields, order: list.map(x => x.k), px }; saveSettings(); if (defOnly) { closeModal(); toast('Saved: new databases start with these fields.'); res(null); return; } }
+      const n = $('#dsName').value.trim() || 'New database'; const place = pl ? pl.value : null; closeModal(); res({ name: n, fields, place, px });
+    };
+    enterSaves('#dsOk'); if (!here && !defOnly) setTimeout(() => { $('#dsName').focus(); $('#dsName').select(); }, 0);
   });
 }
 /* Defaults (CX-6: 2.1.1): the value in effect is blue; ★ marks the default; "★ Change the default…" sets it for every page on this device. */
@@ -3583,6 +3612,7 @@ $('#editorHost').addEventListener('drop', (e) => {
 }, true);
 $('#bhDrag').addEventListener('dragend', () => { if (bdrag && !bdrag.touch) endDrag(); hideHandle(); });
 $('#fileIn').onchange = (e) => { const fl = [...e.target.files]; e.target.value = ''; if (fl.length) addFiles(fl); };
+['#photoIn', '#picIn'].forEach(s => { $(s).onchange = (e) => { const fl = [...e.target.files].map(f => f.name && !/^image\.\w+$/.test(f.name) ? f : new File([f], `Photo ${stamp()}.${(f.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg')}`, { type: f.type })); e.target.value = ''; if (fl.length) addFiles(fl); }; });
 
 /* ---------- font picker (fast: never builds hundreds of previews at once) ---------- */
 const WEB_FONTS = ['Inter', 'Roboto', 'Open Sans', 'Lato', 'Montserrat', 'Poppins', 'Nunito', 'Raleway', 'Oswald', 'Bebas Neue', 'Lora', 'Merriweather', 'Playfair Display', 'EB Garamond', 'Libre Baskerville', 'Source Code Pro', 'JetBrains Mono', 'Caveat', 'Dancing Script', 'Pacifico'];
@@ -3997,6 +4027,13 @@ function putIcons(p, refs){
   p.icon = none ? '' : refs.length ? refText(refs[0]) : '📄';
   if (none) p.noIcon = true; else delete p.noIcon;
   for (const r of refs) { const rec = ls.get('cx-recent-icons', []); ls.set('cx-recent-icons', [r, ...rec.filter(x => x !== r)].slice(0, 40)); }
+}
+/* W06m (CX-24: 3.1) — the icon a new row starts with, per database (⋯ → Icon for new rows): no icon (the default), 📄, or one chosen */
+function rowIconInit(d, r){ const k = d && d.db && d.db.rowIcon; if (Array.isArray(k) && k.length) putIcons(r, k.slice()); else if (k === 'page') { r.icon = '📄'; r.icons = null; delete r.noIcon; } else { r.icon = ''; r.icons = null; r.noIcon = true; } return r; }
+function rowIconMenu(d){
+  const k = d.db.rowIcon, set = async (val) => { if (val) d.db.rowIcon = val; else delete d.db.rowIcon; await saveDb(d); toast('New rows in this database start with ' + (!val ? 'no icon.' : val === 'page' ? '📄.' : 'the icon you chose.')); };
+  return [{ t: 'No icon (the default)', cur: !k, fn: () => set(null) }, { t: '📄 Page', cur: k === 'page', fn: () => set('page') },
+    { t: Array.isArray(k) ? `Chosen: ${k.slice(0, 4).map(refText).join(' ')} (choose again…)` : 'Choose an icon…', ic: '☺', cur: Array.isArray(k), fn: () => openIconPicker(d.id, (refs) => set(refs === 'none' ? null : refs.length ? refs : 'page'), 'Icon for new rows') }];
 }
 async function setIcons(pid, refs){
   const p = pages.get(pid); if (!p) return;
@@ -4439,8 +4476,8 @@ ${LIST_CSS}
 /* ================= databases (P2 · W03) =================
    A database is a page with p.db = { props, views, view }. Its rows are pages too (p.rowOf = database id), so every row
    can be opened as a full page. Sub-items: a row's parentId is another row (any depth). Rows stay out of the side panel. */
-const PTYPES = [['text', '≡ Text'], ['number', '# Number'], ['select', '▾ Select'], ['multi', '☰ Multi-select'], ['date', '📅 Date'], ['check', '☑ Checkbox'], ['url', '🔗 Web link'], ['relation', '⇄ Relation (to a database)'], ['formula', 'ƒ Formula (worked out from other fields)']];
-const PICON = { title: 'Aa', text: '≡', number: '#', select: '▾', multi: '☰', date: '📅', check: '☑', url: '🔗', relation: '⇄', formula: 'ƒ' };
+const PTYPES = [['text', '≡ Text'], ['number', '# Number'], ['select', '▾ Select'], ['multi', '☰ Multi-select'], ['date', '📅 Date'], ['check', '☑ Checkbox'], ['url', '🔗 Web link'], ['image', '🖼 Picture (from a web address)'], ['relation', '⇄ Relation (to a database)'], ['formula', 'ƒ Formula (worked out from other fields)']];
+const PICON = { title: 'Aa', text: '≡', number: '#', select: '▾', multi: '☰', date: '📅', check: '☑', url: '🔗', image: '🖼', relation: '⇄', formula: 'ƒ' };
 const OPT_COLORS = ['#e3e2e0', '#eedfd8', '#fadec9', '#fdecc8', '#dbeddb', '#d3e5ef', '#e8deee', '#f5e0e9', '#ffe2dd', '#c9e7f5'];
 const isDb = (p) => !!(p && p.db && Array.isArray(p.db.props));
 const rowKids = (pid) => [...pages.values()].filter(p => live(p) && p.rowOf && p.parentId === pid).sort((a, b) => a.order - b.order);
@@ -4798,7 +4835,44 @@ const rollOf = (p, r) => { if (!p.roll || !r) return null; const k = r.id + '|' 
 const rollTip = (p, x, d) => { const s = `${ROLL_SYM[p.roll]} ${ROLL_NAME[p.roll]}`, c = rollIfName(d || (x && x.d), p), cc = c ? ` (${c})` : ''; if (!x || x.n == null) return `${s} of the sub-items${cc}`;
   return p.rollShown ? `🟢 ${s} of the ${x.n} sub-item(s) with a value that this view shows${cc}${x.h ? `. ${x.h} hidden by the view's filters or search: not counted.` : '. None hidden.'}`
     : `🔴 ${s} of all ${x.n + 0} sub-item(s) with a value${cc}${x.h ? `, including ${x.h} that this view hides.` : '. None hidden by this view.'}`; };
-const rv = (p, r) => { const x = rollOf(p, r); return x ? x.v : (r.props || {})[p.id]; };
+const rv = (p, r) => { if (p.sys === 'created') return isoLocal(r.created); if (p.sys === 'edited') return isoLocal(r.updated); const x = rollOf(p, r); return x ? x.v : (r.props || {})[p.id]; };
+/* W06m (CX-24: 4.1–4.5) — 📅 Created, 🕓 Last edited, #️⃣ ID #: filled in by Cortex (read-only). Every database gets them once, hidden; fixed ids,
+   so two devices add the same fields. Dates are this device's local date and time. ID # counts 1, 2, 3… per database, in the order rows were made;
+   a number is never given out twice (dbs remember the highest); a row with no number, or a copy from another device with a number already taken, gets the next. */
+const SYS_FIELDS = () => [{ id: 'created', name: 'Created', type: 'date', sys: 'created', hidden: true }, { id: 'edited', name: 'Last edited', type: 'date', sys: 'edited', hidden: true }, { id: 'rowid', name: 'ID #', type: 'number', sys: 'rowid', hidden: true, nf: { dec: 0, sep: false } }];
+const p2 = (n) => String(n).padStart(2, '0');
+const isoLocal = (t) => { if (!t) return null; const x = new Date(t); return `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())}T${p2(x.getHours())}:${p2(x.getMinutes())}`; };
+const timeOf = (v) => { const m = /T(\d\d:\d\d)/.exec(String(v || '')); return m ? ' ' + m[1] : ''; };
+const idText = (p, r) => { const n = (r.props || {})[p.id]; if (isEmpty(n)) return ''; const own = r.idPx && r.idPx[p.id]; return `${own != null ? own : (p.px || '')}${n}`; };
+function idPrefixDialog(d){   /* W06m (CX-24: 4.5) — one prefix for the whole database; ✏️ Bulk edit can give some rows their own */
+  const P = propOf(d, 'rowid'); if (!P) return;
+  const own = [...pages.values()].filter(r => r.rowOf === d.id && r.idPx && r.idPx.rowid != null).length;
+  modal(`<h3>#️⃣ ID # prefix · ${esc(titleOf(d))}</h3>
+    <p class="small muted" style="margin-top:0">Shown before every number: e.g. <b>SHOP-</b> makes SHOP-1, SHOP-2… Empty = numbers only. Sorting stays by the number.</p>
+    <div class="fr"><label for="pxIn">Prefix</label><input id="pxIn" value="${esc(P.px || '')}" maxlength="16" placeholder="none" style="flex:1;min-width:120px"></div>
+    ${own ? `<label class="tog small" style="margin:6px 0"><input type="checkbox" id="pxAll"> Also for the ${own} row${own === 1 ? '' : 's'} with a prefix of their own (from ✏️ Bulk edit)</label>` : ''}
+    <div class="btns"><button id="pxCancel">Cancel</button><button id="pxOk" class="on">Save</button></div>`);
+  $('#pxCancel').onclick = closeModal; enterSaves('#pxOk'); setTimeout(() => $('#pxIn').focus(), 0);
+  $('#pxOk').onclick = async () => {
+    const v = $('#pxIn').value.trim(); if (v) P.px = v; else delete P.px;
+    const ch = [d]; if ($('#pxAll') && $('#pxAll').checked) [...pages.values()].filter(r => r.rowOf === d.id && r.idPx && r.idPx.rowid != null).forEach(r => { const o = { ...r.idPx }; delete o.rowid; if (Object.keys(o).length) r.idPx = o; else delete r.idPx; ch.push(r); });
+    closeModal(); await savePages(ch); renderAllDbs(); toast(v ? `ID # now shows as ${v}1, ${v}2…` : 'ID # now shows numbers only.');
+  };
+}
+function sysFix(d){   /* adds the 3 fields once, numbers rows that have none; returns true if anything changed */
+  if (!isDb(d)) return false; let ch = false; const save = new Set();
+  if (!d.db.sysV) { d.db.sysV = 1; const have = new Set(d.db.props.map(p => p.id)); SYS_FIELDS().forEach(f => { if (!have.has(f.id)) { d.db.props.push(f); } }); d.db.views.forEach(v => { ensureCols(v, d); v.cols.forEach(c => { if (['created', 'edited', 'rowid'].includes(c.id) && c.w === 150) c.w = c.id === 'rowid' ? 80 : 160; }); }); ch = true; save.add(d); }
+  const P = propOf(d, 'rowid');
+  if (P) {
+    const rows = [...pages.values()].filter(r => r.rowOf === d.id).sort((a, b) => (a.created || 0) - (b.created || 0) || (a.id < b.id ? -1 : 1));
+    let hi = d.db.idHi || 0; const seen = new Set();
+    rows.forEach(r => { const n = (r.props || {}).rowid; if (typeof n === 'number') hi = Math.max(hi, n); });
+    rows.forEach(r => { const n = (r.props || {}).rowid; if (typeof n === 'number' && !seen.has(n)) { seen.add(n); return; } r.props = { ...(r.props || {}), rowid: ++hi }; seen.add(hi); save.add(r); });
+    if (hi !== (d.db.idHi || 0)) { d.db.idHi = hi; save.add(d); }
+  }
+  if (save.size) { const list = [...save]; list.forEach(p => pages.set(p.id, p)); db.putPages(list); noteChange(list.length); ch = true; }
+  return ch;
+}
 const rollAgg = (k, L) => k === 'count' ? L.length : !L.length ? null : k === 'sum' ? L.reduce((a, x) => a + x, 0) : k === 'avg' ? L.reduce((a, x) => a + x, 0) / L.length : k === 'min' ? Math.min(...L) : Math.max(...L);
 function computeRolls(d, types){
   const props = d.db.props.filter(p => p.roll && types.includes(p.type)); if (!props.length) return;
@@ -4942,8 +5016,8 @@ const fmtDateP = (prop, v) => fmtDate(v, prop && prop.df);
 function valText(prop, v){
   if (isEmpty(v)) return '';
   switch (prop.type) {
-    case 'date': return fmtDateP(prop, v);
-    case 'number': return fmtNum(prop, v);
+    case 'date': return fmtDateP(prop, v) + (prop.sys ? timeOf(v) : '');
+    case 'number': return prop.sys === 'rowid' ? (prop.px || '') + v : fmtNum(prop, v);
     case 'formula': return typeof v === 'number' ? fmtNum(prop, v) : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : String(v);
     case 'check': return v ? 'Yes' : '';
     case 'multi': return [].concat(v).join(', ');
@@ -4956,7 +5030,7 @@ function sortOpts(prop){ if (prop.osort && prop.opts) prop.opts.sort((a, b) => a
 const inkOn = (bg) => { const L = lum(bg); return L != null && L < 0.5 ? '#ffffff' : '#1f2328'; };   /* choice text stays readable on any color (CX-8: 4.4) */
 const chip = (prop, n) => { const c = ((prop.opts || []).find(o => o.n === n) || {}).c || OPT_COLORS[0]; return `<span class="chip" style="background:${c};color:${inkOn(c)}">${esc(n)}</span>`; };
 const fieldVal = (prop, r) => prop.type === 'title' ? (r.title || '') : rv(prop, r);
-const fieldText = (prop, r) => prop.type === 'title' ? titleOf(r) : valText(prop, rv(prop, r));
+const fieldText = (prop, r) => prop.type === 'title' ? titleOf(r) : prop.sys === 'rowid' ? idText(prop, r) : valText(prop, rv(prop, r));
 function valHTML(prop, v){
   if (prop.type === 'check') return v ? '<span class="cbx on" role="img" aria-label="Ticked"></span>' : '<span class="cbx" role="img" aria-label="Not ticked"></span>';   /* CX-9: 2.1.1 — the drawn box only (the old ☑ letter made a double image) */
   if (isEmpty(v)) return '';
@@ -4964,9 +5038,10 @@ function valHTML(prop, v){
     case 'select': return chip(prop, v);
     case 'multi': return [].concat(v).map(n => chip(prop, n)).join('');
     case 'url': return `<a class="cellLink" href="${esc(v)}" target="_blank" rel="noopener">${esc(String(v).replace(/^https?:\/\/(www\.)?/, ''))}</a>`;
+    case 'image': return /^(https?:|data:image\/)/i.test(String(v)) ? `<img class="cellImg" src="${esc(v)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'muted small',textContent:'🖼 (picture not available)'}))">` : esc(v);   /* W06m (CX-24: 2.3) */
     case 'relation': return [].concat(v).map(id => pages.get(id)).filter(live).map(x => `<a class="relChip" data-open="${x.id}">${iconHTML(x)} ${esc(titleOf(x))}</a>`).join('');
     case 'number': return `<span class="num">${fmtNum(prop, v, true)}</span>`;
-    case 'date': return esc(fmtDateP(prop, v));
+    case 'date': return esc(fmtDateP(prop, v) + (prop.sys ? timeOf(v) : ''));
     case 'formula': return fxIsErr(v) ? `<span class="fxErr" title="${esc(v)}">⚠ ${esc(v)}</span>` : typeof v === 'number' ? `<span class="num">${fmtNum(prop, v, true)}</span>` : typeof v === 'boolean' ? (v ? '✓ TRUE' : '✗ FALSE') : esc(v);
     default: return esc(v);
   }
@@ -4983,14 +5058,18 @@ function ensureCols(v, d){
 }
 function relTree(d){ const out = []; const walk = (pid, depth) => { for (const r of rowKids(pid)) { out.push({ r, depth }); walk(r.id, depth + 1); } }; walk(d.id, 0); return out; }
 const relRows = (id) => { const t = pages.get(id); return isDb(t) && live(t) ? relTree(t).map(x => x.r) : []; };
-function newDbDef(pick = ['status', 'tags', 'date', 'notes']){
+function newDbDef(pick, px){
+  const nd = settings.newDb || {}; if (!pick) pick = nd.keys || ['status', 'tags', 'date', 'notes']; if (px === undefined) px = nd.px || '';   /* W06m (CX-24: 4.1) — your own defaults (⚙ Settings → New databases start with…) */
   const F = { status: () => ({ name: 'Status', type: 'select', opts: [{ n: 'Not started', c: OPT_COLORS[0] }, { n: 'In progress', c: OPT_COLORS[5] }, { n: 'Done', c: OPT_COLORS[4] }] }),
     tags: () => ({ name: 'Tags', type: 'multi', opts: [] }), date: () => ({ name: 'Date', type: 'date' }), notes: () => ({ name: 'Notes', type: 'text' }),
     number: () => ({ name: 'Number', type: 'number' }), check: () => ({ name: 'Done', type: 'check' }), url: () => ({ name: 'Web link', type: 'url' }),
-    priority: () => ({ name: 'Priority', type: 'select', opts: [{ n: 'High', c: OPT_COLORS[8] }, { n: 'Normal', c: OPT_COLORS[3] }, { n: 'Low', c: OPT_COLORS[0] }] }) };
-  const props = [{ id: 'title', name: 'Name', type: 'title' }, ...pick.filter(k => F[k]).map(k => ({ id: newId(), ...F[k]() }))];
+    priority: () => ({ name: 'Priority', type: 'select', opts: [{ n: 'High', c: OPT_COLORS[8] }, { n: 'Normal', c: OPT_COLORS[3] }, { n: 'Low', c: OPT_COLORS[0] }] }),
+    thumb: () => ({ name: 'Thumbnail', type: 'image' }), desc: () => ({ name: 'Description', type: 'text' }) };
+  const sys = SYS_FIELDS(); if (px) sys[2].px = px;
+  const props = [{ id: 'title', name: 'Name', type: 'title' }, ...pick.filter(k => F[k]).map(k => ({ id: newId(), ...F[k]() })), ...sys];
   const v = { id: newId(), name: 'All', filters: {}, sort: [], cols: [] };
-  const def = { props, views: [v], view: v.id }; ensureCols(v, { db: def });
+  const def = { props, views: [v], view: v.id, sysV: 1 }; ensureCols(v, { db: def });
+  v.cols.forEach(c => { if (c.id === 'rowid') c.w = 80; else if (c.id === 'created' || c.id === 'edited') c.w = 160; });
   return def;
 }
 async function addDatabase(parentId){
@@ -5016,7 +5095,7 @@ function condMatch(prop, val, f){
   if (op === 'empty') return empty;
   if (op === 'filled') return !empty;
   if (fxIsNum(prop)) { if (empty) return false; const a = +val, b = +w; return { eq: a === b, ne: a !== b, gt: a > b, lt: a < b, ge: a >= b, le: a <= b }[op] ?? true; }
-  if (prop.type === 'date') { if (empty) return false; return { on: val === w, before: val < w, after: val > w }[op] ?? true; }
+  if (prop.type === 'date') { if (empty) return false; const dv = String(val).slice(0, 10); return { on: dv === w, before: dv < w, after: dv > w }[op] ?? true; }   /* W06m: Created / Last edited carry a time; the filter compares the day */
   const t = String(prop.type === 'title' ? (val || '') : valText(prop, val)).toLowerCase(), x = String(w || '').toLowerCase();
   return { has: t.includes(x), not: !t.includes(x), is: t === x, starts: t.startsWith(x), ends: t.endsWith(x) }[op] ?? true;
 }
@@ -5116,7 +5195,7 @@ function cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown = kidsN){
   const ro = rollOf(x.p, r);
   if (ro) return `<td class="cell ${x.p.type}${wrap} roll ${x.p.rollShown ? 'rollS' : 'rollA'}" data-p="${x.p.id}"${cellCss(x.p)} data-tip="${esc(rollTip(x.p, ro))}"><span class="rollM">${ROLL_SYM[x.p.roll] || '∑'}</span><i class="rollF" data-tippin></i>${valHTML(x.p, ro.v)}</td>`;
   const ia = r.iconAside && r.iconAside[x.p.id];   /* CX-17: 1.1.1 — icons that came with the names after a 🔑 swap */
-  return `<td class="cell ${x.p.type}${wrap}" data-p="${x.p.id}"${cellCss(x.p)}>${ia ? `<span class="ricon">${iconHTML(ia)}</span> ` : ''}${valHTML(x.p, (r.props || {})[x.p.id])}</td>`;
+  return `<td class="cell ${x.p.type}${wrap}" data-p="${x.p.id}"${cellCss(x.p)}>${ia ? `<span class="ricon">${iconHTML(ia)}</span> ` : ''}${x.p.sys === 'rowid' ? `<span class="num">${esc(idText(x.p, r))}</span>` : valHTML(x.p, x.p.sys ? rv(x.p, r) : (r.props || {})[x.p.id])}</td>`;
 }
 /* totals in the footer (CX-8: 4.1 Calculate): tap a footer cell to choose */
 const CALCS = { none: 'None', count: 'Count all', filled: 'Count filled', empty: 'Count empty', pct: 'Percent filled', uniq: 'Count unique', sum: 'Sum', avg: 'Average', med: 'Median', min: 'Smallest', max: 'Largest', range: 'Range', minmax: 'Min – Max', early: 'Earliest date', late: 'Latest date', ticked: 'Ticked', unticked: 'Not ticked', pctT: 'Percent ticked' };
@@ -5183,7 +5262,7 @@ function renderDb(){
   const host = dbCtx.host, own = host.id === 'dbHost', d = pages.get(dbCtx.id);
   if (own) { placeDbHost(d); host.dataset.db = currentId || ''; }
   if (!isDb(d)) { host.innerHTML = ''; if (own) host.style.display = 'none'; $('#tbDel').disabled = true; return; }
-  computeFormulas(d);
+  sysFix(d); computeFormulas(d);   /* W06m — Created / Last edited / ID # fields and numbers */
   host.style.display = '';
   const oldWrap = host.querySelector('.dbWrap'), sl = oldWrap ? oldWrap.scrollLeft : 0, st = oldWrap ? oldWrap.scrollTop : 0;
   const qFocus = document.activeElement && document.activeElement.id === 'dbQ';
@@ -5393,6 +5472,9 @@ function colMenu(anchor, d, v, cols, i){
       { t: 'Edit field…', ic: '✎', fn: () => fieldsDialog(d, { focus: p.id }) },
       ...(p.type === 'number' ? [{ t: 'Number format… (decimals, currency, %)', ic: '🔢', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); numFmtDialog(wp, () => saveProps(d, work)); } }] : []),
       ...(p.type === 'date' ? [{ t: 'Date format…', ic: '📅', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); dateFmtDialog(wp, work, () => saveProps(d, work)); } }] : []),
+      ...((p.type === 'number' && !p.sys) || (p.type === 'formula' && p._rt === 'number') ? [{ t: 'Convert into another currency… (a new field)', ic: '💱', k: 'conv', fn: () => convertDialog(d, p) }] : []),
+      ...(p.conv ? [{ t: `❄ Frozen conversion from “${(propOf(d, p.conv.src) || {}).name || '?'}” (${p.conv.from} → ${p.conv.to}): stop it (keep the amounts)`, ic: '✕', fn: async () => { delete p.conv; await save(); toast('Stopped: the amounts stay as they are and no longer follow the other field.', 5000); } }] : []),
+      ...(p.sys === 'rowid' ? [{ t: 'ID # prefix…', ic: '#️⃣', fn: () => idPrefixDialog(d) }] : []),
       ...(p.type === 'number' || p.type === 'formula' ? [null, ...ROLLS.map(([k, l]) => ({ t: l, cur: (p.roll || '') === k, fn: async () => { if (k) p.roll = k; else { delete p.roll; delete p.rollShown; delete p.rollIf; } await save(); if (k) toast(`Parent rows now show the ${ROLL_NAME[k].toLowerCase()} of their sub-items in “${p.name}”; their own values are kept aside.`, 6000); } })),
         ...(p.roll ? [{ t: '🔴 Count every sub-item (also those the view hides)', cur: !p.rollShown, fn: async () => { delete p.rollShown; await save(); } }, { t: '🟢 Count only the sub-items the view shows', cur: !!p.rollShown, fn: async () => { p.rollShown = '1'; await save(); } },
           { t: p.rollIf ? `Count ${rollIfName(d, p)}` : 'Count only sub-items where… (a field is ticked / has a number)', ic: '⛃', cur: !!p.rollIf, sub: () => [   /* CX-18: 9.1 */
@@ -5566,10 +5648,12 @@ async function sortBy(d, v, pid, add){
 async function setVal(prop, r, v){
   if (prop.type === 'title') r.title = v || '';
   else { r.props = { ...(r.props || {}) }; if (isEmpty(v) || (prop.type === 'check' && !v)) delete r.props[prop.id]; else r.props[prop.id] = v; }
+  convRow(pages.get(r.rowOf), r);   /* W06m — ❄ frozen currency fields follow a changed amount */
   r.updated = Date.now(); await savePages([r], String(v ?? '').length + 1);
 }
 function editValue(d, prop, r, anchor, done){
   if (rollOf(prop, r)) { toast(`“${prop.name}” on this row is worked out from its sub-items: ${rollTip(prop, rollOf(prop, r))}. Change the sub-items, or ⚙ DB Fields → ${ROLL_SYM[prop.roll]} for this field.`, 8000); return; }
+  if (prop.sys) { toast(`“${prop.name}” is filled in by Cortex, so it can't be typed.${prop.sys === 'rowid' ? ' Its prefix: Database ⋯ → ID # prefix… (or ✏️ Bulk edit for some rows).' : ''}`, 6000); return; }   /* W06m */
   const cur = prop.type === 'title' ? r.title : (r.props || {})[prop.id];
   const set = async (v) => { await setVal(prop, r, v); done(); };
   if (prop.type === 'formula') { formulaOnly(d, prop.id); return; }   /* a formula is worked out, not typed: tapping it edits the formula */
@@ -5658,7 +5742,7 @@ function checkModal(title, items, selected, onSave, prop, onEdit){
 /* ---------- rows ---------- */
 async function addRow(d, parentId, startEdit = true, at = null){   /* at = { id, above }: next to that row (CX-9: 2.3.1) */
   const pid = parentId || d.id, v = curView(d);
-  const r = { ...makePage(null, ''), parentId: pid, rowOf: d.id, order: rowKids(pid).length, icon: '📄', props: {} };
+  const r = rowIconInit(d, { ...makePage(null, ''), parentId: pid, rowOf: d.id, order: rowKids(pid).length, props: {} });
   for (const [k, val] of Object.entries(v.filters || {})) {   /* a new row starts with the view's filter values, so it stays visible */
     const p = propOf(d, k); if (!p || isEmpty(val) || val === '__empty' || typeof val === 'object') continue;
     if (p.type === 'check') { if (val === 'yes') r.props[k] = true; } else r.props[k] = (p.type === 'multi' || p.type === 'relation') ? [val] : val;
@@ -5815,6 +5899,9 @@ function dbMoreMenu(anchor, d, v, cols, out){
     { t: 'Sort levels…', ic: '⇅', fn: () => viewDialog(d, v, 'sort') },
     { t: v.flat ? 'Sub-items: Flat ✓ (tap for Nested: under their parent)' : 'Sub-items: Nested ✓ (tap for Flat: sorted with all rows)', ic: '↰', k: 'subFlat', fn: async () => { if (v.flat) delete v.flat; else v.flat = true; await saveDb(d); renderDb(); toast(v.flat ? 'Flat: every row is sorted on its own line.' : 'Nested: sub-items sit under their parent.'); } },
     { t: 'DB Fields…', ic: '⚙', fn: () => fieldsDialog(d) },
+    { t: 'Icon for new rows', ic: '☺', k: 'rowIcon', sub: () => rowIconMenu(d) },
+    ...(propOf(d, 'rowid') ? [{ t: 'ID # prefix…', ic: '#️⃣', k: 'idPx', fn: () => idPrefixDialog(d) }] : []),
+    { t: 'Save a web page as a row…', ic: '🔗', k: 'clip', fn: () => clipDialog({}, d.id) },
     null,
     { t: 'Wrap all columns', ic: '↵', fn: async () => { v.cols.forEach(c => { c.wrap = true; }); await saveDb(d); renderDb(); } },
     { t: 'Clip all columns', ic: '⇥', fn: async () => { v.cols.forEach(c => { c.wrap = false; }); await saveDb(d); renderDb(); } },
@@ -5952,7 +6039,7 @@ function fieldsDialog(d, o = {}){
       : p.type === 'formula' ? `<button data-formula title="${esc(p.formula || 'No formula yet')}">ƒ Formula…</button>`
       : p.type === 'date' ? `<button data-datefmt title="How the dates show (typing stays year-month-day)">📅 ${esc(fmtDate(todayIso(), p.df))}…</button>`
       : p.type === 'relation' ? `<select data-k="target"><option value="">→ pick a database</option>${dbs.map(x => `<option value="${x.id}" ${p.target === x.id ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}</select>` : '';   /* CX-9: 5.6.1 — each box only as wide as its words */
-    const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? `<span class="small" style="padding:0 6px" title="The primary field names each row: it is the title of the row's own page. It is always text and cannot be deleted. 🔑 on another field makes that one the primary field.">🔑 <b>Primary field</b> · each row's name</span><select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>` : `${PRIM_OK.includes(p.type) && !p._new ? `<button data-prim title="Make this the primary field: its values become the rows' names, and the names move into this field">🔑</button>` : ''}<select data-k="type" title="Field type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l.replace(/ \(.*\)$/, ''))}</option>`).join('')}</select>${extra(p)}${p.type === 'number' || p.type === 'formula' ? `<select data-k="roll" title="What a parent row shows in this field (CX-16: 8.1)" class="${p.roll ? 'on' : ''}">${ROLLS.map(([k, l]) => `<option value="${k}" ${(p.roll || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${p.roll ? `<select data-k="rollShown" title="CX-17: 1.5.1 — which sub-items the parents' totals count"><option value="" ${p.rollShown ? '' : 'selected'}>🔴 Count every sub-item</option><option value="1" ${p.rollShown ? 'selected' : ''}>🟢 Only the sub-items the view shows</option></select><select data-k="rollIf" title="CX-18: 9.1 — count only the sub-items where another field is ticked or has a number" class="${p.rollIf ? 'on' : ''}"><option value="">Every sub-item (no condition)</option>${work.filter(q => q.id !== p.id && rollIfOk(q)).map(q => `<option value="${q.id}" ${p.rollIf === q.id ? 'selected' : ''}>Only where “${esc(q.name)}” ${q.type === 'check' ? 'is ticked' : 'has a number'}</option>`).join('')}</select>` : ''}` : ''}<select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select><button data-del title="Delete this field">🗑</button>`}</div>`; };
+    const row = (p, i) => { const isT = p.type === 'title'; return `<div class="dr${p.hidden || p._vhide ? ' off' : ''}" data-i="${i}" data-id="${p.id}" style="flex-wrap:wrap"><span class="hd">⠿</span><label class="tg" title="Shown in the view “${esc(v.name)}”">View<input type="checkbox" data-vis ${p._vhide ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><label class="tg" title="Shown anywhere in this database (untick: hidden in every view)">Database<input type="checkbox" data-dbv ${p.hidden ? '' : 'checked'} ${isT ? 'disabled' : ''}></label><input type="text" data-k="name" value="${esc(p.name)}" style="min-width:110px">${isT ? `<span class="small" style="padding:0 6px" title="The primary field names each row: it is the title of the row's own page. It is always text and cannot be deleted. 🔑 on another field makes that one the primary field.">🔑 <b>Primary field</b> · each row's name</span><select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>` : `${p.sys ? `<span class="small" style="padding:0 6px" title="Filled in by Cortex: it cannot be typed or change type">${p.sys === "created" ? "📅 Created" : p.sys === "edited" ? "🕓 Last edited" : "#️⃣ ID #"} · <b>filled in by Cortex</b></span>${p.sys === "rowid" ? `<input type="text" data-k="px" value="${esc(p.px || "")}" placeholder="prefix (none)" title="ID # prefix, e.g. SHOP- (makes SHOP-1, SHOP-2…)" style="width:110px;min-width:0" maxlength="16">` : p.sys ? extra(p) : ""}<button data-del title="Delete this field (it does not come back by itself)">🗑</button>` : `${PRIM_OK.includes(p.type) && !p._new ? `<button data-prim title="Make this the primary field: its values become the rows' names, and the names move into this field">🔑</button>` : ''}<select data-k="type" title="Field type">${PTYPES.map(([k, l]) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${esc(l.replace(/ \(.*\)$/, ''))}</option>`).join('')}</select>${extra(p)}${p.type === 'number' || p.type === 'formula' ? `<select data-k="roll" title="What a parent row shows in this field (CX-16: 8.1)" class="${p.roll ? 'on' : ''}">${ROLLS.map(([k, l]) => `<option value="${k}" ${(p.roll || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${p.roll ? `<select data-k="rollShown" title="CX-17: 1.5.1 — which sub-items the parents' totals count"><option value="" ${p.rollShown ? '' : 'selected'}>🔴 Count every sub-item</option><option value="1" ${p.rollShown ? 'selected' : ''}>🟢 Only the sub-items the view shows</option></select><select data-k="rollIf" title="CX-18: 9.1 — count only the sub-items where another field is ticked or has a number" class="${p.rollIf ? 'on' : ''}"><option value="">Every sub-item (no condition)</option>${work.filter(q => q.id !== p.id && rollIfOk(q)).map(q => `<option value="${q.id}" ${p.rollIf === q.id ? 'selected' : ''}>Only where “${esc(q.name)}” ${q.type === 'check' ? 'is ticked' : 'has a number'}</option>`).join('')}</select>` : ''}` : ''}<select data-k="align" title="Alignment of this field's cells">${FIELD_ALIGNS.map(([k, l]) => `<option value="${k}" ${(p.align || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select><button data-del title="Delete this field">🗑</button>`}`}</div>`; };
     modal(`<h3>⚙ DB Fields · ${esc(titleOf(d))}</h3>
       <p class="small muted" style="margin-top:0">Top to bottom = left to right in the view “${esc(v.name)}”. Drag ⠿ to change the order. <b>View</b>: shown in this view. <b>Database</b>: untick to hide a field in every view (tick it again to bring it back). A new type converts the values where it can.</p>
       <div class="dragList" id="pdList">${work.map(row).join('')}</div>
@@ -5960,7 +6047,7 @@ function fieldsDialog(d, o = {}){
       <div class="btns"><button id="pdCancel">Cancel</button><button id="pdOk" class="on">Save</button></div>`, true);
     const box = $('#pdList');
     enableDragList(box, (from, to) => { const [m] = work.splice(from, 1); work.splice(to, 0, m); draw(); });
-    box.oninput = (e) => { if (e.target.dataset.k !== 'name') return; work[+e.target.closest('.dr').dataset.i].name = e.target.value; };
+    box.oninput = (e) => { const k = e.target.dataset.k; if (k !== 'name' && k !== 'px') return; const w = work[+e.target.closest('.dr').dataset.i]; if (k === 'px') { if (e.target.value.trim()) w.px = e.target.value.trim(); else delete w.px; } else w.name = e.target.value; };   /* W06m: px = ID # prefix */
     box.onchange = (e) => {
       const rowEl = e.target.closest('.dr'); if (!rowEl) return; const p = work[+rowEl.dataset.i];
       if (e.target.hasAttribute('data-vis')) p._vhide = !e.target.checked;
@@ -6221,10 +6308,59 @@ async function undoBulk(){
 function setField(p, r, v){
   if (p.type === 'title') { r.title = v || ''; return; }
   r.props = { ...(r.props || {}) }; if (isEmpty(v) || (p.type === 'check' && !v)) delete r.props[p.id]; else r.props[p.id] = v;
+  convRow(pages.get(r.rowOf), r);
+}
+/* W06m (CX-24: 1.1–1.2) — 💱 Convert into another currency: a new field right of a money field.
+   ❄ Frozen: each row's amount is converted once, at the rate of the day it is entered; it changes only when the amount changes (r.cv keeps the amount it came from).
+   〰 Live: a CURRENCY formula, always at today's rate. */
+function convRow(d, r){
+  if (!isDb(d) || !r) return;
+  for (const p of d.db.props) {
+    if (!p.conv) continue; const sp = propOf(d, p.conv.src); if (!sp) continue;
+    const sv = rv(sp, r), cv = r.cv || {};
+    if (isEmpty(sv) || sv === '') { if (p.id in cv) { r.props = { ...(r.props || {}) }; delete r.props[p.id]; const c = { ...cv }; delete c[p.id]; r.cv = c; } continue; }
+    if (cv[p.id] === sv && !isEmpty((r.props || {})[p.id])) continue;
+    let n = null; try { n = fxConv(fxNum(sv), p.conv.from, p.conv.to); } catch {}
+    if (n == null || !isFinite(n)) continue;
+    r.props = { ...(r.props || {}), [p.id]: Math.round(n * 100) / 100 }; r.cv = { ...cv, [p.id]: sv };
+  }
+}
+function convertDialog(d, p){
+  const f0 = (p.nf && p.nf.style === 'currency' && p.nf.cur) || 'USD', list = curList();
+  const to0 = f0 === 'USD' ? (list.find(k => k !== 'USD') || 'EUR') : 'USD';
+  const opts = (cur) => list.map(k => `<option value="${k}" ${k === cur ? 'selected' : ''}>${esc(curLabel(k))}</option>`).join('');
+  modal(`<h3>💱 Convert “${esc(p.name)}” into another currency</h3>
+    <p class="small muted" style="margin-top:0">Makes a new field right of “${esc(p.name)}” with each row's amount in the other currency. The rates are in ⋯ → 💱 Currencies and rates….</p>
+    <div class="fr"><label for="cvFrom">“${esc(p.name)}” is in</label><select id="cvFrom">${opts(f0)}</select></div>
+    <div class="fr"><label for="cvTo">Convert into</label><select id="cvTo">${opts(to0)}</select></div>
+    <div class="fr"><label for="cvName">New field's name</label><input id="cvName" style="flex:1;min-width:140px"></div>
+    <p class="small" style="margin:10px 0 4px"><b>Which rate?</b></p>
+    <label class="tog small" style="margin:4px 0;align-items:flex-start"><input type="radio" name="cvM" value="frozen" checked> <span><b>❄ Frozen</b>: the rate of the day each amount is entered. It never changes afterward (good for purchases and budgets). Rows already filled in use today's rate.</span></label>
+    <label class="tog small" style="margin:4px 0;align-items:flex-start"><input type="radio" name="cvM" value="live"> <span><b>〰 Live</b>: always today's rate (good for comparing prices). It is a ƒ formula: <code id="cvFx"></code></span></label>
+    <div class="btns"><button id="cvCancel">Cancel</button><button id="cvOk" class="on">Make the field</button></div>`);
+  const nm = () => { const to = $('#cvTo').value, sym = to === 'USD' ? 'US$' : String(FX_NAME[to] || to).split(' ')[0]; return `${p.name.replace(/\s*\([^)]*\)\s*$/, '')} (${sym === '$' ? to : sym})`; };   /* e.g. Price (NT$), Price (US$), Price (€) */
+  const upd = (rename) => { if (rename) $('#cvName').value = nm(); $('#cvFx').textContent = `CURRENCY([${p.name}], "${$('#cvFrom').value}", "${$('#cvTo').value}")`; };
+  upd(true); $('#cvFrom').onchange = () => upd(false); $('#cvTo').onchange = () => upd(true);
+  $('#cvCancel').onclick = closeModal; enterSaves('#cvOk');
+  $('#cvOk').onclick = async () => {
+    const from = $('#cvFrom').value, to = $('#cvTo').value, live = document.querySelector('input[name=cvM]:checked').value === 'live';
+    if (from === to) { toast('Pick two different currencies.'); return; }
+    const name = uniqueName(d, $('#cvName').value.trim() || nm());
+    const np = live ? { id: newId(), name, type: 'formula', formula: `CURRENCY([${p.name}], "${from}", "${to}")`, nf: { style: 'currency', cur: to } }
+      : { id: newId(), name, type: 'number', nf: { style: 'currency', cur: to }, conv: { src: p.id, from, to } };
+    if (!p.nf || p.nf.style !== 'currency' || p.nf.cur !== from) { if (p.type === 'number' && (!p.nf || !p.nf.style || p.nf.style === 'currency')) p.nf = { ...(p.nf || {}), style: 'currency', cur: from }; }
+    const i = d.db.props.findIndex(x => x.id === p.id); d.db.props.splice(i + 1, 0, np);
+    d.db.views.forEach(v => { ensureCols(v, d); const a = v.cols.findIndex(c => c.id === np.id), b = v.cols.findIndex(c => c.id === p.id); if (a >= 0 && b >= 0) { const [c] = v.cols.splice(a, 1); v.cols.splice(v.cols.findIndex(c2 => c2.id === p.id) + 1, 0, c); } });
+    const fx = fxCfg(); if (!fx.used) { fx.used = true; saveSettings(); fxRefresh(false); }
+    closeModal();
+    const ch = [d]; if (!live) [...pages.values()].filter(r => r.rowOf === d.id).forEach(r => { const before = JSON.stringify(r.props || {}); convRow(d, r); if (JSON.stringify(r.props || {}) !== before) ch.push(r); });
+    d.updated = Date.now(); await savePages(ch); renderAllDbs();
+    toast(`Made “${name}”: ${live ? 'always at today’s rate (ƒ formula)' : 'frozen at the rate of the day each amount is entered'}.`, 6000);
+  };
 }
 function bulkDialog(d, ids){
   const rows = ids.map(id => pages.get(id)).filter(live); if (!rows.length) { toast('Tick one or more rows first.'); return; }
-  const fields = d.db.props.filter(p => !p.hidden);
+  const fields = d.db.props.filter(p => !p.hidden && !p.sys), hasId = !!propOf(d, 'rowid');   /* W06m: Created / Last edited / ID # are filled in by Cortex */
   const ed = (p) => {
     switch (p.type) {
       case 'number': return `<input type="number" step="any" data-v placeholder="new number (empty = clear)">`;
@@ -6241,7 +6377,7 @@ function bulkDialog(d, ids){
   modal(`<h3>✏️ Bulk edit · ${rows.length} row${rows.length === 1 ? '' : 's'}</h3>
     <p class="small muted" style="margin-top:0">Change as many fields as you like. A field you change gets a green tick, and only ticked fields are written, to all ${rows.length} selected row(s). Untick a field to leave it alone.</p>
     <p><button id="bkTx">✂ Change text inside a field… <span class="small muted">(replace, add, remove, spaces, capitals, numbering)</span></button></p>
-    <div id="bkList"><div class="bkRow" data-icon><input type="checkbox" data-on title="Change the icons"><span>🖼 Icon</span><div class="v"><button id="bkIcPick" title="Choose the icon for every selected row">Choose icon…</button><span id="bkIcShow" class="small muted">not chosen yet</span></div></div>${fields.map(p => `<div class="bkRow" data-p="${p.id}"><input type="checkbox" data-on title="Change this field"><span>${PICON[p.type]} ${esc(p.name)}</span><div class="v">${ed(p)}</div></div>`).join('')}</div>
+    <div id="bkList"><div class="bkRow" data-icon><input type="checkbox" data-on title="Change the icons"><span>🖼 Icon</span><div class="v"><button id="bkIcPick" title="Choose the icon for every selected row">Choose icon…</button><span id="bkIcShow" class="small muted">not chosen yet</span></div></div>${hasId ? `<div class="bkRow" data-idpx><input type="checkbox" data-on title="Change the ID # prefix of these rows"><span>#️⃣ ID # prefix</span><div class="v"><input type="text" data-v maxlength="16" placeholder="for these rows (empty = the database's prefix)" style="flex:1;min-width:120px"></div></div>` : ""}${fields.map(p => `<div class="bkRow" data-p="${p.id}"><input type="checkbox" data-on title="Change this field"><span>${PICON[p.type]} ${esc(p.name)}</span><div class="v">${ed(p)}</div></div>`).join('')}</div>
     <div class="btns"><button id="bkCancel">Cancel</button><button id="bkOk" class="on">Apply to ${rows.length} row${rows.length === 1 ? '' : 's'}</button></div>`, true);
   const list = $('#bkList');
   const tick = (row, on) => { row.querySelector('[data-on]').checked = on; row.classList.toggle('on', on); };
@@ -6261,6 +6397,7 @@ function bulkDialog(d, ids){
     if (todo.some(r => r.hasAttribute('data-icon')) && bkIc == null) { toast('Choose the icon first (or untick 🖼 Icon).'); return; }
     for (const rowEl of todo) {
       if (rowEl.hasAttribute('data-icon')) { rows.forEach(r => putIcons(r, bkIc)); continue; }
+      if (rowEl.hasAttribute('data-idpx')) { const px = rowEl.querySelector('[data-v]').value.trim(); rows.forEach(r => { const o = { ...(r.idPx || {}) }; if (px) o.rowid = px; else delete o.rowid; if (Object.keys(o).length) r.idPx = o; else delete r.idPx; }); continue; }   /* W06m (CX-24: 4.5.1) */
       const p = propOf(d, rowEl.dataset.p), inp = rowEl.querySelector('[data-v]');
       if (p.type === 'multi' || p.type === 'relation') {
         const mode = rowEl.querySelector('[data-m]').value, picked = [...rowEl.querySelectorAll('[data-o]:checked')].map(x => x.dataset.o);
@@ -6425,13 +6562,14 @@ function renderProps(){
   host.style.display = '';
   const subs = rowKids(r.id);
   const from = [...pages.values()].filter(x => live(x) && x.rowOf && x.id !== r.id && Object.entries(x.props || {}).some(([pid, v]) => Array.isArray(v) && v.includes(r.id) && isDb(pages.get(x.rowOf)) && (propOf(pages.get(x.rowOf), pid) || {}).type === 'relation'));
-  host.innerHTML = `<div class="pIn">in <a data-open="${d.id}">${iconHTML(d)} ${esc(titleOf(d))}</a></div>
-    ${d.db.props.filter(p => p.type !== 'title' && !p.hidden).map(p => `<div class="pRow"><div class="pName">${PICON[p.type]} ${esc(p.name)}</div><div class="pVal cell ${p.type}" data-p="${p.id}" tabindex="0">${valHTML(p, rv(p, r)) || '<span class="muted">Empty</span>'}</div></div>`).join('')}
+  const imP = d.db.props.find(p => p.type === 'image' && /^(https?:|data:image\/)/i.test(String(rv(p, r) || ''))), lnP = d.db.props.find(p => p.type === 'url' && rv(p, r));   /* W06m (CX-24: 2.3) — the row's picture at the top; a tap opens its web link */
+  host.innerHTML = `${imP ? `<a class="pCover"${lnP ? ` href="${esc(rv(lnP, r))}" target="_blank" rel="noopener" title="Open ${esc(rv(lnP, r))}"` : ''}><img src="${esc(rv(imP, r))}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ''}<div class="pIn">in <a data-open="${d.id}">${iconHTML(d)} ${esc(titleOf(d))}</a></div>
+    ${d.db.props.filter(p => p.type !== 'title' && !p.hidden).map(p => `<div class="pRow"><div class="pName">${PICON[p.type]} ${esc(p.name)}</div><div class="pVal cell ${p.type}" data-p="${p.id}" tabindex="0">${(p.sys === 'rowid' ? esc(idText(p, r)) : valHTML(p, rv(p, r))) || '<span class="muted">Empty</span>'}</div></div>`).join('')}
     <div class="pSubs"><b>Sub-items (${subs.length}):</b> ${subs.map(s => `<a data-open="${s.id}">${iconHTML(s)} ${esc(titleOf(s))}</a>`).join('')}<a data-act="addSub">＋ Add a sub-item</a></div>
     ${from.length ? `<div class="pSubs"><b>Linked from:</b> ${from.map(x => `<a data-open="${x.id}">${iconHTML(x)} ${esc(titleOf(x))}</a>`).join('')}</div>` : ''}`;
   host.onclick = async (e) => {
     const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); openPage(o.dataset.open); return; }
-    if (e.target.closest('a.cellLink')) return;
+    if (e.target.closest('a.cellLink') || e.target.closest('a.pCover')) return;
     if (e.target.closest('[data-act="addSub"]')) { const k = await addRow(d, r.id, false); openPage(k.id).then(() => $('#pageTitle').focus()); return; }
     const pv = e.target.closest('.pVal'); if (pv) { if (lockedNow()) return; const p = propOf(d, pv.dataset.p); if (p) editValue(d, p, r, pv, renderProps); }
   };
@@ -6479,7 +6617,7 @@ async function importCsv(file, parentId){
   const d = { ...makePage(parentId, file.name.replace(/\.csv$/i, '')), icon: '🗃️', db: { props, views: [v], view: v.id }, style: { width: 'wide' } };
   ensureCols(v, d);
   const made = rows.map((r, n) => {
-    const x = { ...makePage(null, clean(r[ti])), parentId: d.id, rowOf: d.id, order: n, props: {} };
+    const x = rowIconInit(d, { ...makePage(null, clean(r[ti])), parentId: d.id, rowOf: d.id, order: n, props: {} });
     for (const [i, p] of colOf) {
       const s = clean(r[i]); if (!s) continue;
       const val = p.type === 'check' ? (/^(yes|true|checked|✓|x)$/i.test(s) ? true : null) : p.type === 'number' ? parseFloat(s.replace(/[$,\s]/g, '')) : p.type === 'date' ? toIso(s) : p.type === 'multi' ? s.split(/,\s*/).filter(Boolean) : s;
@@ -6612,7 +6750,7 @@ async function gridToDb(res, d, parentId){
   d.db.views.forEach(v => ensureCols(v, d));
   const k0 = rowKids(d.id); let ord = k0.length ? k0[k0.length - 1].order + 1 : 0;
   const made = res.data.map(r => {
-    const x = { ...makePage(null, ''), parentId: d.id, rowOf: d.id, order: ord++, props: {} };
+    const x = rowIconInit(d, { ...makePage(null, ''), parentId: d.id, rowOf: d.id, order: ord++, props: {} });
     for (const [i, p] of cols) {
       const val = cellVal(p, r[i]); if (isEmpty(val)) continue;
       if (p.type === 'title') x.title = val; else { x.props[p.id] = val; if (p.type === 'select' || p.type === 'multi') [].concat(val).forEach(o => addOpt(p, String(o))); }
@@ -6663,10 +6801,132 @@ function pasteGridDialog(head, done){
 document.addEventListener('paste', (e) => {
   const d = pages.get(currentId); if (!isDb(d) || !$('#pageView').classList.contains('show') || $('#modal').classList.contains('show')) return;
   const a = document.activeElement; if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
+  const tx = (e.clipboardData.getData('text/plain') || '').trim();   /* W06m (CX-24: 2.1c) — a lone web address pasted on a table → 🔗 Save to Cortex */
+  if (/^https?:\/\/\S+$/i.test(tx)) { e.preventDefault(); if (d.locked) { lockedNow(); return; } clipDialog({ u: tx }, d.id); return; }
   const g = gridFrom(e.clipboardData); if (!g || (g.rows.length < 2 && (g.rows[0] || []).length < 2)) return;
   e.preventDefault(); if (d.locked) { lockedNow(); return; }
   mapGridDialog(g, d, (res) => addGridRows(res, d));
 });
+
+/* ================= W06m (CX-24: 2.1–2.4) — 🔗 Save web pages as database rows =================
+   Three ways in: a) the "Save to Cortex" bookmark button (DT: it reads the page you are on and opens a small Cortex window: #clip=…),
+   b) Android: Share → Cortex (the installed app; manifest share_target: ?st=title&sx=text&su=url), c) paste a web address on a table, or ⋯ → 🔗 Save a web page….
+   YouTube: the picture comes from the video's number; the title from YouTube's own oEmbed service (asked only for YouTube links). */
+const CLIP_WIN = window.name === 'cortexClip' && /^#clip=/.test(location.hash);   /* the small window the bookmark button opens */
+const ytId = (u) => { const m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([\w-]{11})/i.exec(String(u || '')); return m ? m[1] : null; };
+async function clipFill(c){
+  const id = ytId(c.u); if (!id) return c;
+  c.i = c.i && !/ytimg|youtube/.test(c.i) ? c.i : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  if (c.t2 && /youtube/i.test(c.t2)) c.t = c.t2.replace(/^\(\d+\)\s*/, '').replace(/\s*-\s*YouTube\s*$/i, '').trim() || c.t;
+  if (!c.t || c.t === c.u || /^YouTube$/i.test(c.t)) {
+    try { const ac = new AbortController(); setTimeout(() => ac.abort(), 5000); const j = await (await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(c.u), { signal: ac.signal })).json(); if (j && j.title) { c.t = j.title; if (!c.d && j.author_name) c.d = 'YouTube · ' + j.author_name; } } catch {}
+  }
+  return c;
+}
+function clipFromBoot(){   /* #clip=… (bookmark button) or ?su=…&st=…&sx=… (Android share) */
+  let c = null;
+  const h = /^#clip=(.*)$/.exec(location.hash); if (h) { try { c = JSON.parse(decodeURIComponent(h[1])); } catch {} }
+  const q = new URLSearchParams(location.search);
+  if (!c && (q.has('su') || q.has('sx') || q.has('st'))) { const sx = q.get('sx') || '', su = q.get('su') || (sx.match(/https?:\/\/\S+/) || [''])[0]; c = { u: su, t: q.get('st') || '', d: sx.replace(su, '').trim() }; }
+  if (h || q.has('su') || q.has('sx') || q.has('st')) history.replaceState(null, '', location.pathname);
+  return c && c.u ? c : null;
+}
+function clipFieldEd(p, v){
+  const val = v == null ? '' : v;
+  switch (p.type) {
+    case 'number': return `<input type="number" step="any" data-cf="${p.id}" value="${esc(val)}" placeholder="(empty)">`;
+    case 'date': return `<input type="date" data-cf="${p.id}" value="${esc(val)}">`;
+    case 'check': return `<input type="checkbox" data-cf="${p.id}" ${val ? 'checked' : ''}>`;
+    case 'select': return `<select data-cf="${p.id}"><option value="">(empty)</option>${(p.opts || []).map(o => `<option value="${esc(o.n)}" ${o.n === val ? 'selected' : ''}>${esc(o.n)}</option>`).join('')}</select>`;
+    case 'multi': return `<div class="clMulti" data-cf="${p.id}">${(p.opts || []).map(o => `<label><input type="checkbox" data-o="${esc(o.n)}" ${[].concat(val || []).includes(o.n) ? 'checked' : ''}> ${chip(p, o.n)}</label>`).join('') || '<span class="muted small">(no choices yet)</span>'}</div>`;
+    default: return `<input type="text" data-cf="${p.id}" value="${esc(val)}" placeholder="(empty)" style="flex:1;min-width:120px">`;
+  }
+}
+const clipTargets = (d) => ({ link: d.db.props.find(p => p.type === 'url'), pic: d.db.props.find(p => p.type === 'image'), desc: d.db.props.find(p => p.type === 'text' && /^(desc|description|summary)/i.test(p.name)) });
+async function clipDialog(c0, dbId){
+  const c = { u: '', t: '', d: '', i: '', ...c0 };
+  const dbs = [...pages.values()].filter(x => live(x) && isDb(x)).sort((a, b) => titleOf(a).localeCompare(titleOf(b), undefined, { sensitivity: 'base' }));
+  const S = settings.clip = settings.clip || { defs: {} }; S.defs = S.defs || {};
+  let cur = dbId || (dbs.some(x => x.id === S.last) ? S.last : dbs[0] ? dbs[0].id : 'new');
+  const fieldsHTML = () => {
+    const d = pages.get(cur); if (!isDb(d)) return '<p class="small muted">A new database “🔗 Web clips” is made, with the fields Link, Thumbnail, Description and Tags.</p>';
+    const T = clipTargets(d), skip = new Set([T.link, T.pic, T.desc].filter(Boolean).map(p => p.id)), defs = S.defs[d.id] || {};
+    const fl = d.db.props.filter(p => p.type !== 'title' && !p.sys && !skip.has(p.id) && !['formula', 'relation', 'url', 'image'].includes(p.type) && !p.hidden);
+    const add = [!T.link && '🔗 Link', !T.pic && '🖼 Thumbnail'].filter(Boolean);
+    return `${add.length ? `<p class="small muted" style="margin:4px 0">This database gets new field${add.length > 1 ? 's' : ''}: ${add.join(', ')}.</p>` : ''}${fl.length ? `<div class="clFields">${fl.map(p => `<div class="fr"><label>${PICON[p.type] || ''} ${esc(p.name)}</label>${clipFieldEd(p, defs[p.id])}</div>`).join('')}</div>
+      <label class="tog small" style="margin:6px 0"><input type="checkbox" id="clRem" checked> Remember these field values as the defaults for “${esc(titleOf(d))}”</label>` : ''}`;
+  };
+  modal(`<h3>🔗 Save to Cortex</h3>
+    <div id="clPic" class="clPic"></div>
+    <div class="fr"><label for="clU">Link</label><input id="clU" type="url" value="${esc(c.u)}" placeholder="https://… (paste a web address)" style="flex:1;min-width:160px"></div>
+    <div class="fr"><label for="clT">Name</label><input id="clT" value="${esc(c.t)}" placeholder="the page's title" style="flex:1;min-width:160px"></div>
+    <div class="fr"><label for="clD">Description</label><textarea id="clD" rows="2" style="flex:1;min-width:160px">${esc(c.d || '')}</textarea></div>
+    <div class="fr"><label for="clI">Thumbnail</label><input id="clI" value="${esc(c.i || '')}" placeholder="a picture's web address (optional)" style="flex:1;min-width:160px"></div>
+    <div class="fr"><label for="clDb">Save into</label><select id="clDb" style="flex:1;min-width:160px">${dbs.map(x => `<option value="${x.id}" ${x.id === cur ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}<option value="new" ${cur === 'new' ? 'selected' : ''}>＋ A new database: 🔗 Web clips</option></select></div>
+    <div id="clF">${fieldsHTML()}</div>
+    <div class="btns"><button id="clCancel">Cancel</button>${CLIP_WIN ? '' : '<button id="clOpen">Save and open</button>'}<button id="clOk" class="on">Save</button></div>`, true);
+  const pic = () => { const u = $('#clI').value.trim(); $('#clPic').innerHTML = /^https?:/i.test(u) ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''; };
+  pic(); $('#clI').oninput = pic;
+  let tmr = 0; const look = async () => { const u = $('#clU').value.trim(); if (!/^https?:\/\//i.test(u)) return; const x = await clipFill({ u, t: $('#clT').value.trim(), i: $('#clI').value.trim(), d: $('#clD').value.trim() }); if (!$('#clU') || $('#clU').value.trim() !== u) return; if (x.t && !$('#clT').value.trim()) $('#clT').value = x.t; if (x.i && !$('#clI').value.trim()) { $('#clI').value = x.i; pic(); } if (x.d && !$('#clD').value.trim()) $('#clD').value = x.d; };
+  $('#clU').oninput = () => { clearTimeout(tmr); tmr = setTimeout(look, 500); };
+  if (c.u) look();
+  $('#clDb').onchange = (e) => { cur = e.target.value; $('#clF').innerHTML = fieldsHTML(); };
+  $('#clCancel').onclick = () => { closeModal(); if (CLIP_WIN) window.close(); };
+  const save = async (open) => {
+    let u = $('#clU').value.trim(); if (!u) { toast('Paste or type the web address first.'); return; } if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u;
+    const t = $('#clT').value.trim() || u.replace(/^https?:\/\/(www\.)?/, ''), desc = $('#clD').value.trim(), img = $('#clI').value.trim();
+    let d = pages.get(cur); const ch = [];
+    if (!isDb(d)) { const par = pages.get(currentId), pid = par && live(par) && !par.rowOf ? par.id : null; d = { ...makePage(pid, 'Web clips'), icon: '🔗', db: newDbDef(['url', 'thumb', 'desc', 'tags'], ''), style: { width: 'wide' } }; const L = d.db.props.find(p => p.type === 'url'); if (L) L.name = 'Link'; if (pid) { par.open = true; ch.push(par); } }
+    const T = clipTargets(d);
+    const addP = (name, type) => { const np = { id: newId(), name: uniqueName(d, name), type }; d.db.props.splice(1, 0, np); return np; };
+    const L = T.link || addP('Link', 'url'), P = T.pic || addP('Thumbnail', 'image'), D = T.desc || (desc ? addP('Description', 'text') : null);
+    d.db.views.forEach(v => ensureCols(v, d));
+    const r = rowIconInit(d, { ...makePage(null, t), parentId: d.id, rowOf: d.id, order: rowKids(d.id).length, props: {} });
+    r.props[L.id] = u; if (img) r.props[P.id] = img; if (D && desc) r.props[D.id] = desc;
+    const defs = {};
+    document.querySelectorAll('#clF [data-cf]').forEach(el => {
+      const p = propOf(d, el.dataset.cf); if (!p) return; let v;
+      if (p.type === 'multi') v = [...el.querySelectorAll('[data-o]:checked')].map(x => x.dataset.o); else if (p.type === 'check') v = el.checked || null; else if (p.type === 'number') v = el.value.trim() === '' ? null : +el.value; else v = el.value.trim() || null;
+      if (!isEmpty(v) && !(Array.isArray(v) && !v.length)) { r.props[p.id] = v; defs[p.id] = v; }
+    });
+    convRow(d, r);
+    if ($('#clRem') && $('#clRem').checked) S.defs[d.id] = defs;
+    S.last = d.id; saveSettings();
+    d.updated = Date.now(); ch.push(d, r); closeModal(); await savePages(ch);
+    clipTell(ch.map(x => x.id));
+    if (CLIP_WIN) { toast('Saved to “' + titleOf(d) + '”.'); setTimeout(() => window.close(), 700); return; }
+    renderTree(); if (dbShown(d.id)) renderDb(); else renderAllDbs();
+    if (open) openPage(r.id); else toast(`Saved “${t}” to “${titleOf(d)}”.`, 4000);
+  };
+  $('#clOk').onclick = () => save(false); if ($('#clOpen')) $('#clOpen').onclick = () => save(true);
+  enterSaves('#clOk');
+}
+/* the bookmark window and an open Cortex tab share this device's data: the window tells the tab which pages it saved, and the tab reads them again */
+const clipBC = 'BroadcastChannel' in window ? new BroadcastChannel('cortex-pages') : null;
+function clipTell(ids){ try { clipBC && clipBC.postMessage({ k: 'pages', ids }); } catch {} }
+if (clipBC) clipBC.onmessage = async (e) => {
+  const m = e.data; if (!m || m.k !== 'pages' || CLIP_WIN) return;
+  for (const id of m.ids || []) { const p = await idb('pages', 'readonly', s => s.get(id)); if (p) pages.set(id, p); }
+  noteChange(5); renderTree(); renderAllDbs(); renderProps();
+  toast('🔗 A web page was saved into Cortex from the “Save to Cortex” button.', 4000);
+};
+function clipBookmarklet(){
+  const app = location.origin + location.pathname;
+  const js = `(()=>{const q=s=>{const e=document.querySelector(s);return e?e.content:''};const c={u:location.href,t:q('meta[property="og:title"]')||document.title,t2:document.title,d:q('meta[property="og:description"]')||q('meta[name="description"]'),i:q('meta[property="og:image"]')};window.open(${JSON.stringify(app)}+'#clip='+encodeURIComponent(JSON.stringify(c)),'cortexClip','width=560,height=760')})()`;
+  return 'javascript:' + encodeURIComponent(js).replace(/%2C/g, ',').replace(/%3A/g, ':').replace(/%3D/g, '=').replace(/%2F/g, '/');
+}
+function clipHelpDialog(){
+  modal(`<h3>🔖 Save web pages into Cortex</h3>
+    <p class="small"><b>DT (Opera, Chrome, Edge, Firefox):</b> drag this button onto your bookmarks bar:</p>
+    <p style="text-align:center"><a class="clBm" href="${esc(clipBookmarklet())}" onclick="event.preventDefault()" title="Drag me to the bookmarks bar">🔖 Save to Cortex</a></p>
+    <p class="small muted">Then, on any page (a YouTube video too), click it: a small Cortex window opens with the page's name, link, description and picture. Pick the database, fill in your fields, Save. Your last database and its field values are remembered.<br>
+    Opera: if the bookmarks bar is hidden, open Settings, search “bookmarks bar” and turn it on. Can't drag? <button id="clCopy" class="plain">📋 Copy the button's code</button>, then make a new bookmark and paste it as the address.</p>
+    <p class="small"><b>Android:</b> add Cortex to your home screen (Chrome: ⋮ → Add to home screen / Install app). Then, in YouTube, Opera or any app: <b>Share → Cortex</b>. (If Cortex is already installed and isn't in the Share list, remove it from the home screen and add it again.)</p>
+    <p class="small"><b>Anywhere:</b> paste a web address on a table (click the table first), or ⋯ → 🔗 Save a web page…</p>
+    <div class="btns"><button id="clHClose" class="on">Close</button></div>`);
+  $('#clHClose').onclick = closeModal;
+  $('#clCopy').onclick = async () => { try { await navigator.clipboard.writeText(clipBookmarklet()); toast('Copied. Make a new bookmark and paste it as its address (URL).', 6000); } catch { toast('Copying was blocked. Drag the button instead.'); } };
+}
 /* ⠿ on a Cortex table → Turn into a database: the table's place becomes a link to the new database */
 function tableToDb(pos){
   if (!ready() || lockedNow()) return;
@@ -6994,6 +7254,9 @@ async function settingsDialog(section){
     <div class="fr"><label></label><button id="stNewBul">＋ New bullet scheme…</button></div>
     <h4>Turn into menu</h4>
     <div class="fr"><label>Items shown and their order</label><button id="stTurn" title="Opens in place of Settings: save your other Settings changes first">⚙ Configure this menu…</button><span class="small muted">${(settings.menus?.turn?.off || settings.turn?.off || []).length ? `${(settings.menus?.turn?.off || settings.turn?.off).length} hidden` : 'All shown'} · every other menu: ⚙ Configure this menu… at its bottom</span></div>
+    <h4>Databases</h4>
+    <div class="fr"><label>New databases start with…</label><button id="stNewDb" title="Opens in place of Settings: save your other Settings changes first">🗃️ Choose fields, order, ID # prefix…</button><span class="small muted">${esc((settings.newDb ? settings.newDb.keys : ['status', 'tags', 'date', 'notes']).length + ' fields' + ((settings.newDb || {}).px ? ' · prefix ' + settings.newDb.px : ''))}</span></div>
+    <div class="fr"><label>Save web pages</label><button id="stClip" title="Opens in place of Settings">🔖 Get the “Save to Cortex” button…</button></div>
     <h4>Backups</h4>
     ${canFolder ? `<div class="fr"><label>Backup folder</label><span id="stDir"><b>${dir ? '📁 ' + esc(dir.name) : 'Downloads (no folder chosen)'}</b></span><button id="stDirPick">📁 Choose folder…</button>${dir ? '<button id="stDirForget">Forget</button>' : ''}</div>`
       : `<p class="small muted">Backups go to Downloads: this browser can't choose a folder (phones never can).</p>`}
@@ -7034,6 +7297,8 @@ async function settingsDialog(section){
   $('#stAvSz').oninput = (e) => { $('#stAvSzL').textContent = e.target.value + '×'; };
   $('#stAvImg').onclick = () => $('#stAvFile').click();
   $('#stTurn').onclick = turnMenuDialog;
+  $('#stNewDb').onclick = () => dbStarterDialog('', null, true);   /* W06m (CX-24: 4.1) */
+  $('#stClip').onclick = () => clipHelpDialog();   /* W06m (CX-24: 2.1a) */
   $('#stAvFile').onchange = (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const img = new Image(); const u = URL.createObjectURL(f);
@@ -7127,6 +7392,9 @@ async function aboutDialog(){
       <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo whichever you changed last: the page text (typing, new lines, block moves) or a database table (a cell, a tick, a row's name or icon, a new row, a move, Move to Trash). Each one shows a pop-up naming what was undone or redone. With the cursor in the title or in a cell being typed in, they undo that box's typing. The table history lasts until the app is closed.</li>
       <li>W06i: the side panel's edge has a handle (drag it; double-click resets), now also on phones and narrow windows. Tab icons: size and backing (⚙ Settings, or the tab menu → Tab icons); Auto backing puts a plate behind an icon only where it would blend into its tab.</li>
       <li>W06i: in a table, a row's icon sits right before its name (rows with no icon of their own keep no space for one). The sub-item pill folds and opens the row (▸ / ▾): orange = direct sub-items; violet, when different = the lowest rows, which the totals count.</li>
+      <li>W06m: 🔗 Save web pages as database rows: the 🔖 “Save to Cortex” bookmark button (DT; ⚙ Settings → Databases), Android Share → Cortex, or paste a web address on a table (also ⋯ → 🔗 Save a web page…). YouTube links get their picture and title by themselves. New 🖼 Picture field type (a Thumbnail shows in the cell and at the top of the row's page).</li>
+      <li>W06m: every database has 📅 Created, 🕓 Last edited and #️⃣ ID # fields (hidden; ⚙ DB Fields shows them). ID # prefix: Database ⋯ → ID # prefix…, or ✏️ Bulk edit for some rows. ⚙ Settings → Databases → New databases start with… (fields, ⠿ order, prefix). Database ⋯ → Icon for new rows (no icon by default).</li>
+      <li>W06m: Column ▾ → DB Field → 💱 Convert into another currency… (❄ frozen at the day's rate, or 〰 live). ⋯ and ＋ menus: 📷 Take a photo, 🖼 Pictures from this device. The version shows in the browser tab.</li>
       <li>W06l: the sub-item pill folds again on click or tap. Aa Typography can also style the column heading (ticked by default). Each footer total shows its calculation's name on its own line, e.g. [Sum]. "✕ Clear all filters" shows whenever a filter is on.</li>
       <li>W06k: the sub-item pill's tip has 4 lines (direct sub-items in orange, all lowest sub-items in blue, what totals count); DT: move onto the tip and click it to keep it open; MB: touch and hold the pill. With a search or filter on, the orange number counts only the sub-items still showing.</li>
       <li>W06k: Column ▾ → Aa Typography opens a panel that stays open for several changes (click outside, ✕ or Esc closes it). DT: hover a row with no icon for ☺＋ (the name does not move). Bulk edit can set or remove icons. The Filters button has a ✕ that clears every filter. Footer totals wrap.</li>
@@ -7195,12 +7463,14 @@ async function start(){
     const last = await db.meta('lastPage');
     cleanTabs();   /* W04: open tabs come back; a #p= link opens its page */
     const tabId = tabs.list[tabs.cur];
-    if (!(await followHash())) await openPage(sample ? sample.id : tabId ? tabId : live(pages.get(last)) ? last : kids(null)[0].id, null, { tab: !sample && !!tabId });
+    if (CLIP_WIN) renderTree();   /* W06m — the "Save to Cortex" window opens no page and does not sync: it only saves the row */
+    else if (!(await followHash())) await openPage(sample ? sample.id : tabId ? tabId : live(pages.get(last)) ? last : kids(null)[0].id, null, { tab: !sample && !!tabId });
   } else renderTree();
   document.body.classList.remove('booting');
+  { const bc = clipFromBoot(); if (bc) setTimeout(async () => clipDialog(await clipFill(bc)), 200); }   /* W06m (CX-24: 2.1a–b) */
   /* W06: sync — the button in the side panel; automatic sync starts when Cortex opens */
-  $('#syncBtn').onclick = () => syncNow(); syncMark(); syncAuto(); setInterval(() => { if (!syncBusy) syncMark(); }, 60000);
-  { const c = syncCfg(); if (c && c.auto) setTimeout(() => syncNow(true), 1500); }
+  $('#syncBtn').onclick = () => syncNow(); syncMark();
+  if (!CLIP_WIN) { syncAuto(); setInterval(() => { if (!syncBusy) syncMark(); }, 60000); const c = syncCfg(); if (c && c.auto) setTimeout(() => syncNow(true), 1500); }
   /* tidy up: files no page uses any more (and older than 7 days) are removed from this device */
   setTimeout(async () => { try { const used = new Set([...pages.values()].flatMap(p => p.files || [])); for (const f of await db.files()) if (!used.has(f.id) && Date.now() - (f.added || 0) > 7 * 864e5) await db.delFile(f.id); } catch {} }, 20000);
   setSaveState('');

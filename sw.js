@@ -1,7 +1,7 @@
 /* Cortex service worker: lets the installed app open with no internet.
    App files: fresh from the web when online, saved copy when offline.
    Building blocks (editor, fonts): saved on first use, then reused. */
-const APP_CACHE = 'cortex-app-W06l';
+const APP_CACHE = 'cortex-app-W06m';
 const LIB_CACHE = 'cortex-libs-1';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/fluent3d.json'];
 const LIB_HOSTS = ['esm.sh', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com'];
@@ -21,7 +21,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin === self.location.origin) {
     e.respondWith(
       fetch(req).then((res) => {
-        if (res.ok) { const copy = res.clone(); caches.open(APP_CACHE).then((c) => c.put(req, copy)); }
+        if (res.ok && !url.search) { const copy = res.clone(); caches.open(APP_CACHE).then((c) => c.put(req, copy)); }   /* W06m: a shared link (?su=…) is not kept */
         return res;
       }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('./index.html')))
     );
