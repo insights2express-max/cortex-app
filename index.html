@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W06m</title>
+<title>Cortex W06n</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -533,7 +533,7 @@ button.kn:hover{border-color:#ff7a00;background:var(--hover)}
 @media (hover:hover){ .dbt tr:hover .tcell .addIc{display:inline-block} .tcell .addIc:hover{border-color:var(--green);color:var(--ink)} }
 #dbFiltBtn .fx{margin-left:6px;padding:0 6px;border-left:1px solid rgba(0,0,0,.35);font-weight:800}
 .dbt tfoot td.calcOn{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
-.cellImg{display:block;max-width:100%;max-height:68px;border-radius:5px;object-fit:cover}
+.cellImg{display:block;width:100%;height:auto;max-height:var(--imgH,none);object-fit:contain;object-position:left center;border-radius:5px;cursor:pointer}   /* W06n (CX-25: 1.2.1): follows the column width and the row height */
 #propsHost .pCover{display:block;margin:0 0 10px;max-width:480px}
 .clPic img{display:block;max-width:100%;max-height:200px;margin:0 auto 8px;border-radius:8px;border:1px solid var(--line)}
 .clMulti{display:flex;flex-wrap:wrap;gap:4px 10px;flex:1;min-width:140px;max-height:120px;overflow:auto}
@@ -754,6 +754,61 @@ td.cell.roll{position:relative}
 #syncBtn.err{border-color:var(--warn);color:var(--warn)}
 .lbBody .tiptap>:first-child{margin-top:.2em}.lbBody .tiptap>:last-child{margin-bottom:.2em}
 #modalBox code{background:var(--hover);padding:0 4px;border-radius:4px}
+/* ===== W06n ===== */
+.cvQ{font-size:1.25em;margin:12px 0 4px}
+.cvOpt{display:flex;gap:12px;align-items:flex-start;font-size:1.25em;padding:9px 12px;margin:6px 0;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.cvOpt input{width:30px;height:30px;flex:none;margin:2px 0 0;accent-color:#0a7d2c;cursor:pointer}
+.cvOpt .cvD{font-size:.8em;color:var(--muted)}
+.cvOpt:has(input:checked){background:var(--green);border-color:var(--green);color:var(--green-ink);font-weight:700}
+.cvOpt:has(input:checked) .cvD,.cvOpt:has(input:checked) code{color:#000;font-weight:400}
+.fxCvBox{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0}
+.fxCvBox .tog{display:flex;gap:6px;align-items:flex-start;margin:6px 0}
+.clWeb{border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin:6px 0}
+.clWeb .tog{display:inline-flex;gap:4px;align-items:center;margin-left:6px}
+.clOpera{background:#fff3cd;color:#000;border-radius:6px;padding:6px 8px}
+.clOperaSteps{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:8px 0}
+.imgBox{position:relative;display:block}
+.zoomB{position:absolute;top:3px;right:3px;padding:0 5px;min-height:0;font-size:12px;line-height:1.6;border-radius:5px;background:rgba(255,255,255,.9);color:#000;border:1px solid #999;opacity:0;cursor:zoom-in}
+.imgBox:hover .zoomB,.pCover:hover .zoomB,.zoomB:focus{opacity:1}
+@media (hover:none){.zoomB{opacity:.92}}
+#propsHost .pCover{position:relative}
+#propsHost .pCover .zoomB{top:8px;right:8px;font-size:15px}
+#picV{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.93);display:flex;flex-direction:column}
+#picV .pvBar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px;background:#111;color:#fff}
+#picV .pvBar button,#picV .pvBtn{background:#333;color:#fff;border:1px solid #666;border-radius:6px;padding:4px 10px;text-decoration:none;font-size:14px}
+#picV .pvBar .pvX{font-weight:700}
+#picV #pvR{width:min(180px,30vw)}
+#picV .pvP{min-width:44px;text-align:center;font-size:13px}
+#picV .grow{flex:1}
+#picV .pvBody{flex:1;overflow:auto;display:flex;touch-action:none}
+#picV .pvBody img{margin:auto;max-width:none;cursor:grab;user-select:none;-webkit-user-drag:none}
+#fsBar{display:none}
+body.dbFull #fsBar{display:flex;position:fixed;top:0;left:0;right:0;height:48px;z-index:60;align-items:center;gap:6px;padding:0 8px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+body.dbFull #topbar,body.dbFull #sidebar,body.dbFull #tabBar,body.dbFull #toolbar,body.dbFull #backdrop{display:none!important}
+body.dbFull #paper>:not(#dbHost){display:none!important}
+body.dbFull .paper{max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}
+body.dbFull #dbHost .dbBar,body.dbFull #dbHost .deHead{display:none!important}
+body.dbFull #main{padding-top:48px}
+body.dbFull #pageView,body.dbFull #searchView{padding:0!important}
+body.dbFull #dbHost .dbWrap{max-height:calc(100dvh - 48px - 44px);border-radius:0;border-left:0;border-right:0}
+#fsBar .grow{flex:1}
+#fsBar button{min-height:36px;padding:0 10px}
+#fsView{max-width:min(52vw,360px);display:flex;align-items:center;gap:6px;font-weight:700}
+#fsViewN{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fsQ small,#fsAll small{font-size:9px;margin-left:3px;font-weight:700;letter-spacing:.03em}
+#fsQ.green{background:var(--green);color:var(--green-ink);border-color:var(--green)}
+#fsSearch{display:none;position:absolute;inset:5px 8px;gap:6px;align-items:center;background:var(--panel)}
+#fsSearch.show{display:flex}
+#fsIn{flex:1;font-size:16px;height:38px;min-width:0}
+#fsIn.active{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
+#modalBox.full{max-width:none;width:100%;height:100%;max-height:100%;border-radius:0}
+#modal:has(#modalBox.full){padding:0}
+.fsVList{display:flex;flex-direction:column;gap:5px}
+.fsVRow{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:16px}
+.fsVRow.on{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
+.fsVRow .fsVN{flex:1;overflow-wrap:anywhere}
+.srRows{display:flex;gap:6px;align-items:flex-start;margin:4px 0 8px}
+#propsHost .pVal .imgBox{max-width:260px}
 </style>
 <style id="listCss"></style>
 </head>
@@ -771,10 +826,18 @@ td.cell.roll{position:relative}
   <button id="moreBtn" class="plain" title="More">⋯</button>
   <button id="avatarBtn" title="You (⚙ Settings → You)"></button>
 </header>
+<div id="fsBar" role="toolbar" aria-label="Full-screen table">
+  <button id="fsExit" title="Leave full screen (Esc)">✕</button>
+  <button id="fsView" title="Views: tap to see them all"><span id="fsViewN"></span><span class="fsCar">▾</span></button>
+  <span class="grow"></span>
+  <button id="fsQ" title="Search this table · double-tap or hold: the big search with every option">🔍<small>TABLE</small></button>
+  <button id="fsAll" title="Search all of Cortex: pages, their text, database rows">🔍<small>ALL</small></button>
+  <div id="fsSearch"><input id="fsIn" type="search" autocomplete="off"><button id="fsX" title="Cancel: back to where you were">✕</button></div>
+</div>
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06m</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06n</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -910,7 +973,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06m'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W06n'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1073,7 +1136,7 @@ async function savePages(list, change = 10){ histNote(list); list.forEach(p => p
 /* W06i (CX-18 add. 2) — ↶ Undo / ↷ Redo for database rows: every saved change to a row (a cell, a tick, a name, an icon, a new row, a move, the Trash)
    is one step. The toolbar's ↶ ↷ and Ctrl+Z / Ctrl+Y undo whichever you changed last: the table or the page text. A pop-up says what was undone. */
 const dbHist = { undo: [], redo: [], t: 0 }; let histMute = 0, lastEd = 0; const rowShadow = new Map();
-const ROW_K = ['title', 'props', 'icon', 'icons', 'noIcon', 'iconAside', 'parentId', 'order', 'trashed', 'trashRoot'];
+const ROW_K = ['title', 'props', 'icon', 'icons', 'noIcon', 'iconAside', 'parentId', 'order', 'trashed', 'trashRoot', 'idPx', 'cv'];   /* W06n (CX-25: 5.4.1.1): the ID # prefix of a row and its frozen-conversion sources too */
 function rowState(p){
   const d = pages.get(p.rowOf), fx = new Set(d && d.db ? d.db.props.filter(x => x.type === 'formula').map(x => x.id) : []);   /* formulas are worked out, not typed */
   const o = {}; for (const k of ROW_K) if (p[k] != null) o[k] = p[k];
@@ -1719,7 +1782,7 @@ function insertBlockAt(pos, node){
 async function dbInlineAt(p, cfg, pos, res){
   let d, made = [];
   if (res) ({ d, made } = await gridToDb(res, null, p.id));
-  else { d = { ...makePage(p.id, cfg.name || 'New database'), icon: '🗃️', db: newDbDef(cfg.fields, cfg.px), style: { width: 'wide' } }; p.open = true; await savePages([d, p]); }
+  else { d = { ...makePage(p.id, cfg.name || 'New database'), icon: '🗃️', db: newDbDef(cfg.fields, cfg.px, cfg.pad), style: { width: 'wide' } }; p.open = true; await savePages([d, p]); }
   if (currentId !== p.id || !editor) { toast('The database was made inside the page, but the page was closed: open it to place it.'); renderTree(); return d; }
   insertBlockAt(pos, { type: 'dbEmbed', attrs: { db: d.id } });
   await flushSave(); renderTree();
@@ -2541,9 +2604,11 @@ async function runSearch(){
   if (saveTimer) await flushSave();
   const res = toRegex(q);
   const hits = [], inst = [];
-  for (const p of pages.values()) {
-    if (!live(p)) continue;
-    const pt = propsText(p);
+  const deep = settings.srchRows !== false;   /* W06n (CX-25 add. 1.1.1.2.2.1) — ☑ Also inside database rows: their fields and page text (☐ = rows by name only) */
+  for (const p0 of pages.values()) {
+    if (!live(p0)) continue;
+    const shallow = p0.rowOf && !deep, p = shallow ? { ...p0, text: '' } : p0;
+    const pt = shallow ? '' : propsText(p);
     const hay = titleOf(p) + '\n' + (p.text || '') + '\n' + pt;
     if (!res.every(r => r.test(hay))) continue;
     if (pt && blockHits(pt, res).length) inst.push({ p, k: -1, sentence: pt.length > 220 ? pt.slice(0, 220) + '…' : pt, where: 'fields' });
@@ -2575,8 +2640,10 @@ function renderSearch(){
   if (searchTab === 'pages') body = hits.map(h => `<div class="hit" data-id="${h.p.id}"><div><b>${iconHTML(h.p)} ${mark(titleOf(h.p))}</b></div><div class="path">${esc(pathOf(h.p))}</div>${h.snip ? `<div class="snip">${mark(h.snip)}</div>` : ''}</div>`).join('');
   else body = inst.slice(0, MAX).map((x, i) => `<div class="hit" data-i="${i}"><div class="path">${iconHTML(x.p)} ${esc(pathOf(x.p))}${x.where ? ` · <i>${x.where}</i>` : ''}</div><div style="margin-top:2px">${mark(x.sentence)}</div></div>`).join('') + (inst.length > MAX ? `<p class="muted">Showing the first ${MAX}. Add words to narrow the search.</p>` : '');
   $('#searchList').innerHTML = `<div class="tabs"><button data-t="pages" class="${searchTab === 'pages' ? 'on' : ''}">📄 Pages found (${hits.length})</button><button data-t="inst" class="${searchTab === 'inst' ? 'on' : ''}">🔎 Instances found (${inst.length})</button></div>
-    <p class="muted" style="font-size:12.5px">? = one letter · * = any letters · "quotes" = whole word · several words = pages containing all of them</p>` + body;
+    <p class="muted" style="font-size:12.5px">? = one letter · * = any letters · "quotes" = whole word · several words = pages containing all of them</p>
+    <label class="tog small srRows"><input type="checkbox" id="srRows" ${settings.srchRows !== false ? 'checked' : ''}> Also search inside database rows (their fields and page text). Off = rows are found by their name only.</label>` + body;
   $('#searchList').querySelectorAll('.tabs button').forEach(b => b.onclick = () => { searchTab = b.dataset.t; renderSearch(); });
+  $('#srRows').onchange = (e) => { settings.srchRows = e.target.checked ? undefined : false; if (settings.srchRows === undefined) delete settings.srchRows; saveSettings(); runSearch(); };
   $('#searchList').querySelectorAll('.hit').forEach(el => el.onclick = async () => {
     if (el.dataset.id) { await openPage(el.dataset.id); return; }
     const x = inst[+el.dataset.i]; await openPage(x.p.id);
@@ -2965,7 +3032,7 @@ function renderCommentMarks(){
   }
 }
 window.addEventListener('resize', () => { clearTimeout(cmT); cmT = setTimeout(renderCommentMarks, 200); });
-function modal(html, wide){ $('#modalBox').innerHTML = html; $('#modalBox').dataset.enter = ''; $('#modalBox').classList.toggle('wide', !!wide); $('#modal').classList.add('show'); closePops(); }
+function modal(html, wide){ $('#modalBox').classList.remove('full'); $('#modalBox').innerHTML = html; $('#modalBox').dataset.enter = ''; $('#modalBox').classList.toggle('wide', !!wide); $('#modal').classList.add('show'); closePops(); }
 /* Enter = the window's main button (Save / Done) (CX-12 add. 4.1). A box with its own Enter (＋ Add a choice…) keeps it; Shift+Enter in a formula = new line */
 function enterSaves(sel){ $('#modalBox').dataset.enter = sel; }
 document.addEventListener('keydown', (e) => {
@@ -3154,7 +3221,7 @@ async function dbInThisPage(){
   const at = editor.state.selection.from;
   const cfg = await dbStarterDialog(titleOf(p), isDb(p) ? 'inlineOnly' : true); if (!cfg || currentId !== p.id) return;
   if (cfg.place === 'inline') { await dbInlineAt(p, cfg, at); return; }
-  p.db = newDbDef(cfg.fields, cfg.px); p.dbPos = cfg.place === 'bottom' ? 'bottom' : undefined; p.style = { ...(p.style || {}), width: p.style?.width || 'wide' }; p.updated = Date.now();
+  p.db = newDbDef(cfg.fields, cfg.px, cfg.pad); p.dbPos = cfg.place === 'bottom' ? 'bottom' : undefined; p.style = { ...(p.style || {}), width: p.style?.width || 'wide' }; p.updated = Date.now();
   await savePages([p]); await flushSave(); await openPage(p.id, undefined, { navI: nav.i }); renderTree();
   toast(`This page now holds a database, ${p.dbPos === 'bottom' ? 'at the bottom below' : 'at the top above'} its text. ＋ New adds rows; ⚙ DB Fields changes the fields.`, 6500);
 }
@@ -3166,7 +3233,7 @@ async function turnIntoPage(parentId, asDb){
   const from = swap ? $f.before() : ($f.depth > 0 ? $f.after(1) : sel.from), to = swap ? $f.after() : from;
   const title = swap ? tb.textContent.trim().slice(0, 200) : '';
   let np;
-  if (asDb) { const cfg = await dbStarterDialog(title); if (!cfg) return; np = { ...makePage(host, cfg.name), icon: '🗃️', db: newDbDef(cfg.fields, cfg.px), style: { width: 'wide' } }; }
+  if (asDb) { const cfg = await dbStarterDialog(title); if (!cfg) return; np = { ...makePage(host, cfg.name), icon: '🗃️', db: newDbDef(cfg.fields, cfg.px, cfg.pad), style: { width: 'wide' } }; }
   else np = makePage(host, title);
   if (!editor || currentId !== srcId) return;
   const ch = [np]; const par = host && pages.get(host); if (par) { par.open = true; ch.push(par); }
@@ -3210,17 +3277,18 @@ function dbStarterDialog(name, here, defOnly){   /* defOnly (⚙ Settings): only
       <div class="dragList" id="dsList">${rows()}</div>
       <p class="small muted" style="margin:6px 0">Always added, hidden (👁 ⚙ DB Fields shows them): <b>📅 Created</b> · <b>🕓 Last edited</b> · <b>#️⃣ ID #</b> (1, 2, 3…).</p>
       <div class="fr"><label class="small" for="dsPx">ID # prefix</label><input id="dsPx" value="${esc((settings.newDb || {}).px || '')}" placeholder="none (e.g. SHOP- makes SHOP-1, SHOP-2…)" style="flex:1;min-width:140px" maxlength="16"></div>
-      ${defOnly ? '' : '<label class="tog small" style="margin:6px 0"><input type="checkbox" id="dsDef"> ★ Also make these ticks, order and prefix the default for new databases</label>'}
+      <div class="fr"><label class="small" for="dsPad">ID # leading zeros</label><select id="dsPad">${padOpts((settings.newDb || {}).pad)}</select></div>
+      ${defOnly ? '' : '<label class="tog small" style="margin:6px 0"><input type="checkbox" id="dsDef"> ★ Also make these ticks, order, prefix and zeros the default for new databases</label>'}
       <div class="btns"><button id="dsCancel">Cancel</button>${defOnly ? '<button id="dsReset" title="The list as it came">⟲ Reset</button>' : ''}<button id="dsOk" class="on">${defOnly ? 'Save as the default' : 'Create database'}</button></div>`);
     const redraw = () => { $('#dsList').innerHTML = rows(); };
     enableDragList($('#dsList'), (f, to) => { keep(); const [m] = list.splice(f, 1); list.splice(to, 0, m); redraw(); });
     $('#dsCancel').onclick = () => { closeModal(); res(null); };
-    if ($('#dsReset')) $('#dsReset').onclick = () => { list = DB_STARTER.map(([k, l, on]) => ({ k, l, on: !!on })); $('#dsPx').value = ''; redraw(); };
+    if ($('#dsReset')) $('#dsReset').onclick = () => { list = DB_STARTER.map(([k, l, on]) => ({ k, l, on: !!on })); $('#dsPx').value = ''; $('#dsPad').value = '1'; redraw(); };
     const pl = $('#dbPlace'); if (pl) { const upd = () => { $('#dbPlaceNote').textContent = dbPlaceNote(pl.value); $('#dsNameL').style.display = pl.value === 'inline' ? '' : 'none'; }; pl.onchange = upd; upd(); }
     $('#dsOk').onclick = () => {
-      keep(); const fields = list.filter(x => x.on).map(x => x.k), px = $('#dsPx').value.trim();
-      if (defOnly || ($('#dsDef') && $('#dsDef').checked)) { settings.newDb = { keys: fields, order: list.map(x => x.k), px }; saveSettings(); if (defOnly) { closeModal(); toast('Saved: new databases start with these fields.'); res(null); return; } }
-      const n = $('#dsName').value.trim() || 'New database'; const place = pl ? pl.value : null; closeModal(); res({ name: n, fields, place, px });
+      keep(); const fields = list.filter(x => x.on).map(x => x.k), px = $('#dsPx').value.trim(), pad = +$('#dsPad').value;
+      if (defOnly || ($('#dsDef') && $('#dsDef').checked)) { settings.newDb = { keys: fields, order: list.map(x => x.k), px, pad }; saveSettings(); if (defOnly) { closeModal(); toast('Saved: new databases start with these fields.'); res(null); return; } }
+      const n = $('#dsName').value.trim() || 'New database'; const place = pl ? pl.value : null; closeModal(); res({ name: n, fields, place, px, pad });
     };
     enterSaves('#dsOk'); if (!here && !defOnly) setTimeout(() => { $('#dsName').focus(); $('#dsName').select(); }, 0);
   });
@@ -4843,20 +4911,26 @@ const SYS_FIELDS = () => [{ id: 'created', name: 'Created', type: 'date', sys: '
 const p2 = (n) => String(n).padStart(2, '0');
 const isoLocal = (t) => { if (!t) return null; const x = new Date(t); return `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())}T${p2(x.getHours())}:${p2(x.getMinutes())}`; };
 const timeOf = (v) => { const m = /T(\d\d:\d\d)/.exec(String(v || '')); return m ? ' ' + m[1] : ''; };
-const idText = (p, r) => { const n = (r.props || {})[p.id]; if (isEmpty(n)) return ''; const own = r.idPx && r.idPx[p.id]; return `${own != null ? own : (p.px || '')}${n}`; };
+const idText = (p, r) => { const n = (r.props || {})[p.id]; if (isEmpty(n)) return ''; const own = r.idPx && r.idPx[p.id]; return `${own != null ? own : (p.px || '')}${String(n).padStart(+p.pad || 1, '0')}`; };   /* W06n (CX-25: 5.3.1) — p.pad = digits with leading zeros (2 = 01, 3 = 001…) */
+const PADS = [[1, 'None (1, 2, 3…)'], [2, '0 → 01, 02…'], [3, '00 → 001, 002…'], [4, '000 → 0001…'], [5, '0000 → 00001…'], [6, '00000 → 000001…']];
+const padOpts = (cur) => PADS.map(([k, l]) => `<option value="${k}" ${k === (+cur || 1) ? 'selected' : ''}>${l}</option>`).join('');
 function idPrefixDialog(d){   /* W06m (CX-24: 4.5) — one prefix for the whole database; ✏️ Bulk edit can give some rows their own */
   const P = propOf(d, 'rowid'); if (!P) return;
   const own = [...pages.values()].filter(r => r.rowOf === d.id && r.idPx && r.idPx.rowid != null).length;
   modal(`<h3>#️⃣ ID # prefix · ${esc(titleOf(d))}</h3>
     <p class="small muted" style="margin-top:0">Shown before every number: e.g. <b>SHOP-</b> makes SHOP-1, SHOP-2… Empty = numbers only. Sorting stays by the number.</p>
     <div class="fr"><label for="pxIn">Prefix</label><input id="pxIn" value="${esc(P.px || '')}" maxlength="16" placeholder="none" style="flex:1;min-width:120px"></div>
+    <div class="fr"><label for="pxPad">Leading zeros</label><select id="pxPad">${padOpts(P.pad)}</select></div>
+    <p class="small muted" id="pxEx" style="margin:2px 0 6px"></p>
     ${own ? `<label class="tog small" style="margin:6px 0"><input type="checkbox" id="pxAll"> Also for the ${own} row${own === 1 ? '' : 's'} with a prefix of their own (from ✏️ Bulk edit)</label>` : ''}
     <div class="btns"><button id="pxCancel">Cancel</button><button id="pxOk" class="on">Save</button></div>`);
   $('#pxCancel').onclick = closeModal; enterSaves('#pxOk'); setTimeout(() => $('#pxIn').focus(), 0);
+  const ex = () => { const x = $('#pxIn').value.trim(), z = +$('#pxPad').value; $('#pxEx').textContent = 'Example: ' + [1, 2, 3].map(n => x + String(n).padStart(z, '0')).join(', ') + '…'; };
+  $('#pxIn').oninput = $('#pxPad').onchange = ex; ex();
   $('#pxOk').onclick = async () => {
-    const v = $('#pxIn').value.trim(); if (v) P.px = v; else delete P.px;
+    const v = $('#pxIn').value.trim(), z = +$('#pxPad').value; if (v) P.px = v; else delete P.px; if (z > 1) P.pad = z; else delete P.pad;
     const ch = [d]; if ($('#pxAll') && $('#pxAll').checked) [...pages.values()].filter(r => r.rowOf === d.id && r.idPx && r.idPx.rowid != null).forEach(r => { const o = { ...r.idPx }; delete o.rowid; if (Object.keys(o).length) r.idPx = o; else delete r.idPx; ch.push(r); });
-    closeModal(); await savePages(ch); renderAllDbs(); toast(v ? `ID # now shows as ${v}1, ${v}2…` : 'ID # now shows numbers only.');
+    closeModal(); await savePages(ch); renderAllDbs(); const e1 = String(1).padStart(z, '0'), e2 = String(2).padStart(z, '0'); toast(`ID # now shows as ${v}${e1}, ${v}${e2}…`);
   };
 }
 function sysFix(d){   /* adds the 3 fields once, numbers rows that have none; returns true if anything changed */
@@ -5038,7 +5112,7 @@ function valHTML(prop, v){
     case 'select': return chip(prop, v);
     case 'multi': return [].concat(v).map(n => chip(prop, n)).join('');
     case 'url': return `<a class="cellLink" href="${esc(v)}" target="_blank" rel="noopener">${esc(String(v).replace(/^https?:\/\/(www\.)?/, ''))}</a>`;
-    case 'image': return /^(https?:|data:image\/)/i.test(String(v)) ? `<img class="cellImg" src="${esc(v)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'muted small',textContent:'🖼 (picture not available)'}))">` : esc(v);   /* W06m (CX-24: 2.3) */
+    case 'image': return /^(https?:|data:image\/)/i.test(String(v)) ? `<span class="imgBox"><img class="cellImg" src="${esc(v)}" alt="" loading="lazy" referrerpolicy="no-referrer" title="Click: open the web page · 🔍: view larger" onerror="this.parentNode.replaceWith(Object.assign(document.createElement('span'),{className:'muted small',textContent:'🖼 (picture not available)'}))"><button class="zoomB" data-zoom="${esc(v)}" title="View larger (zoom)">🔍</button></span>` : esc(v);   /* W06m (CX-24: 2.3); W06n (CX-25: 1.2.2, 3.1.4.2) */
     case 'relation': return [].concat(v).map(id => pages.get(id)).filter(live).map(x => `<a class="relChip" data-open="${x.id}">${iconHTML(x)} ${esc(titleOf(x))}</a>`).join('');
     case 'number': return `<span class="num">${fmtNum(prop, v, true)}</span>`;
     case 'date': return esc(fmtDateP(prop, v) + (prop.sys ? timeOf(v) : ''));
@@ -5058,14 +5132,14 @@ function ensureCols(v, d){
 }
 function relTree(d){ const out = []; const walk = (pid, depth) => { for (const r of rowKids(pid)) { out.push({ r, depth }); walk(r.id, depth + 1); } }; walk(d.id, 0); return out; }
 const relRows = (id) => { const t = pages.get(id); return isDb(t) && live(t) ? relTree(t).map(x => x.r) : []; };
-function newDbDef(pick, px){
-  const nd = settings.newDb || {}; if (!pick) pick = nd.keys || ['status', 'tags', 'date', 'notes']; if (px === undefined) px = nd.px || '';   /* W06m (CX-24: 4.1) — your own defaults (⚙ Settings → New databases start with…) */
+function newDbDef(pick, px, pad){
+  const nd = settings.newDb || {}; if (!pick) pick = nd.keys || ['status', 'tags', 'date', 'notes']; if (px === undefined) px = nd.px || ''; if (pad === undefined) pad = nd.pad;   /* W06m (CX-24: 4.1) — your own defaults (⚙ Settings → New databases start with…) */
   const F = { status: () => ({ name: 'Status', type: 'select', opts: [{ n: 'Not started', c: OPT_COLORS[0] }, { n: 'In progress', c: OPT_COLORS[5] }, { n: 'Done', c: OPT_COLORS[4] }] }),
     tags: () => ({ name: 'Tags', type: 'multi', opts: [] }), date: () => ({ name: 'Date', type: 'date' }), notes: () => ({ name: 'Notes', type: 'text' }),
     number: () => ({ name: 'Number', type: 'number' }), check: () => ({ name: 'Done', type: 'check' }), url: () => ({ name: 'Web link', type: 'url' }),
     priority: () => ({ name: 'Priority', type: 'select', opts: [{ n: 'High', c: OPT_COLORS[8] }, { n: 'Normal', c: OPT_COLORS[3] }, { n: 'Low', c: OPT_COLORS[0] }] }),
     thumb: () => ({ name: 'Thumbnail', type: 'image' }), desc: () => ({ name: 'Description', type: 'text' }) };
-  const sys = SYS_FIELDS(); if (px) sys[2].px = px;
+  const sys = SYS_FIELDS(); if (px) sys[2].px = px; if (+pad > 1) sys[2].pad = +pad;
   const props = [{ id: 'title', name: 'Name', type: 'title' }, ...pick.filter(k => F[k]).map(k => ({ id: newId(), ...F[k]() })), ...sys];
   const v = { id: newId(), name: 'All', filters: {}, sort: [], cols: [] };
   const def = { props, views: [v], view: v.id, sysV: 1 }; ensureCols(v, { db: def });
@@ -5260,7 +5334,7 @@ function groupOut(d, v, out){
 function renderDb(){
   if (!dbCtx || !dbCtx.host.isConnected || (dbCtx.host.id === 'dbHost' && dbCtx.id !== currentId)) useDb(currentId, $('#dbHost'));
   const host = dbCtx.host, own = host.id === 'dbHost', d = pages.get(dbCtx.id);
-  if (own) { placeDbHost(d); host.dataset.db = currentId || ''; }
+  if (own) { placeDbHost(d); host.dataset.db = currentId || ''; fsSync(isDb(d) ? d : null); }   /* W06n: ⛶ full screen on or off for this page */
   if (!isDb(d)) { host.innerHTML = ''; if (own) host.style.display = 'none'; $('#tbDel').disabled = true; return; }
   sysFix(d); computeFormulas(d);   /* W06m — Created / Last edited / ID # fields and numbers */
   host.style.display = '';
@@ -5294,7 +5368,7 @@ function renderDb(){
     const si = sorts.findIndex(s => s.p === x.p.id), s = sorts[si];
     return `<th data-i="${i}" class="${x.c.wrap ? 'wrapH' : ''}"${x.p.look && !x.p.look.noHead && fieldLookCss(x.p) ? ` style="${esc(fieldLookCss(x.p))}"` : ''}><div class="thIn"><div class="thTop">${x.p.type === 'title' && parents.length ? `<button class="foldAll" data-act="foldAll" title="${anyClosed ? 'Expand all sub-items' : 'Collapse all sub-items'}">${anyClosed ? '▾▾' : '▸▸'}</button>` : ''}<span class="thName" title="${esc(x.p.name)} · click to sort · drag to move · ▾ for more">${esc(x.p.name)}</span></div><div class="thBot"><span class="pic" title="Field type: ${esc((PTYPES.find(t => t[0] === x.p.type) || [0, 'Aa 🔑 Primary field: each row’s name (the title of its page)'])[1])}">${PICON[x.p.type] || ''}</span>${s ? `<span class="sortMk" title="Sort level ${si + 1}">${s.d === 'desc' ? '▼' : '▲'}${sorts.length > 1 ? si + 1 : ''}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button><button class="thMenu" data-colmenu="${i}" title="Sort, filter, group, hide, freeze, insert… (shortcut menu)">▾</button></div></div><span class="grip" title="Drag to change the width"></span></th>`;
   }).join('');
-  const rowHTML = ({ r, depth, dim, kidsN, kidsShown, inParent }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"${(v.rowH || {})[r.id] ? ` style="height:${v.rowH[r.id]}px"` : ''}><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a row below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: row menu · touch and hold ½ s, then slide: move' : 'Click: row menu · drag: move this row'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
+  const rowHTML = ({ r, depth, dim, kidsN, kidsShown, inParent }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"${(v.rowH || {})[r.id] ? ` style="height:${v.rowH[r.id]}px;--imgH:${Math.max(16, v.rowH[r.id] - 14)}px"` : ''}><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a row below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: row menu · touch and hold ½ s, then slide: move' : 'Click: row menu · drag: move this row'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Row menu">⋯</button></td></tr>`;
   const G = v.group ? groupOut(d, v, out) : null;
   const gfold = new Set(v.gfold || []);
   const rowsHtml = G ? G.groups.map(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); return `<tr class="grp"><td colspan="${cols.length + 2}"><span class="gIn"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></span></td></tr>` + (f ? '' : g.units.flat().map(rowHTML).join('')); }).join('') : out.map(rowHTML).join('');
@@ -5314,6 +5388,7 @@ function renderDb(){
       <button data-act="props" title="DB Fields: add, rename, reorder, show or hide, change type, edit choices">⚙ DB Fields</button>
       <span class="dbUR">${(() => { const u = histLast('undo', d.id), rd = histLast('redo', d.id); return `<button data-act="dbUndo" data-db="${d.id}" ${u ? '' : 'disabled'} title="${esc(u ? 'Undo in this table: ' + u.label : 'Undo in this table (nothing yet)')}">↶</button><button data-act="dbRedo" data-db="${d.id}" ${rd ? '' : 'disabled'} title="${esc(rd ? 'Redo in this table: ' + rd.label : 'Redo in this table (nothing yet)')}">↷</button>`; })()}</span>
       <button data-act="more" title="Edit view, sort levels, layout, CSV">⋯</button>
+      <button data-act="fsOn" title="Full screen: only the records (best on phones)">⛶</button>
       <span class="dbCount${filtering ? ' on' : ''}" title="${filtering ? 'Rows that match the search and filters' : 'Every row in this database'}">${filtering ? `${matched} of ${total} rows` : `${total} row${total === 1 ? '' : 's'}`}</span>
     </div>
     <div class="dbFilters${dbState.showFilters ? ' open' : ''}">${ff}<button data-act="addFilter" class="plain" title="Filter any field: contains, starts with, is empty, greater than…">＋ Filter…</button>${nAct ? '<button data-act="clearFilters" class="plain" title="Clear every filter">✕ Clear all filters</button>' : ''}</div>
@@ -5348,6 +5423,72 @@ function renderDb(){
   if (qFocus) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   wireHeader(d, v, cols); wireResize(d, v, cols);
 }
+/* ================= W06n (CX-25 add. 1.1) — ⛶ Full screen for a database: only its records, the full width; a slim bar stays on top:
+   ✕ leave · the view (▾ all views, each with its ⋯ options) · 🔍 TABLE (search this table; double-tap or hold = the big search) · 🔍 ALL (all of Cortex).
+   The column headings stay on top while you scroll down. Nothing is frozen sideways unless you choose it (column ▾ → Freeze up to here).
+   It stays on for this database until ✕ (opening a row and coming back keeps it). ================= */
+const fs = { id: null, mode: null };
+function fsEnter(id){ fs.id = id; document.body.classList.add('dbFull'); renderDb(); fsDraw(); }
+function fsExit(){ fs.id = null; fsClose(true); document.body.classList.remove('dbFull'); if (pages.get(currentId)) renderDb(); }
+function fsSync(d){ const on = !!(fs.id && d && d.id === fs.id && $('#pageView').classList.contains('show')); document.body.classList.toggle('dbFull', on); if (on) fsDraw(); else if (fs.mode) { fs.mode = null; $('#fsSearch').classList.remove('show'); } }
+function fsDraw(){
+  const d = pages.get(fs.id); if (!isDb(d)) return; const v = curView(d);
+  $('#fsViewN').textContent = v.name; $('#fsQ').classList.toggle('green', !!dbState.q && fs.mode !== 'db');
+}
+function fsOpen(mode){
+  fs.mode = mode; const box = $('#fsSearch'), inp = $('#fsIn'); box.classList.add('show');
+  inp.placeholder = mode === 'db' ? '🔍 Search this table' : '🔍 Search all of Cortex';
+  inp.value = mode === 'db' ? dbState.q || '' : $('#search').value || ''; inp.classList.toggle('active', !!inp.value); setTimeout(() => inp.focus(), 0);
+}
+function fsClose(clear){
+  const m = fs.mode; fs.mode = null; $('#fsSearch').classList.remove('show'); $('#fsIn').value = '';
+  if (clear && m === 'db' && dbState.q) { dbState.q = ''; renderDb(); }
+  if (clear && m === 'all') clearSearch(true);
+  fsDraw();
+}
+let fsT = 0;
+$('#fsIn').oninput = (e) => { const s = e.target.value; e.target.classList.toggle('active', !!s.trim()); clearTimeout(fsT);
+  fsT = setTimeout(() => { if (fs.mode === 'db') { dbState.q = s.trim(); renderDb(); } else if (fs.mode === 'all') { $('#search').value = s; runSearch(); } }, 220); };
+$('#fsIn').onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); fsClose(true); } };
+$('#fsX').onclick = () => fsClose(true);
+$('#fsExit').onclick = fsExit;
+$('#fsAll').onclick = () => fsOpen('all');
+{ let tap = 0, hold = 0, held = false; const q = $('#fsQ');
+  q.onpointerdown = () => { held = false; clearTimeout(hold); hold = setTimeout(() => { held = true; fsBig(); }, 550); };
+  q.onpointerup = q.onpointerleave = () => clearTimeout(hold);
+  q.onclick = () => { if (held) return; if (tap) { clearTimeout(tap); tap = 0; fsBig(); return; } tap = setTimeout(() => { tap = 0; fsOpen('db'); }, 280); }; }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('dbFull') && !$('#modal').classList.contains('show') && !fs.mode && !document.querySelector('#picV') && !document.querySelector('.pop.show') && !document.querySelector('.tPanel')) fsExit(); }, true);
+$('#fsView').onclick = () => {
+  const d = pages.get(fs.id); if (!isDb(d)) return;
+  const draw = () => { const v = curView(d); $('#fsVList').innerHTML = d.db.views.map(x => `<div class="fsVRow${x.id === v.id ? ' on' : ''}" data-v="${x.id}"><span class="fsVN">${esc(x.name)}</span><button data-vm="${x.id}" title="View options">⋯</button></div>`).join(''); };
+  modal(`<h3>👁 Views · ${esc(titleOf(d))}</h3><div id="fsVList" class="fsVList"></div>
+    <div class="btns"><button id="fsVNew">＋ New view</button><button id="fsVClose" class="on">Close</button></div>`); $('#modalBox').classList.add('full'); draw();
+  $('#fsVList').onclick = async (e) => {
+    const m = e.target.closest('[data-vm]'); if (m) { const v = d.db.views.find(x => x.id === m.dataset.vm); if (v.id !== curView(d).id) { d.db.view = v.id; dbState.sel.clear(); await saveDb(d); renderDb(); draw(); } viewMenu(m, d, curView(d)); return; }
+    const r = e.target.closest('[data-v]'); if (!r) return; d.db.view = r.dataset.v; dbState.sel.clear(); closeModal(); await saveDb(d); renderDb(); fsDraw();
+  };
+  $('#fsVNew').onclick = () => { closeModal(); newView(d, curView(d)); };
+  $('#fsVClose').onclick = closeModal;
+};
+function fsBig(){   /* the big search: a large box, the field to search in, and every search option to tap in */
+  const d = pages.get(fs.id || dbCtx?.id); if (!isDb(d)) return;
+  const props = d.db.props.filter(p => !p.hidden), ticks = props.filter(p => p.type === 'check');
+  modal(`<h3>🔍 Search this table · ${esc(titleOf(d))}</h3>
+    <input id="bsQ" type="search" value="${esc(dbState.q || '')}" placeholder="Type to search" style="width:100%;font-size:18px;padding:8px">
+    <div class="fr" style="margin-top:8px"><label for="bsF">Search in</label><select id="bsF"><option value="">ALL FIELDS</option>${props.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p => `<option value="${p.id}" ${dbState.qf === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
+    <p class="small" style="margin:10px 0 4px"><b>Tap to put in:</b></p>
+    <div class="fxChips" id="bsOps"><button data-i="?" title="any one letter">? one letter</button><button data-i="*" title="any letters, or none">* any letters</button><button data-i='""' title="the whole word only">"…" whole word</button>
+      ${ticks.map(p => `<button data-i="${esc(p.name)}:T">${esc(p.name)}: ticked</button><button data-i="${esc(p.name)}:F">${esc(p.name)}: not ticked</button>`).join('')}</div>
+    <ul class="small muted" style="margin:8px 0;padding-left:18px"><li><b>?</b> = one letter: <code>gr?y</code> finds gray and grey.</li><li><b>*</b> = any letters: <code>app*</code> finds apple, apps, application.</li><li><b>"quotes"</b> = the whole word: <code>"pan"</code> finds pan, not pancake.</li><li>Several words = rows with all of them.</li><li>Ticks: <code>name of a tick field:T</code> (ticked) or <code>:F</code> (not ticked), with ALL FIELDS.</li><li>Capitals don't matter.</li></ul>
+    <div class="btns"><button id="bsClear">✕ Clear the search</button><button id="bsCancel">Cancel</button><button id="bsOk" class="on">Search</button></div>`);
+  const q = $('#bsQ'); setTimeout(() => q.focus(), 0); enterSaves('#bsOk');
+  $('#bsOps').onmousedown = (e) => e.preventDefault();
+  $('#bsOps').onclick = (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const s = q.selectionStart ?? q.value.length, en = q.selectionEnd ?? s, ins = b.dataset.i;
+    if (ins === '""') { q.setRangeText('"' + q.value.slice(s, en) + '"', s, en, 'end'); if (s === en) q.setSelectionRange(s + 1, s + 1); } else q.setRangeText((s && !/\s$/.test(q.value.slice(0, s)) && ins.includes(':') ? ' ' : '') + ins, s, en, 'end'); q.focus(); };
+  $('#bsCancel').onclick = closeModal;
+  $('#bsClear').onclick = () => { dbState.q = ''; dbState.qf = ''; closeModal(); renderDb(); fsDraw(); };
+  $('#bsOk').onclick = () => { dbState.q = q.value.trim(); dbState.qf = $('#bsF').value; closeModal(); renderDb(); fsDraw(); };
+}
 async function dbClick(e, d, v, cols, out){
   const t = e.target;
   const tr = t.closest('tr[data-id]'), r = tr ? pages.get(tr.dataset.id) : null;
@@ -5379,6 +5520,7 @@ async function dbClick(e, d, v, cols, out){
     case 'dbHeadMenu': ownDbMenu(actEl, d); return;
     case 'newView': newView(d, v); return;
     case 'viewMenu': viewMenu(actEl, d, v); return;
+    case 'fsOn': if (dbCtx.host.id === 'dbHost') fsEnter(d.id); else { await openPage(d.id); fsEnter(d.id); } return;
     case 'selClear': dbState.sel.clear(); renderDb(); return;
     case 'selTrash': deleteSelectedRows(); return;
     case 'selSet': selSetMenu(actEl, d); return;
@@ -5472,7 +5614,9 @@ function colMenu(anchor, d, v, cols, i){
       { t: 'Edit field…', ic: '✎', fn: () => fieldsDialog(d, { focus: p.id }) },
       ...(p.type === 'number' ? [{ t: 'Number format… (decimals, currency, %)', ic: '🔢', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); numFmtDialog(wp, () => saveProps(d, work)); } }] : []),
       ...(p.type === 'date' ? [{ t: 'Date format…', ic: '📅', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); dateFmtDialog(wp, work, () => saveProps(d, work)); } }] : []),
-      ...((p.type === 'number' && !p.sys) || (p.type === 'formula' && p._rt === 'number') ? [{ t: 'Convert into another currency… (a new field)', ic: '💱', k: 'conv', fn: () => convertDialog(d, p) }] : []),
+      ...((p.type === 'number' && !p.sys) || p.type === 'formula' ? [{ t: 'Convert into another currency… (a new field)', ic: '💱', k: 'conv', fn: () => convertDialog(d, p) }] : []),   /* W06n (CX-25: 2.1.1) — every ƒ field, not only those already worked out as numbers */
+      ...(p.conv || convLive(p) ? [{ t: 'Frozen or Live Rate: ❄ Frozen (the rate of the day each amount is entered)', ic: '⇄', cur: !!p.conv, fn: () => p.conv ? toast('It is ❄ Frozen already.') : convSwitch(d, p, false) },
+        { t: 'Frozen or Live Rate: 〰 Live (always today’s rate)', ic: '⇄', cur: !p.conv, fn: () => p.conv ? convSwitch(d, p, true) : toast('It is 〰 Live already.') }] : []),   /* W06n (CX-25: 2.1.4) */
       ...(p.conv ? [{ t: `❄ Frozen conversion from “${(propOf(d, p.conv.src) || {}).name || '?'}” (${p.conv.from} → ${p.conv.to}): stop it (keep the amounts)`, ic: '✕', fn: async () => { delete p.conv; await save(); toast('Stopped: the amounts stay as they are and no longer follow the other field.', 5000); } }] : []),
       ...(p.sys === 'rowid' ? [{ t: 'ID # prefix…', ic: '#️⃣', fn: () => idPrefixDialog(d) }] : []),
       ...(p.type === 'number' || p.type === 'formula' ? [null, ...ROLLS.map(([k, l]) => ({ t: l, cur: (p.roll || '') === k, fn: async () => { if (k) p.roll = k; else { delete p.roll; delete p.rollShown; delete p.rollIf; } await save(); if (k) toast(`Parent rows now show the ${ROLL_NAME[k].toLowerCase()} of their sub-items in “${p.name}”; their own values are kept aside.`, 6000); } })),
@@ -5574,7 +5718,7 @@ function wireResize(d, v, cols){
   wrap.addEventListener('pointermove', (e) => {
     if (drag) {
       if (drag.k === 'c') { const w = Math.max(50, Math.round(drag.w0 + e.clientX - drag.x)); drag.col.w = w; colEls[drag.ci].style.width = w + 'px'; table.style.width = (drag.tw0 + w - drag.w0) + 'px'; }
-      else { drag.h = Math.max(24, Math.round(drag.h0 + e.clientY - drag.y)); drag.tr.style.height = drag.h + 'px'; }
+      else { drag.h = Math.max(24, Math.round(drag.h0 + e.clientY - drag.y)); drag.tr.style.height = drag.h + 'px'; drag.tr.style.setProperty('--imgH', Math.max(16, drag.h - 14) + 'px'); }   /* W06n (CX-25: 1.2.1) — pictures follow the row height */
       return;
     }
     if (e.pointerType === 'touch') return;
@@ -6188,8 +6332,12 @@ function formulaDialog(p, d, back, saveLabel, st){
           <label class="small fxLayL">Your layout <input id="fxLayC" placeholder="e.g. [1] ([2])" style="flex:1;font-family:Consolas,monospace"></label>
           <div class="fxPrev" id="fxPrev"></div>
           <div class="small"><b>Look of each amount:</b> its <b>Symbol</b> (NT$, US$…) and its <b>Number</b> can each be B bold, I italic or colored; <b>Between</b> = your own spaces or characters between them. <b>Other</b> = the rest of your layout. The preview above changes as you go:</div><div id="fxParts"></div></div></div></div>
+    <div class="fxCvBox"><b>💱 Currency conversion</b>   <!-- W06n (CX-25: 2.1.1.1–2.1.1.2) -->
+      <label class="tog"><input type="checkbox" id="fxCvOn"> <span><b>On / off:</b> also show this field's amounts in other currencies, inside this same field (today's rates)</span></label>
+      <p class="small muted" style="margin:4px 0">💱 <b>Convert into another currency…</b> makes a <b>new field</b> instead, ❄ Frozen or 〰 Live. It is always in Column ▾ → DB Field for every # Number and ƒ Formula field (also after you take a conversion out). Frozen ↔ Live can be switched there later: <b>Frozen or Live Rate</b>.</p>
+      ${propOf(d, p.id) ? '<button id="fxCvNew">💱 Convert into another currency… (a new field)</button>' : ''}</div>
     <div class="btns"><button id="fxCancel">Cancel</button><button id="fxOk" class="on">${saveLabel || 'Done'}</button></div>`, true);
-  const ta = $('#fxT');
+  const ta = $('#fxT'); let cvOn = !!(nf.to || []).length;
   /* the help card follows the function the cursor is in (its current part in green), or the one under the mouse in the list */
   let hov = null;
   const markFn = (fn) => document.querySelectorAll('#fxFnList .dr').forEach(r => r.classList.toggle('cur', r.dataset.fn === fn));
@@ -6234,6 +6382,7 @@ function formulaDialog(p, d, back, saveLabel, st){
       const ae = document.activeElement;
       if (ae && ae.matches && ae.matches('#fxParts input')) { const tmpD = document.createElement('div'); tmpD.innerHTML = partsHTML; const nw = tmpD.querySelectorAll('.fxPS'); $('#fxParts').querySelectorAll('.fxPS').forEach((el, j) => { if (nw[j]) el.innerHTML = nw[j].innerHTML; }); }
       else $('#fxParts').innerHTML = partsHTML; }
+    $('#fxCvOn').checked = cvOn; $('#fxConvW').firstElementChild.style.display = $('#fxTo').style.display = $('#fxOnly').parentNode.style.display = cvOn ? '' : 'none';
     $('#fxDecV').textContent = nf.dec == null ? 'Auto' : nf.dec + ' dp'; $('#fxSep').checked = nf.sep !== false;
     $('#fxDf').style.display = nf.style === 'date' ? '' : 'none'; $('#fxDf').textContent = '📅 ' + fmtDate(todayIso(), nf.df) + '…';
     const tmp = { ...p, formula: ta.value, nf };
@@ -6248,6 +6397,8 @@ function formulaDialog(p, d, back, saveLabel, st){
   $('#fxDf').onclick = () => { const s = { text: ta.value, nf, name: $('#fxName').value }, tmp = { name: $('#fxName').value || p.name || 'Formula', df: nf.df }; dateFmtDialog(tmp, [], () => { if (tmp.df) nf.df = tmp.df; else delete nf.df; formulaDialog(p, d, back, saveLabel, s); }); };
   $('#fxTo').onclick = (e) => { const b = e.target.closest('[data-to]'); if (!b || b.disabled) return; const k = b.dataset.to, l = (nf.to || []).filter(x => x !== k); if (l.length === (nf.to || []).length) l.push(k); nf.to = curList().filter(x => l.includes(x)); if (!nf.to.length) delete nf.to; show(); };
   $('#fxOnly').onchange = (e) => { nf.only = e.target.checked || undefined; show(); };
+  $('#fxCvOn').onchange = (e) => { cvOn = e.target.checked; if (cvOn && nf.style !== 'currency') nf.style = 'currency'; if (!cvOn) { delete nf.to; delete nf.only; } show(); };
+  if ($('#fxCvNew')) $('#fxCvNew').onclick = () => { $('#fxOk').click(); setTimeout(() => { const q = propOf(d, p.id); if (q) convertDialog(d, q); }, 350); };
   $('#fxLays').onclick = (e) => { const b = e.target.closest('[data-lay]'); if (!b) return; nf.lay = b.dataset.lay === CUR_LAYS[0] ? undefined : b.dataset.lay; show(); };
   $('#fxLayC').oninput = (e) => { const l = e.target.value.trim(); nf.lay = !l || l === CUR_LAYS[0] ? undefined : l; show(); };
   const setPs = (n, fn) => {
@@ -6299,10 +6450,11 @@ function pickOptColor(anchor, cur, done){
 }
 /* ---------- bulk edit (CX-8 additional 3): several fields at once · change text like a bulk file renamer · undo ---------- */
 let lastBulk = null;
-function snapRows(d, rows, label){ lastBulk = { dbId: d.id, label, rows: rows.map(r => ({ id: r.id, title: r.title, props: JSON.parse(JSON.stringify(r.props || {})) })) }; }
+const SNAP_K = ['icon', 'icons', 'noIcon', 'idPx', 'cv'];   /* W06n (CX-25: 5.4.1) — ↶ Undo bulk edit also brings back icons and ID # prefixes */
+function snapRows(d, rows, label){ lastBulk = { dbId: d.id, label, rows: rows.map(r => ({ id: r.id, title: r.title, props: JSON.parse(JSON.stringify(r.props || {})), x: JSON.parse(JSON.stringify(Object.fromEntries(SNAP_K.filter(k => r[k] != null).map(k => [k, r[k]])))) })) }; }
 async function undoBulk(){
   if (!lastBulk) return;
-  const list = lastBulk.rows.map(s => { const r = pages.get(s.id); if (!r) return null; r.title = s.title; r.props = s.props; r.updated = Date.now(); return r; }).filter(Boolean);
+  const list = lastBulk.rows.map(s => { const r = pages.get(s.id); if (!r) return null; r.title = s.title; r.props = s.props; if (s.x) SNAP_K.forEach(k => { if (k in s.x) r[k] = s.x[k]; else delete r[k]; }); r.updated = Date.now(); return r; }).filter(Boolean);
   const lbl = lastBulk.label; lastBulk = null; await savePages(list, list.length); renderDb(); toast(`Undone: ${lbl}.`);
 }
 function setField(p, r, v){
@@ -6334,9 +6486,10 @@ function convertDialog(d, p){
     <div class="fr"><label for="cvFrom">“${esc(p.name)}” is in</label><select id="cvFrom">${opts(f0)}</select></div>
     <div class="fr"><label for="cvTo">Convert into</label><select id="cvTo">${opts(to0)}</select></div>
     <div class="fr"><label for="cvName">New field's name</label><input id="cvName" style="flex:1;min-width:140px"></div>
-    <p class="small" style="margin:10px 0 4px"><b>Which rate?</b></p>
-    <label class="tog small" style="margin:4px 0;align-items:flex-start"><input type="radio" name="cvM" value="frozen" checked> <span><b>❄ Frozen</b>: the rate of the day each amount is entered. It never changes afterward (good for purchases and budgets). Rows already filled in use today's rate.</span></label>
-    <label class="tog small" style="margin:4px 0;align-items:flex-start"><input type="radio" name="cvM" value="live"> <span><b>〰 Live</b>: always today's rate (good for comparing prices). It is a ƒ formula: <code id="cvFx"></code></span></label>
+    <p class="cvQ"><b>Frozen or Live Rate?</b></p>
+    <label class="cvOpt"><input type="radio" name="cvM" value="frozen" checked><span><b>❄ Frozen</b><br><span class="cvD">The rate of the day each amount is entered. It never changes afterward (good for purchases and budgets). Rows already filled in use today's rate.</span></span></label>
+    <label class="cvOpt"><input type="radio" name="cvM" value="live"><span><b>〰 Live</b><br><span class="cvD">Always today's rate (good for comparing prices). It is a ƒ formula: <code id="cvFx"></code></span></span></label>
+    <p class="small muted" style="margin:4px 0">You can switch later: Column ▾ → DB Field → Frozen or Live Rate.</p>
     <div class="btns"><button id="cvCancel">Cancel</button><button id="cvOk" class="on">Make the field</button></div>`);
   const nm = () => { const to = $('#cvTo').value, sym = to === 'USD' ? 'US$' : String(FX_NAME[to] || to).split(' ')[0]; return `${p.name.replace(/\s*\([^)]*\)\s*$/, '')} (${sym === '$' ? to : sym})`; };   /* e.g. Price (NT$), Price (US$), Price (€) */
   const upd = (rename) => { if (rename) $('#cvName').value = nm(); $('#cvFx').textContent = `CURRENCY([${p.name}], "${$('#cvFrom').value}", "${$('#cvTo').value}")`; };
@@ -6358,6 +6511,22 @@ function convertDialog(d, p){
     toast(`Made “${name}”: ${live ? 'always at today’s rate (ƒ formula)' : 'frozen at the rate of the day each amount is entered'}.`, 6000);
   };
 }
+/* W06n (CX-25: 2.1.4) — switch a converted field between ❄ Frozen (a number field that follows its source) and 〰 Live (a CURRENCY formula) */
+const convLive = (p) => { if (!p || p.type !== 'formula') return null; const m = /^\s*CURRENCY\(\s*\[([^\]]+)\]\s*,\s*"(\w+)"\s*,\s*"(\w+)"\s*\)\s*$/i.exec(p.formula || ''); return m ? { name: m[1], from: m[2].toUpperCase(), to: m[3].toUpperCase() } : null; };
+async function convSwitch(d, p, toLive){
+  const rows = [...pages.values()].filter(r => r.rowOf === d.id), ch = [d];
+  if (toLive) {
+    const c = p.conv, sp = propOf(d, c.src); if (!sp) { toast('The field it converts from is gone, so it can’t be made Live.'); return; }
+    p.type = 'formula'; p.formula = `CURRENCY([${sp.name}], "${c.from}", "${c.to}")`; p.nf = { ...(p.nf || {}), style: 'currency', cur: c.to }; delete p.conv;
+    rows.forEach(r => { if (r.cv && p.id in r.cv) { const o = { ...r.cv }; delete o[p.id]; if (Object.keys(o).length) r.cv = o; else delete r.cv; ch.push(r); } });
+  } else {
+    const m = convLive(p), sp = m && d.db.props.find(x => x.name === m.name); if (!sp) { toast('Can’t find the field this formula converts from.'); return; }
+    p.type = 'number'; delete p.formula; p.nf = { ...(p.nf || {}), style: 'currency', cur: m.to }; p.conv = { src: sp.id, from: m.from, to: m.to };
+    rows.forEach(r => { if (r.cv) { const o = { ...r.cv }; delete o[p.id]; r.cv = o; } const before = JSON.stringify(r.props || {}); if (r.props) { r.props = { ...r.props }; delete r.props[p.id]; } convRow(d, r); if (JSON.stringify(r.props || {}) !== before || r.cv) ch.push(r); });
+  }
+  d.updated = Date.now(); await savePages(ch); renderAllDbs();
+  toast(toLive ? `“${p.name}” is now 〰 Live: always today’s rate.` : `“${p.name}” is now ❄ Frozen: every row keeps today’s rate until its amount changes.`, 6000);
+}
 function bulkDialog(d, ids){
   const rows = ids.map(id => pages.get(id)).filter(live); if (!rows.length) { toast('Tick one or more rows first.'); return; }
   const fields = d.db.props.filter(p => !p.hidden && !p.sys), hasId = !!propOf(d, 'rowid');   /* W06m: Created / Last edited / ID # are filled in by Cortex */
@@ -6377,7 +6546,7 @@ function bulkDialog(d, ids){
   modal(`<h3>✏️ Bulk edit · ${rows.length} row${rows.length === 1 ? '' : 's'}</h3>
     <p class="small muted" style="margin-top:0">Change as many fields as you like. A field you change gets a green tick, and only ticked fields are written, to all ${rows.length} selected row(s). Untick a field to leave it alone.</p>
     <p><button id="bkTx">✂ Change text inside a field… <span class="small muted">(replace, add, remove, spaces, capitals, numbering)</span></button></p>
-    <div id="bkList"><div class="bkRow" data-icon><input type="checkbox" data-on title="Change the icons"><span>🖼 Icon</span><div class="v"><button id="bkIcPick" title="Choose the icon for every selected row">Choose icon…</button><span id="bkIcShow" class="small muted">not chosen yet</span></div></div>${hasId ? `<div class="bkRow" data-idpx><input type="checkbox" data-on title="Change the ID # prefix of these rows"><span>#️⃣ ID # prefix</span><div class="v"><input type="text" data-v maxlength="16" placeholder="for these rows (empty = the database's prefix)" style="flex:1;min-width:120px"></div></div>` : ""}${fields.map(p => `<div class="bkRow" data-p="${p.id}"><input type="checkbox" data-on title="Change this field"><span>${PICON[p.type]} ${esc(p.name)}</span><div class="v">${ed(p)}</div></div>`).join('')}</div>
+    <div id="bkList"><div class="bkRow" data-icon><input type="checkbox" data-on title="Change the icons"><span>🖼 Icon</span><div class="v"><button id="bkIcPick" title="Choose the icon for every selected row">Choose icon…</button><span id="bkIcShow" class="small muted">not chosen yet</span></div></div>${hasId ? `<div class="bkRow" data-idpx><input type="checkbox" data-on title="Change the ID # prefix of these rows"><span>#️⃣ ID # prefix</span><div class="v"><select data-pxm><option value="set">Set to</option><option value="back">↺ Back to the database's prefix (${esc((propOf(d, 'rowid') || {}).px || 'none')})</option></select><input type="text" data-v maxlength="16" placeholder="this prefix for these rows" style="flex:1;min-width:120px"></div></div>` : ""}${fields.map(p => `<div class="bkRow" data-p="${p.id}"><input type="checkbox" data-on title="Change this field"><span>${PICON[p.type]} ${esc(p.name)}</span><div class="v">${ed(p)}</div></div>`).join('')}</div>
     <div class="btns"><button id="bkCancel">Cancel</button><button id="bkOk" class="on">Apply to ${rows.length} row${rows.length === 1 ? '' : 's'}</button></div>`, true);
   const list = $('#bkList');
   const tick = (row, on) => { row.querySelector('[data-on]').checked = on; row.classList.toggle('on', on); };
@@ -6397,7 +6566,7 @@ function bulkDialog(d, ids){
     if (todo.some(r => r.hasAttribute('data-icon')) && bkIc == null) { toast('Choose the icon first (or untick 🖼 Icon).'); return; }
     for (const rowEl of todo) {
       if (rowEl.hasAttribute('data-icon')) { rows.forEach(r => putIcons(r, bkIc)); continue; }
-      if (rowEl.hasAttribute('data-idpx')) { const px = rowEl.querySelector('[data-v]').value.trim(); rows.forEach(r => { const o = { ...(r.idPx || {}) }; if (px) o.rowid = px; else delete o.rowid; if (Object.keys(o).length) r.idPx = o; else delete r.idPx; }); continue; }   /* W06m (CX-24: 4.5.1) */
+      if (rowEl.hasAttribute('data-idpx')) { const px = rowEl.querySelector('[data-pxm]').value === 'back' ? '' : rowEl.querySelector('[data-v]').value.trim(); rows.forEach(r => { const o = { ...(r.idPx || {}) }; if (px) o.rowid = px; else delete o.rowid; if (Object.keys(o).length) r.idPx = o; else delete r.idPx; }); continue; }   /* W06m (CX-24: 4.5.1) */
       const p = propOf(d, rowEl.dataset.p), inp = rowEl.querySelector('[data-v]');
       if (p.type === 'multi' || p.type === 'relation') {
         const mode = rowEl.querySelector('[data-m]').value, picked = [...rowEl.querySelectorAll('[data-o]:checked')].map(x => x.dataset.o);
@@ -6563,7 +6732,7 @@ function renderProps(){
   const subs = rowKids(r.id);
   const from = [...pages.values()].filter(x => live(x) && x.rowOf && x.id !== r.id && Object.entries(x.props || {}).some(([pid, v]) => Array.isArray(v) && v.includes(r.id) && isDb(pages.get(x.rowOf)) && (propOf(pages.get(x.rowOf), pid) || {}).type === 'relation'));
   const imP = d.db.props.find(p => p.type === 'image' && /^(https?:|data:image\/)/i.test(String(rv(p, r) || ''))), lnP = d.db.props.find(p => p.type === 'url' && rv(p, r));   /* W06m (CX-24: 2.3) — the row's picture at the top; a tap opens its web link */
-  host.innerHTML = `${imP ? `<a class="pCover"${lnP ? ` href="${esc(rv(lnP, r))}" target="_blank" rel="noopener" title="Open ${esc(rv(lnP, r))}"` : ''}><img src="${esc(rv(imP, r))}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ''}<div class="pIn">in <a data-open="${d.id}">${iconHTML(d)} ${esc(titleOf(d))}</a></div>
+  host.innerHTML = `${imP ? `<a class="pCover"${lnP ? ` href="${esc(rv(lnP, r))}" target="_blank" rel="noopener" title="Open ${esc(rv(lnP, r))}"` : ''}><img src="${esc(rv(imP, r))}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><button class="zoomB" data-zoom="${esc(rv(imP, r))}" title="View larger (zoom)">🔍</button></a>` : ''}<div class="pIn">in <a data-open="${d.id}">${iconHTML(d)} ${esc(titleOf(d))}</a></div>
     ${d.db.props.filter(p => p.type !== 'title' && !p.hidden).map(p => `<div class="pRow"><div class="pName">${PICON[p.type]} ${esc(p.name)}</div><div class="pVal cell ${p.type}" data-p="${p.id}" tabindex="0">${(p.sys === 'rowid' ? esc(idText(p, r)) : valHTML(p, rv(p, r))) || '<span class="muted">Empty</span>'}</div></div>`).join('')}
     <div class="pSubs"><b>Sub-items (${subs.length}):</b> ${subs.map(s => `<a data-open="${s.id}">${iconHTML(s)} ${esc(titleOf(s))}</a>`).join('')}<a data-act="addSub">＋ Add a sub-item</a></div>
     ${from.length ? `<div class="pSubs"><b>Linked from:</b> ${from.map(x => `<a data-open="${x.id}">${iconHTML(x)} ${esc(titleOf(x))}</a>`).join('')}</div>` : ''}`;
@@ -6814,8 +6983,16 @@ document.addEventListener('paste', (e) => {
    YouTube: the picture comes from the video's number; the title from YouTube's own oEmbed service (asked only for YouTube links). */
 const CLIP_WIN = window.name === 'cortexClip' && /^#clip=/.test(location.hash);   /* the small window the bookmark button opens */
 const ytId = (u) => { const m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([\w-]{11})/i.exec(String(u || '')); return m ? m[1] : null; };
-async function clipFill(c){
-  const id = ytId(c.u); if (!id) return c;
+/* W06n (CX-25: 3.5.1) — other sites: their name, description and picture can't be read from inside Cortex (the browser blocks it), so only when you
+   tap ✨ Fill in (or tick Always) the link is sent to microlink.io, a free outside service (about 50 links a day), which reads the page and answers. */
+async function webFill(c){
+  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const j = await (await fetch('https://api.microlink.io/?url=' + encodeURIComponent(c.u), { signal: ac.signal })).json(); const x = j && j.status === 'success' && j.data;
+    if (!x) return { ...c, err: (j && j.message) || 'no answer' };
+    return { ...c, t: c.t && c.t !== c.u ? c.t : (x.title || c.t), d: c.d || x.description || '', i: c.i || (x.image && x.image.url) || (x.logo && x.logo.url) || '', ok: true };
+  } catch (e) { return { ...c, err: e.name === 'AbortError' ? 'no answer in 15 seconds; a second try is often faster' : 'not reachable (offline?)' }; }
+}
+async function clipFill(c, web){
+  const id = ytId(c.u); if (!id) return web && /^https?:\/\//i.test(c.u) ? webFill(c) : c;
   c.i = c.i && !/ytimg|youtube/.test(c.i) ? c.i : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
   if (c.t2 && /youtube/i.test(c.t2)) c.t = c.t2.replace(/^\(\d+\)\s*/, '').replace(/\s*-\s*YouTube\s*$/i, '').trim() || c.t;
   if (!c.t || c.t === c.u || /^YouTube$/i.test(c.t)) {
@@ -6843,13 +7020,26 @@ function clipFieldEd(p, v){
   }
 }
 const clipTargets = (d) => ({ link: d.db.props.find(p => p.type === 'url'), pic: d.db.props.find(p => p.type === 'image'), desc: d.db.props.find(p => p.type === 'text' && /^(desc|description|summary)/i.test(p.name)) });
+/* W06n (CX-25: 3.1.4) — the database "🔗 Online Resources" (was Web clips): headings in FULL CAPS, STATUS and PRIO 2nd and 3rd, F/U tick */
+function onlineResDef(){
+  const R = '#ff1744', Y = '#ffea00', G = '#00e676', def = newDbDef([], ''), f = (name, type, x) => ({ id: newId(), name, type, ...(x || {}) });
+  def.props[0].name = 'NAME';
+  def.props.splice(1, 0, f('STATUS', 'select', { opts: [{ n: '1) To Review', c: R }, { n: '2) In Progress', c: Y }, { n: '3) Reviewed', c: G }] }),
+    f('PRIO', 'select', { opts: [{ n: '1) HIGH', c: G }, { n: '2) NORMAL', c: Y }, { n: '3) LOW', c: R }] }),
+    f('LINK', 'url'), f('THUMBNAIL', 'image'), f('DESCRIPTION', 'text'), f('TAGS', 'multi', { opts: [] }), f('F/U', 'check'));
+  def.props.forEach(p => { if (p.sys) p.name = p.name.toUpperCase(); });
+  const v = def.views[0]; v.cols = []; ensureCols(v, { db: def });
+  const W = { STATUS: 130, PRIO: 110, LINK: 170, THUMBNAIL: 140, DESCRIPTION: 240, 'F/U': 70, 'ID #': 80, CREATED: 160, 'LAST EDITED': 160 };
+  v.cols.forEach(c => { const p = def.props.find(x => x.id === c.id); if (p && W[p.name]) c.w = W[p.name]; });
+  return def;
+}
 async function clipDialog(c0, dbId){
   const c = { u: '', t: '', d: '', i: '', ...c0 };
   const dbs = [...pages.values()].filter(x => live(x) && isDb(x)).sort((a, b) => titleOf(a).localeCompare(titleOf(b), undefined, { sensitivity: 'base' }));
   const S = settings.clip = settings.clip || { defs: {} }; S.defs = S.defs || {};
   let cur = dbId || (dbs.some(x => x.id === S.last) ? S.last : dbs[0] ? dbs[0].id : 'new');
   const fieldsHTML = () => {
-    const d = pages.get(cur); if (!isDb(d)) return '<p class="small muted">A new database “🔗 Web clips” is made, with the fields Link, Thumbnail, Description and Tags.</p>';
+    const d = pages.get(cur); if (!isDb(d)) return '<p class="small muted">A new database “🔗 Online Resources” is made, with the fields NAME, STATUS, PRIO, LINK, THUMBNAIL, DESCRIPTION, TAGS and F/U.</p>';
     const T = clipTargets(d), skip = new Set([T.link, T.pic, T.desc].filter(Boolean).map(p => p.id)), defs = S.defs[d.id] || {};
     const fl = d.db.props.filter(p => p.type !== 'title' && !p.sys && !skip.has(p.id) && !['formula', 'relation', 'url', 'image'].includes(p.type) && !p.hidden);
     const add = [!T.link && '🔗 Link', !T.pic && '🖼 Thumbnail'].filter(Boolean);
@@ -6862,12 +7052,24 @@ async function clipDialog(c0, dbId){
     <div class="fr"><label for="clT">Name</label><input id="clT" value="${esc(c.t)}" placeholder="the page's title" style="flex:1;min-width:160px"></div>
     <div class="fr"><label for="clD">Description</label><textarea id="clD" rows="2" style="flex:1;min-width:160px">${esc(c.d || '')}</textarea></div>
     <div class="fr"><label for="clI">Thumbnail</label><input id="clI" value="${esc(c.i || '')}" placeholder="a picture's web address (optional)" style="flex:1;min-width:160px"></div>
-    <div class="fr"><label for="clDb">Save into</label><select id="clDb" style="flex:1;min-width:160px">${dbs.map(x => `<option value="${x.id}" ${x.id === cur ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}<option value="new" ${cur === 'new' ? 'selected' : ''}>＋ A new database: 🔗 Web clips</option></select></div>
+    <div id="clWeb" class="clWeb small" style="display:none"><span id="clWebMsg">Cortex can't read this site's name and picture by itself.</span> <button id="clWebGo">✨ Fill in from the web page</button>
+      <label class="tog"><input type="checkbox" id="clWebAuto" ${S.web ? 'checked' : ''}> Always (don't ask)</label><br><span class="muted">This sends the link (only the link) to <b>microlink.io</b>, a free outside service (about 50 links a day).</span></div>
+    <div class="fr"><label for="clDb">Save into</label><select id="clDb" style="flex:1;min-width:160px">${dbs.map(x => `<option value="${x.id}" ${x.id === cur ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}<option value="new" ${cur === 'new' ? 'selected' : ''}>＋ A new database: 🔗 Online Resources</option></select></div>
     <div id="clF">${fieldsHTML()}</div>
     <div class="btns"><button id="clCancel">Cancel</button>${CLIP_WIN ? '' : '<button id="clOpen">Save and open</button>'}<button id="clOk" class="on">Save</button></div>`, true);
   const pic = () => { const u = $('#clI').value.trim(); $('#clPic').innerHTML = /^https?:/i.test(u) ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''; };
   pic(); $('#clI').oninput = pic;
-  let tmr = 0; const look = async () => { const u = $('#clU').value.trim(); if (!/^https?:\/\//i.test(u)) return; const x = await clipFill({ u, t: $('#clT').value.trim(), i: $('#clI').value.trim(), d: $('#clD').value.trim() }); if (!$('#clU') || $('#clU').value.trim() !== u) return; if (x.t && !$('#clT').value.trim()) $('#clT').value = x.t; if (x.i && !$('#clI').value.trim()) { $('#clI').value = x.i; pic(); } if (x.d && !$('#clD').value.trim()) $('#clD').value = x.d; };
+  let tmr = 0; const look = async (web) => {
+    const u = $('#clU').value.trim(); if (!/^https?:\/\//i.test(u)) { $('#clWeb').style.display = 'none'; return; }
+    const need = () => !ytId(u) && (!$('#clT').value.trim() || !$('#clI').value.trim());
+    web = web === true || (S.web && need()); if (web) { $('#clWeb').style.display = ''; $('#clWebMsg').textContent = '⏳ Asking microlink.io…'; }
+    const x = await clipFill({ u, t: $('#clT').value.trim(), i: $('#clI').value.trim(), d: $('#clD').value.trim() }, web); if (!$('#clU') || $('#clU').value.trim() !== u) return;
+    if (x.t && !$('#clT').value.trim()) $('#clT').value = x.t; if (x.i && !$('#clI').value.trim()) { $('#clI').value = x.i; pic(); } if (x.d && !$('#clD').value.trim()) $('#clD').value = x.d;
+    $('#clWeb').style.display = web || need() ? '' : 'none';
+    $('#clWebMsg').textContent = web ? (x.ok ? '✓ Filled in from the web page by microlink.io.' : `⚠ microlink.io couldn't read it (${x.err || 'no answer'}). Fill in the name yourself, or try again.`) : 'Cortex can\'t read this site\'s name and picture by itself.';
+  };
+  $('#clWebGo').onclick = () => look(true);
+  $('#clWebAuto').onchange = (e) => { S.web = e.target.checked || undefined; saveSettings(); if (S.web) look(true); };
   $('#clU').oninput = () => { clearTimeout(tmr); tmr = setTimeout(look, 500); };
   if (c.u) look();
   $('#clDb').onchange = (e) => { cur = e.target.value; $('#clF').innerHTML = fieldsHTML(); };
@@ -6876,7 +7078,8 @@ async function clipDialog(c0, dbId){
     let u = $('#clU').value.trim(); if (!u) { toast('Paste or type the web address first.'); return; } if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u;
     const t = $('#clT').value.trim() || u.replace(/^https?:\/\/(www\.)?/, ''), desc = $('#clD').value.trim(), img = $('#clI').value.trim();
     let d = pages.get(cur); const ch = [];
-    if (!isDb(d)) { const par = pages.get(currentId), pid = par && live(par) && !par.rowOf ? par.id : null; d = { ...makePage(pid, 'Web clips'), icon: '🔗', db: newDbDef(['url', 'thumb', 'desc', 'tags'], ''), style: { width: 'wide' } }; const L = d.db.props.find(p => p.type === 'url'); if (L) L.name = 'Link'; if (pid) { par.open = true; ch.push(par); } }
+    let fresh = null;
+    if (!isDb(d)) { const par = pages.get(currentId), pid = par && live(par) && !par.rowOf ? par.id : null; d = { ...makePage(pid, 'Online Resources'), icon: '🔗', db: onlineResDef(), style: { width: 'wide' } }; fresh = d; if (pid) { par.open = true; ch.push(par); } }
     const T = clipTargets(d);
     const addP = (name, type) => { const np = { id: newId(), name: uniqueName(d, name), type }; d.db.props.splice(1, 0, np); return np; };
     const L = T.link || addP('Link', 'url'), P = T.pic || addP('Thumbnail', 'image'), D = T.desc || (desc ? addP('Description', 'text') : null);
@@ -6889,6 +7092,7 @@ async function clipDialog(c0, dbId){
       if (p.type === 'multi') v = [...el.querySelectorAll('[data-o]:checked')].map(x => x.dataset.o); else if (p.type === 'check') v = el.checked || null; else if (p.type === 'number') v = el.value.trim() === '' ? null : +el.value; else v = el.value.trim() || null;
       if (!isEmpty(v) && !(Array.isArray(v) && !v.length)) { r.props[p.id] = v; defs[p.id] = v; }
     });
+    if (fresh) { const st = d.db.props.find(p => p.name === 'STATUS'), pr = d.db.props.find(p => p.name === 'PRIO'); if (st) defs[st.id] = r.props[st.id] = '1) To Review'; if (pr) defs[pr.id] = r.props[pr.id] = '2) NORMAL'; S.defs[d.id] = defs; }
     convRow(d, r);
     if ($('#clRem') && $('#clRem').checked) S.defs[d.id] = defs;
     S.last = d.id; saveSettings();
@@ -6915,12 +7119,68 @@ function clipBookmarklet(){
   const js = `(()=>{const q=s=>{const e=document.querySelector(s);return e?e.content:''};const c={u:location.href,t:q('meta[property="og:title"]')||document.title,t2:document.title,d:q('meta[property="og:description"]')||q('meta[name="description"]'),i:q('meta[property="og:image"]')};window.open(${JSON.stringify(app)}+'#clip='+encodeURIComponent(JSON.stringify(c)),'cortexClip','width=560,height=760')})()`;
   return 'javascript:' + encodeURIComponent(js).replace(/%2C/g, ',').replace(/%3A/g, ':').replace(/%3D/g, '=').replace(/%2F/g, '/');
 }
+/* W06n (CX-25: 1.2.2, 3.1.4.2) — a picture in a table: a click opens the row's web page (its first 🔗 link field; none → it shows larger);
+   🔍 in its corner shows it larger with zoom (− / slider / ＋, mouse wheel, two-finger pinch, drag to move), and ✎ there changes its address. */
+function rowLinkOf(el){
+  const tr = el.closest('tr[data-id]'), r = tr ? pages.get(tr.dataset.id) : el.closest('#propsHost') ? pages.get(currentId) : null;
+  const d = r && pages.get(r.rowOf); if (!isDb(d)) return { r, d: null, link: '' };
+  const lp = d.db.props.find(p => p.type === 'url' && rv(p, r)); return { r, d, link: lp ? String(rv(lp, r)) : '' };
+}
+document.addEventListener('click', (e) => {
+  const z = e.target.closest('[data-zoom]'), im = !z && e.target.closest('img.cellImg'); if (!z && !im) return;
+  e.preventDefault(); e.stopPropagation();
+  const el = z || im, { r, d, link } = rowLinkOf(el), td = el.closest('td.cell, .pVal.cell'), p = d && td ? propOf(d, td.dataset.p) : null;
+  const edit = p && r && !p.sys ? () => { if (d.locked) { lockedNow(); return; } editValue(d, p, r, td, td.closest('#propsHost') ? renderProps : renderDb); } : null;
+  if (im && link) { window.open(link, '_blank', 'noopener'); return; }
+  picView(z ? z.dataset.zoom : im.src, link, edit);
+}, true);
+function picView(src, link, edit){
+  document.querySelector('#picV')?.remove();
+  const w = document.createElement('div'); w.id = 'picV';
+  w.innerHTML = `<div class="pvBar"><button data-z="-" title="Smaller">−</button><input type="range" id="pvR" min="10" max="400" step="5" title="Size"><button data-z="+" title="Larger">＋</button><span id="pvP" class="pvP"></span><button data-z="fit" title="Fit the screen">⤢ Fit</button><button data-z="1" title="Actual size">1:1</button>
+    ${link ? `<a class="pvBtn" href="${esc(link)}" target="_blank" rel="noopener" title="${esc(link)}">🔗 Open the web page</a>` : ''}${edit ? '<button data-z="ed" title="Change the picture\'s web address">✎ Change address</button>' : ''}<span class="grow"></span><button data-z="x" class="pvX" title="Close (Esc)">✕</button></div>
+    <div class="pvBody"><img src="${esc(src)}" alt="" referrerpolicy="no-referrer" draggable="false"></div>`;
+  document.body.appendChild(w);
+  const body = w.querySelector('.pvBody'), img = w.querySelector('img'); let z = 1, fit = 1;
+  const set = (nz, cx, cy) => {
+    nz = Math.max(0.1, Math.min(4, nz)); const r0 = body.getBoundingClientRect(), ox = (cx ?? r0.width / 2), oy = (cy ?? r0.height / 2);
+    const fx = (body.scrollLeft + ox) / (img.offsetWidth || 1), fy = (body.scrollTop + oy) / (img.offsetHeight || 1);
+    z = nz; img.style.width = Math.round(img.naturalWidth * z) + 'px'; $('#pvR').value = Math.round(z * 100); $('#pvP').textContent = Math.round(z * 100) + '%';
+    body.scrollLeft = fx * img.offsetWidth - ox; body.scrollTop = fy * img.offsetHeight - oy;
+  };
+  const doFit = () => { const r0 = body.getBoundingClientRect(); fit = Math.min((r0.width - 16) / (img.naturalWidth || 1), (r0.height - 16) / (img.naturalHeight || 1)); set(fit); };
+  if (img.complete && img.naturalWidth) doFit(); else img.onload = doFit;
+  img.onerror = () => { body.innerHTML = '<p style="color:#fff">🖼 The picture could not be loaded.</p>'; };
+  const close = () => { w.remove(); document.removeEventListener('keydown', key, true); };
+  const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  document.addEventListener('keydown', key, true);
+  w.querySelector('.pvBar').onclick = (e) => { const b = e.target.closest('[data-z]'); if (!b) return; const k = b.dataset.z;
+    if (k === 'x') close(); else if (k === 'ed') { close(); edit(); } else if (k === 'fit') doFit(); else if (k === '1') set(1); else set(z * (k === '+' ? 1.25 : 0.8)); };
+  $('#pvR').oninput = (e) => set(+e.target.value / 100);
+  body.onclick = (e) => { if (e.target === body) close(); };
+  body.addEventListener('wheel', (e) => { e.preventDefault(); const r0 = body.getBoundingClientRect(); set(z * (e.deltaY < 0 ? 1.15 : 0.87), e.clientX - r0.left, e.clientY - r0.top); }, { passive: false });
+  img.ondblclick = (e) => { const r0 = body.getBoundingClientRect(); set(z < fit * 1.5 ? fit * 2.5 : fit, e.clientX - r0.left, e.clientY - r0.top); };
+  const pts = new Map(); let pinch = null, pan = null;
+  body.onpointerdown = (e) => { if (e.target !== img) return; body.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z }; pan = null; } else pan = { x: e.clientX, y: e.clientY, sl: body.scrollLeft, st: body.scrollTop }; };
+  body.onpointermove = (e) => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && pts.size === 2) { const [a, b] = [...pts.values()], r0 = body.getBoundingClientRect(); set(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / (pinch.d || 1), (a[0] + b[0]) / 2 - r0.left, (a[1] + b[1]) / 2 - r0.top); }
+    else if (pan) { body.scrollLeft = pan.sl - (e.clientX - pan.x); body.scrollTop = pan.st - (e.clientY - pan.y); } };
+  body.onpointerup = body.onpointercancel = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null; };
+}
 function clipHelpDialog(){
   modal(`<h3>🔖 Save web pages into Cortex</h3>
-    <p class="small"><b>DT (Opera, Chrome, Edge, Firefox):</b> drag this button onto your bookmarks bar:</p>
+    ${/\bOPR\//.test(navigator.userAgent) ? '<p class="small clOpera"><b>You are in Opera:</b> dragging the button makes a broken bookmark there (it opens “about:blank#blocked”). Use the Opera steps below instead.</p>' : ''}
+    <p class="small"><b>DT · Chrome and Edge:</b> drag this button onto your bookmarks bar:</p>
     <p style="text-align:center"><a class="clBm" href="${esc(clipBookmarklet())}" onclick="event.preventDefault()" title="Drag me to the bookmarks bar">🔖 Save to Cortex</a></p>
-    <p class="small muted">Then, on any page (a YouTube video too), click it: a small Cortex window opens with the page's name, link, description and picture. Pick the database, fill in your fields, Save. Your last database and its field values are remembered.<br>
-    Opera: if the bookmarks bar is hidden, open Settings, search “bookmarks bar” and turn it on. Can't drag? <button id="clCopy" class="plain">📋 Copy the button's code</button>, then make a new bookmark and paste it as the address.</p>
+    <p class="small muted">Then, on any page (a YouTube video too), click it: a small Cortex window opens with the page's name, link, description and picture. Pick the database, fill in your fields, Save. Your last database and its field values are remembered.</p>
+    <div class="small clOperaSteps"><b>DT · Opera:</b> if you dragged the button before, delete that bookmark first (right-click it → Delete).
+      <ol style="margin:4px 0;padding-left:22px">
+        <li><button id="clCopy">📋 Copy the button's code</button></li>
+        <li>On any web page, press <b>Ctrl+D</b> (Mac: ⌘D). Name it <b>Save to Cortex</b>, choose the folder <b>Bookmarks bar</b>, and save.</li>
+        <li>Right-click the new bookmark on the bar → <b>Edit…</b> → click in the address (URL) box → select all (Ctrl+A) → paste (Ctrl+V) → Save.</li>
+      </ol>
+      <span class="muted">If the bookmarks bar is hidden: Opera Settings → search “bookmarks bar” → turn it on. Still blocked? In Opera use the paste route below: copy the page's address (Ctrl+L, Ctrl+C), then paste it on a Cortex table.</span></div>
     <p class="small"><b>Android:</b> add Cortex to your home screen (Chrome: ⋮ → Add to home screen / Install app). Then, in YouTube, Opera or any app: <b>Share → Cortex</b>. (If Cortex is already installed and isn't in the Share list, remove it from the home screen and add it again.)</p>
     <p class="small"><b>Anywhere:</b> paste a web address on a table (click the table first), or ⋯ → 🔗 Save a web page…</p>
     <div class="btns"><button id="clHClose" class="on">Close</button></div>`);
@@ -7392,6 +7652,9 @@ async function aboutDialog(){
       <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo whichever you changed last: the page text (typing, new lines, block moves) or a database table (a cell, a tick, a row's name or icon, a new row, a move, Move to Trash). Each one shows a pop-up naming what was undone or redone. With the cursor in the title or in a cell being typed in, they undo that box's typing. The table history lasts until the app is closed.</li>
       <li>W06i: the side panel's edge has a handle (drag it; double-click resets), now also on phones and narrow windows. Tab icons: size and backing (⚙ Settings, or the tab menu → Tab icons); Auto backing puts a plate behind an icon only where it would blend into its tab.</li>
       <li>W06i: in a table, a row's icon sits right before its name (rows with no icon of their own keep no space for one). The sub-item pill folds and opens the row (▸ / ▾): orange = direct sub-items; violet, when different = the lowest rows, which the totals count.</li>
+      <li>W06n: ⛶ (table toolbar) = full screen: only the records, with a slim bar: ✕ · the view ▾ (all views, each with ⋯) · 🔍 TABLE (double-tap or hold = the big search) · 🔍 ALL. The headings stay on top while you scroll.</li>
+      <li>W06n: pictures in a table follow the column width and row height; a click opens the row's web page, 🔍 shows it larger (zoom, pinch, drag). ✨ Fill in a pasted link's name and picture (microlink.io, only when you ask or tick Always). New database “🔗 Online Resources” with STATUS, PRIO and F/U.</li>
+      <li>W06n: 💱 Frozen or Live Rate can be switched (Column ▾ → DB Field), and every ƒ field offers Convert. ID #: leading zeros (Database ⋯ → ID # prefix…). ↶ Undo (and Undo bulk edit) bring back ID # prefixes; Bulk edit → ↺ Back to the database's prefix.</li>
       <li>W06m: 🔗 Save web pages as database rows: the 🔖 “Save to Cortex” bookmark button (DT; ⚙ Settings → Databases), Android Share → Cortex, or paste a web address on a table (also ⋯ → 🔗 Save a web page…). YouTube links get their picture and title by themselves. New 🖼 Picture field type (a Thumbnail shows in the cell and at the top of the row's page).</li>
       <li>W06m: every database has 📅 Created, 🕓 Last edited and #️⃣ ID # fields (hidden; ⚙ DB Fields shows them). ID # prefix: Database ⋯ → ID # prefix…, or ✏️ Bulk edit for some rows. ⚙ Settings → Databases → New databases start with… (fields, ⠿ order, prefix). Database ⋯ → Icon for new rows (no icon by default).</li>
       <li>W06m: Column ▾ → DB Field → 💱 Convert into another currency… (❄ frozen at the day's rate, or 〰 live). ⋯ and ＋ menus: 📷 Take a photo, 🖼 Pictures from this device. The version shows in the browser tab.</li>
