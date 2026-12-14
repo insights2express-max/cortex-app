@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W06o</title>
+<title>Cortex W06p</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -837,6 +837,24 @@ body.dbFull #dbHost .dbWrap{max-height:calc(100dvh - 48px - 44px);border-radius:
 .fsVRow .fsVN{flex:1;overflow-wrap:anywhere}
 .srRows{display:flex;gap:6px;align-items:flex-start;margin:4px 0 8px}
 #propsHost .pVal .imgBox{max-width:260px}
+/* ===== W06p ===== */
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}   /* CX-27: 5.1.1.1 — one ✕ per search box (Cortex's own) */
+input[type=search].active{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
+.sxW{position:relative;display:flex;align-items:center;min-width:0}
+.sxW>input{flex:1;min-width:0;width:100%;padding-right:30px}
+.sxW>.sxX{position:absolute;right:3px;top:50%;transform:translateY(-50%);min-height:24px;height:24px;padding:0 6px;border:0;background:transparent;display:none;color:var(--green-ink);font-weight:700}
+.sxW>input.active+.sxX{display:block}
+#pdList .dr input[data-k=px]{flex:none;width:96px!important;min-width:72px!important}   /* CX-27: 4.2.1 — the ID # prefix box keeps its width */
+#pdList .dr select[data-k=pad]{max-width:120px}
+/* About: CX-27: 1.1.1–1.1.3 — no inner ▸ (the triangle is the chevron), Tips in groups, a ✕ that stays at the top */
+#modalBox details.about>summary,#modalBox details.abG>summary{font-weight:700;margin:8px 0;cursor:pointer}
+details.abG{margin:2px 0 2px 14px}
+details.abG>summary{font-weight:600!important}
+details.abG ul{margin:4px 0 8px;padding-left:20px}
+.mSrch .mClose{flex:none;min-width:38px;font-weight:700}
+/* pictures: CX-27: 6.1.2 — dropping onto a folded toggle's title line */
+.tiptap a[data-note]::after{content:" 🗒";font-size:.85em}
+.dropInto{outline:3px solid var(--green)!important;outline-offset:2px;border-radius:6px}
 </style>
 <style id="listCss"></style>
 </head>
@@ -858,14 +876,14 @@ body.dbFull #dbHost .dbWrap{max-height:calc(100dvh - 48px - 44px);border-radius:
   <button id="fsExit" title="Leave full screen (Esc)">✕</button>
   <button id="fsView" title="Views: tap to see them all"><span id="fsViewN"></span><span class="fsCar">▾</span></button>
   <span class="grow"></span>
-  <button id="fsQ" title="Search this table · double-tap or hold: the big search with every option">🔍<small>TABLE</small></button>
+  <button id="fsQ" title="Search this DB Table · double-tap or hold: the big search with every option">🔍<small>DB TABLE</small></button>
   <button id="fsAll" title="Search all of Cortex: pages, their text, database rows">🔍<small>ALL</small></button>
   <div id="fsSearch"><input id="fsIn" type="search" autocomplete="off"><button id="fsX" title="Cancel: back to where you were">✕</button></div>
 </div>
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06o</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06p</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -959,8 +977,8 @@ body.dbFull #dbHost .dbWrap{max-height:calc(100dvh - 48px - 44px);border-radius:
 <div id="calPop" class="pop"></div>
 <div id="menuPop" class="pop"></div>
 <div id="linkCard" class="pop">
-  <div id="lcUrl"></div>
-  <div class="row"><button id="lcOpen" class="on">↗ Open</button><button id="lcCopy">⧉ Copy</button><button id="lcEdit">✎ Edit</button><button id="lcRemove">✕ Remove</button></div>
+  <div id="lcUrl"></div><div id="lcNote" class="small" style="margin-top:4px;white-space:pre-wrap"></div>
+  <div class="row"><button id="lcOpen" class="on">↗ Open</button><button id="lcCopy">⧉ Copy</button><button id="lcEdit" title="Edit its text, web address and note">✎ Edit</button><button id="lcRemove">✕ Remove</button></div>
   <div class="muted small" style="margin-top:6px">DT: Ctrl+click a link (or click with the mouse wheel) to open it in a background tab.</div>
 </div>
 <div id="blockHandle"><button id="bhAdd" title="Add a line below (Alt+click: above)">＋</button><button id="bhDrag" draggable="true" title="Click: menu · press and drag: move this block (MB: tap = menu · touch and hold, then slide = move)">⠿</button></div>
@@ -1001,7 +1019,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06o'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W06p'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1252,7 +1270,7 @@ function histBtns(){
   /* W06j (CX-19: 10.2.1) — each database's own ↶ ↷ (its steps only) */
   document.querySelectorAll('[data-act="dbUndo"],[data-act="dbRedo"]').forEach(b => {
     const u = b.dataset.act === 'dbUndo', e = histLast(u ? 'undo' : 'redo', b.dataset.db);
-    b.disabled = !e; b.title = (u ? 'Undo in this table' : 'Redo in this table') + (e ? `: ${e.label}` : ' (nothing yet)');
+    b.disabled = !e; b.title = (u ? 'Undo in this DB Table' : 'Redo in this DB Table') + (e ? `: ${e.label}` : ' (nothing yet)');
   });
 }
 const histLast = (kind, dbId) => { const st = kind === 'undo' ? dbHist.undo : dbHist.redo; for (let i = st.length - 1; i >= 0; i--) if (!dbId || st[i].dbs.includes(dbId)) return st[i]; return null; };
@@ -1331,6 +1349,11 @@ function lum(c){
   else return null;
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 }
+/* W06p (CX-27 add. 3) — a web link can carry a note: it shows when you point at the link, in the link's bubble, and as 🗒 after it */
+const LinkNote = Extension.create({
+  name: 'linkNote',
+  addGlobalAttributes(){ return [{ types: ['link'], attributes: { note: { default: null, parseHTML: (el) => el.getAttribute('data-note') || null, renderHTML: (a) => a.note ? { 'data-note': a.note } : {} } } }]; }
+});
 /* Text on a background color gets dark or light ink automatically (display only). */
 const AutoContrast = Extension.create({
   name: 'autoContrast',
@@ -1658,9 +1681,15 @@ async function fillFileBlock(dom, a, getPos, ed){
     if (k === 'size') { openMenu(b, IMG_W.map(([v, l]) => [l, () => setA('w', v || null), v === w]), 'Picture width'); return; }
     if (k === 'del') { if (!confirm(`Delete “${a.name}” from this page?\n\n↶ Undo (Ctrl+Z) brings it back.`)) return; const e2 = E(), p = P(), n = p != null && e2.state.doc.nodeAt(p); if (n) { e2.chain().deleteRange({ from: p, to: p + n.nodeSize }).run(); hideHandle(); toast('Deleted. ↶ Undo brings it back.'); } }
   };
+  dom.ondblclick = (e) => { if (e.target.closest('button')) return; e.preventDefault(); fileMenu(dom, a, e.clientX, e.clientY); };   /* W06p (CX-27: 6.2.1) */
+  if (!dom.dataset.ctxOn) { dom.dataset.ctxOn = '1';
+    dom.addEventListener('contextmenu', (e) => {
+      if (e.target.closest('button')) return;
+      if (isTouch && e.target.closest('.fbImg')) { e.preventDefault(); return; }   /* MB: holding the picture itself = move it */
+      e.preventDefault(); fileMenu(dom, a, e.clientX, e.clientY);
+    }); }
   if (img && !dom.dataset.touchOn) {   /* MB (CX-26: 7.2.2): no phone menu on a long press; touch and hold ½ s, then slide = move the picture */
     dom.dataset.touchOn = '1';
-    dom.addEventListener('contextmenu', (e) => { if (isTouch && e.target.closest('.fbImg')) e.preventDefault(); });
     dom.addEventListener('touchstart', (e) => {
       if (e.target.closest('button') || E() !== editor || document.body.classList.contains('pageLocked')) return;
       const t = e.touches[0], pos = blockPosOf(dom); if (pos == null) return;
@@ -2004,7 +2033,7 @@ function cxExtensions(mini){
     TableKit.configure({ table: { resizable: true } }),
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
     Placeholder.configure({ placeholder: mini ? '' : 'Add content here…' }),
-    RepeatBlock, BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, FileBlock, LinkedBlock, DbEmbed, BlockMeta
+    RepeatBlock, BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, LinkNote, FileBlock, LinkedBlock, DbEmbed, BlockMeta
   ];
 }
 function makeEditor(el, ydoc){
@@ -2026,7 +2055,12 @@ function makeEditor(el, ydoc){
         event.preventDefault();
         const at = view.posAtCoords({ left: event.clientX, top: event.clientY });
         let pos = null;
-        if (at) { const $p = view.state.doc.resolve(at.pos); pos = $p.depth ? $p.after(1) : at.pos; }
+        if (at) {
+          const $p = view.state.doc.resolve(at.pos); pos = $p.depth ? $p.after(1) : at.pos;
+          for (let d = $p.depth; d > 0; d--) { const n = $p.node(d); if (n.type.name !== 'details') continue;   /* W06p (CX-27: 6.1.1–6.1.2) — files dropped on a toggle go inside it (all of them, in order) */
+            if (!n.attrs.open || $p.node(d + 1)?.type.name === 'detailsSummary') { pos = $p.before(d) + n.nodeSize - 2; break; }
+            if ($p.parent.isTextblock) { pos = $p.after(); break; } }
+        }
         addFiles(fl, pos); return true;
       }
     },
@@ -2320,6 +2354,7 @@ function tabMenu(anchor, i){
   const mode = settings.tabMode || 'clip';
   richMenu(anchor, [
     { t: pinned ? 'Unpin tab' : 'Pin tab', ic: '📌', fn: () => pinTab(id, !pinned) },
+    { t: 'Rename… (the page in this tab)', ic: '✎', k: 'renTab', fn: () => renamePage(id) },   /* W06p (CX-27 add. 1) */
     null, { h: 'Tabs show' },
     ...TAB_MODES.map(([k, l, ic]) => ({ t: l, ic, cur: mode === k, fn: () => { settings.tabMode = k; saveSettings(); renderTabs(); } })),
     { t: 'Tab icons', ic: '🔍', sub: () => [{ h: 'Size' }, ...TAB_IC.map(([k, l]) => ({ t: l, cur: (settings.tabIcon || 's') === k, fn: () => { settings.tabIcon = k; saveSettings(); renderTabs(); } })),
@@ -2716,7 +2751,10 @@ async function runSearch(){
     const pt = shallow ? '' : propsText(p);
     const hay = titleOf(p) + '\n' + (p.text || '') + '\n' + pt;
     if (!res.every(r => r.test(hay))) continue;
-    if (pt && blockHits(pt, res).length) inst.push({ p, k: -1, sentence: pt.length > 220 ? pt.slice(0, 220) + '…' : pt, where: 'fields' });
+    if (pt && blockHits(pt, res).length) {   /* W06p (CX-27: 5.1.1) — only the fields that hold the searched words */
+      const parts = propsParts(p).filter(s => blockHits(s, res).length), one = parts.join(' · ');
+      if (parts.length) inst.push({ p, k: -1, sentence: one.length > 300 ? one.slice(0, 300) + '…' : one, where: parts.length === 1 ? 'field' : parts.length + ' fields' });
+    }
     const inTitle = res.some(r => r.test(titleOf(p)));
     const m = res[0].exec(p.text || '');
     let snip = '';
@@ -2877,6 +2915,7 @@ function openMenu(anchor, items, heading, cfg){
   const rect = anchor.getBoundingClientRect();
   m.querySelectorAll('.omBody button').forEach(b => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => {
     armBack(() => openMenu(anchor.isConnected ? anchor : { id: anchor.id, getBoundingClientRect: () => rect }, items0, heading, cfg));   /* W06o (CX-26 add. 1.2) */
+    const s = m.querySelector('.omQ').value.trim(); menuHitQ = s ? { res: toRegex(s), at: Date.now() } : null;
     closePops(); fns[+b.dataset.i](); }; });
   const q = m.querySelector('.omQ'), bodyEl = m.querySelector('.omBody'), lbl = [...bodyEl.querySelectorAll('button')].map(b => b.textContent);
   q.oninput = () => {
@@ -2890,30 +2929,41 @@ function openMenu(anchor, items, heading, cfg){
   placePop(m, anchor);
 }
 /* W06o (CX-26 add. 2.1) — a search box at the top of a big window (⚙ Settings, About): shows only the lines that match (a matching heading keeps its whole section), matches in green */
-function addModalSearch(ph){
+function addModalSearch(ph, closeBtn){
   const box = $('#modalBox'), h = box.querySelector('h3'); if (!h) return;
   const w = document.createElement('div'); w.className = 'mSrch';
-  w.innerHTML = `<input type="search" placeholder="${esc(ph)}" aria-label="Search this window"><button class="mSrchX" title="Clear the search">✕</button><span class="small muted mSrchN"></span>`;
+  w.innerHTML = `<input type="search" placeholder="${esc(ph)}" aria-label="Search this window"><button class="mSrchX" title="Clear the search">✕</button><span class="small muted mSrchN"></span>${closeBtn ? '<button class="mClose" title="Close this window (Esc)">✕ Close</button>' : ''}`;
   h.after(w);
+  if (closeBtn) w.querySelector('.mClose').onclick = closeModal;   /* W06p (CX-27: 1.1.3) — stays at the top while you scroll */
   const inp = w.querySelector('input'), n = w.querySelector('.mSrchN');
   const items = [...box.children].filter(el => el !== w && el !== h && !el.classList.contains('btns') && !el.classList.contains('mBackTop'));
-  const lis = items.flatMap(el => [...el.querySelectorAll('li')]);
+  const lis = items.flatMap(el => [...el.querySelectorAll('li')]), dets = items.flatMap(el => [...(el.tagName === 'DETAILS' ? [el] : []), ...el.querySelectorAll('details')]);
+  const sumOf = (dt) => { const s = dt.querySelector(':scope>summary'); return s ? s.textContent : ''; };
   const run = () => {
     const s = inp.value.trim(), res = s ? toRegex(s) : []; inp.classList.toggle('active', !!s);
     if (window.CSS && CSS.highlights) CSS.highlights.delete('cxMHit');
     lis.forEach(li => { li.style.display = ''; });
-    if (!s) { items.forEach(el => { el.style.display = ''; }); n.textContent = ''; return; }
+    if (!s) { items.forEach(el => { el.style.display = ''; }); dets.forEach(dt => { dt.style.display = ''; if (dt.dataset.o != null) { dt.open = dt.dataset.o === '1'; delete dt.dataset.o; } }); n.textContent = ''; return; }
     const txt = (el) => el.textContent + ' ' + [...el.querySelectorAll('input[placeholder]')].map(x => x.placeholder).join(' ');
+    const all = (t) => res.every(r => r.test(t));
     let head = null, headHit = false, sec = [], shown = 0;
     const flush = () => { if (head) head.style.display = headHit || sec.some(x => x.style.display !== 'none') ? '' : 'none'; };
     items.forEach(el => {
-      if (el.tagName === 'H4') { flush(); head = el; headHit = res.every(r => r.test(el.textContent)); sec = []; return; }
-      let hit = headHit || res.every(r => r.test(txt(el)));
-      const li = [...el.querySelectorAll('li')];
-      if (!hit && li.length) { li.forEach(x => { x.style.display = res.every(r => r.test(x.textContent)) ? '' : 'none'; }); hit = li.some(x => x.style.display !== 'none'); }
+      if (el.tagName === 'H4') { flush(); head = el; headHit = all(el.textContent); sec = []; return; }
+      const li = [...el.querySelectorAll('li')]; let hit;
+      if (headHit) hit = true;
+      else if (li.length) {   /* W06p — a list is always narrowed to its matching lines (a matching group title keeps its whole group) */
+        li.forEach(x => { const g = x.closest('details.abG'); x.style.display = all(x.textContent) || (g && all(sumOf(g))) ? '' : 'none'; });
+        hit = li.some(x => x.style.display !== 'none') || (el.tagName === 'DETAILS' && all(sumOf(el)));
+      } else hit = all(txt(el));
       el.style.display = hit ? '' : 'none'; if (hit) shown++; sec.push(el);
     });
     flush();
+    dets.forEach(dt => {   /* W06p — folded sections with matches open while you search, and fold back after */
+      if (dt.dataset.o == null) dt.dataset.o = dt.open ? '1' : '0';
+      const li = [...dt.querySelectorAll('li')], any = li.length ? li.some(x => x.style.display !== 'none') : all(dt.textContent);
+      dt.open = any; if (dt.classList.contains('abG')) dt.style.display = any || all(sumOf(dt)) ? '' : 'none';
+    });
     n.textContent = shown ? `${shown} found` : 'Nothing found';
     if (window.CSS && CSS.highlights && typeof Highlight !== 'undefined') {
       const rs = []; items.forEach(el => { if (el.style.display === 'none') return; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t; while ((t = tw.nextNode())) { if (t.parentElement.closest('option,select,[style*="display: none"]')) continue; for (const [i, len] of blockHits(t.data, res)) { const r = new Range(); r.setStart(t, i); r.setEnd(t, i + len); rs.push(r); } } });
@@ -2923,6 +2973,23 @@ function addModalSearch(ph){
   inp.oninput = run; w.querySelector('.mSrchX').onclick = () => { inp.value = ''; run(); inp.focus(); };
   inp.onkeydown = (e) => { if (e.key === 'Escape' && inp.value) { e.stopPropagation(); inp.value = ''; run(); } };
 }
+/* W06p (CX-27: 5.1.1.1) — one ✕ per search box, everywhere: the browser's own ✕ is hidden (CSS), and a box that has no Cortex ✕ yet gets one.
+   It shows only while the box holds a search (the box is then green), and one tap clears it. */
+const SX_OWN = '#search,#fsIn,.mSrch input,#dbQ';   /* these already have Cortex's ✕ */
+function sxAttach(inp){
+  if (inp.dataset.sx || inp.matches(SX_OWN) || !inp.parentNode) return; inp.dataset.sx = '1';
+  const cs = getComputedStyle(inp), w = document.createElement('span'); w.className = 'sxW';
+  if (cs.flexGrow !== '0') w.style.flex = cs.flex; if (inp.style.width === '100%' || cs.display === 'block') w.style.width = inp.style.width || '100%';
+  w.style.margin = cs.margin; inp.style.margin = '0';
+  inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'sxX'; x.textContent = '✕'; x.title = 'Clear the search';
+  x.onmousedown = (e) => e.preventDefault();
+  x.onclick = (e) => { e.stopPropagation(); inp.value = ''; inp.classList.remove('active'); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); };
+  w.appendChild(x); inp.classList.toggle('active', !!inp.value.trim());
+}
+document.addEventListener('input', (e) => { const t = e.target; if (t && t.type === 'search' && !t.matches(SX_OWN)) t.classList.toggle('active', !!t.value.trim()); }, true);
+new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType !== 1) continue; if (n.matches('input[type=search]')) sxAttach(n); n.querySelectorAll && n.querySelectorAll('input[type=search]').forEach(sxAttach); } }).observe(document.body, { childList: true, subtree: true });
+document.querySelectorAll('input[type=search]').forEach(sxAttach);
 /* W06o — matches in green inside a menu's search results */
 function markRes(t, res){ let h = esc(t); for (const r of res) { try { h = h.replace(new RegExp('(?![^<]*>)' + r.source, 'gi'), x => `<mark>${x}</mark>`); } catch {} } return h; }
 /* W06o (CX-26 add. 1.2) — ‹ Back: a window opened from a menu item can go back to that menu (at the same level) instead of closing to the page */
@@ -2955,6 +3022,7 @@ function richMenu(anchor, entries, opt = {}){
       b.onclick = () => { if (b.hasAttribute('data-back')) { stack.pop(); draw(); return; } const e = fns[+b.dataset.i]; if (e.sub) { stack.push(e); q.value = ''; draw(); return; }
         const rect = anchor.getBoundingClientRect(), st = stack.slice();   /* W06o (CX-26 add. 1.2) — a window opened from here gets ‹ Back to this menu */
         armBack(() => { const a = anchor.isConnected ? anchor : { id: anchor.id, getBoundingClientRect: () => rect }; richMenu(a, entries, { ...opt, _stack: st }); });
+        menuHitQ = res.length ? { res, at: Date.now() } : null;
         closePops(); e.fn(); };
     });
   };
@@ -3216,6 +3284,17 @@ function modal(html, wide){
   backFn = null;
   $('#modalBox').classList.remove('full'); $('#modalBox').innerHTML = html; $('#modalBox').dataset.enter = ''; $('#modalBox').classList.toggle('wide', !!wide); $('#modal').classList.add('show'); closePops();
   if (modalBack) { const b = document.createElement('button'); b.className = 'mBackTop'; b.textContent = '‹ Back to the menu'; b.title = 'Close this window and go back to the menu it came from'; b.onclick = () => { const f = modalBack; closeModal(); if (f) f(); }; $('#modalBox').prepend(b); }
+  if (window.CSS && CSS.highlights) CSS.highlights.delete('cxMHit');
+  if (menuHitQ && Date.now() - menuHitQ.at < 1500) { const res = menuHitQ.res; menuHitQ = null; setTimeout(() => modalHits(res), 80); }   /* W06p (CX-27: 3.1.1) — a window opened from a menu search shows the searched word(s) in green */
+}
+let menuHitQ = null;
+function modalHits(res){
+  if (!window.CSS || !CSS.highlights || typeof Highlight === 'undefined' || !$('#modal').classList.contains('show')) return;
+  const rs = [], tw = document.createTreeWalker($('#modalBox'), NodeFilter.SHOW_TEXT); let t;
+  while ((t = tw.nextNode())) { const pe = t.parentElement; if (!pe || pe.closest('option,select,script,style,.mBackTop') || !pe.getClientRects().length) continue; for (const [i, len] of blockHits(t.data, res)) { const r = new Range(); r.setStart(t, i); r.setEnd(t, i + len); rs.push(r); } }
+  if (!rs.length) return;
+  CSS.highlights.set('cxMHit', new Highlight(...rs));
+  const el = rs[0].startContainer.parentElement; if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 /* Enter = the window's main button (Save / Done) (CX-12 add. 4.1). A box with its own Enter (＋ Add a choice…) keeps it; Shift+Enter in a formula = new line */
 function enterSaves(sel){ $('#modalBox').dataset.enter = sel; }
@@ -3761,6 +3840,7 @@ function blockMenu(){
       { h: 'Background' }, { t: 'Default background', icHtml: sw('transparent', true), fn: () => paint('bg', null) }, ...BLOCK_BGS.map(([n, c]) => ({ t: n + ' background', icHtml: sw(c, true), fn: () => paint('bg', c) })),
       null, { t: 'More colors…', ic: '🖌', fn: () => { editor.chain().focus().setTextSelection(range()).run(); openColorPop($('#bhDrag'), 'fg'); } }] });
   }
+  if (node.type.name === 'fileBlock') entries.push({ t: 'Turn into', ic: '⟳', k: 'turnFile', sub: () => fileTurnItems(P()) });   /* W06p (CX-27: 6.1.3) */
   if (lpid && live(pages.get(lpid))) entries.push({ h: 'Page: ' + titleOf(pages.get(lpid)) }, ...pageActions(lpid, true));
   if (node.type.name === 'table') entries.push({ t: 'Turn into a database…', ic: '🗃️', fn: () => tableToDb(P()) });   /* CX-11 add. 3.2 */
   entries.push(null,
@@ -3776,6 +3856,61 @@ function blockMenu(){
     null,
     { t: 'Delete', ic: '🗑', fn: () => { const p = P(), n = N(); editor.chain().deleteRange({ from: p, to: p + n.nodeSize }).run(); hideHandle(); } });
   richMenu($('#bhDrag'), entries, { title: BLOCK_KIND[node.type.name] || 'Block', foot: blockInfo(node.attrs, node.textContent), cfg: 'block', cfgTitle: '⠿ Block' });
+}
+/* W06p (CX-27: 6.1.1, 6.1.3) — a picture or file block turns into a ▸ toggle list (alone, or with the pictures and files right below it) or its own 📄 page */
+const fileBase = (nm) => String(nm || 'file').replace(/\.\w{1,5}$/, '');
+function filesFrom(pos){   /* this file block and the file blocks right after it, in the same place */
+  const $p = editor.state.doc.resolve(pos), par = $p.parent, out = [];
+  for (let i = $p.index(); i < par.childCount && par.child(i).type.name === 'fileBlock'; i++) out.push(par.child(i));
+  return out;
+}
+function fileTurnItems(pos){
+  const n = filesFrom(pos).length, one = editor.state.doc.nodeAt(pos), pic = /^image\//.test(one?.attrs.mime || ''), kind = pic ? 'picture' : 'file';
+  return [
+    { t: `▸ Toggle list (this ${kind} inside; its name is the title)`, k: 'fTog1', fn: () => fileToToggle(pos, 1) },
+    ...(n > 1 ? [{ t: `▸ Toggle list with the ${n - 1} picture${n > 2 ? 's' : ''} or file${n > 2 ? 's' : ''} right below it (${n} in all)`, k: 'fTogN', fn: () => fileToToggle(pos, n) }] : []),
+    { t: `📄 Page (the ${kind} moves into a new page inside this one; a link stays here)`, k: 'fPage', fn: () => fileToPage(pos) },
+    { t: `📂 Page in… (pick where the new page goes)`, k: 'fPageIn', fn: () => pickPageFor('Page in…', (id) => fileToPage(pos, id)) }
+  ];
+}
+function fileToToggle(pos, n){
+  if (!editor || lockedNow()) return;
+  const nodes = filesFrom(pos).slice(0, n); if (!nodes.length) return;
+  const end = pos + nodes.reduce((s, x) => s + x.nodeSize, 0), title = nodes.length === 1 ? fileBase(nodes[0].attrs.name) : `${nodes.length} ${nodes.every(x => /^image\//.test(x.attrs.mime)) ? 'pictures' : 'files'}`;
+  editor.chain().insertContentAt({ from: pos, to: end }, { type: 'details', attrs: { open: true }, content: [{ type: 'detailsSummary', content: [{ type: 'text', text: title }] }, { type: 'detailsContent', content: nodes.map(x => x.toJSON()) }] }).run();
+  hideHandle(); toast(`▸ Toggle list “${title}”: tap ▸ to fold it. Tap its title to rename it.`, 5000);
+}
+async function fileToPage(pos, parentId, newTab){
+  if (!editor || lockedNow()) return;
+  const srcId = currentId, node = editor.state.doc.nodeAt(pos); if (!node || node.type.name !== 'fileBlock') return;
+  const host = parentId === undefined ? currentId : parentId, np = makePage(host, fileBase(node.attrs.name)), par = host && pages.get(host), ch = [np];
+  if (par) { par.open = true; ch.push(par); }
+  await savePages(ch);
+  if (!(await appendToPage(np.id, [node.toJSON()]))) return;
+  if (!editor || currentId !== srcId) return;
+  let at = editor.state.doc.nodeAt(pos) === node ? pos : null;
+  if (at == null) editor.state.doc.descendants((x, p) => { if (at != null) return false; if (x.type.name === 'fileBlock' && x.attrs.fid === node.attrs.fid) { at = p; return false; } });
+  if (at != null) editor.chain().insertContentAt({ from: at, to: at + node.nodeSize }, { type: 'paragraph', content: [{ type: 'text', text: titleOf(np), marks: [{ type: 'link', attrs: { href: '#page:' + np.id } }] }] }).run();
+  imgOpen.add(node.attrs.fid); saveImgOpen();   /* shown open on its own page */
+  hideHandle(); await flushSave(); renderTree();
+  if (newTab) openInNewTab(np.id); else await openPage(np.id);
+  toast(`“${titleOf(np)}” is now its own page${par ? ' inside “' + titleOf(par) + '”' : ''}. The line it came from links here.`, 5000);
+}
+/* W06p (CX-27: 6.2.1) — the picture menu: DT double-click or right-click a picture; MB touch and hold its name */
+function fileMenu(dom, a, x, y){
+  const pos = blockPosOf(dom), click = (k) => { const b = dom.querySelector(`[data-a="${k}"]`); if (b) b.click(); };
+  const anchor = { id: '', getBoundingClientRect: () => ({ left: x, right: x, top: y, bottom: y, width: 0, height: 0 }) };
+  const img = /^image\//.test(a.mime), inPage = pos != null && editor && dom.closest('#editorHost');
+  openMenu(anchor, [
+    ...(img ? [['🔍 View it large in Cortex (zoom, pinch, drag)', async () => { const u = await fileUrl(a.fid); if (u) picView(u); }]] : []),
+    ...(inPage ? [[`🗂 Open in a new Cortex tab (it moves into its own page)`, () => fileToPage(blockPosOf(dom) ?? pos, undefined, true)]] : []),
+    ['↗ Open in a new browser tab', () => click('open')],
+    null,
+    ['⤓ Save (Downloads)', () => click('save')], ['📁 Save in folder…', () => click('saveAs')], ['✎ Rename…', () => click('ren')],
+    ...(img ? [['↔ Width…', () => click('size')]] : []),
+    ...(inPage ? [null, ['▸ Turn into a toggle list', () => fileToToggle(blockPosOf(dom) ?? pos, 1)], ['📄 Turn into a page', () => fileToPage(blockPosOf(dom) ?? pos)]] : []),
+    null, ['🗑 Delete…', () => click('del')]
+  ], a.name, 'fileMenu');
 }
 /* ⠿: DT click = menu · press and drag = move (the browser's own drag) · MB tap = menu · touch and hold ½ s, then slide = move */
 $('#bhAdd').addEventListener('mousedown', (e) => e.preventDefault());
@@ -3794,17 +3929,37 @@ function dragTarget(y){
   const tr = tip.getBoundingClientRect();
   const el = blockElAt(tr.left + 30, Math.min(Math.max(y, tr.top + 2), tr.bottom - 2)); if (!el) return null;
   const pos = blockPosOf(el), node = editor.state.doc.nodeAt(bdrag.pos); if (pos == null || !node) return null;
+  intoMark(null);
   if (pos >= bdrag.pos && pos < bdrag.pos + node.nodeSize) { $('#bhLine').style.display = 'none'; return null; }   /* on itself */
   const r = el.getBoundingClientRect(), before = y < r.top + r.height / 2;
+  const tn = editor.state.doc.nodeAt(pos);
+  if (tn && tn.type.name === 'details' && !tn.attrs.open && y > r.top + r.height * 0.2 && y < r.bottom - r.height * 0.2) {   /* W06p (CX-27: 6.1.2) — onto a folded toggle's title line: it goes inside (last) */
+    $('#bhLine').style.display = 'none'; intoMark(el); return { pos, into: true };
+  }
   const line = $('#bhLine'); line.style.display = 'block'; line.style.left = r.left + 'px'; line.style.width = Math.max(60, r.width) + 'px'; line.style.top = (before ? r.top - 2 : r.bottom) + 'px';
   return { pos, before };
 }
 const MOVE_LISTS = ['orderedList', 'bulletList'];
 function outerList(doc, pos){ const $p = doc.resolve(pos); for (let d = 1; d <= $p.depth; d++) { const n = $p.node(d); if (MOVE_LISTS.includes(n.type.name)) return { pos: $p.before(d), node: n }; } return null; }
+let intoEl = null;
+function intoMark(el){ if (intoEl && intoEl !== el) intoEl.classList.remove('dropInto'); intoEl = el; if (el) el.classList.add('dropInto'); }
 function moveBlockTo(from, t){
+  intoMark(null);
   const st = editor.state, node = st.doc.nodeAt(from), tn = st.doc.nodeAt(t.pos); if (!node || !tn) return;
   const isLi = node.type.name === 'listItem', src = isLi ? outerList(st.doc, from) : null;
-  let at = t.before ? t.pos : t.pos + tn.nodeSize;
+  let at = t.into ? t.pos + tn.nodeSize - 2 : t.before ? t.pos : t.pos + tn.nodeSize;   /* into = the end of the toggle's hidden part */
+  if (t.into) {
+    const c = tn.child(tn.childCount - 1), only = c.childCount === 1 && c.firstChild.type.name === 'paragraph' && !c.firstChild.content.size;
+    try {
+      let tr = st.tr; const ins = isLi && src ? src.node.type.create({ ...src.node.attrs, start: 1 }, node) : node;
+      tr = tr.insert(at, ins);
+      if (only) { const pe = at - c.firstChild.nodeSize; tr = tr.delete(pe, at); }   /* the toggle's empty starter line goes */
+      tr = tr.delete(tr.mapping.map(from), tr.mapping.map(from + node.nodeSize));
+      editor.view.dispatch(tr);
+      toast(`Moved into the folded toggle “${tn.firstChild.textContent.slice(0, 60) || 'Toggle'}”.`);
+    } catch (err) { toast('That block cannot go there.'); }
+    return;
+  }
   try {
     let dFrom = from, dTo = from + node.nodeSize; const $f = st.doc.resolve(from);   /* the only item of a sub-list: the empty sub-list goes too */
     for (let dp = $f.depth; dp > 0 && $f.node(dp).childCount === 1 && [...MOVE_LISTS, 'taskList'].includes($f.node(dp).type.name); dp--) { dFrom = $f.before(dp); dTo = $f.after(dp); }
@@ -3821,7 +3976,7 @@ function moveBlockTo(from, t){
     editor.view.dispatch(tr.scrollIntoView());
   } catch (err) { toast('That block cannot go there.'); }
 }
-const endDrag = () => { bdrag = null; $('#bhLine').style.display = 'none'; dragGhost(null); document.body.classList.remove('bhDragging'); };
+const endDrag = () => { bdrag = null; $('#bhLine').style.display = 'none'; dragGhost(null); intoMark(null); document.body.classList.remove('bhDragging'); };
 /* MB: tap = menu · touch and hold ½ s, then slide = move */
 $('#bhDrag').addEventListener('touchstart', (e) => {
   if (!bhEl) return; e.preventDefault();
@@ -4004,14 +4159,18 @@ function openColorPop(anchor, mode){
 /* ---------- links: dialog, link card, background tabs ---------- */
 function linkDialog(){
   const ed = editor;
-  const cur = ed.getAttributes('link').href || '';
+  const la = ed.getAttributes('link'), cur = la.href || '', isL = ed.isActive('link');
+  if (isL) ed.chain().extendMarkRange('link').run();
+  const sel0 = ed.state.selection, txt0 = ed.state.doc.textBetween(sel0.from, sel0.to, ' ');
   const list = [...pages.values()].filter(p => live(p) && p.id !== currentId).sort((a, b) => b.updated - a.updated);
-  modal(`<h3>🔗 Link</h3>
+  modal(`<h3>🔗 Link${isL ? ' · edit' : ''}</h3>
+    <div class="f"><label>Text shown <input type="text" id="lkTxt" value="${esc(txt0)}" placeholder="(the page's name or the web address)" style="width:100%"></label></div>
     <div class="f"><label><input type="radio" name="lk" value="page" ${!cur || cur.startsWith('#page:') ? 'checked' : ''}> A page in Cortex</label>
       <input type="text" id="lkQ" placeholder="Find a page…">
       <div class="pickList" id="lkList">${list.map(p => `<div data-id="${p.id}" class="${cur === '#page:' + p.id ? 'cur' : ''}" title="${esc(pathOf(p))}">${iconHTML(p)} ${esc(titleOf(p))} <span class="muted" style="font-size:12px">${esc(ancestors(p.id).map(titleOf).join(' / '))}</span></div>`).join('') || '<div class="muted">No other pages yet</div>'}</div></div>
     <div class="f"><label><input type="radio" name="lk" value="url" ${cur && !cur.startsWith('#page:') ? 'checked' : ''}> A web address</label>
       <input type="url" id="lkUrl" placeholder="https://…" value="${cur.startsWith('#page:') ? '' : esc(cur)}"></div>
+    <div class="f"><label>🗒 Note (shows when you point at the link, and in its bubble) <textarea id="lkNote" rows="2" style="width:100%" placeholder="(none)">${esc(la.note || '')}</textarea></label></div>
     <div class="btns"><button id="lkRemove">Remove link</button><span style="flex:1"></span><button id="lkCancel">Cancel</button><button id="lkOk" class="on">Apply</button></div>`);
   let pick = cur.startsWith('#page:') ? cur.slice(6) : '';
   const radio = (v) => { document.querySelector(`input[name=lk][value=${v}]`).checked = true; };
@@ -4027,8 +4186,11 @@ function linkDialog(){
     if (kind === 'page') { if (!pick) { toast('Pick a page in the list.'); return; } href = '#page:' + pick; label = titleOf(pages.get(pick)); }
     else { href = $('#lkUrl').value.trim(); if (!href) return; if (!/^[a-z][a-z0-9+.-]*:/i.test(href)) href = 'https://' + href; label = href; }
     closeModal();
-    if (ed.state.selection.empty && !ed.isActive('link')) ed.chain().focus().insertContent({ type: 'text', text: label, marks: [{ type: 'link', attrs: { href } }] }).insertContent(' ').run();
-    else ed.chain().focus().extendMarkRange('link').setLink({ href }).run();
+    const note = $('#lkNote').value.trim() || null, txt = $('#lkTxt').value.trim();   /* W06p (CX-27 add. 3) — text, address and note */
+    if (ed.state.selection.empty && !ed.isActive('link')) ed.chain().focus().insertContent({ type: 'text', text: txt || label, marks: [{ type: 'link', attrs: { href, note, title: note } }] }).insertContent(' ').run();
+    else if (txt && txt !== txt0) { const { from, to } = ed.state.selection; ed.chain().focus().insertContentAt({ from, to }, { type: 'text', text: txt, marks: [{ type: 'link', attrs: { href, note, title: note } }] }).run(); }
+    else ed.chain().focus().extendMarkRange('link').setLink({ href, note, title: note }).run();
+    if (isL) toast('Link saved.');
   };
 }
 function openBackground(href){
@@ -4043,6 +4205,7 @@ function selectLink(a){ try { const pos = editor.view.posAtDOM(a, 0); editor.cha
 function showLinkCard(a, href){
   cardLink = a;
   $('#lcUrl').textContent = '🌐 ' + href;
+  const nt = a.getAttribute('data-note'); $('#lcNote').textContent = nt ? '🗒 ' + nt : ''; $('#lcNote').style.display = nt ? '' : 'none';
   placePop($('#linkCard'), a);
 }
 $('#lcOpen').onclick = () => { const h = cardLink && cardLink.getAttribute('href'); closePops(); if (h) window.open(h, '_blank', 'noopener'); };
@@ -5318,10 +5481,11 @@ function valHTML(prop, v){
     default: return esc(v);
   }
 }
-function propsText(p){
-  const d = p && p.rowOf && pages.get(p.rowOf); if (!isDb(d)) return '';
-  return d.db.props.filter(x => x.type !== 'title').map(x => { const t = valText(x, (p.props || {})[x.id]); return t ? `${x.name}: ${t}` : ''; }).filter(Boolean).join(' · ');
+function propsParts(p){
+  const d = p && p.rowOf && pages.get(p.rowOf); if (!isDb(d)) return [];
+  return d.db.props.filter(x => x.type !== 'title').map(x => { const t = valText(x, (p.props || {})[x.id]); return t ? `${x.name}: ${t}` : ''; }).filter(Boolean);
 }
+function propsText(p){ return propsParts(p).join(' · '); }
 function ensureCols(v, d){
   const ids = new Set(d.db.props.map(p => p.id));
   v.cols = (v.cols || []).filter(c => ids.has(c.id));
@@ -5579,12 +5743,12 @@ function renderDb(){
     <div class="dbViews">${d.db.views.map(x => `<button data-view="${x.id}" class="${x.id === v.id ? 'on' : ''}">${esc(x.name)}</button>`).join('')}<button data-act="newView" class="plain" title="Add a view: its own filters, sort and columns">＋ View</button><button data-act="viewMenu" class="plain" title="Edit, rename, copy or delete this view">⋯</button></div>
     <div class="dbTools">
       <span class="dbQf"><select id="dbQf" class="${qp ? 'on' : ''}" title="Search in one field, or in all of them"><option value="">ALL FIELDS</option>${qfOpts.map(p => `<option value="${p.id}" ${qp && qp.id === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>${qp ? '<button class="x" id="dbQfx" title="Back to ALL FIELDS">✕</button>' : ''}</span>
-      <span class="dbSearch"><input type="search" id="dbQ" placeholder="🔍 Search ${qp ? 'in ' + esc(qp.name) : 'this table'}" value="${esc(dbState.q)}" class="${dbState.q ? 'active' : ''}" title="? = one letter · * = any letters · &quot;quotes&quot; = whole word · Ticks: choose a tick field in ALL FIELDS, then type T (ticked) or F (not ticked); or, with ALL FIELDS, type the field’s name, a colon and T or F, e.g. on list:t (capitals don’t matter)"><button id="dbQx" class="${dbState.q ? 'show' : ''}" title="Clear the search">✕</button></span>
+      <span class="dbSearch"><input type="search" id="dbQ" placeholder="🔍 Search ${qp ? 'in ' + esc(qp.name) : 'this DB Table'}" value="${esc(dbState.q)}" class="${dbState.q ? 'active' : ''}" title="? = one letter · * = any letters · &quot;quotes&quot; = whole word · Ticks: choose a tick field in ALL FIELDS, then type T (ticked) or F (not ticked); or, with ALL FIELDS, type the field’s name, a colon and T or F, e.g. on list:t (capitals don’t matter)"><button id="dbQx" class="${dbState.q ? 'show' : ''}" title="Clear the search">✕</button></span>
       <button data-act="filters" id="dbFiltBtn" class="${nAct ? 'green' : ''}">${dbState.showFilters ? '▾' : '▸'} Filters${nAct ? ' (' + nAct + ')' : ''}${nAct ? '<span class="fx" data-act="clearFilters" title="Clear every filter">✕</span>' : ''}</button>
       ${parents.length ? `<button data-act="foldAll" title="Show or hide every sub-item">${anyClosed ? '▾▾ Expand all' : '▸▸ Collapse all'}</button>` : ''}
       <button data-act="newRow" class="on">＋ New</button>
       <button data-act="props" title="DB Fields: add, rename, reorder, show or hide, change type, edit choices">⚙ DB Fields</button>
-      <span class="dbUR">${(() => { const u = histLast('undo', d.id), rd = histLast('redo', d.id); return `<button data-act="dbUndo" data-db="${d.id}" ${u ? '' : 'disabled'} title="${esc(u ? 'Undo in this table: ' + u.label : 'Undo in this table (nothing yet)')}">↶</button><button data-act="dbRedo" data-db="${d.id}" ${rd ? '' : 'disabled'} title="${esc(rd ? 'Redo in this table: ' + rd.label : 'Redo in this table (nothing yet)')}">↷</button>`; })()}</span>
+      <span class="dbUR">${(() => { const u = histLast('undo', d.id), rd = histLast('redo', d.id); return `<button data-act="dbUndo" data-db="${d.id}" ${u ? '' : 'disabled'} title="${esc(u ? 'Undo in this DB Table: ' + u.label : 'Undo in this DB Table (nothing yet)')}">↶</button><button data-act="dbRedo" data-db="${d.id}" ${rd ? '' : 'disabled'} title="${esc(rd ? 'Redo in this DB Table: ' + rd.label : 'Redo in this DB Table (nothing yet)')}">↷</button>`; })()}</span>
       <button data-act="more" title="Edit view, sort levels, layout, CSV">⋯</button>
       <button data-act="fsOn" title="Full screen: only the records (best on phones)">⛶</button>
       <span class="dbCount${filtering ? ' on' : ''}" title="${filtering ? 'Rows that match the search and filters' : 'Every row in this database'}">${filtering ? `${matched} of ${total} rows` : `${total} row${total === 1 ? '' : 's'}`}</span>
@@ -5622,7 +5786,7 @@ function renderDb(){
   wireHeader(d, v, cols); wireResize(d, v, cols);
 }
 /* ================= W06n (CX-25 add. 1.1) — ⛶ Full screen for a database: only its records, the full width; a slim bar stays on top:
-   ✕ leave · the view (▾ all views, each with its ⋯ options) · 🔍 TABLE (search this table; double-tap or hold = the big search) · 🔍 ALL (all of Cortex).
+   ✕ leave · the view (▾ all views, each with its ⋯ options) · 🔍 DB TABLE (search this DB Table; double-tap or hold = the big search) · 🔍 ALL (all of Cortex).
    The column headings stay on top while you scroll down. Nothing is frozen sideways unless you choose it (column ▾ → Freeze up to here).
    It stays on for this database until ✕ (opening a row and coming back keeps it). ================= */
 const fs = { id: null, mode: null };
@@ -5632,10 +5796,12 @@ function fsSync(d){ const on = !!(fs.id && d && d.id === fs.id && $('#pageView')
 function fsDraw(){
   const d = pages.get(fs.id); if (!isDb(d)) return; const v = curView(d);
   $('#fsViewN').textContent = v.name; $('#fsQ').classList.toggle('green', !!dbState.q && fs.mode !== 'db');
+  if (fsVDraw && document.getElementById('fsVList')) fsVDraw();   /* W06p (CX-27: 4.3.1) — the Views list shows a new, copied, renamed or deleted view at once */
 }
+let fsVDraw = null;
 function fsOpen(mode){
   fs.mode = mode; const box = $('#fsSearch'), inp = $('#fsIn'); box.classList.add('show');
-  inp.placeholder = mode === 'db' ? '🔍 Search this table' : '🔍 Search all of Cortex';
+  inp.placeholder = mode === 'db' ? '🔍 Search this DB Table' : '🔍 Search all of Cortex';
   inp.value = mode === 'db' ? dbState.q || '' : $('#search').value || ''; inp.classList.toggle('active', !!inp.value); setTimeout(() => inp.focus(), 0);
 }
 function fsClose(clear){
@@ -5661,17 +5827,18 @@ $('#fsView').onclick = () => {
   const draw = () => { const v = curView(d); $('#fsVList').innerHTML = d.db.views.map(x => `<div class="fsVRow${x.id === v.id ? ' on' : ''}" data-v="${x.id}"><span class="fsVN">${esc(x.name)}</span><button data-vm="${x.id}" title="View options">⋯</button></div>`).join(''); };
   modal(`<h3>👁 Views · ${esc(titleOf(d))}</h3><div id="fsVList" class="fsVList"></div>
     <div class="btns"><button id="fsVNew">＋ New view</button><button id="fsVClose" class="on">Close</button></div>`); $('#modalBox').classList.add('full'); draw();
+  fsVDraw = draw;
   $('#fsVList').onclick = async (e) => {
     const m = e.target.closest('[data-vm]'); if (m) { const v = d.db.views.find(x => x.id === m.dataset.vm); if (v.id !== curView(d).id) { d.db.view = v.id; dbState.sel.clear(); await saveDb(d); renderDb(); draw(); } viewMenu(m, d, curView(d)); return; }
     const r = e.target.closest('[data-v]'); if (!r) return; d.db.view = r.dataset.v; dbState.sel.clear(); closeModal(); await saveDb(d); renderDb(); fsDraw();
   };
-  $('#fsVNew').onclick = () => { closeModal(); newView(d, curView(d)); };
+  $('#fsVNew').onclick = () => newView(d, curView(d));   /* W06p — the list stays open and shows the new view */
   $('#fsVClose').onclick = closeModal;
 };
 function fsBig(){   /* the big search: a large box, the field to search in, and every search option to tap in */
   const d = pages.get(fs.id || dbCtx?.id); if (!isDb(d)) return;
   const props = d.db.props.filter(p => !p.hidden), ticks = props.filter(p => p.type === 'check');
-  modal(`<h3>🔍 Search this table · ${esc(titleOf(d))}</h3>
+  modal(`<h3>🔍 Search this DB Table · ${esc(titleOf(d))}</h3>
     <input id="bsQ" type="search" value="${esc(dbState.q || '')}" placeholder="Type to search" style="width:100%;font-size:18px;padding:8px">
     <div class="fr" style="margin-top:8px"><label for="bsF">Search in</label><select id="bsF"><option value="">ALL FIELDS</option>${props.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p => `<option value="${p.id}" ${dbState.qf === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
     <p class="small" style="margin:10px 0 4px"><b>Tap to put in:</b></p>
@@ -5726,7 +5893,7 @@ async function dbClick(e, d, v, cols, out){
     case 'bulk': bulkDialog(d, [...dbState.sel]); return;
     case 'btext': textDialog(d, [...dbState.sel]); return;
     case 'undoBulk': undoBulk(); return;
-    case 'dbUndo': case 'dbRedo': if (!(await histApply(act === 'dbUndo' ? 'undo' : 'redo', d.id))) toast(act === 'dbUndo' ? '↶ Nothing left to undo in this table' : '↷ Nothing to redo in this table', 2200); return;
+    case 'dbUndo': case 'dbRedo': if (!(await histApply(act === 'dbUndo' ? 'undo' : 'redo', d.id))) toast(act === 'dbUndo' ? '↶ Nothing left to undo in this DB Table' : '↷ Nothing to redo in this DB Table', 2200); return;
   }
   if (!r) return;
   if (act === 'fold') { if (dbFiltering(d, v)) { const s = dbState.fShut; s.has(r.id) ? s.delete(r.id) : s.add(r.id); renderDb(); return; } r.open = !r.open; await savePages([r], 0); renderDb(); return; }
@@ -5810,7 +5977,7 @@ function colMenu(anchor, d, v, cols, i){
   richMenu(anchor, [
     { t: 'DB Field', ic: '⚙', k: 'dbField', sub: () => [   /* CX-14 add. 4.1 — this field: edit it, align its cells */
       { t: 'Edit field…', ic: '✎', fn: () => fieldsDialog(d, { focus: p.id }) },
-      ...(p.type === 'number' ? [{ t: 'Number format… (decimals, currency, %)', ic: '🔢', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); numFmtDialog(wp, () => saveProps(d, work)); } }] : []),
+      ...(p.type === 'number' ? [{ t: 'Number format… (decimals, currency, %)', ic: '🔢', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); numFmtDialog(wp, () => saveProps(d, work), p.sys ? null : async () => { await saveProps(d, work); const q = propOf(d, p.id); if (q) curFieldDialog(d, q); }); } }] : []),
       ...(p.type === 'date' ? [{ t: 'Date format…', ic: '📅', fn: () => { const work = workProps(d), wp = work.find(w => w.id === p.id); dateFmtDialog(wp, work, () => saveProps(d, work)); } }] : []),
       ...((p.type === 'number' && !p.sys) || p.type === 'formula' ? [   /* W06o (CX-26: 2.2.1) — always here for every # Number and ƒ Formula field, converted or not */
         { t: `Currency: Frozen or Live Rate, this field's currency… (now ${p.conv ? '❄ Frozen' : convLive(p) ? '〰 Live' : 'no conversion'})`, ic: '💱', k: 'curF', fn: () => curFieldDialog(d, p) },
@@ -5825,6 +5992,7 @@ function colMenu(anchor, d, v, cols, i){
       ...FIELD_ALIGNS.map(([k, l]) => ({ t: 'Align: ' + l, cur: (p.align || '') === k, fn: () => setAlign(k) }))
     ] },
     { t: 'Rename field…', ic: '✎', k: 'renF', fn: () => renameFieldDialog(d, p) },   /* W06o (CX-26 add. 1.3) */
+    ...((p.type === 'number' && !p.sys) || p.type === 'formula' ? [{ t: `Currency: Frozen / Live / none… (now ${p.conv ? '❄ Frozen' : convLive(p) ? '〰 Live' : 'no conversion'})`, ic: '💱', k: 'curF1', fn: () => curFieldDialog(d, p) }] : []),   /* W06p (CX-27: 2.2.1) — also on the first level */
     { t: 'Typography: text and background…', ic: 'Aa', k: 'typo', cur: !!p.look, fn: () => typoPanel(anchor, d, p) },   /* W06j (CX-19 add. 1.1); W06k: a panel that stays open */
     null,
     { t: 'Sort A → Z, 1 → 9', ic: '▲', fn: () => setSort('asc') },
@@ -6126,6 +6294,31 @@ async function trashRows(ids){
   toast(`${roots} row${roots > 1 ? 's' : ''} moved to the Trash${list.length > roots ? ` with ${list.length - roots} sub-item(s)` : ''}.`, 9000, () => untrash(list));
 }
 /* the row menu (row ⋯ and the row handle ⠿): search box, actions, "Last edited" footer (CX-9: 2.3.1, additional 1.2) */
+/* W06p (CX-27 add. 3) — a saved web page (a DB Table row): its title, web address and note in one window */
+function webLinkDialog(d, r){
+  const urls = d.db.props.filter(p => p.type === 'url'), notes = d.db.props.filter(p => p.type === 'text' && !p.sys);
+  const nt = notes.find(p => /^(notes?|comments?)$/i.test(p.name)) || clipTargets(d).desc || notes[0];
+  const v = (p) => p ? String((r.props || {})[p.id] ?? '') : '';
+  modal(`<h3>✎ Edit web link · ${esc(titleOf(r))}</h3>
+    <div class="f"><label>Title (the row's name) <input type="text" id="wlT" value="${esc(r.title || '')}" style="width:100%"></label></div>
+    ${urls.map(p => `<div class="f"><label>🔗 ${esc(p.name)} (web address) <input type="url" data-u="${p.id}" value="${esc(v(p))}" placeholder="https://…" style="width:100%"></label></div>`).join('')}
+    ${nt ? `<div class="f"><label>🗒 Note: the “${esc(nt.name)}” field ${notes.length > 1 ? `<select id="wlNf">${notes.map(p => `<option value="${p.id}" ${p.id === nt.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>` : ''}<textarea id="wlN" rows="3" style="width:100%">${esc(v(nt))}</textarea></label></div>` : '<p class="small muted">This DB Table has no text field for a note (⚙ DB Fields → ＋ Add a field → ≡ Text, e.g. “Notes”).</p>'}
+    <div class="btns"><button id="wlOpen">↗ Open the web page</button><span style="flex:1"></span><button id="wlCancel">Cancel</button><button id="wlOk" class="on">Save</button></div>`);
+  let np = nt;
+  if ($('#wlNf')) $('#wlNf').onchange = (e) => { np = propOf(d, e.target.value); $('#wlN').value = v(np); };
+  $('#wlOpen').onclick = () => { const u = document.querySelector('#modalBox [data-u]')?.value.trim(); if (u) window.open(/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : 'https://' + u, '_blank', 'noopener'); };
+  $('#wlCancel').onclick = closeModal;
+  $('#wlOk').onclick = async () => {
+    const t = $('#wlT').value.trim(); if (!t) { toast('The title can’t be empty.'); return; }
+    r.title = t; r.props = { ...(r.props || {}) };
+    document.querySelectorAll('#modalBox [data-u]').forEach(x => { let u = x.value.trim(); if (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u; r.props[x.dataset.u] = u || null; });
+    if (np && $('#wlN')) r.props[np.id] = $('#wlN').value.trim() || null;
+    r.updated = Date.now(); r.eby = me(); closeModal();
+    await savePages([r]); renderAllDbs(); if (currentId === r.id) { $('#pageTitle').value = r.title; fitTitle(); renderProps(); } renderTree(); renderTabs();
+    toast(`“${t}” saved.`);
+  };
+  enterSaves('#wlOk');
+}
 function rowMenu(anchor, d, r, out){
   const i = out.findIndex(o => o.r.id === r.id), me = out[i] || { depth: 0 };
   let above = null; for (let j = i - 1; j >= 0; j--) { if (out[j].depth === me.depth) { above = out[j].r; break; } if (out[j].depth < me.depth) break; }
@@ -6134,6 +6327,7 @@ function rowMenu(anchor, d, r, out){
     { t: 'Open as a page', ic: '↗', fn: () => openPage(r.id) },
     { t: 'Open in new tab', ic: '⧉', fn: () => openInNewTab(r.id) },
     { t: 'Copy link to this record', ic: '🔗', fn: () => copyText(appLink(r.id), `Link to “${titleOf(r)}” copied.`) },
+    ...(d.db.props.some(p => p.type === 'url') ? [{ t: 'Edit web link… (title, web address, note)', ic: '✎', k: 'webEd', fn: () => webLinkDialog(d, r) }] : []),   /* W06p (CX-27 add. 3) */
     { t: r.fav ? 'Remove from Favorites' : 'Add to Favorites', ic: r.fav ? '★' : '☆', fn: () => toggleFav(r.id) },
     null,
     { t: 'Add a row below', ic: '＋', fn: () => addRow(d, par, true, { id: r.id }) },
@@ -6411,7 +6605,7 @@ function fieldsDialog(d, o = {}){
       else if (e.target.closest('[data-choices]')) choicesDialog(p, () => draw());
       else if (e.target.closest('[data-formula]')) formulaDialog(p, d, () => draw());
       else if (e.target.closest('[data-datefmt]')) dateFmtDialog(p, work, () => draw());
-      else if (e.target.closest('[data-numfmt]')) numFmtDialog(p, () => draw());
+      else if (e.target.closest('[data-numfmt]')) numFmtDialog(p, () => draw(), p.sys ? null : async () => { await saveProps(d, work, v); const q = propOf(d, p.id); if (q) curFieldDialog(d, q, () => fieldsDialog(d, { focus: p.id })); });
       else if (e.target.closest('[data-cur]')) { (async () => { await saveProps(d, work, v); const q = propOf(d, p.id); if (q) curFieldDialog(d, q, () => fieldsDialog(d, { focus: p.id })); })(); }   /* W06o (CX-26: 2.2.1) */
     };
     $('#pdAdd').onclick = () => { const np = { id: newId(), name: 'New field', type: 'text', _new: true, _vhide: false }; work.push(np); focusId = np.id; draw(); };
@@ -6453,7 +6647,7 @@ function dateFmtDialog(p, work, back){
   draw();
 }
 /* CX-14: 4.4.5 — a # Number field gets the formula window's Result format: style, currency, any number of decimal places, 1,000 */
-function numFmtDialog(p, back){
+function numFmtDialog(p, back, onCur){
   const nf = { ...(p.nf || (p.fmt === 'usd' ? { style: 'currency', cur: 'USD' } : {})) };
   modal(`<h3>🔢 Number format · ${esc(p.name)}</h3>
     <p class="small muted" style="margin-top:0">How the numbers in this field show. What you type is kept exactly; sorting and totals use the full number.</p>
@@ -6463,6 +6657,7 @@ function numFmtDialog(p, back){
       <span class="fxDec"><button id="nfDecM" title="Fewer decimal places">.0</button><span id="nfDecV"></span><button id="nfDecP" title="More decimal places">.00</button></span>
       <button id="nfDecA" title="Decimal places as typed">Auto</button>
       <label class="tog" title="Thousands separator"><input type="checkbox" id="nfSep"> 1,000</label></div>
+    ${onCur ? `<button id="nfCurF" style="margin-top:10px" title="Keeps this format, then opens the Currency window">💱 Currency: Frozen / Live / none… (now ${p.conv ? '❄ Frozen' : convLive(p) ? '〰 Live' : 'no conversion'})</button>` : ''}
     <div class="btns"><button id="nfDef">⟲ Default (1,234.5)</button><span style="flex:1"></span><button id="nfCancel">Cancel</button><button id="nfOk" class="on">Done</button></div>`);
   const show = () => {
     $('#nfSt').value = nf.style || ''; $('#nfCur').value = nf.cur || 'USD'; $('#nfCur').style.display = nf.style === 'currency' ? '' : 'none';
@@ -6478,12 +6673,13 @@ function numFmtDialog(p, back){
   $('#nfSep').onchange = (e) => { nf.sep = e.target.checked ? undefined : false; show(); };
   $('#nfDef').onclick = () => { for (const k of Object.keys(nf)) delete nf[k]; show(); };
   $('#nfCancel').onclick = back;
-  $('#nfOk').onclick = () => {
+  const keep = () => {
     const c = {}; for (const k of ['style', 'cur', 'dec', 'sep']) if (nf[k] != null) c[k] = nf[k];
     if (c.style !== 'currency') delete c.cur;
     delete p.fmt; if (Object.keys(c).length) p.nf = c; else delete p.nf;
-    back();
   };
+  $('#nfOk').onclick = () => { keep(); back(); };
+  if (onCur) $('#nfCurF').onclick = () => { keep(); onCur(); };   /* W06p (CX-27: 2.2.1) */
   enterSaves('#nfOk'); show();
 }
 function choicesDialog(p, back, saveLabel){
@@ -7966,84 +8162,102 @@ async function aboutDialog(){
   const live_ = [...pages.values()].filter(live).length;
   modal(`<h3>🧠 Cortex <span class="pill">${BUILD}</span></h3>
     <p>${live_} pages · ${est}<br>Storage: ${persisted ? '<b style="color:var(--ok)">kept (the browser will not clear it)</b>' : '<b style="color:var(--warn)">not protected yet</b> — installing Cortex as an app usually fixes this. Backups protect you either way.'}</p>
-    <details class="about"><summary>▸ How Cortex keeps your data</summary>
+    <details class="about"><summary>How Cortex keeps your data</summary>
       <p>Your pages live only in this browser (or installed app) on this device, never on a server. Each device has its own copy until syncing arrives (Phase 4). 💾 Save backup makes one file with everything; 📂 Open brings it into any device (Merge, Add as copies or Replace).</p></details>
-    <details class="about"><summary>▸ Tips</summary>
-      <ul><li>Drag pages in the side panel to reorder them, or drop one onto another to put it inside (DT). MB: ⋯ → Move to…</li>
-      <li>Tap a page's icon (side panel or title) to change it. « hides the side panel; drag its edge to resize it.</li>
-      <li>Select text for the quick bar (MB: it sits at the bottom of the screen).</li>
-      <li>Search: ? = one letter, * = any letters, "quotes" = whole word. See Pages found and Instances found.</li>
-      <li>DT: Ctrl+click a web link to open it in a background tab.</li>
-      <li>Blocks: point at a line (DT) or tap in it (MB) for ⠿. DT: click ⠿ for its menu, press and drag ⠿ to move the block. MB: tap ⠿ for its menu; touch and hold ⠿ for ½ second, then slide to move. ＋ adds a line below (Alt+click: above).</li>
-      <li>Block menu: 🔍 search the actions, Turn into, Color, Copy link to block, Duplicate, Move to page, 💬 Comment, Move up/down. Its footer shows who last edited it and when.</li>
-      <li>Tabs: Ctrl+click (DT) or a page's ⋯ → Open in new tab. Drag tabs to reorder them. Favorites: ⋯ → Add to Favorites, or drag a page onto ⭐ Favorites.</li>
-      <li>You: tap your picture (top right) to set your name, device and picture.</li>
-      <li>Files: paste or drop any file or picture into a page, or use Text ▾ → 📎 File or image…</li>
-      <li>Databases: side panel ⋯ → 🗃️ Add a database inside, or ⋯ (top right) → New database / Import a CSV. Rows open as full pages (↗); ▸ shows sub-items; ▾▾ / ▸▸ shows or folds them all.</li>
-      <li>Column ▾ menu: sort (＋ Add as next sort level; DT: Shift+click a heading), filter, search in this field, group, freeze, hide, insert, calculate. ⚙ DB Fields lists every field and brings hidden ones back.</li>
-      <li>Tick rows for ✏️ Bulk edit (several fields at once) or ✂ Change text (replace, add, remove, capitals, numbering) with a live preview and ↶ Undo.</li>
-      <li>Rows: point at a row (DT) for ＋ and ⠿ left of its tick box. Click ⠿ for the row menu, drag ⠿ to move the row (MB: tap ⠿ for the menu; touch and hold ½ second, then slide). A sorted view asks before it drops its sort.</li>
-      <li>Move rows to the Trash: tick them, then 🗑 in the top toolbar, 🗑 in the selection bar, or (DT) the Delete key.</li>
-      <li>Words (CX-13 add. 2): <b>Move to Trash</b> = it goes to the 🗑 Trash and can be restored (pages, rows, databases). <b>Delete</b> = gone at once, with no Trash (a field, a view, a choice, a comment, a block of text: ↶ Undo brings a block back). <b>Delete forever</b> = only inside the Trash.</li>
-      <li>Page bar (top right of every page and record): 🔗 copy its link · ☆ add to Favorites · ⋯ copy, duplicate (with or without content), move, layout, 🔒 lock, present, import, export.</li>
-      <li>← Back / → Forward (left end of the top bar; DT: Alt+← / Alt+→): the pages you opened, in order, like a web browser. Not Undo.</li>
-      <li>Tables → databases: on a database page, DT Ctrl+V with a copied table (Excel, Sheets, a web page, a Cortex table) adds its rows; ⋯ → 📋 Paste rows from a table… works on MB too. ⠿ on a Cortex table → 🗃️ Turn into a database…; ⋯ (top right) → 📋 New database from a table…. A window matches each column to a field or makes a new one. A new database goes into the same page (at the top) unless you tick “Make it in a new page”.</li>
-      <li>Database tables (DT): drag the border between two cells anywhere (rows or footer) to change a column's width; drag the line under a row to change its height (double-click that line: back to normal; ⋯ → Reset row heights).</li>
-      <li>ƒ Formulas: the help card shows how to use the function the cursor is in, as in Excel. Example of a condition: <code>IF([On List], [Qty] * [Unit $], "N/A")</code>. Enter saves most windows; Shift+Enter makes a new line in a formula.</li>
-      <li>⚙ Configure this menu… (at the bottom of every action menu, and ⚙ Settings → Turn into menu): tick what it shows, drag ⠿ to order, ＋ Add a line (as many as you like) to group items. One layout per menu, used wherever it opens. 💱 Currencies and rates… → ＋ Add a currency adds any other currency; US dollar shows as $, US$ or USD$.</li>
-      <li>Databases in a page: 🗃️ Database (inside this page) asks where: ⬆ Top (default) or ⬇ Bottom of the page (the page's own database, one per page; database ⋯ → Move to the top / bottom changes it), or ↔ Inline: in the text at the cursor (any number per page; each is also a page inside this one). A table → database can go Inline, in the table's place.</li>
-      <li>Dates: ⚙ DB Fields → 📅 next to a date field picks how its dates show (2026-12-25, 12/25/2026, Fri, Dec 25, 2026…, or your own with YYYY MM DD, dddd = Friday, ddd = Fri, DDDD = FRIDAY, DDD = FRI…). Typing and the calendar stay year-month-day.</li>
-      <li>Currency formulas: Layout puts the amounts together your way ([1] ([2]), [1] [[2]]…: [1] = the first amount, [2] the second; spaces you type are kept), with a live preview. Each amount's Symbol and Number can be bold, italic or colored on their own (the Cortex color picker), with your own characters Between them; Other = the look of the layout's other characters. US dollar: AUTO shows $ alone and US$ next to other currencies. Functions: RANK, COUNTIF, SUMIF and AVERAGEIF read a whole column, e.g. SUMIF([Store], [Store], [Line total]). A formula shown as 📅 Date has its own 📅 date format.</li>
-      <li>↶ Undo pop-up: after Move to Trash (pages, rows, databases) or deleting a view, a comment, a field or a choice, ↶ Undo brings it back for about 9 seconds. The 🗑 Trash still keeps pages and rows after that.</li>
-      <li>Every database has a title line: its own name (tap it to rename) and ⋯ (rename, move to the top or bottom, hide the line, DB Fields). A hidden line comes back with ⋯ beside DB Fields → Show the title line. Backspace on an empty line just below a database removes the line (it no longer selects the database); the last line stays, and shrinks while you are not writing.</li>
-      <li>🔑 Primary field: the first field of every database (Aa), which names each row; it is the title of the row's own page, is always text and can't be deleted. ⚙ DB Fields → 🔑 on another field makes that one the primary field: its values become the names, and the names move into a Text field (↶ Undo after Save).</li>
-      <li>Sub-items in a sort: database ⋯ → Sub-items: <b>Nested</b> (under their parent, sorted inside each family; the default) or <b>Flat</b> (every row sorted on its own line; a sub-item shows ↰ and its parent; rows can't be dragged, as the sort sets the order).</li>
-      <li>Column ▾ → ⚙ DB Field: Edit field…, Number or Date format…, and Align (Auto, left, center, right, justify), for every field including the 🔑 primary field and # Number fields. ⚙ DB Fields has the same Align choice, and # Number fields have 🔢 Number format… (any number of decimal places, currency, %).</li>
-      <li>Enter at the end of a heading or a toggle line starts another one of the same kind (lists already do this). Enter or Backspace on an empty one turns it back into text.</li>
-      <li>Side panel: the ⇅ Sort pill sorts the pages A → Z or Z → A (Favorites keep their order); dragging a page while sorted makes the sorted order your own. ↰ Nested / ☰ Flat: Flat lists every page on its own line, sorted with all pages, with ↰ its parent (dragging is off in Flat). ▾ Expand all / ▸ Collapse all unfolds or folds every page.</li>
-      <li>Tabs: opening a page that is already in a tab goes to that tab (it no longer replaces the tab you are in). A plain click opens a page in the current tab; Ctrl+click opens a new tab; ⚙ Settings → "A page tapped in the side panel opens: In a new tab" makes every side-panel tap open a new tab. Duplicate opens the copy in a new tab.</li>
-      <li>Duplicate a database (page ⋯ → Duplicate → with content): the copy has every row and sub-item too (with their page text); "without content" copies only the fields and views. "… into a page…" puts the copy inside a page you pick instead of right below the original.</li>
-      <li>Tabs: right-click a tab (DT), or tap the current tab or long-press (MB), for its menu: 📌 Pin / Unpin (a pinned tab stays first, as an icon), Tabs show (Icons only · Clipped titles · Full titles, also in ⚙ Settings), Copy link, Refresh, Reopen last closed tab, Close tab / other tabs / tabs to the left / right.</li>
-      <li>Parents' totals: each operation has its own sign (∑ Sum, x̄ Average, ↓ Min, ↑ Max, n Count). A small corner flag says which sub-items count: 🔴 every sub-item (also those the view hides; default) or 🟢 only the sub-items the view shows (⚙ DB Fields, or Column ▾ → ⚙ DB Field). Hover (DT) or tap (MB) the cell for the details.</li>
-      <li>🔑 Primary field swap: the rows' icons go with the old names into their field, and come back if you swap back.</li>
-      <li>The side panel can be as wide as you like (drag its right edge; double-click the edge for the normal width).</li>
-      <li>∑ Parents' totals: ⚙ DB Fields (or Column ▾ → ⚙ DB Field) on a # Number or ƒ Formula field → ∑ Parents: Sum / Average / Min / Max / Count of sub-items. A parent row then shows the total of the lowest rows under it (∑, light green, can't be typed in); its own value is kept aside. The footer then counts only the lowest rows.</li>
-      <li>📄 and ★ pills in the side panel count the pages (all levels; database rows are listed in the 📄 tip) and the Favorites.</li>
-      <li>📅 Date format window: ★ Make it my default date format: every date without a format of its own uses it (on this device).</li>
-      <li>Currency amounts: each amount can have its own decimal places (Decimals row under its look), and never breaks between its symbol and its number.</li>
-      <li>The page's own database: its ⋯ → Make it an Inline database moves it into the text (as its own page inside this one), with every row, field and view.</li>
-      <li>⇄ Merge the newest backup from the backup folder (DT, ⋯ top right): merges the newest backup another device left in the folder, with no file picking. Backups now record which device made them.</li>
-      <li>Automatic backup: the newest AUTO file's name always shows the time of its last save; a new AUTO file is kept as a separate step back after the set number of characters changed (⚙ Settings).</li>
-      <li>💱 Currencies: a ƒ Formula in $ Currency can also show other currencies, converted at daily rates (⋯ → 💱 Currencies and rates… sets the order and the rates). CURRENCY(x, "USD", "TWD") converts inside a formula. Renaming a field renames it inside formulas.</li>
-      <li>🔁 Linked blocks: ⠿ → Copy link to block, then paste the link into any page. The copy edits like any block, and every change goes back to the source (hover the 🔁 tag to see where it comes from; ↗ Source opens it; 🔗 Plain link turns it back into a link). Opening a block link shows its page and flashes the block.</li>
-      <li>Turn into (Text ▾ or ⠿): Heading 4, 📄 Page (the line becomes a link to a new page inside this one), 📂 Page in… (pick where it goes), 🗃️ Database (choose its first fields).</li>
-      <li>ƒ Formula fields: ⚙ DB Fields → type ƒ Formula → ƒ Formula…, written like a spreadsheet with field names in [brackets], e.g. [Qty] * [Est. price]. Format the result as a number, currency, percent or date, with − / + decimals.</li>
-      <li>🔄 Sync (test): ⋯ (top right) → Sync between devices… links this device to your private GitHub repository. Then 🔄 Sync in the side panel swaps changes; text edited on two devices merges.</li>
-      <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo whichever you changed last: the page text (typing, new lines, block moves) or a database table (a cell, a tick, a row's name or icon, a new row, a move, Move to Trash). Each one shows a pop-up naming what was undone or redone. With the cursor in the title or in a cell being typed in, they undo that box's typing. The table history lasts until the app is closed.</li>
-      <li>W06i: the side panel's edge has a handle (drag it; double-click resets), now also on phones and narrow windows. Tab icons: size and backing (⚙ Settings, or the tab menu → Tab icons); Auto backing puts a plate behind an icon only where it would blend into its tab.</li>
-      <li>W06i: in a table, a row's icon sits right before its name (rows with no icon of their own keep no space for one). The sub-item pill folds and opens the row (▸ / ▾): orange = direct sub-items; violet, when different = the lowest rows, which the totals count.</li>
-      <li>W06o: 💱 Currency… for every # Number and ƒ Formula field (Column ▾ → ⚙ DB Field, ⚙ DB Fields → 💱, the ƒ Formula window): ❄ Frozen, 〰 Live or no conversion, and the field's own currency. Convert… can also change this field itself into another currency (↶ Undo). Column ▾ → ✎ Rename field…. New rows start at the top.</li>
-      <li>W06o: every menu has a 🔍 search (? * "quotes"; it finds items inside sub-menus too, matches in green); ⚙ Settings and About too. A window opened from a menu has ‹ Back to the menu. Search results: the matches are green on the page you open.</li>
-      <li>W06o: pictures in a page: ▸ fold (folded at first), ✎ Rename, 🗑 Delete, 📁 Save in folder…, ↔ width. MB: tap a picture = ⠿ (block menu); touch and hold it, then slide = move. 📷 photo names: ⚙ Settings → Photos and pictures. New photos and pictures are shrunk to 2000 px.</li>
-      <li>W06n: ⛶ (table toolbar) = full screen: only the records, with a slim bar: ✕ · the view ▾ (all views, each with ⋯) · 🔍 TABLE (double-tap or hold = the big search) · 🔍 ALL. The headings stay on top while you scroll.</li>
-      <li>W06n: pictures in a table follow the column width and row height; a click opens the row's web page, 🔍 shows it larger (zoom, pinch, drag). ✨ Fill in a pasted link's name and picture (microlink.io, only when you ask or tick Always). New database “🔗 Online Resources” with STATUS, PRIO and F/U.</li>
-      <li>W06n: 💱 Frozen or Live Rate can be switched (Column ▾ → DB Field), and every ƒ field offers Convert. ID #: leading zeros (Database ⋯ → ID # prefix…). ↶ Undo (and Undo bulk edit) bring back ID # prefixes; Bulk edit → ↺ Back to the database's prefix.</li>
-      <li>W06m: 🔗 Save web pages as database rows: the 🔖 “Save to Cortex” bookmark button (DT; ⚙ Settings → Databases), Android Share → Cortex, or paste a web address on a table (also ⋯ → 🔗 Save a web page…). YouTube links get their picture and title by themselves. New 🖼 Picture field type (a Thumbnail shows in the cell and at the top of the row's page).</li>
-      <li>W06m: every database has 📅 Created, 🕓 Last edited and #️⃣ ID # fields (hidden; ⚙ DB Fields shows them). ID # prefix: Database ⋯ → ID # prefix…, or ✏️ Bulk edit for some rows. ⚙ Settings → Databases → New databases start with… (fields, ⠿ order, prefix). Database ⋯ → Icon for new rows (no icon by default).</li>
-      <li>W06m: Column ▾ → DB Field → 💱 Convert into another currency… (❄ frozen at the day's rate, or 〰 live). ⋯ and ＋ menus: 📷 Take a photo, 🖼 Pictures from this device. The version shows in the browser tab.</li>
-      <li>W06l: the sub-item pill folds again on click or tap. Aa Typography can also style the column heading (ticked by default). Each footer total shows its calculation's name on its own line, e.g. [Sum]. "✕ Clear all filters" shows whenever a filter is on.</li>
-      <li>W06k: the sub-item pill's tip has 4 lines (direct sub-items in orange, all lowest sub-items in blue, what totals count); DT: move onto the tip and click it to keep it open; MB: touch and hold the pill. With a search or filter on, the orange number counts only the sub-items still showing.</li>
-      <li>W06k: Column ▾ → Aa Typography opens a panel that stays open for several changes (click outside, ✕ or Esc closes it). DT: hover a row with no icon for ☺＋ (the name does not move). Bulk edit can set or remove icons. The Filters button has a ✕ that clears every filter. Footer totals wrap.</li>
-      <li>W06k: find ticks with the table's search box: choose a tick field in ALL FIELDS and type T or F, or type the field's name, a colon and T or F (e.g. on list:t); capitals don't matter. Icon nicknames and groups now sync between devices. Empty pages say "Add content here…".</li>
-      <li>W06j: the open tab has a thick green border instead of a green fill. In a table, tap a row's icon to change it. The sub-item pill's tip wraps like the corner flag's, and the pill also folds rows while a search or filter is on (for that visit only).</li>
-      <li>W06j: each table has its own ↶ ↷ (left of its ⋯): they undo that table's steps, now including fields and views (add, rename, delete, hide, sort, filters, columns, totals). Column ▾ → Aa Typography: bold, italic, underline, strikethrough, font, size, text color and background for one field.</li>
-      <li>W06j: the icon window shows the Current icons at the top (tap one to find it in ALL ICONS, which now has sections), a ⤒ button back to the top, and nicknames (✎, or right-click / touch and hold an icon). Nicknames show above the icon and are found by the search, which uses the KeyCuts rules: ? = one letter, * = any letters, "quotes" = whole word, =word = the whole name exactly.</li>
-      <li>W06i: totals can count only the sub-items where another field is ticked or has a number (Column ▾ → ⚙ DB Field, or ⚙ DB Fields). The corner flag's tip wraps inside the window; click (DT) or tap (MB) the flag to keep it open, and click anywhere or Esc to close it.</li>
-      <li>💬 Comments: GREEN = new (not seen yet, or no reply yet) · YELLOW = open (has a reply) · GRAY = resolved. Reply nests under the comment.</li>
-      <li>Title: put the cursor in the page title and the toolbar styles the whole title.</li></ul></details>
-    <details class="about"><summary>▸ Building blocks and credits</summary><p>TipTap 3.34 editor (MIT), Yjs 13.6 (MIT), Google Fonts (open licenses). 3D icons: Fluent Emoji 3D © Microsoft (MIT license), served from the @lobehub/fluent-emoji-3d package. Icon names: Emojibase (MIT).</p></details>
+    <details class="about"><summary>Tips</summary>
+      <details class="abG"><summary>📄 Pages and the side panel</summary><ul>
+        <li>Drag pages in the side panel to reorder them, or drop one onto another to put it inside (DT). MB: ⋯ → Move to…</li>
+        <li>Tap a page's icon (side panel or title) to change it. « hides the side panel.</li>
+        <li>The side panel can be as wide as you like: drag its edge or its handle (also on phones); double-click the edge for the normal width.</li>
+        <li>⇅ Sort pill: A → Z or Z → A (Favorites keep their order); dragging a page while sorted makes the sorted order your own. ↰ Nested / ☰ Flat: Flat lists every page on its own line, with ↰ its parent (dragging is off in Flat). ▾ Expand all / ▸ Collapse all.</li>
+        <li>📄 and ★ pills count the pages (all levels; database rows are listed in the 📄 tip) and the Favorites.</li>
+        <li>Page bar (top right of every page and record): 🔗 copy its link · ☆ add to Favorites · ⋯ copy, duplicate (with or without content), move, layout, 🔒 lock, present, import, export.</li>
+        <li>Favorites: ⋯ → Add to Favorites, or drag a page onto ⭐ Favorites.</li>
+        <li>Title: put the cursor in the page title and the toolbar styles the whole title.</li>
+        <li>← Back / → Forward (left end of the top bar; DT: Alt+← / Alt+→): the pages you opened, in order, like a web browser. Not Undo.</li></ul></details>
+      <details class="abG"><summary>🗂 Tabs</summary><ul>
+        <li>A plain click opens a page in the current tab; Ctrl+click (DT) or a page's ⋯ → Open in new tab opens a new one. Opening a page that is already in a tab goes to that tab. ⚙ Settings → "A page tapped in the side panel opens: In a new tab" makes every side-panel tap open a new tab.</li>
+        <li>Drag tabs to reorder them. The open tab has a thick green border.</li>
+        <li>Tab menu: right-click a tab (DT), or tap the current tab or long-press it (MB): 📌 Pin / Unpin (a pinned tab stays first, as an icon), ✎ Rename (the page in the tab), Tabs show (Icons only · Clipped titles · Full titles), Tab icons (size and backing), Copy link, Refresh, Reopen last closed tab, Close tab / other tabs / tabs to the left / right.</li></ul></details>
+      <details class="abG"><summary>✍ Writing and blocks</summary><ul>
+        <li>Select text for the quick bar (MB: it sits at the bottom of the screen). DT: Ctrl+click a web link to open it in a background tab.</li>
+        <li>Blocks: point at a line (DT) or tap in it (MB) for ⠿. DT: click ⠿ for its menu, press and drag ⠿ to move the block. MB: tap ⠿ for its menu; touch and hold ⠿ for ½ second, then slide to move. ＋ adds a line below (Alt+click: above).</li>
+        <li>Drop a block onto the title line of a folded ▸ toggle list to put it inside (it goes last), without opening the toggle.</li>
+        <li>Block menu: 🔍 search the actions, Turn into, Color, Copy link to block, Duplicate, Move to page, 💬 Comment, Move up/down. Its footer shows who last edited it and when.</li>
+        <li>Turn into (Text ▾ or ⠿): text, headings 1–4, lists, toggle, quote…; 📄 Page (the line becomes a link to a new page inside this one), 📂 Page in… (pick where it goes), 🗃️ Database (choose its first fields). Pictures and files: ▸ Toggle list or 📄 Page.</li>
+        <li>Enter at the end of a heading or a toggle line starts another one of the same kind (lists already do this). Enter or Backspace on an empty one turns it back into text.</li>
+        <li>🔁 Linked blocks: ⠿ → Copy link to block, then paste the link into any page. The copy edits like any block, and every change goes back to the source (hover the 🔁 tag to see where it comes from; ↗ Source opens it; 🔗 Plain link turns it back into a link). Opening a block link shows its page and flashes the block.</li>
+        <li>🔗 Web links in text: click (or tap) a link for its bubble: ↗ Open, ✎ Edit (its text, web address and a note), Copy, Remove the link. A link's note shows when you point at it.</li></ul></details>
+      <details class="abG"><summary>🖼 Pictures, files and photos</summary><ul>
+        <li>Paste or drop any file or picture into a page, or use Text ▾ → 📎 File or image…. ⋯ and ＋ menus: 📷 Take a photo, 🖼 Pictures from this device. Several pictures dropped at once all go in, in order.</li>
+        <li>Each picture has a bar: ▸ fold (pictures start folded; this device remembers), ↗ Open, ⤓ Save, 📁 Save in folder…, ✎ Rename, ↔ width (full, ¾, ½, ⅓, ¼), 🗑 Delete (asks first; ↶ Undo brings it back).</li>
+        <li>Double-click a picture (DT), or right-click it (MB: touch and hold the bar's name), for: Open in a new Cortex tab · Open in a new browser tab · Save · Rename.</li>
+        <li>MB: tap a picture = ⠿ (block menu); touch and hold the picture, then slide = move it.</li>
+        <li>📷 Photo names follow your pattern (⚙ Settings → Photos and pictures). New photos and pictures are shrunk to 2000 px (the same place can keep them full size).</li></ul></details>
+      <details class="abG"><summary>🔍 Search</summary><ul>
+        <li>? = one letter, * = any letters, "quotes" = whole word; several words = pages containing all of them. Pages found and Instances found; a database row shows only the fields that hold your words.</li>
+        <li>Open a result: every match on that page is bright green, the page scrolls to the first one, and a message gives the count.</li>
+        <li>☑ Also search inside database rows (their fields and page text). Off = rows are found by their name only.</li>
+        <li>Every menu has its own 🔍 search: it finds items inside sub-menus too, with the matches in green. A window opened from a search shows the searched words in green. ⚙ Settings and About have a search box too.</li>
+        <li>Every search box has one ✕: it shows while the box holds a search (the box is then green) and clears it.</li></ul></details>
+      <details class="abG"><summary>☰ Menus and windows</summary><ul>
+        <li>⚙ Configure this menu… (at the bottom of every action menu, and ⚙ Settings → Turn into menu): tick what it shows, drag ⠿ to order, ＋ Add a line (as many as you like) to group items. One layout per menu, used wherever it opens.</li>
+        <li>‹ Back to the menu: a window opened from a menu can go back to it, at the same level.</li>
+        <li>Enter saves most windows; Shift+Enter makes a new line in a formula. Esc closes a window.</li></ul></details>
+      <details class="abG"><summary>🗃️ Databases</summary><ul>
+        <li>Make one: side panel ⋯ → 🗃️ Add a database inside, or ⋯ (top right) → New database / Import a CSV / 📋 New database from a table…. ⚙ Settings → Databases → New databases start with… (fields, ⠿ order, ID # prefix).</li>
+        <li>🗃️ Database (inside this page) asks where: ⬆ Top (default) or ⬇ Bottom of the page (the page's own database, one per page; its ⋯ → Move to the top / bottom), or ↔ Inline: in the text at the cursor (any number per page; each is also a page inside this one). The page's own database: its ⋯ → Make it an Inline database.</li>
+        <li>Every database has a title line: its own name (tap it to rename) and ⋯ (rename, move, hide the line, DB Fields). A hidden line comes back with ⋯ beside DB Fields → Show the title line.</li>
+        <li>Tables → databases: on a database page, DT Ctrl+V with a copied table (Excel, Sheets, a web page, a Cortex table) adds its rows; ⋯ → 📋 Paste rows from a table… works on MB too. ⠿ on a Cortex table → 🗃️ Turn into a database…. A window matches each column to a field or makes a new one.</li>
+        <li>Duplicate a database (page ⋯ → Duplicate → with content): the copy has every row and sub-item too; "without content" copies only the fields and views; "… into a page…" puts the copy where you pick.</li>
+        <li>Backspace on an empty line just below a database removes the line; the last line stays, and shrinks while you are not writing.</li></ul></details>
+      <details class="abG"><summary>📋 DB Tables: rows, columns, views</summary><ul>
+        <li>Rows open as full pages (↗). ＋ New puts the new row at the top (a sorted view still decides the order). ▸ shows sub-items; ▾▾ / ▸▸ shows or folds them all. The sub-item pill folds and opens the row: orange = direct sub-items; violet, when different = the lowest rows, which the totals count.</li>
+        <li>Rows: point at a row (DT) for ＋ and ⠿ left of its tick box. Click ⠿ for the row menu, drag ⠿ to move the row (MB: tap ⠿ for the menu; touch and hold ½ second, then slide). A sorted view asks before it drops its sort.</li>
+        <li>Row icons sit right before the name; tap one to change it. DT: hover a row with no icon for ☺＋. Database ⋯ → Icon for new rows.</li>
+        <li>Column ▾ menu (it has its own 🔍 search): ⚙ DB Field, ✎ Rename field, 💱 Currency, Aa Typography, sort (＋ Add as next sort level; DT: Shift+click a heading), filter, search in this field, group, wrap or clip, freeze, hide, insert, duplicate, calculate.</li>
+        <li>Aa Typography: bold, italic, underline, strikethrough, font, size, text color and background for one field (and its heading); the panel stays open for several changes.</li>
+        <li>DT: drag the border between two cells to change a column's width; drag the line under a row to change its height (double-click that line: back to normal; ⋯ → Reset row heights).</li>
+        <li>Tick rows for ✏️ Bulk edit (several fields at once, icons, ID # prefix) or ✂ Change text (replace, add, remove, capitals, numbering) with a live preview and ↶ Undo.</li>
+        <li>The table's search box: choose a field or ALL FIELDS. Ticks: choose a tick field and type T or F, or type the field's name, a colon and T or F (e.g. on list:t). The Filters button has a ✕ that clears every filter.</li>
+        <li>Sub-items in a sort: database ⋯ → Sub-items: Nested (under their parent, the default) or Flat (every row on its own line, with ↰ and its parent).</li>
+        <li>⛶ (table toolbar) = full screen: only the records, with a slim bar: ✕ · the view ▾ (all views, each with ⋯: edit, rename, duplicate, move, delete; ＋ New view) · 🔍 DB TABLE (double-tap or hold = the big search) · 🔍 ALL. The headings stay on top while you scroll.</li>
+        <li>Pictures in a DB Table follow the column width and row height; a click opens the row's web page, 🔍 shows it larger (zoom, pinch, drag).</li></ul></details>
+      <details class="abG"><summary>⚙ DB Fields</summary><ul>
+        <li>⚙ DB Fields lists every field: View / Database ticks show or hide it, ⠿ orders it, and it brings hidden fields back. Column ▾ → ⚙ DB Field: Edit field…, Number or Date format…, Align.</li>
+        <li>🔑 Primary field: the first field of every database (Aa), which names each row and is the title of its page. 🔑 on another field makes that one the primary field (its values become the names; the names and icons move into a Text field; ↶ Undo after Save).</li>
+        <li>📅 Dates: 📅 next to a date field picks how its dates show (2026-12-25, 12/25/2026, Fri, Dec 25, 2026…, or your own with YYYY MM DD, dddd = Friday, ddd = Fri…). ★ Make it my default date format. Typing and the calendar stay year-month-day.</li>
+        <li>📅 Created, 🕓 Last edited and #️⃣ ID # are filled in by Cortex (hidden at first). ID #: its prefix and leading zeros sit right in its DB Fields line (also Database ⋯ → ID # prefix…, or ✏️ Bulk edit for some rows).</li>
+        <li>🖼 Picture field: a thumbnail shows in the cell and at the top of the row's page.</li>
+        <li>ƒ Formula fields, written like a spreadsheet with field names in [brackets], e.g. [Qty] * [Est. price] or IF([On List], [Qty] * [Unit $], "N/A"). The help card shows how to use the function the cursor is in. RANK, COUNTIF, SUMIF and AVERAGEIF read a whole column. Format the result as a number, currency, percent or date.</li>
+        <li>∑ Parents' totals (# Number or ƒ Formula): Sum / Average / Min / Max / Count of sub-items. A parent row then shows the total of the lowest rows under it (light green). The corner flag: 🔴 every sub-item, or 🟢 only those the view shows; or count only sub-items where another field is ticked or has a number. Hover (DT) or tap (MB) the cell for the details.</li>
+        <li>Renaming a field (Column ▾ → ✎ Rename field…) renames it inside formulas too.</li></ul></details>
+      <details class="abG"><summary>💱 Money and currencies</summary><ul>
+        <li>💱 Currency… for every # Number and ƒ Formula field (Column ▾, Column ▾ → ⚙ DB Field, 🔢 Number format, ⚙ DB Fields → 💱, the ƒ Formula window): ✕ No conversion (with the field's own currency), ❄ Frozen (at the rate of the day each amount was entered) or 〰 Live (always today's rate).</li>
+        <li>Convert into another currency…: ＋ a new field, or ⇄ this field itself (↶ Undo).</li>
+        <li>A ƒ Formula in $ Currency can also show other currencies, converted at daily rates (⋯ → 💱 Currencies and rates… sets the order and the rates; ＋ Add a currency). CURRENCY(x, "USD", "TWD") converts inside a formula.</li>
+        <li>Layout puts the amounts together your way ([1] ([2]), [1] [[2]]…), with a live preview; each amount's Symbol and Number can be bold, italic or colored on their own, with its own decimals. US dollar: AUTO shows $ alone and US$ next to other currencies.</li></ul></details>
+      <details class="abG"><summary>🔗 Saving web pages</summary><ul>
+        <li>Save web pages as database rows: the 🔖 "Save to Cortex" bookmark button (DT; ⚙ Settings → Databases), Android Share → Cortex, iPhone and iPad: an Apple Shortcut (steps in the same place), or paste a web address on a DB Table (also ⋯ → 🔗 Save a web page…).</li>
+        <li>YouTube links get their picture and title by themselves. ✨ Fill in a pasted link's name and picture (microlink.io, only when you ask or tick Always).</li>
+        <li>The "🔗 Online Resources" database comes with STATUS, PRIO and F/U.</li></ul></details>
+      <details class="abG"><summary>↶ Undo, Trash and the words used</summary><ul>
+        <li>Undo / Redo (↶ ↷, Ctrl+Z / Ctrl+Y) undo whichever you changed last: the page text or a database table. Each one shows a pop-up naming what was undone. Each DB Table also has its own ↶ ↷ (left of its ⋯), for fields and views too.</li>
+        <li>↶ Undo pop-up: after Move to Trash or deleting a view, a comment, a field, a choice or a picture, ↶ Undo brings it back for about 9 seconds.</li>
+        <li><b>Move to Trash</b> = it goes to the 🗑 Trash and can be restored (pages, rows, databases). <b>Delete</b> = gone at once, with no Trash (a field, a view, a choice, a comment, a block: ↶ Undo brings it back). <b>Delete forever</b> = only inside the Trash.</li>
+        <li>Move rows to the Trash: tick them, then 🗑 in the top toolbar, 🗑 in the selection bar, or (DT) the Delete key.</li></ul></details>
+      <details class="abG"><summary>💾 Backups and sync</summary><ul>
+        <li>Automatic backup: the newest AUTO file's name shows the time of its last save; a new AUTO file is kept as a separate step back after the set number of characters changed (⚙ Settings).</li>
+        <li>⇄ Merge the newest backup from the backup folder (DT, ⋯ top right): merges the newest backup another device left in the folder. Backups record which device made them.</li>
+        <li>🔄 Sync (test): ⋯ (top right) → Sync between devices… links this device to your private GitHub repository. Then 🔄 Sync in the side panel swaps changes; text edited on two devices merges.</li></ul></details>
+      <details class="abG"><summary>💬 Comments, you and the icons</summary><ul>
+        <li>💬 Comments: GREEN = new (not seen yet, or no reply yet) · YELLOW = open (has a reply) · GRAY = resolved. Reply nests under the comment.</li>
+        <li>You: tap your picture (top right) to set your name, device and picture.</li>
+        <li>The icon window: Current icons at the top, ALL ICONS in sections, ⤒ back to the top, and nicknames (✎, or right-click / touch and hold an icon), found by its search (=word = the whole name exactly).</li></ul></details>
+    </details>
+    <details class="about"><summary>Building blocks and credits</summary><p>TipTap 3.34 editor (MIT), Yjs 13.6 (MIT), Google Fonts (open licenses). 3D icons: Fluent Emoji 3D © Microsoft (MIT license), served from the @lobehub/fluent-emoji-3d package. Icon names: Emojibase (MIT).</p></details>
     <div class="btns"><button id="abClose" class="on">Close</button></div>`);
-  $('#abClose').onclick = closeModal; addModalSearch('🔍 Search About and the help… (? * "quotes")');
+  $('#abClose').onclick = closeModal; addModalSearch('🔍 Search About and the help… (? * "quotes")', true);
 }
 
 /* ================= install + offline ================= */
