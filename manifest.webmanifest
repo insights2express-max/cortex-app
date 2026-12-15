@@ -19,7 +19,7 @@
     "enctype": "multipart/form-data",
     "params": {
       "title": "st", "text": "sx", "url": "su",
-      "files": [{ "name": "sf", "accept": ["image/*", ".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic"] }]
+      "files": [{ "name": "sf", "accept": ["*/*", "image/*", "video/*", "audio/*", "text/*", "application/*", ".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic", ".pdf", ".txt", ".docx", ".xlsx"] }]
     }
   }
 }
