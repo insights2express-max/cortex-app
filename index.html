@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W06t</title>
+<title>Cortex W06u</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -488,7 +488,8 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 .ptab .tic.pl-light{background:#f2f2f2;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .ptab .tic.pl-dark{background:#1b1d22;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 #tabBar.ti-m .ptab .tic{font-size:20px} #tabBar.ti-l .ptab .tic{font-size:27px;padding:2px}
-#tabBar.ti-m .ptab,#tabBar.ti-l .ptab{padding-top:3px;padding-bottom:3px}
+#tabBar.ti-m .ptab,#tabBar.ti-l .ptab,#tabBar.ti-x .ptab{padding-top:3px;padding-bottom:3px}
+#tabBar.ti-x .ptab .tic{font-size:40px;padding:2px}
 .ptab .x{min-height:22px;height:22px;width:22px;padding:0;border:0;background:transparent;font-size:12px;border-radius:4px;color:inherit}
 .ptab .x:hover{background:var(--line)}
 .ptab.dropL{box-shadow:inset 3px 0 0 var(--accent)}.ptab.dropR{box-shadow:inset -3px 0 0 var(--accent)}
@@ -809,7 +810,7 @@ td.cell.roll{position:relative}
 #picV .pvP{min-width:44px;text-align:center;font-size:13px}
 #picV .grow{flex:1}
 #picV .pvBody{flex:1;overflow:auto;display:flex;touch-action:none}
-#picV .pvBody img{margin:auto;max-width:none;cursor:grab;user-select:none;-webkit-user-drag:none}
+#picV .pvBody img{margin:auto;max-width:none;max-height:none;flex:none;cursor:grab;user-select:none;-webkit-user-drag:none}
 #fsBar{display:none}
 body.dbFull #fsBar{display:flex;position:fixed;top:0;left:0;right:0;height:48px;z-index:60;align-items:center;gap:6px;padding:0 8px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 body.dbFull #topbar,body.dbFull #sidebar,body.dbFull #tabBar,body.dbFull #toolbar,body.dbFull #backdrop{display:none!important}
@@ -892,7 +893,7 @@ details.stG[open]{padding-bottom:8px}
 /* add. 1.6 — ＋ New: medium-light blue (bright green means "on" / active) */
 .dbTools button.newB{background:#64b5f6;color:#000;font-weight:700;border-color:#42a5f5}
 .dbTools button.newB:hover{background:#90caf9}
-/* add. 1.7 — 📎 in the corner of the name cell: the record's page body has content */
+/* add. 1.7 — 📎 in the corner of the name cell: the record's Folio has content */
 .dbt td.cell.t .attB{position:absolute;right:3px;bottom:2px;font-size:14px;line-height:1;cursor:pointer;background:#000;border:1px solid #ff8c1a;border-radius:9px;padding:1px 4px;opacity:1}   /* W06r (CX-29: 5.3.1) — bigger, black pill, bright orange outline */
 .dbt tr:hover td.cell.t .attB{border-color:#ffa94d}
 /* add. 1.8.1 — 🖼 Gallery view */
@@ -931,7 +932,7 @@ details.stG[open]{padding-bottom:8px}
 .spPics img{max-height:110px;max-width:45%;border-radius:6px;border:1px solid var(--line);object-fit:contain}
 /* ===== W06t ===== */
 #tabTip .ttSub{font-style:italic;text-align:left;opacity:.75;margin-top:2px}   /* CX-31: 1.4.1 */
-/* CX-31: 2.1.1.3 — 🏁 a checkered corner flag: the record's page body has content (Parent # and Formula flags are plain red or green) */
+/* CX-31: 2.1.1.3 — 🏁 a checkered corner flag: the record's Folio has content (Parent # and Formula flags are plain red or green) */
 .bodyFlag{position:absolute;top:0;right:0;}
 .dbt td.cell.t .bodyFlag{top:-5px;right:-8px}
 .bodyFlag{width:15px;height:15px;cursor:pointer;z-index:2;clip-path:polygon(0 0,100% 0,100% 100%);background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/5px 5px;filter:drop-shadow(0 0 .5px #888)}
@@ -947,11 +948,22 @@ details.stG[open]{padding-bottom:8px}
 #mrList .mrG summary{cursor:pointer;padding:6px 8px;display:flex;align-items:center;gap:6px;list-style:none}
 #mrList .mrG summary::-webkit-details-marker{display:none}
 #mrList .mrG summary::before{content:'▸';font-weight:900}#mrList .mrG details[open] summary::before{content:'▾'}
-#mrList .mrG .hd{cursor:grab;touch-action:none;opacity:.7;padding:0 2px}
+#mrList .mrG .hd{cursor:grab;touch-action:none;padding:0 6px;font-size:18px;line-height:1;color:var(--muted)}
+#mrList .mrG summary.dragWhole{cursor:grab}#mrList .mrG.dragging summary{cursor:grabbing}
 #mrList .mrG .pickList{margin:0 6px 6px}
 #backupAge .bkNewest{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .fbBar .fbMore{display:none}.fbBar .fbMoreB{font-weight:900;min-width:34px}.fbBar .fbName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fbBar{flex-wrap:nowrap}
+/* ===== W06u ===== */
+#icPicked{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;margin-top:6px;border:1px dashed var(--line);border-radius:8px}#icPicked .lb{font-size:12.5px;font-weight:700}
+#icPicked .icPk{display:inline-flex;align-items:center;gap:2px;padding:2px 4px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:22px}#icPicked .icPk img{width:26px;height:26px}
+#icPicked .icPk button{font-size:12px;min-height:22px;padding:0 5px}#icPicked .pkT{box-shadow:inset 0 -3px 0 var(--tc)}
+.lfSrch .lfN{flex:none}
+.tcell .tt .ricon,.gCard .gCov>span>.ic{font-size:var(--ricPx,1em)}.tcell .tt .ricon{vertical-align:middle}   /* W06u (CX-34: 8.2.3) */
+#propsHost::after{content:'📜 Folio';display:block;margin:12px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}   /* W06u (CX-34: C1) — the Folio starts here */
+.vdTop{display:flex;align-items:center;gap:8px}.vdTop .vdT{flex:1;font-size:16px}   /* W06u (CX-34 add. 1.1.2) */
+.deFolded{display:none!important}.dbEmbed .deHead .deFold{font-size:16px;min-width:28px}   /* W06u (CX-34 add. 1.3) */
+#sidePin{display:none;font-size:15px}@media (max-width:820px){#sidePin{display:inline-flex}}#sidePin.on{background:var(--green);color:#000;font-weight:800;border-radius:6px}   /* W06u (CX-34 add. 2.1) */
 </style>
 <style id="listCss"></style>
 </head>
@@ -981,9 +993,10 @@ details.stG[open]{padding-bottom:8px}
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06t</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06u</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
+      <button id="sidePin" class="plain" title="📌 Lock the side panel open (it stays open after you open a page)">📌</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
     </div>
     <div id="tree"></div>
@@ -1117,7 +1130,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06t'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W06u'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1280,7 +1293,7 @@ async function savePages(list, change = 10){ list = list.filter(p => p && !p.tmp
 /* W06i (CX-18 add. 2) — ↶ Undo / ↷ Redo for database rows: every saved change to a row (a cell, a tick, a name, an icon, a new row, a move, the Trash)
    is one step. The toolbar's ↶ ↷ and Ctrl+Z / Ctrl+Y undo whichever you changed last: the table or the page text. A pop-up says what was undone. */
 const dbHist = { undo: [], redo: [], t: 0 }; let histMute = 0, lastEd = 0; const rowShadow = new Map();
-const ROW_K = ['rowOf', 'title', 'props', 'icon', 'icons', 'iconTint', 'noIcon', 'iconAside', 'parentId', 'order', 'trashed', 'trashRoot', 'idPx', 'cv'];   /* W06n (CX-25: 5.4.1.1): the ID # prefix of a row and its frozen-conversion sources too */
+const ROW_K = ['rowOf', 'title', 'props', 'icon', 'icons', 'iconTint', 'iconTints', 'noIcon', 'iconAside', 'parentId', 'order', 'trashed', 'trashRoot', 'idPx', 'cv'];   /* W06n (CX-25: 5.4.1.1): the ID # prefix of a row and its frozen-conversion sources too */
 function rowState(p){
   const d = pages.get(p.rowOf), fx = new Set(d && d.db ? d.db.props.filter(x => x.type === 'formula').map(x => x.id) : []);   /* formulas are worked out, not typed */
   const o = {}; for (const k of ROW_K) if (p[k] != null) o[k] = p[k];
@@ -1469,7 +1482,14 @@ function tintFilter(hex){
   }
   return `url(#cxT${k})`;
 }
-function iconHTML(p){ const refs = iconRefs(p), f = p && p.iconTint ? tintFilter(p.iconTint) : ''; return `<span class="ic${refs.length > 1 ? ' multi' : ''}${refs.length ? '' : ' none'}"${f ? ` style="filter:${f}" data-tint="${esc(p.iconTint)}"` : ''}>${refs.map(refHTML).join('')}</span>`; }
+/* W06u (CX-34: 8.2.2) — several icons, even the same one more than once, each with its own 🎨 tint (iconTints); an icon with no tint of its own takes the page's tint */
+const tintRef = (h, f) => f ? h.replace(/^<(img|span)/, `<$1 style="filter:${f}"`) : h;
+function iconHTML(p){
+  const refs = iconRefs(p), own = p && Array.isArray(p.iconTints) && p.iconTints.some(Boolean) && refs.length > 0;
+  const f = p && p.iconTint ? tintFilter(p.iconTint) : '';
+  if (own) return `<span class="ic${refs.length > 1 ? ' multi' : ''}" data-tint="multi">${refs.map((r, i) => tintRef(refHTML(r), p.iconTints[i] ? tintFilter(p.iconTints[i]) : f)).join('')}</span>`;
+  return `<span class="ic${refs.length > 1 ? ' multi' : ''}${refs.length ? '' : ' none'}"${f ? ` style="filter:${f}" data-tint="${esc(p.iconTint)}"` : ''}>${refs.map(refHTML).join('')}</span>`;
+}
 async function setIconTint(pid, c){
   const p = pages.get(pid); if (!p) return; if (c) p.iconTint = c; else delete p.iconTint; p.updated = Date.now();
   await savePages([p], 1); renderTree(); renderTabs(); renderHeadIcon(); renderAllDbs(); renderCrumbs();
@@ -1969,11 +1989,13 @@ const LinkedBlock = TNode.create({
    Each one is its own database page inside this page (its rows need a home: the side panel lists it under this page),
    shown live at its place in the text: edit, filter, sort and add rows right here. */
 const dbEmbedViews = new Set();
+/* W06u (CX-34 add. 1.3) — ▾ / ▸ folds an inline DB Table to its title line (remembered on this device) */
+const dbFolded = (id) => ls.get('cx-dbFold', []).includes(id);
 function fillDbEmbed(v){
   const d = pages.get(v.id), ok = live(d) && isDb(d);
-  v.head.innerHTML = `<span class="deIc" title="${ok ? 'Change icon' : ''}">${d ? iconHTML(d) : '🗃️'}</span><span class="deT" title="${ok ? 'Open it as a full page' : ''}">${esc(d ? titleOf(d) : 'Database')}</span><button class="plain" data-de="menu" title="This database block: open as a page, rename, take out of the text">⋯</button>`;
+  v.head.innerHTML = `<span class="deIc" title="${ok ? 'Change icon' : ''}">${d ? iconHTML(d) : '🗃️'}</span><span class="deT" title="${ok ? 'Open it as a full page' : ''}">${esc(d ? titleOf(d) : 'Database')}</span><button class="plain deFold" data-de="fold" title="${d && dbFolded(d.id) ? 'Unfold: show this DB Table' : 'Fold: show only this title line'}">${d && dbFolded(d.id) ? '▸' : '▾'}</button><button class="plain" data-de="menu" title="This database block: open as a page, rename, take out of the text">⋯</button>`;
   if (!ok) { v.host.innerHTML = `<div class="muted small" style="padding:8px 10px">${d && d.trashed ? `This database is in the Trash. <button data-de="restore">↩ Restore it</button>` : d ? 'This page is no longer a database.' : 'This database is not on this device (yet).'}</div>`; return; }
-  v.head.style.display = d.db.noHead ? 'none' : '';
+  v.head.style.display = d.db.noHead ? 'none' : ''; v.host.classList.toggle('deFolded', dbFolded(d.id));
   const keep = dbCtx; useDb(v.id, v.host); renderDb();
   if (keep && keep.host.isConnected && keep.host !== v.host) useDb(keep.id, keep.host);
 }
@@ -1983,6 +2005,7 @@ async function dbEmbedClick(e, v){
   if (e.target.closest('.deIc') && live(d)) { openIconPicker(d.id); return; }   /* W06t (CX-33 add. 1.4.2) — tap the DB Table's icon to change it */
   if (!b) return;
   if (b.dataset.de === 'restore') { await restorePage(d.id); renderTree(); fillDbEmbed(v); return; }
+  if (b.dataset.de === 'fold') { const l = ls.get('cx-dbFold', []), f = !l.includes(v.id); ls.set('cx-dbFold', f ? [...l, v.id] : l.filter(x => x !== v.id)); v.host.classList.toggle('deFolded', f); b.textContent = f ? '▸' : '▾'; b.title = f ? 'Unfold: show this DB Table' : 'Fold: show only this title line'; return; }
   const del = () => { const pos = typeof v.getPos === 'function' ? v.getPos() : null; if (pos != null && editor) editor.chain().deleteRange({ from: pos, to: pos + 1 }).run(); };
   richMenu(b, [
     { t: 'Open as a full page', ic: '↗', fn: () => live(d) && openPage(d.id) },
@@ -2256,6 +2279,8 @@ async function storeFiles(files){
   return nodes;
 }
 function pickFiles(){ $('#fileIn').click(); }
+/* W06u (CX-34 add. 1.6) — a file window (this device, or a cloud drive such as Google Drive / OneDrive where the device offers it) whose files go to one place */
+function pickFilesFor(cb){ const i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.style.display = 'none'; document.body.appendChild(i); i.onchange = () => { const fl = [...i.files]; i.remove(); if (fl.length) cb(fl); }; i.click(); setTimeout(() => { if (i.isConnected && !i.files.length) i.remove(); }, 120000); }
 /* W06m (CX-24 add. 2) — MB: the camera opens straight away (DT: a file window); pictures from the phone's gallery or files */
 function takePhoto(){ if (!ready()) return; $('#photoIn').click(); }
 function pickPics(){ if (!ready()) return; $('#picIn').click(); }
@@ -2289,7 +2314,7 @@ function cxExtensions(mini){
     Details.configure({ persist: true, HTMLAttributes: { class: 'details' } }), DetailsSummary, DetailsContent,
     TableKit.configure({ table: { resizable: true } }),
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
-    Placeholder.configure({ placeholder: mini ? '' : 'Add content here…' }),
+    Placeholder.configure({ placeholder: mini ? '' : () => ((pages.get(currentId) || {}).rowOf ? 'Folio · add content here…' : 'Add content here…') }),   /* W06u (CX-34: C1) — a record's Folio says so */
     RepeatBlock, BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, LinkNote, FileBlock, LinkedBlock, DbEmbed, EmbedWatch, BlkSel, BlockMeta
   ];
 }
@@ -2394,7 +2419,7 @@ async function openPage(id, seedHtml, o = {}){
     fitTitle();
     db.putMeta('lastPage', id);
     if (seedHtml) await flushSave();
-    if (isNarrow()) closeSidebar();
+    if (isNarrow() && !settings.sidePin) closeSidebar();   /* W06u (CX-34 add. 2.1) — 📌 keeps it open */
     $('#pageView').scrollTop = 0;
   } finally { opening = false; }
 }
@@ -2618,9 +2643,10 @@ function tabMenu(anchor, i){
   richMenu(anchor, [
     { t: pinned ? 'Unpin tab' : 'Pin tab', ic: '📌', fn: () => pinTab(id, !pinned) },
     { t: 'Rename… (the page in this tab)', ic: '✎', k: 'renTab', fn: () => renamePage(id) },   /* W06p (CX-27 add. 1) */
+    { t: 'Icon… (change it, 🎨 tint, several icons)', ic: '☺', k: 'icoTab', fn: () => openIconPicker(id) },   /* W06u (CX-34: 8.2.4) — the page's icon, managed from its tab */
     null, { h: 'Tabs show' },
     ...TAB_MODES.map(([k, l, ic]) => ({ t: l, ic, cur: mode === k, fn: () => { settings.tabMode = k; saveSettings(); renderTabs(); } })),
-    { t: 'Tab icons', ic: '🔍', sub: () => [{ h: 'Size' }, ...TAB_IC.map(([k, l]) => ({ t: l, cur: (settings.tabIcon || 's') === k, fn: () => { settings.tabIcon = k; saveSettings(); renderTabs(); } })),
+    { t: 'Tab icons', ic: '🔍', sub: () => [{ t: 'This page\'s icon… (change it, 🎨 tint)', ic: '☺', fn: () => openIconPicker(id) }, null, { h: 'Size' }, ...TAB_IC.map(([k, l]) => ({ t: l, cur: (settings.tabIcon || 'm') === k, fn: () => { settings.tabIcon = k; saveSettings(); renderTabs(); } })),
       null, { h: 'Backing' }, ...TAB_PLATE.map(([k, l]) => ({ t: l, cur: (settings.tabPlate || 'auto') === k, fn: () => { settings.tabPlate = k; saveSettings(); renderTabs(); } }))] },   /* CX-18: 3.4.1 */
     null,
     { t: 'Copy link', ic: '🔗', fn: () => copyText(appLink(id), `Link to “${titleOf(p)}” copied.`) },
@@ -2657,7 +2683,7 @@ function renderTabs(){
   bar.classList.toggle('show', list.length > ((isTouch || isNarrow()) ? 0 : 1));   /* W06q (CX-28 add. 2.2) — MB: the tab bar always shows, even with one tab */
   bar.innerHTML = tabs.list.map((id, i) => { const p = pages.get(id); if (!live(p)) return ''; return `<div class="ptab${i === tabs.cur ? ' cur' : ''}${(tabs.pin || []).includes(id) ? ' pin' : ''}" data-i="${i}" draggable="${!isTouch}" title="${(tabs.pin || []).includes(id) ? '📌 ' : ''}${esc(titleOf(p))}${isTouch ? '' : ' (right-click: tab menu)'}" role="tab"><span class="tic">${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span><button class="x" data-x="${i}" title="Close this tab (or click it with the mouse wheel)">✕</button></div>`; }).join('');
   const cur = bar.querySelector('.ptab.cur'); if (cur && bar.classList.contains('show')) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  bar.classList.remove('ti-s', 'ti-m', 'ti-l'); bar.classList.add('ti-' + (settings.tabIcon || 's'));
+  bar.classList.remove('ti-s', 'ti-m', 'ti-l', 'ti-x'); bar.classList.add('ti-' + (settings.tabIcon || 'm'));
   plateTabs(bar);
 }
 /* W06q (CX-28 add. 2.1) — a tab keeps its size on hover, so its ✕ stays put; the full title shows in a card just below the tab */
@@ -2680,7 +2706,7 @@ function renderTabs(){
 })();
 /* W06i (CX-18: 3.4.1) — tab icon size and backing. Auto backing: each icon's brightness is measured once; when it is too close to its tab's
    color, the icon gets a plate in the opposite brightness (light plate for a dark icon, dark plate for a light one). */
-const TAB_IC = [['s', 'Small (default)'], ['m', 'Medium'], ['l', 'Large']];
+const TAB_IC = [['s', 'Small'], ['m', 'Medium (default)'], ['l', 'Large'], ['x', 'Extra-large']];   /* W06u (CX-34 add. 3.1–3.2) */
 const TAB_PLATE = [['auto', 'Auto: only where the icon would blend in (default)'], ['light', 'Always a light plate'], ['dark', 'Always a dark plate'], ['none', 'None']];
 const icLumCache = new Map();
 function refLum(r){
@@ -2742,11 +2768,13 @@ async function movePage(id, targetId, zone){
   if (parentId && (parentId === id || isInside(parentId, id))) { toast('A page cannot go inside itself.'); return; }
   const sib = kids(parentId).filter(x => x.id !== id);
   sib.splice(index, 0, p);
+  const oldPid = p.parentId || null;
   p.parentId = parentId;
   sib.forEach((s, i) => { s.order = i; });
   const changed = [...sib];
   if (parentId) { const par = pages.get(parentId); par.open = true; changed.push(par); }
   await savePages(changed, 30);
+  if (isDb(p) && oldPid !== (parentId || null)) await embedFollow(p, oldPid);   /* W06u (CX-34 add. 1.2) — an inline DB Table's block moves with it */
   renderTree(); renderCrumbs(); renderFoot();
 }
 function pageMenu(id, anchor, fromFav){
@@ -2924,6 +2952,22 @@ async function restorePage(id){
   toast(`“${titleOf(p)}” restored${isDb(p) && p.parentId && pages.get(p.parentId) ? ` into “${titleOf(pages.get(p.parentId))}”` : ''}.`);
 }
 /* W06q (CX-28 add. 1.1.1.2) — a DB Table whose block is no longer in its page's text gets its block back (at the end of the text) */
+/* W06u (CX-34 add. 1.2) — a DB Table moved in the side panel (drag or ⋯ → Move to…) takes its block along: the block leaves the old
+   page's text and goes to the end of the new page's text. A DB Table that was not in the old page's text stays a page of its own. */
+async function embedFollow(d, oldPid){
+  let had = false;
+  const old = oldPid && pages.get(oldPid);
+  if (old && !old.rowOf) {
+    if (oldPid === currentId && editor && !editor.isDestroyed) {
+      const pos = embedIdsIn(editor.state.doc).get(d.id);
+      if (pos != null) { had = true; const n = editor.state.doc.nodeAt(pos); editor.view.dispatch(editor.state.tr.delete(pos, pos + n.nodeSize).setMeta('cxNoWatch', true)); await flushSave(); }
+    } else {
+      had = !!(await withPageDoc(oldPid, (ed) => { const pos = embedIdsIn(ed.state.doc).get(d.id); if (pos == null) return false; const n = ed.state.doc.nodeAt(pos); ed.view.dispatch(ed.state.tr.delete(pos, pos + n.nodeSize)); return true; }, true));
+    }
+  }
+  if (had && d.parentId && pages.get(d.parentId) && !pages.get(d.parentId).rowOf) { await reEmbed(d); toast(`“${titleOf(d)}” moved, with its block, to the end of “${titleOf(pages.get(d.parentId))}”.`); }
+  if (had) renderAllDbs();
+}
 async function reEmbed(d){
   const pid = d.parentId, host = pages.get(pid); if (!live(host) || host.rowOf) return;
   if (pid === currentId && editor && !editor.isDestroyed) {
@@ -3124,7 +3168,7 @@ function renderFoot(){
 })();
 /* ================= views + side panel ================= */
 function showView(id){ document.querySelectorAll('.view').forEach(v => v.classList.toggle('show', v.id === id)); $('#toolbar').style.display = id === 'pageView' ? '' : 'none'; hideBubble(); }
-function openSidebar(){ $('#sidebar').classList.add('open'); $('#backdrop').classList.add('show'); }
+function openSidebar(){ $('#sidebar').classList.add('open'); $('#backdrop').classList.add('show'); pinSync(); }
 function closeSidebar(){ $('#sidebar').classList.remove('open'); $('#backdrop').classList.remove('show'); }
 function applySide(){
   document.documentElement.style.setProperty('--side-w', Math.max(150, Math.min(settings.sideW, innerWidth - (isNarrow() ? 44 : 120))) + 'px');
@@ -3137,6 +3181,10 @@ $('#menuBtn').onclick = () => {
   settings.sideHidden = false; saveSettings(); applySide();
 };
 $('#sideHide').onclick = () => { if (isNarrow()) { closeSidebar(); return; } settings.sideHidden = true; saveSettings(); applySide(); };
+/* W06u (CX-34 add. 2.1) — 📌 locks the side panel open on narrow screens (MB, TAB, a narrow DT window), where it lies over the page and used to close after each page you opened; tap 📌 again to unlock */
+function pinSync(){ const b = $('#sidePin'); if (!b) return; b.classList.toggle('on', !!settings.sidePin); b.title = settings.sidePin ? '📌 Locked open: tap to unlock (it then closes after you open a page)' : '📌 Lock the side panel open (it stays open after you open a page)'; }
+$('#sidePin').onclick = () => { settings.sidePin = !settings.sidePin; saveSettings(); pinSync(); toast(settings.sidePin ? '📌 The side panel stays open after you open a page.' : 'The side panel closes again after you open a page.'); };
+pinSync();
 $('#backdrop').onclick = closeSidebar;
 $('#newRootBtn').onclick = () => addPage(null);
 $('#treeWrapBtn').onclick = () => { settings.treeWrap = !settings.treeWrap; saveSettings(); renderTree(); };
@@ -3599,7 +3647,7 @@ async function copyPageContents(){
 }
 /* W06s (CX-30: 3.3–3.4) — ↪ Move to… for records: in the same DB Table (top level or under a row), into any other DB Table, or onto any page
    (the record becomes a normal page). Into another DB Table, fields match by name; a value with no matching field is added to the record's
-   page body as a text line, so nothing is lost. ☐ Copy (keep the original here): the copy is a separate record (its sub-items stay with the original). */
+   Folio as a text line, so nothing is lost. ☐ Copy (keep the original here): the copy is a separate record (its sub-items stay with the original). */
 function moveRowDialog(id){ moveRowsDialog([id]); }
 function mapRowProps(sd, td, r){
   const props = {}, lines = [], same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -3628,7 +3676,7 @@ function mapRowProps(sd, td, r){
 const bodyLines = (lines, from) => lines.length ? [{ type: 'paragraph', content: [{ type: 'text', text: `Fields from “${from}”:`, marks: [{ type: 'bold' }] }] }, ...lines.map(l => ({ type: 'paragraph', content: [{ type: 'text', text: l }] }))] : null;
 function mrGroups(G){   /* W06t (CX-33: 3.3.2.1–3.3.2.2) — ▸ groups, folded at first; ⠿ drags a group up or down (the order is remembered) */
   const ord = ls.get('cx-mr-order', ['same', 'db', 'page']), keys = [...ord.filter(k => G[k]), ...Object.keys(G).filter(k => !ord.includes(k))];
-  return keys.map((k, i) => `<div class="dr mrG" data-i="${i}" data-g="${k}" data-n="${G[k].o.length}"><details><summary><span class="hd" title="Drag to change the order of the groups">⠿</span> <b>${G[k].h}</b> <span class="cntPill mrN">${G[k].o.length}</span></summary><div class="pickList">${G[k].o.join('')}</div></details></div>`).join('');
+  return keys.map((k, i) => `<div class="dr mrG" data-i="${i}" data-g="${k}" data-n="${G[k].o.length}"><details><summary class="dragWhole" title="Click: open or fold · DT: drag the bar (or ⠿) to change the order"><span class="hd" title="Drag to change the order of the groups">⠿</span> <b>${G[k].h}</b> <span class="cntPill mrN">${G[k].o.length}</span></summary><div class="pickList">${G[k].o.join('')}</div></details></div>`).join('');
 }
 function moveRowsDialog(ids){
   const rows = ids.map(x => pages.get(x)).filter(r => live(r) && r.rowOf); if (!rows.length) return;
@@ -3643,7 +3691,7 @@ function moveRowsDialog(ids){
   const what = rows.length === 1 ? `“${esc(titleOf(rows[0]))}”` : `${rows.length} records`;
   modal(`<h3>↪ Move ${what} to…</h3>
     <label class="tog small" style="margin:0 0 6px"><input type="checkbox" id="mrCopy"> Copy (keep the original here)</label>
-    <p class="small muted" style="margin:0 0 6px">Into another DB Table, fields match by name; a value with no matching field goes into the record's page body as a text line, so nothing is lost. On a page, the record becomes a normal page and all its field values go into its page body.</p>
+    <p class="small muted" style="margin:0 0 6px">Into another DB Table, fields match by name; a value with no matching field goes into the record's Folio as a text line, so nothing is lost. On a page, the record becomes a normal page and all its field values go into its Folio.</p>
     <input type="search" id="mrQ" placeholder="🔍 Filter (rows, DB Tables, pages)" style="width:100%"><div id="mrList">${mrGroups(G)}</div><div class="btns"><button id="mrCancel">Cancel</button></div>`, true);
   $('#mrCancel').onclick = closeModal;
   $('#mrQ').oninput = (e) => { const q = e.target.value.trim(), res = q ? toRegex(q) : []; e.target.classList.toggle('active', !!q); document.querySelectorAll('#mrList .mrG').forEach(g => { let k = 0; g.querySelectorAll('div[data-v]').forEach(x => { const ok = !q || res.every(r => r.test(x.textContent)); x.style.display = ok ? '' : 'none'; if (ok) k++; }); g.querySelector('.mrN').textContent = q ? `${k} found` : g.dataset.n; g.querySelector('details').open = !!q && k > 0; }); };
@@ -3693,7 +3741,7 @@ async function moveRecords(rows, target, copy){
   for (const [id, content] of notes) await appendToPage(id, content);
   renderTree(); renderAllDbs(); if (currentId && rows.some(r => r.id === currentId)) { renderProps(); renderCrumbs(); }
   const where = k === 'r' ? `“${titleOf(sd)}”` : k === 'd' ? `“${titleOf(pages.get(tid))}”` : tid ? `the page “${titleOf(pages.get(tid))}”` : 'the top level';
-  toast(`${rows.length === 1 ? `“${titleOf(rows[0])}”` : rows.length + ' records'} ${copy ? 'copied' : 'moved'} to ${where}.${notes.length ? ` ${notes.length} got fields with no match: their values are in the page body.` : ''}`, 6500);
+  toast(`${rows.length === 1 ? `“${titleOf(rows[0])}”` : rows.length + ' records'} ${copy ? 'copied' : 'moved'} to ${where}.${notes.length ? ` ${notes.length} got fields with no match: their values are in the Folio.` : ''}`, 6500);
 }
 /* Lock page: read only until unlocked (the text, the title and a record's fields) */
 function applyLock(){
@@ -3916,7 +3964,7 @@ $('#modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal') 
 $('#moreBtn').onclick = (e) => {
   const p = pages.get(currentId);
   richMenu(e.currentTarget, [
-    ...(p && live(p) ? [{ h: 'This page' }, ...pageActions(currentId), { t: 'Color tag', ic: '🏷', sub: () => tagEntries(currentId) }, { t: 'Page style…', ic: 'Aa', fn: pageStyleDialog }, { t: 'Add a file or image to this page…', ic: '📎', fn: pickFiles }, { t: 'Take a photo (camera)…', ic: '📷', k: 'photo', fn: takePhoto }, { t: 'Add pictures from this device…', ic: '🖼', k: 'pics', fn: pickPics }, { t: 'Export this page (HTML)', ic: '⤓', fn: exportPage }, null] : []),
+    ...(p && live(p) ? [{ h: 'This page' }, ...pageActions(currentId), { t: 'Color tag', ic: '🏷', sub: () => tagEntries(currentId) }, { t: 'Page style…', ic: 'Aa', fn: pageStyleDialog }, { t: `Add content… (files from this device or the cloud, at the cursor${p.rowOf ? ', in its Folio' : ''})`, ic: '📎', k: 'addContent', fn: pickFiles }, { t: 'Take a photo (camera)…', ic: '📷', k: 'photo', fn: takePhoto }, { t: 'Add pictures from this device…', ic: '🖼', k: 'pics', fn: pickPics }, { t: 'Export this page (HTML)', ic: '⤓', fn: exportPage }, null] : []),
     { h: 'New' },   /* CX-12: 4.4.1 — moved up: it was below the fold */
     { t: 'New database from a table (paste)…', ic: '📋', fn: () => { const c = pages.get(currentId), par = c && live(c) && !c.rowOf ? c.id : null; pasteGridDialog('🗃️ New database from a table', (g) => mapGridDialog(g, null, (res) => newDbFromGrid(res, par), par ? { id: par } : null)); } },
     { t: 'New database (top level)', ic: '🗃️', fn: () => addDatabase(null) },
@@ -4469,6 +4517,7 @@ function blockMenu(){
     null,
     { t: 'Add a line below', ic: '＋', fn: () => addBlockNear(false) },
     { t: 'Add a line above', ic: '＋', fn: () => addBlockNear(true) },
+    { t: 'Add content… (files from this device or the cloud, below this block)', ic: '📎', k: 'addContent', fn: () => { const at = P() + N().nodeSize; hideHandle(); pickFilesFor((fl) => addFiles(fl, at)); } },   /* W06u (CX-34 add. 1.6) */
     { t: 'Move up', ic: '↑', fn: () => moveBlock(-1) },
     { t: 'Move down', ic: '↓', fn: () => moveBlock(1) },
     null,
@@ -5019,15 +5068,15 @@ function toggleInGroup(g, ref){
 }
 let IC = null;  /* picker state */
 /* onPick (W06k, CX-20 add. 1.1): the picker hands back the chosen icons instead of setting them on one page (Bulk edit) */
-const icApply = (refs) => { if (IC.onPick) IC.onPick(refs); else setIcons(IC.pid, refs); };
+const icApply = (refs) => { if (IC.onPick) IC.onPick(refs); else setIcons(IC.pid, refs, Array.isArray(refs) && IC.multi ? IC.tints : null); };
 async function openIconPicker(pid, onPick, label){
   const p = pages.get(pid); if (!p) return;
   $('#icModal').style.zIndex = onPick ? '75' : '';
   closePops(); if (isNarrow()) closeSidebar();
   await loadFluent(); await loadGroups(); await loadNicks();
   const cur = (p.icons && p.icons.length) ? [...p.icons] : [];
-  IC = { pid, multi: cur.length > 1, sel: cur.length > 1 ? cur : [], names: ls.get('cx-ic-names', false), group: ls.get('cx-ic-group', 'all'), q: '', onPick: onPick || null };
-  if (onPick) IC.sel = [], IC.multi = false;
+  IC = { pid, multi: cur.length > 1, sel: cur.length > 1 ? cur : [], tints: cur.length > 1 ? cur.map((x, i) => (p.iconTints || [])[i] || null) : [], names: ls.get('cx-ic-names', false), group: ls.get('cx-ic-group', 'all'), q: '', onPick: onPick || null };
+  if (onPick) IC.sel = [], IC.tints = [], IC.multi = false;
   $('#icBox').innerHTML = `
     <div class="top"><h3>${label ? esc(label) : `${iconHTML(p)} Page icon · ${esc(titleOf(p))}`}</h3>
       <label class="tog" title="Pick up to 4 icons that show side by side"><input type="checkbox" id="icMulti" ${IC.multi ? 'checked' : ''}> Multi</label>
@@ -5035,7 +5084,7 @@ async function openIconPicker(pid, onPick, label){
       ${onPick ? '' : `<button id="icTint" class="${p.iconTint ? 'on' : ''}" style="--tc:${esc(p.iconTint || 'transparent')}" title="🎨 Tint: lay a color over this icon (its shading stays). ✕ None in the colors takes it off.">🎨 Tint</button>`}
       <button id="icRemove" title="Show no icon on this page (side panel, tabs, title)">🚫 Remove icon</button>
       <button id="icClose" class="plain" title="Close">✕</button></div>
-    <div id="icCur"></div>
+    <div id="icCur"></div><div id="icPicked"></div>
     <div class="top"><button id="icImport" title="Add your own icons (PNG, JPG, WebP, SVG, GIF)">⤒ Import icon</button><input type="file" id="icFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" multiple hidden>
       <input type="search" id="icQ" placeholder="🔍 Search names and nicknames" title="? = one letter · * = any letters · &quot;quotes&quot; = whole word · =word or =&quot;two words&quot; = the whole name or nickname exactly · several words must all match · ~? ~* ~= = a real ? * =" value="${esc(IC.q)}"><button id="icQx" class="plain" title="Clear the search">✕</button>
       <select id="icGroup" title="Icon group"></select><button id="icManage" title="Add, rename, reorder or delete groups">⚙ Groups</button></div>
@@ -5047,7 +5096,7 @@ async function openIconPicker(pid, onPick, label){
   fillGroupSelect();
   $('#icClose').onclick = closeIconPicker;
   if ($('#icTint')) $('#icTint').onclick = (e) => colorPick(e.currentTarget, p.iconTint || '', (c) => setIconTint(pid, c), '🎨 Icon tint (laid over the icon)', 'tint');   /* W06t (CX-33 add. 1.5) */
-  $('#icMulti').onchange = (e) => { IC.multi = e.target.checked; if (!IC.multi) IC.sel = []; renderIconGrid(); };
+  $('#icMulti').onchange = (e) => { IC.multi = e.target.checked; if (!IC.multi) { IC.sel = []; IC.tints = []; } renderIconGrid(); };
   $('#icNames').onchange = (e) => { IC.names = e.target.checked; ls.set('cx-ic-names', IC.names); $('#icGrid').classList.toggle('names', IC.names); };
   const setQ = (s) => { IC.q = s.trim(); $('#icQ').classList.toggle('active', !!IC.q); $('#icQx').classList.toggle('show', !!IC.q); renderIconGrid(); };
   $('#icQ').oninput = (e) => setQ(e.target.value);
@@ -5064,6 +5113,7 @@ async function openIconPicker(pid, onPick, label){
   $('#icRemove').onclick = () => { icApply('none'); closeIconPicker(); };
   $('#icUseTyped').onclick = () => { const v = $('#icType').value.trim(); if (!v) return; if (IC.multi) toggleSel(v); else { icApply([v]); closeIconPicker(); } };
   $('#icUse').onclick = () => { icApply(IC.sel); closeIconPicker(); };
+  $('#icPicked').onclick = (e) => { const x = e.target.closest('.pkX'), t = e.target.closest('.pkT'); if (x) { const i = +x.dataset.i; IC.sel.splice(i, 1); IC.tints.splice(i, 1); renderIconGrid(); } else if (t) { const i = +t.dataset.i; colorPick(t, IC.tints[i] || '', (c) => { IC.tints[i] = c || null; renderPicked(); }, '🎨 Tint this icon only', 'tint'); } };   /* W06u (CX-34: 8.2.2) */
   $('#icModal').onmousedown = (e) => { if (e.target.id === 'icModal') closeIconPicker(); };
   renderIconGrid();
   if (!isTouch) setTimeout(() => $('#icQ').focus(), 0);
@@ -5151,21 +5201,27 @@ function renderIconGrid(){
     return `${head}<button class="icCell${n >= 0 ? ' sel' : ''}" data-r="${esc(r)}" title="${isImg ? esc(r) : ''}">${nk ? `<span class="nk">${esc(nk)}</span>` : ''}${inner}<span class="cap">${esc(refName(r))}</span>${n >= 0 ? `<span class="num">${n + 1}</span>` : ''}</button>`;
   }).join('') || '<p class="muted" style="grid-column:1/-1;padding:10px">No icons here yet.' + (IC.group === 'imported' ? ' Use ⤒ Import icon to add your own.' : '') + '</p>';
   $('#icCount').textContent = `${refs.length} icon${refs.length === 1 ? '' : 's'}` + (IC.multi ? ` · ${IC.sel.length}/4 picked` : '');
-  $('#icUse').style.display = IC.multi ? '' : 'none';
+  $('#icUse').style.display = IC.multi ? '' : 'none'; renderPicked();
   if (icObserver) icObserver.disconnect();
   icObserver = new IntersectionObserver((ents) => { for (const en of ents) if (en.isIntersecting) { const img = en.target; img.src = img.dataset.src; icObserver.unobserve(img); } }, { root: grid, rootMargin: '300px' });
   grid.querySelectorAll('img[data-src]').forEach(img => icObserver.observe(img));
 }
-function toggleSel(r){
-  const i = IC.sel.indexOf(r);
-  if (i >= 0) IC.sel.splice(i, 1); else { if (IC.sel.length >= 4) { toast('Up to 4 icons. Untick one first.'); return; } IC.sel.push(r); }
-  renderIconGrid();
+function toggleSel(r){   /* W06u (CX-34: 8.2.2) — Multi: a click always adds, so the same icon can be picked again; ✕ under "Picked" removes one */
+  if (IC.sel.length >= 4) { toast('Up to 4 icons. Remove one with ✕ under “Picked” first.'); return; }
+  IC.sel.push(r); IC.tints.push(null); renderIconGrid();
+}
+function renderPicked(){
+  const box = $('#icPicked'); if (!box) return;
+  if (!IC.multi || IC.onPick) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  box.style.display = '';
+  box.innerHTML = `<span class="lb">Picked (${IC.sel.length}/4):</span>` + (IC.sel.length ? IC.sel.map((r, i) => `<span class="icPk">${tintRef(refHTML(r), IC.tints[i] ? tintFilter(IC.tints[i]) : '')}<button class="pkT" data-i="${i}" title="🎨 Tint this icon only" style="--tc:${esc(IC.tints[i] || 'transparent')}">🎨</button><button class="pkX" data-i="${i}" title="Remove this one">✕</button></span>`).join('')
+    : '<span class="muted small">Click icons below to add them; click the same one again for a copy (up to 4). Then 🎨 tints each one on its own, and ✓ Use saves.</span>');
 }
 function putIcons(p, refs){
   const none = refs === 'none'; if (none) refs = [];   /* CX-10: 4.15.1 — 'none' = no icon at all */
   p.icons = refs.length ? refs.slice(0, 4) : null;
   p.icon = none ? '' : refs.length ? refText(refs[0]) : '📄';
-  if (none) p.noIcon = true; else delete p.noIcon;
+  if (none) p.noIcon = true; else delete p.noIcon; delete p.iconTints;
   for (const r of refs) { const rec = ls.get('cx-recent-icons', []); ls.set('cx-recent-icons', [r, ...rec.filter(x => x !== r)].slice(0, 40)); }
 }
 /* W06m (CX-24: 3.1) — the icon a new row starts with, per database (⋯ → Icon for new rows): no icon (the default), 📄, or one chosen */
@@ -5175,12 +5231,13 @@ function rowIconMenu(d){
   return [{ t: 'No icon (the default)', cur: !k, fn: () => set(null) }, { t: '📄 Page', cur: k === 'page', fn: () => set('page') },
     { t: Array.isArray(k) ? `Chosen: ${k.slice(0, 4).map(refText).join(' ')} (choose again…)` : 'Choose an icon…', ic: '☺', cur: Array.isArray(k), fn: () => openIconPicker(d.id, (refs) => set(refs === 'none' ? null : refs.length ? refs : 'page'), 'Icon for new rows') }];
 }
-async function setIcons(pid, refs){
+async function setIcons(pid, refs, tints){
   const p = pages.get(pid); if (!p) return;
   putIcons(p, refs);
+  if (Array.isArray(refs) && tints && tints.slice(0, refs.length).some(Boolean)) p.iconTints = tints.slice(0, Math.min(4, refs.length)).map(x => x || null);   /* W06u (CX-34: 8.2.2) */
   await savePages([p]);
   renderTree(); renderCrumbs(); renderFoot(); if (pid === currentId) renderHeadIcon();
-  if (p.rowOf) renderAllDbs();   /* W06j (CX-19: 3.1.1) — a row's icon changed from its table cell */
+  renderTabs(); if (p.rowOf || isDb(p)) renderAllDbs();   /* W06j (CX-19: 3.1.1); W06u (CX-34: 8.2.1) — a DB Table and its tabs show a new icon at once */
 }
 /* click = pick; DT hover = 300% preview with name; DT right-click / MB long-press = preview + group actions */
 let flyTimer = null, longPressed = false;
@@ -5274,19 +5331,31 @@ function manageGroupsDialog(){
 }
 /* vertical drag-and-drop with a ⠿ handle (mouse and touch) */
 function enableDragList(box, onMove){
-  let drag = null;
+  /* ⠿ (.hd) drags at once; W06u (CX-34: 7.4.2) — on DT a whole title bar marked .dragWhole drags too, after the mouse moves 6 px (a plain click still works) */
+  let drag = null, noClick = false;
   box.addEventListener('pointerdown', (e) => {
-    const h = e.target.closest('.hd'); if (!h) return;
-    e.preventDefault(); const row = h.closest('.dr'); drag = { row, from: +row.dataset.i }; row.classList.add('dragging'); h.setPointerCapture(e.pointerId);
+    const h = e.target.closest('.hd'), w = !h && e.pointerType === 'mouse' && !e.button && e.target.closest('.dragWhole');
+    if (!h && !w) return; if (w && e.target.closest('input,button,select,a,textarea')) return;
+    const row = (h || w).closest('.dr'); if (!row) return;
+    drag = { row, from: row.dataset.i != null ? +row.dataset.i : [...box.querySelectorAll('.dr')].indexOf(row), y: e.clientY, live: !!h, el: h || w, pid: e.pointerId };
+    if (h) { e.preventDefault(); row.classList.add('dragging'); try { h.setPointerCapture(e.pointerId); } catch {} }
   });
   box.addEventListener('pointermove', (e) => {
     if (!drag) return;
+    if (!drag.live) { if (Math.abs(e.clientY - drag.y) < 6) return; drag.live = true; drag.row.classList.add('dragging'); try { drag.el.setPointerCapture(drag.pid); } catch {} }
+    e.preventDefault();
     const rows = [...box.querySelectorAll('.dr')];
     const over = rows.find(r => { const b = r.getBoundingClientRect(); return e.clientY >= b.top && e.clientY <= b.bottom; });
     if (over && over !== drag.row) { const b = over.getBoundingClientRect(); if (e.clientY < b.top + b.height / 2) over.before(drag.row); else over.after(drag.row); }
   });
-  const end = () => { if (!drag) return; const to = [...box.querySelectorAll('.dr')].indexOf(drag.row); const from = drag.from; drag.row.classList.remove('dragging'); drag = null; if (to !== from && to >= 0) onMove(from, to); };
+  const end = () => {
+    if (!drag) return; const d = drag; drag = null; if (!d.live) return;
+    noClick = true; setTimeout(() => { noClick = false; }, 60);
+    const to = [...box.querySelectorAll('.dr')].indexOf(d.row); d.row.classList.remove('dragging'); if (to !== d.from && to >= 0) onMove(d.from, to);
+  };
   box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end); box.addEventListener('lostpointercapture', end);   /* W06t — a drag always ends, even if the finger or mouse is let go outside */
+  window.addEventListener('pointerup', end, true); window.addEventListener('pointercancel', end, true);   /* W06u — also when it is let go outside the list */
+  box.addEventListener('click', (e) => { if (noClick) { e.preventDefault(); e.stopPropagation(); noClick = false; } }, true);   /* the click that ends a drag does not open or fold anything */
 }
 async function saveIconsOffline(){
   if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) { toast('Install or reload Cortex once first, then try again.'); return; }
@@ -5990,6 +6059,19 @@ const timeOf = (v) => { const m = /T(\d\d:\d\d)/.exec(String(v || '')); return m
 const idText = (p, r) => { const n = (r.props || {})[p.id]; if (isEmpty(n)) return ''; const own = r.idPx && r.idPx[p.id]; return `${own != null ? own : (p.px || '')}${String(n).padStart(+p.pad || 1, '0')}`; };   /* W06n (CX-25: 5.3.1) — p.pad = digits with leading zeros (2 = 01, 3 = 001…) */
 const PADS = [[1, 'None (1, 2, 3…)'], [2, '0 → 01, 02…'], [3, '00 → 001, 002…'], [4, '000 → 0001…'], [5, '0000 → 00001…'], [6, '00000 → 000001…']];
 const padOpts = (cur) => PADS.map(([k, l]) => `<option value="${k}" ${k === (+cur || 1) ? 'selected' : ''}>${l}</option>`).join('');
+/* W06u (CX-34: 8.2.3) — a slider for the size of the records' icons in one DB Table (its Name column and Gallery cards); the change shows as you slide */
+function icSizeDialog(d){
+  const was = d.db.icPx || 0, def = 17;
+  modal(`<h3>⇲ Icon size in “${esc(titleOf(d))}”</h3>
+    <div class="fr"><input type="range" id="isR" min="12" max="56" step="1" value="${was || def}" style="flex:1"><b id="isV" style="min-width:52px;text-align:right">${was ? was + ' px' : 'Default'}</b></div>
+    <p class="small muted">The records' icons in this DB Table's Name column and on its Gallery cards. The text size stays the same.</p>
+    <div class="btns"><button id="isDef">Default size</button><button id="isCancel">Cancel</button><button id="isOk" class="on">💾 Save</button></div>`);
+  let raf = 0; const show = (v) => { d.db.icPx = v || 0; if (!v) delete d.db.icPx; $('#isV').textContent = v ? v + ' px' : 'Default'; cancelAnimationFrame(raf); raf = requestAnimationFrame(renderAllDbs); };
+  $('#isR').oninput = (e) => show(+e.target.value);
+  $('#isDef').onclick = () => { $('#isR').value = def; show(0); };
+  $('#isCancel').onclick = () => { show(was); closeModal(); };
+  $('#isOk').onclick = async () => { closeModal(); await saveDb(d); renderAllDbs(); toast(d.db.icPx ? `Icons in “${titleOf(d)}” are now ${d.db.icPx} px.` : `Icons in “${titleOf(d)}” are back to the default size.`); };
+}
 function idPrefixDialog(d){   /* W06m (CX-24: 4.5) — one prefix for the whole database; ✏️ Bulk edit can give some rows their own */
   const P = propOf(d, 'rowid'); if (!P) return;
   const own = [...pages.values()].filter(r => r.rowOf === d.id && r.idPx && r.idPx.rowid != null).length;
@@ -6342,7 +6424,7 @@ function dbList(d, v){
 }
 
 /* ---------- the table ---------- */
-/* W06q (CX-28 add. 1.7) — 📎 in the name cell when the record's page body holds anything (text, a block, a file, a link); it sits in the corner, so nothing moves */
+/* W06q (CX-28 add. 1.7) — 📎 in the name cell when the record's Folio holds anything (text, a block, a file, a link); it sits in the corner, so nothing moves */
 const rowHasBody = (r) => !!((r.text && r.text.trim()) || (r.files || []).length || (r.links || []).length || (r.ltext || '').trim());
 function rowBodyInfo(r){
   const t = (r.text || '').trim(), f = (r.files || []).length, l = (r.ltext || '').split('\n').filter(x => x.startsWith('🔗')).length + (r.links || []).length, out = [];
@@ -6361,7 +6443,7 @@ function cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown = kidsN){
     /* W06k (CX-21: 1.1–2.1) — the tip is drawn by the tip code from these numbers; DT: move onto it, click to keep it; MB: touch and hold the pill */
     const kS = filtering ? kidsShown : kidsN;
     const pill = kidsN ? `<button class="kn" data-act="fold" data-tip="pill" data-tipk="pill" data-tiphold data-ko="${open ? 1 : 0}" data-ks="${kS}" data-kt="${kidsN}" data-kl="${lowN}" data-kf="${filtering ? 1 : 0}">${open ? '▾' : '▸'}<b class="knD">${kS}</b>${lowN !== kS ? `<b class="knL">${lowN}</b>` : ''}</button>` : '';
-    return `<td class="cell t${wrap}${rowHasBody(r) ? ' hasBody' : ''}" data-p="${x.p.id}"${cellCss(x.p)}><div class="tcell" style="padding-left:${depth * 18}px"><span class="tt${r.title ? '' : ' muted'}">${own ? `<span class="ricon" title="Change icon">${iconHTML(r)}</span>` : ''}${esc(titleOf(r))}${inParent ? `<span class="inPar" title="A sub-item of “${esc(titleOf(inParent))}”"> ↰ ${esc(titleOf(inParent))}</span>` : ''}</span>${pill}${own ? "" : `<span class="ricon addIc" title="Add an icon">☺＋</span>`}${rowHasBody(r) ? `<span class="bodyFlag" data-act="open" title="🏁 This record’s page body has content (${esc(rowBodyInfo(r))}): tap to open it"></span>` : ''}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
+    return `<td class="cell t${wrap}${rowHasBody(r) ? ' hasBody' : ''}" data-p="${x.p.id}"${cellCss(x.p)}><div class="tcell" style="padding-left:${depth * 18}px"><span class="tt${r.title ? '' : ' muted'}">${own ? `<span class="ricon" title="Change icon">${iconHTML(r)}</span>` : ''}${esc(titleOf(r))}${inParent ? `<span class="inPar" title="A sub-item of “${esc(titleOf(inParent))}”"> ↰ ${esc(titleOf(inParent))}</span>` : ''}</span>${pill}${own ? "" : `<span class="ricon addIc" title="Add an icon">☺＋</span>`}${rowHasBody(r) ? `<span class="bodyFlag" data-act="open" title="🏁 This record’s Folio has content (${esc(rowBodyInfo(r))}): tap to open it"></span>` : ''}<button class="openRow" data-act="open" title="Open as a page">↗</button></div></td>`;
   }
   const ro = rollOf(x.p, r);
   if (ro) return `<td class="cell ${x.p.type}${wrap} roll ${x.p.rollShown ? 'rollS' : 'rollA'}" data-p="${x.p.id}"${cellCss(x.p)} data-tip="${esc(rollTip(x.p, ro))}"><span class="rollM">${ROLL_SYM[x.p.roll] || '∑'}</span><i class="rollF" data-tippin></i>${valHTML(x.p, ro.v)}</td>`;
@@ -6446,7 +6528,7 @@ function galHTML(d, cols, shown){
   const fields = cols.filter(x => x.p.type !== 'title');
   const cards = shown.filter(o => !o.dim).map(({ r }) => {
     const lines = fields.map(x => { const t = fieldText(x.p, r); return t ? `<div class="gF"><span class="gK">${esc(x.p.name)}</span> ${x.p.type === 'select' || x.p.type === 'multi' ? [].concat(rv(x.p, r) || []).map(k => chip(x.p, k)).join(' ') : esc(t.length > 140 ? t.slice(0, 140) + '…' : t)}</div>` : ''; }).join('');
-    return `<div class="gCard${dbState.sel.has(r.id) ? ' sel' : ''}" data-id="${r.id}" data-act="open" title="Open “${esc(titleOf(r))}” as a page"><div class="gCov" data-fids="${esc((r.files || []).join(','))}"><span>${iconHTML(r)}</span></div><div class="gT">${esc(titleOf(r))}</div>${rowHasBody(r) ? '<span class="bodyFlag" title="🏁 Its page body has content"></span>' : ''}${lines}</div>`;
+    return `<div class="gCard${dbState.sel.has(r.id) ? ' sel' : ''}" data-id="${r.id}" data-act="open" title="Open “${esc(titleOf(r))}” as a page"><div class="gCov" data-fids="${esc((r.files || []).join(','))}"><span>${iconHTML(r)}</span></div><div class="gT">${esc(titleOf(r))}</div>${rowHasBody(r) ? '<span class="bodyFlag" title="🏁 Its Folio has content"></span>' : ''}${lines}</div>`;
   }).join('');
   return `<div class="dbGal">${cards || '<p class="muted">No records here yet — tap ＋ New.</p>'}</div>`;
 }
@@ -6473,7 +6555,7 @@ function renderDb(){
   if (own) { placeDbHost(d); host.dataset.db = currentId || ''; fsSync(isDb(d) ? d : null); }   /* W06n: ⛶ full screen on or off for this page */
   if (!isDb(d)) { host.innerHTML = ''; if (own) host.style.display = 'none'; $('#tbDel').disabled = true; return; }
   sysFix(d); computeFormulas(d);   /* W06m — Created / Last edited / ID # fields and numbers */
-  host.style.display = '';
+  host.style.display = ''; host.style.setProperty('--ricPx', d.db.icPx ? d.db.icPx + 'px' : '');   /* W06u (CX-34: 8.2.3) — this DB Table's icon size */
   const oldWrap = host.querySelector('.dbWrap'), sl = oldWrap ? oldWrap.scrollLeft : 0, st = oldWrap ? oldWrap.scrollTop : 0;
   const qFocus = document.activeElement && document.activeElement.id === 'dbQ';
   const v = curView(d); ensureCols(v, d);
@@ -7116,6 +7198,8 @@ function rowMenu(anchor, d, r, out){
     { t: 'Add a row below', ic: '＋', fn: () => addRow(d, par, true, { id: r.id }) },
     { t: 'Add a row above', ic: '＋', fn: () => addRow(d, par, true, { id: r.id, above: true }) },
     { t: 'Add a sub-item', ic: '↳', fn: () => addRow(d, r.id) },
+    { t: 'Add a new page inside this record (listed in its Folio)…', ic: '📄', k: 'rowPage', fn: () => addPage(r.id) },   /* W06u (CX-34 add. 1.5) */
+    { t: 'Add content to its Folio… (files from this device or the cloud)', ic: '📎', k: 'rowFiles', fn: () => pickFilesFor(async (fl) => { const nodes = await storeFiles(fl); if (!(await appendToPage(r.id, [...nodes, { type: 'paragraph' }]))) return; await thumbInto(d, r, fl[0], false); renderDb(); toast(`${nodes.length > 1 ? nodes.length + ' files' : '1 file'} added to the Folio of “${titleOf(r)}”.`); }) },   /* W06u (CX-34 add. 1.6) */
     ...(above ? [{ t: `Make it a sub-item of “${titleOf(above)}”`, ic: '→', fn: () => reparentRow(d, r, above.id) }] : []),
     ...(parent ? [{ t: 'Move it up one level', ic: '←', fn: () => reparentRow(d, r, parent.parentId, parent) }] : []),
     { t: 'Move to…', ic: '↪', fn: () => moveRowDialog(r.id) },
@@ -7237,6 +7321,7 @@ function dbMoreMenu(anchor, d, v, cols, out){
     { t: v.flat ? 'Sub-items: Flat ✓ (tap for Nested: under their parent)' : 'Sub-items: Nested ✓ (tap for Flat: sorted with all rows)', ic: '↰', k: 'subFlat', fn: async () => { if (v.flat) delete v.flat; else v.flat = true; await saveDb(d); renderDb(); toast(v.flat ? 'Flat: every row is sorted on its own line.' : 'Nested: sub-items sit under their parent.'); } },
     { t: 'DB Fields…', ic: '⚙', fn: () => fieldsDialog(d) },
     { t: 'Icon for new rows', ic: '☺', k: 'rowIcon', sub: () => rowIconMenu(d) },
+    { t: `Icon size in this DB Table…${d.db.icPx ? ` (${d.db.icPx} px)` : ''}`, ic: '⇲', k: 'icSize', fn: () => icSizeDialog(d) },   /* W06u (CX-34: 8.2.3) */
     ...(propOf(d, 'rowid') ? [{ t: 'ID # prefix…', ic: '#️⃣', k: 'idPx', fn: () => idPrefixDialog(d) }] : []),
     { t: 'Save a web page as a row…', ic: '🔗', k: 'clip', fn: () => clipDialog({}, d.id) },
     null,
@@ -7262,6 +7347,9 @@ async function renameOwnDb(d){
 function ownDbMenu(anchor, d){
   richMenu(anchor, [
     { t: 'Rename this database', ic: '✏️', k: 'rename', fn: () => renameOwnDb(d) },
+    { t: 'Change icon…', ic: '☺', k: 'icon', fn: () => openIconPicker(d.id) },   /* W06u (CX-34: P1) — the same as an inline DB Table's ⋯ */
+    { t: 'Duplicate (with its rows)', ic: '⧉', k: 'dup', sub: () => dupEntries(d.id) },
+    { t: 'Move to… (into another page)', ic: '↪', k: 'move', fn: () => moveDialog(d.id) },
     { t: d.dbPos === 'bottom' ? 'Move to the top of the page (above the text)' : 'Move to the bottom of the page (below the text)', ic: '↕', k: 'dbPos', fn: async () => { d.dbPos = d.dbPos === 'bottom' ? undefined : 'bottom'; await savePages([d], 1); renderAllDbs(); } },
     { t: 'Hide this title line (⋯ beside DB Fields brings it back)', ic: '🙈', k: 'noHead', fn: async () => { d.db.noHead = true; await saveDb(d); renderDb(); } },
     { t: 'DB Fields…', ic: '⚙', fn: () => fieldsDialog(d) },
@@ -7310,7 +7398,7 @@ function viewDialog(d, v, focus){
     return `<div class="fr" data-fp="${pid}" style="flex-wrap:wrap"><b style="min-width:90px">${PICON[p.type]} ${esc(p.name)}</b>${ed}<button data-fdel title="Remove this filter">🗑</button></div>`;
   }).join('') || '<p class="small muted" style="margin:0">No filters: every row shows.</p>';
   const draw = () => {
-    modal(`<h3>👁 Edit view</h3>
+    modal(`<div class="mSrch vdTop"><button class="mClose" id="vdX" title="Close without saving (Esc)">✕ Close</button><b class="vdT">👁 Edit view</b><button class="on" id="vdOk2" title="The same as Save at the bottom">💾 Save</button></div>
       <div class="fr"><label style="min-width:90px">View name</label><input type="text" id="vdName" value="${esc(name)}" style="flex:1"></div>
       <h4>Fields</h4><p class="small muted" style="margin:0 0 4px">Tick to show. Top to bottom = left to right. Drag ⠿ to change the order.</p>
       <div class="fr"><button id="vdShowAll" title="Tick every field">☑ Show ALL fields</button><button id="vdHideAll" title="Untick every field except the name">☐ Hide ALL fields</button></div>
@@ -7326,7 +7414,7 @@ function viewDialog(d, v, focus){
       <h4>Group and freeze</h4>
       <div class="fr"><label>Group rows by</label><select id="vdGroup"><option value="">(no grouping)</option>${props.filter(p => !p.hidden).map(p => `<option value="${p.id}" ${p.id === group ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
       <div class="fr"><label>Freeze columns up to</label><select id="vdFreeze"><option value="">(none)</option>${cols.filter(c => !c.hide && propOf(d, c.id) && !propOf(d, c.id).hidden).map(c => `<option value="${c.id}" ${c.id === freeze ? 'selected' : ''}>${esc(propOf(d, c.id).name)}</option>`).join('')}</select></div>
-      <div class="btns"><button id="vdCancel">Cancel</button><button id="vdOk" class="on">Save</button></div>`, true);
+      <div class="btns">${d.db.views.length > 1 ? '<button id="vdDel" style="margin-right:auto" title="Delete this view (asks first; the records stay)">🗑 Delete this view…</button>' : ''}<button id="vdCancel">Cancel</button><button id="vdOk" class="on">Save</button></div>`, true);
     $('#vdName').oninput = (e) => { name = e.target.value; };
     const showAll = (on) => { cols.forEach(c => { const p = propOf(d, c.id); if (p && p.type !== 'title' && !p.hidden) c.hide = !on; }); draw(); };
     $('#vdShowAll').onclick = () => showAll(true); $('#vdHideAll').onclick = () => showAll(false);
@@ -7350,6 +7438,8 @@ function viewDialog(d, v, focus){
     $('#vdFlat').onchange = (e) => { flat = !!e.target.value; };
     $('#vdFreeze').onchange = (e) => { freeze = e.target.value; };
     $('#vdCancel').onclick = closeModal; enterSaves('#vdOk');
+    $('#vdX').onclick = closeModal; $('#vdOk2').onclick = () => $('#vdOk').click();   /* W06u (CX-34 add. 1.1.1–1.1.2) — ✕ Close and Save at the top; Delete this view */
+    if ($('#vdDel')) $('#vdDel').onclick = async () => { const i = d.db.views.indexOf(v); if (i < 0 || d.db.views.length < 2 || !confirm(`Delete the view “${v.name}”? (Its records are not deleted.)`)) return; closeModal(); d.db.views.splice(i, 1); d.db.view = d.db.views[0].id; await saveDb(d); renderDb(); toast(`View “${v.name}” deleted.`); };
     $('#vdOk').onclick = async () => {
       const seen = new Set();
       v.name = name.trim() || v.name; v.cols = cols; v.sort = sorts.filter(s => !seen.has(s.p) && seen.add(s.p));
@@ -7877,7 +7967,7 @@ function renameFieldDialog(d, p){
 function listFilter(list, rowSel, nameOf, ph, st = {}, ok = null){   /* ok = [selector, label]: that window's own Save button, repeated at the top */
   if (!list) return st;
   const w = document.createElement('div'); w.className = 'mSrch lfSrch';
-  w.innerHTML = `<button class="mClose lfClose" title="Close this window (Esc)">✕ Close</button><input type="search" placeholder="${esc(ph)}" aria-label="Search the fields" title="? = one letter · * = any letters · &quot;quotes&quot; = whole word"><button class="mSrchX" title="Clear the search">✕</button><span class="small muted lfN"></span>${ok ? `<button class="on lfOk" title="The same as the button at the bottom">${ok[1]}</button>` : ''}`;   /* W06t (CX-31: 3.2.1, CX-33 add. 1.1.1) — ✕ Close at the top left, sticky */
+  w.innerHTML = `<button class="mClose lfClose" title="Close this window (Esc)">✕ Close</button><input type="search" placeholder="${esc(ph)}" aria-label="Search the fields" title="? = one letter · * = any letters · &quot;quotes&quot; = whole word"><button class="mSrchX" title="Clear the search">✕</button><span class="cntPill lfN" title="How many fields this window lists (while searching: how many match)"></span>${ok ? `<button class="on lfOk" title="The same as the button at the bottom">${ok[1]}</button>` : ''}`;   /* W06t (CX-31: 3.2.1, CX-33 add. 1.1.1) — ✕ Close at the top left, sticky */
   w.querySelector('.lfClose').onclick = closeModal; if (ok) w.querySelector('.lfOk').onclick = () => { const b = $(ok[0]); if (b) b.click(); };
   list.before(w);
   const inp = w.querySelector('input'), n = w.querySelector('.lfN');
@@ -7885,11 +7975,12 @@ function listFilter(list, rowSel, nameOf, ph, st = {}, ok = null){   /* ok = [se
     const s = inp.value.trim(), res = s ? toRegex(s) : []; st.q = inp.value; inp.classList.toggle('active', !!s);
     const rows = [...list.querySelectorAll(rowSel)]; let k = 0;
     rows.forEach(r => { const ok = !s || res.every(x => x.test(nameOf(r) || '')); r.style.display = ok ? '' : 'none'; if (ok) k++; });
-    n.textContent = s ? `${k} of ${rows.length}` : '';
+    n.textContent = s ? `${k} of ${rows.length}` : `${rows.length} field${rows.length === 1 ? '' : 's'}`;   /* W06u (CX-34: 7.2.1) — always shows the count */
   };
   inp.value = st.q || ''; inp.oninput = run;
   inp.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); } if (e.key === 'Escape' && inp.value) { e.stopPropagation(); inp.value = ''; run(); } };
   w.querySelector('.mSrchX').onclick = () => { inp.value = ''; run(); inp.focus(); };
+  new MutationObserver(() => run()).observe(list, { childList: true });   /* a field added or deleted updates the count */
   run(); return st;
 }
 function bulkDialog(d, ids){
@@ -7911,7 +8002,7 @@ function bulkDialog(d, ids){
   modal(`<h3>✏️ Bulk edit · ${rows.length} row${rows.length === 1 ? '' : 's'}</h3>
     <p class="small muted" style="margin-top:0">Change as many fields as you like. A field you change gets a green tick, and only ticked fields are written, to all ${rows.length} selected row(s). Untick a field to leave it alone.</p>
     <p><button id="bkTx">✂ Change text inside a field… <span class="small muted">(replace, add, remove, spaces, capitals, numbering)</span></button> <button id="bkMv">↪ Move or copy these rows… <span class="small muted">(to a row, another DB Table or a page)</span></button></p>
-    <div id="bkList"><div class="bkRow" data-body><input type="checkbox" data-on title="Add text to the page body of every selected record"><span>📝 Add to each record’s page body</span><div class="v"><select data-bpos title="Where in the page body"><option value="end">at the end</option><option value="top">at the top</option></select><textarea data-v rows="3" placeholder="Text to add (each line becomes its own line)" style="flex:1;min-width:180px"></textarea></div></div><div class="bkRow" data-icon><input type="checkbox" data-on title="Change the icons"><span>🖼 Icon</span><div class="v"><button id="bkIcPick" title="Choose the icon for every selected row">Choose icon…</button><span id="bkIcShow" class="small muted">not chosen yet</span></div></div>${hasId ? `<div class="bkRow" data-idpx><input type="checkbox" data-on title="Change the ID # prefix of these rows"><span>#️⃣ ID # prefix</span><div class="v"><select data-pxm><option value="set">Set to</option><option value="back">↺ Back to the database's prefix (${esc((propOf(d, 'rowid') || {}).px || 'none')})</option></select><input type="text" data-v maxlength="16" placeholder="this prefix for these rows" style="flex:1;min-width:120px"></div></div>` : ""}${fields.map(p => `<div class="bkRow" data-p="${p.id}"><input type="checkbox" data-on title="Change this field"><span>${PICON[p.type]} ${esc(p.name)}</span><div class="v">${ed(p)}</div></div>`).join('')}</div>
+    <div id="bkList"><div class="bkRow" data-body><input type="checkbox" data-on title="Add text or files to the Folio of every selected record"><span>📝 Add to each record's Folio</span><div class="v"><select data-bpos title="Where in the Folio"><option value="end">at the end</option><option value="top">at the top</option></select><textarea data-v rows="3" placeholder="Text to add (each line becomes its own line)" style="flex:1;min-width:180px"></textarea><button type="button" id="bkFiles" title="Pick files (pictures, PDFs, any file) to add to every selected record's Folio. Cortex keeps one copy, shared by the records.">📎 Files…</button><input type="file" id="bkFileIn" multiple hidden><span id="bkFileShow" class="small muted"></span></div></div><div class="bkRow" data-icon><input type="checkbox" data-on title="Change the icons"><span>🖼 Icon</span><div class="v"><button id="bkIcPick" title="Choose the icon for every selected row">Choose icon…</button><span id="bkIcShow" class="small muted">not chosen yet</span></div></div>${hasId ? `<div class="bkRow" data-idpx><input type="checkbox" data-on title="Change the ID # prefix of these rows"><span>#️⃣ ID # prefix</span><div class="v"><select data-pxm><option value="set">Set to</option><option value="back">↺ Back to the database's prefix (${esc((propOf(d, 'rowid') || {}).px || 'none')})</option></select><input type="text" data-v maxlength="16" placeholder="this prefix for these rows" style="flex:1;min-width:120px"></div></div>` : ""}${fields.map(p => `<div class="bkRow" data-p="${p.id}"><input type="checkbox" data-on title="Change this field"><span>${PICON[p.type]} ${esc(p.name)}</span><div class="v">${ed(p)}</div></div>`).join('')}</div>
     <div class="btns"><button id="bkCancel">Cancel</button><button id="bkOk" class="on">Apply to ${rows.length} row${rows.length === 1 ? '' : 's'}</button></div>`, true);
   const list = $('#bkList');
   listFilter(list, '.bkRow', (r) => { const s = r.querySelector(':scope>span'); return s ? s.textContent : r.textContent; }, '🔍 Search the fields (e.g. date)', {}, ['#bkOk', '✓ Apply']);
@@ -7921,6 +8012,9 @@ function bulkDialog(d, ids){
   $('#bkTx').onclick = () => textDialog(d, ids);
   $('#bkMv').onclick = () => moveRowsDialog(ids);
   let bkIc = null;   /* W06k (CX-20 add. 1.1) — the icon chosen for every selected row: refs, [] = plain 📄, 'none' = no icon */
+  let bkFl = [];   /* W06u (CX-34: 9.2.1) — files for every selected record's Folio */
+  $('#bkFiles').onclick = () => $('#bkFileIn').click();
+  $('#bkFileIn').onchange = (e) => { bkFl = [...e.target.files]; e.target.value = ''; $('#bkFileShow').textContent = bkFl.length ? `${bkFl.length} file${bkFl.length > 1 ? 's' : ''}: ${bkFl.map(f => f.name).join(', ').slice(0, 80)}` : ''; tick($('#bkList .bkRow[data-body]'), bkFl.length > 0 || !!$('#bkList .bkRow[data-body] [data-v]').value.trim()); };
   $('#bkIcPick').onclick = () => openIconPicker(rows[0].id, (refs) => {
     bkIc = refs; tick(list.querySelector('[data-icon]'), true);
     $('#bkIcShow').innerHTML = refs === 'none' ? '🚫 no icon' : refs.length ? refs.slice(0, 4).map(refHTML).join('') : 'plain 📄';
@@ -7934,7 +8028,7 @@ function bulkDialog(d, ids){
     if (todo.some(r => r.hasAttribute('data-icon')) && bkIc == null) { toast('Choose the icon first (or untick 🖼 Icon).'); return; }
     for (const rowEl of todo) {
       if (rowEl.hasAttribute('data-icon')) { rows.forEach(r => putIcons(r, bkIc)); continue; }
-      if (rowEl.hasAttribute('data-body')) { const t = rowEl.querySelector('[data-v]').value; if (t.trim()) bodyAdd = { lines: t.split('\n'), top: rowEl.querySelector('[data-bpos]').value === 'top' }; continue; }   /* W06t (CX-33 add. 1.7) */
+      if (rowEl.hasAttribute('data-body')) { const t = rowEl.querySelector('[data-v]').value; if (t.trim() || bkFl.length) bodyAdd = { lines: t.trim() ? t.split('\n') : [], files: bkFl, top: rowEl.querySelector('[data-bpos]').value === 'top' }; continue; }   /* W06t (CX-33 add. 1.7) */
       if (rowEl.hasAttribute('data-idpx')) { const px = rowEl.querySelector('[data-pxm]').value === 'back' ? '' : rowEl.querySelector('[data-v]').value.trim(); rows.forEach(r => { const o = { ...(r.idPx || {}) }; if (px) o.rowid = px; else delete o.rowid; if (Object.keys(o).length) r.idPx = o; else delete r.idPx; }); continue; }   /* W06m (CX-24: 4.5.1) */
       const p = propOf(d, rowEl.dataset.p), inp = rowEl.querySelector('[data-v]');
       if (p.type === 'multi' || p.type === 'relation') {
@@ -7952,9 +8046,9 @@ function bulkDialog(d, ids){
     }
     rows.forEach(r => { r.updated = Date.now(); });
     closeModal(); await savePages(rows, rows.length * todo.length);
-    if (bodyAdd) { const content = bodyAdd.lines.map(l => l.trim() ? { type: 'paragraph', content: [{ type: 'text', text: l }] } : { type: 'paragraph' }); for (const r of rows) { if (r.id === currentId && editor) editor.chain().insertContentAt(bodyAdd.top ? 0 : editor.state.doc.content.size, content).run(); else await withPageDoc(r.id, (ed) => { ed.chain().insertContentAt(bodyAdd.top ? 0 : ed.state.doc.content.size, content).run(); }, true); } }
+    if (bodyAdd) { const fnodes = bodyAdd.files.length ? await storeFiles(bodyAdd.files) : []; const content = [...bodyAdd.lines.map(l => l.trim() ? { type: 'paragraph', content: [{ type: 'text', text: l }] } : { type: 'paragraph' }), ...fnodes, ...(fnodes.length ? [{ type: 'paragraph' }] : [])]; for (const r of rows) { if (r.id === currentId && editor) editor.chain().insertContentAt(bodyAdd.top ? 0 : editor.state.doc.content.size, content).run(); else await withPageDoc(r.id, (ed) => { ed.chain().insertContentAt(bodyAdd.top ? 0 : ed.state.doc.content.size, content).run(); }, true); } }
     renderDb();
-    { const nf = todo.length - (bodyAdd ? 1 : 0) - todo.filter(x => x.hasAttribute('data-body') && !bodyAdd).length; toast(`${nf ? `${nf} field(s) changed in ${rows.length} row(s)${bodyAdd ? '; ' : '. '}` : ''}${bodyAdd ? `📝 text added to the page body of ${rows.length} record(s) (not undone by ↶). ` : ''}${nf ? '↶ Undo bulk edit is in the selection bar.' : ''}`, 6000); }
+    { const nf = todo.length - (bodyAdd ? 1 : 0) - todo.filter(x => x.hasAttribute('data-body') && !bodyAdd).length; toast(`${nf ? `${nf} field(s) changed in ${rows.length} row(s)${bodyAdd ? '; ' : '. '}` : ''}${bodyAdd ? `📝 added to the Folio of ${rows.length} record(s) (not undone by ↶). ` : ''}${nf ? '↶ Undo bulk edit is in the selection bar.' : ''}`, 6000); }
   };
 }
 /* ✂ Change text: like a bulk file renamer, with a live preview */
@@ -8099,7 +8193,7 @@ function renderProps(){
   const host = $('#propsHost'), r = pages.get(currentId), d = r && r.rowOf ? pages.get(r.rowOf) : null;
   if (!isDb(d)) { host.innerHTML = ''; host.style.display = 'none'; return; }
   computeFormulas(d);
-  host.style.display = '';
+  host.style.display = ''; host.style.setProperty('--ricPx', d.db.icPx ? d.db.icPx + 'px' : '');   /* W06u (CX-34: 8.2.3) — this DB Table's icon size */
   const subs = rowKids(r.id);
   const from = [...pages.values()].filter(x => live(x) && x.rowOf && x.id !== r.id && Object.entries(x.props || {}).some(([pid, v]) => Array.isArray(v) && v.includes(r.id) && isDb(pages.get(x.rowOf)) && (propOf(pages.get(x.rowOf), pid) || {}).type === 'relation'));
   const imP = d.db.props.find(p => p.type === 'image' && /^(https?:|data:image\/)/i.test(String(rv(p, r) || ''))), lnP = d.db.props.find(p => p.type === 'url' && rv(p, r));   /* W06m (CX-24: 2.3) — the row's picture at the top; a tap opens its web link */
@@ -8373,7 +8467,29 @@ async function clipFill(c, web){
 }
 /* W06s (CX-30: 1.1) — Android: Share → Cortex for pictures and screenshots. The service worker keeps the shared files for a moment
    (cache "cortex-share") and opens Cortex with ?sp=…; this window asks where they go: any page (end of its text) or a DB Table (a new record
-   with the pictures in its page body). Cortex remembers the last choice. */
+   with the pictures in its Folio). Cortex remembers the last choice. */
+/* W06u (CX-34: P2) — a PDF's Thumbnail shows its first page that is not blank (up to page 6). The PDF reader (about 1 MB) loads only
+   when a PDF arrives, and is kept for offline use after that. If it cannot load, the PDF gets the red "PDF" card as before. */
+const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+let pdfLib = null;
+async function pdfThumb(f){
+  if (!pdfLib) { pdfLib = await import(PDFJS + 'pdf.min.mjs'); pdfLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs'; }
+  const doc = await pdfLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+  try {
+    let first = null;
+    for (let n = 1; n <= Math.min(doc.numPages, 6); n++) {
+      const pg = await doc.getPage(n), vp0 = pg.getViewport({ scale: 1 }), k = 320 / Math.max(vp0.width, vp0.height), vp = pg.getViewport({ scale: k });
+      const cv = document.createElement('canvas'); cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+      const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+      await pg.render({ canvasContext: x, viewport: vp }).promise;
+      if (!first) first = cv;
+      const px = x.getImageData(0, 0, cv.width, cv.height).data; let ink = 0;
+      for (let i = 0; i < px.length; i += 16) if (px[i] < 235 || px[i + 1] < 235 || px[i + 2] < 235) ink++;
+      if (ink / (px.length / 16) > 0.004) return cv.toDataURL('image/jpeg', 0.72);   /* more than 0.4% of the page has ink: not blank */
+    }
+    return first ? first.toDataURL('image/jpeg', 0.72) : '';
+  } finally { doc.destroy(); }
+}
 /* W06t (CX-33: 1.1.1, 1.1.2.1) — a small picture (JPEG data) for a DB Table's 🖼 Thumbnail field: pictures and video frames are shrunk,
    text files show their first lines, any other file gets a colored card with its type (PDF, DOCX…) and name */
 const TXT_EXT = /\.(txt|md|markdown|csv|tsv|json|xml|html?|css|js|ts|py|log|ini|ya?ml|srt|vtt|rtf)$/i;
@@ -8383,6 +8499,7 @@ async function makeThumb(f){
   const type = f.type || '', ext = ((/\.(\w{1,6})$/.exec(f.name || '') || [])[1] || '').toUpperCase();
   try {
     if (/^image\//.test(type)) { const b = await createImageBitmap(f); const u = draw(b, b.width, b.height); if (b.close) b.close(); return u; }
+    if (/pdf/i.test(type) || ext === 'PDF') { const u = await pdfThumb(f).catch(() => ''); if (u) return u; }   /* W06u (CX-34: P2) */
     if (/^video\//.test(type)) {
       const url = URL.createObjectURL(f);
       try {
@@ -8436,7 +8553,7 @@ async function sharedPicsDialog(sp){
   const thumbs = await Promise.all(files.map(f => makeThumb(f).catch(() => '')));
   modal(`<h3>📥 Save ${what} in Cortex</h3>
     <div class="spPics">${thumbs.map((u, i) => u ? `<img src="${u}" alt="" title="${esc(files[i].name)}">` : '').join('')}</div>
-    <div class="fr"><label for="spTo">Save into</label><select id="spTo" style="flex:1;min-width:160px"><optgroup label="A DB Table (a new record: the files in its page body, a 🖼 Thumbnail)">${all.filter(isDb).map(p => opt('d:' + p.id, '🗃️ ' + titleOf(p))).join('')}</optgroup><optgroup label="A page (at the end of its text)">${all.map(p => opt('p:' + p.id, iconText(p) + ' ' + titleOf(p))).join('')}</optgroup></select></div>
+    <div class="fr"><label for="spTo">Save into</label><select id="spTo" style="flex:1;min-width:160px"><optgroup label="A DB Table (a new record: the files in its Folio, a 🖼 Thumbnail)">${all.filter(isDb).map(p => opt('d:' + p.id, '🗃️ ' + titleOf(p))).join('')}</optgroup><optgroup label="A page (at the end of its text)">${all.map(p => opt('p:' + p.id, iconText(p) + ' ' + titleOf(p))).join('')}</optgroup></select></div>
     <div class="fr"><label for="spName">Name</label><input id="spName" value="${esc(base0)}" placeholder="the file's own name" style="flex:1;min-width:160px" title="Renames the ${files.length > 1 ? 'files (Name, Name (2)…)' : 'file'}; for a DB Table it is also the record's name"></div>
     <div class="fr"><label for="spDesc">Description</label><textarea id="spDesc" rows="2" placeholder="optional · DB Table: its Description field · page: a line under the ${files.length > 1 ? 'files' : 'file'} (🔍 search finds it)" style="flex:1;min-width:160px"></textarea></div>
     <p class="small muted" style="margin:2px 0 0">🖼 Saved into a DB Table, the record's Thumbnail field gets a small picture of the first file (the field is added if the DB Table has none).</p>
@@ -8594,7 +8711,9 @@ document.addEventListener('click', (e) => {
   const el = z || im, { r, d, link } = rowLinkOf(el), td = el.closest('td.cell, .pVal.cell'), p = d && td ? propOf(d, td.dataset.p) : null;
   const edit = p && r && !p.sys ? () => { if (d.locked) { lockedNow(); return; } editValue(d, p, r, td, td.closest('#propsHost') ? renderProps : renderDb); } : null;
   if (im && link) { window.open(link, '_blank', 'noopener'); return; }
-  picView(z ? z.dataset.zoom : im.src, link, edit);
+  const src = z ? z.dataset.zoom : im.src;
+  if (/^data:image/.test(src) && r && (r.files || []).length) { (async () => { for (const fid of r.files) { const f = await db.file(fid).catch(() => null); if (f && /^image\//.test(f.mime || '')) { const u = await fileUrl(fid); if (u) { picView(u, link, edit); return; } } } picView(src, link, edit); })(); return; }   /* W06u (CX-34 add. 1.4.1) — a small Thumbnail: show the full-size picture from the record's Folio */
+  picView(src, link, edit);
 }, true);
 function picView(src, link, edit){
   document.querySelector('#picV')?.remove();
@@ -8605,12 +8724,13 @@ function picView(src, link, edit){
   document.body.appendChild(w);
   const body = w.querySelector('.pvBody'), img = w.querySelector('img'); let z = 1, fit = 1;
   const set = (nz, cx, cy) => {
-    nz = Math.max(0.1, Math.min(4, nz)); const r0 = body.getBoundingClientRect(), ox = (cx ?? r0.width / 2), oy = (cy ?? r0.height / 2);
+    nz = Math.max(0.1, Math.min(Math.max(4, fit * 4), nz)); const r0 = body.getBoundingClientRect(),   /* W06u (CX-34 add. 1.4.1) — up to 400% of the screen-fitted size, even for small pictures; drag pans */
+    ox = (cx ?? r0.width / 2), oy = (cy ?? r0.height / 2);
     const fx = (body.scrollLeft + ox) / (img.offsetWidth || 1), fy = (body.scrollTop + oy) / (img.offsetHeight || 1);
-    z = nz; img.style.width = Math.round(img.naturalWidth * z) + 'px'; $('#pvR').value = Math.round(z * 100); $('#pvP').textContent = Math.round(z * 100) + '%';
+    z = nz; img.style.width = Math.round(img.naturalWidth * z) + 'px'; $('#pvR').value = Math.round(z * 100); $('#pvP').textContent = Math.round(z / (fit || 1) * 100) + '%'; $('#pvP').title = 'Size, compared with Fit (100% = the picture fits the screen)';
     body.scrollLeft = fx * img.offsetWidth - ox; body.scrollTop = fy * img.offsetHeight - oy;
   };
-  const doFit = () => { const r0 = body.getBoundingClientRect(); fit = Math.min((r0.width - 16) / (img.naturalWidth || 1), (r0.height - 16) / (img.naturalHeight || 1)); set(fit); };
+  const doFit = () => { const r0 = body.getBoundingClientRect(); fit = Math.min((r0.width - 16) / (img.naturalWidth || 1), (r0.height - 16) / (img.naturalHeight || 1)); $('#pvR').max = Math.round(Math.max(4, fit * 4) * 100); set(fit); };
   if (img.complete && img.naturalWidth) doFit(); else img.onload = doFit;
   img.onerror = () => { body.innerHTML = '<p style="color:#fff">🖼 The picture could not be loaded.</p>'; };
   const close = () => { w.remove(); document.removeEventListener('keydown', key, true); };
@@ -8989,7 +9109,7 @@ async function settingsDialog(section){
     <div class="fr"><label>Page names in the side panel</label><select id="stTree">${opt('wrap', 'Wrap', s.treeWrap ? 'wrap' : 'clip')}${opt('clip', 'Clip to one line', s.treeWrap ? 'wrap' : 'clip')}</select></div>
     <div class="fr"><label>A page tapped in the side panel opens</label><select id="stSideTab" title="CX-16: 9.1">${opt('same', 'In the tab you are in (default)', s.sideNewTab ? 'new' : 'same')}${opt('new', 'In a new tab', s.sideNewTab ? 'new' : 'same')}</select></div>
     <div class="fr"><label>Tabs show</label><select id="stTabMode" title="CX-17 add. 2 — also: right-click a tab (DT), or tap the current tab (MB)">${TAB_MODES.map(([k, l]) => opt(k, l, s.tabMode || 'clip')).join('')}</select></div>
-    <div class="fr"><label>Tab icon size</label><select id="stTabIc" title="CX-18: 3.4.1">${TAB_IC.map(([k, l]) => opt(k, l, s.tabIcon || 's')).join('')}</select></div>
+    <div class="fr"><label>Tab icon size</label><select id="stTabIc" title="CX-18: 3.4.1">${TAB_IC.map(([k, l]) => opt(k, l, s.tabIcon || 'm')).join('')}</select></div>
     <div class="fr"><label>Tab icon backing</label><select id="stTabPl" title="CX-18: 3.4.1.1 — a small plate behind the icon">${TAB_PLATE.map(([k, l]) => opt(k, l, s.tabPlate || 'auto')).join('')}</select></div>
     <div class="fr"><label>Path line</label><select id="stPath">${opt('above', 'Above the title', s.pathPos)}${opt('below', 'Below the title', s.pathPos)}${opt('off', 'Off', s.pathPos)}</select></div>
     <div class="fr"><label>Clicking a web link</label><select id="stLink">${opt('card', 'Shows a link card first', s.linkClick)}${opt('open', 'Opens it at once', s.linkClick)}</select></div>
@@ -9163,7 +9283,6 @@ async function aboutDialog(){
         <li>Backspace on an empty line just below a database removes the line; the last line stays, and shrinks while you are not writing.</li></ul></details>
       <details class="abG"><summary>📋 DB Tables: rows, columns, views</summary><ul>
         <li>🖼 Gallery: a view's ⋯ → Show this view as a gallery (cards). Each record is a card with its first picture on top and the fields the view shows. Tap a card to open it.</li>
-        <li>📎 in the corner of a record's name: its page body (the part below the fields, "Add content here…") holds text, a block, a file or a link. Tap 📎 to open it.</li>
         <li>Rows open as full pages (↗). ＋ New puts the new row at the top (a sorted view still decides the order). ▸ shows sub-items; ▾▾ / ▸▸ shows or folds them all. The sub-item pill folds and opens the row: orange = direct sub-items; violet, when different = the lowest rows, which the totals count.</li>
         <li>Rows: point at a row (DT) for ＋ and ⠿ left of its tick box. Click ⠿ for the row menu, drag ⠿ to move the row (MB: tap ⠿ for the menu; touch and hold ½ second, then slide). A sorted view asks before it drops its sort.</li>
         <li>Row icons sit right before the name; tap one to change it. DT: hover a row with no icon for ☺＋. Database ⋯ → Icon for new rows.</li>
@@ -9171,13 +9290,19 @@ async function aboutDialog(){
         <li>Aa Typography: bold, italic, underline, strikethrough, font, size, text color and background for one field (and its heading); the panel stays open for several changes.</li>
         <li>DT: drag the border between two cells to change a column's width; drag the line under a row to change its height (double-click that line: back to normal; ⋯ → Reset row heights).</li>
         <li>🔍 ⚙ DB Fields and ✏️ Bulk edit have a search box to find a field fast (W06r). Tick rows for ✏️ Bulk edit (several fields at once, icons, ID # prefix) or ✂ Change text (replace, add, remove, capitals, numbering) with a live preview and ↶ Undo.</li>
-        <li>↪ Move to… (row ⋯, the selection bar or ✏️ Bulk edit): to a row in this DB Table, to another DB Table (fields match by name; values with no match go into the record's page body) or onto a page (it becomes a normal page). ☐ Copy keeps the original. A view's ⋯ → 🖼 New Gallery view adds a card view; the current view stays a DB Table.</li>
+        <li>↪ Move to… (row ⋯, the selection bar or ✏️ Bulk edit): to a row in this DB Table, to another DB Table (fields match by name; values with no match go into the record's Folio) or onto a page (it becomes a normal page). ☐ Copy keeps the original. A view's ⋯ → 🖼 New Gallery view adds a card view; the current view stays a DB Table.</li>
+        <li>📜 Folio: the part of a record below its fields (it was called the "page body"). ✏️ Bulk edit → 📝 Add to each record's Folio takes text and 📎 Files…; a record's ⋯ → 📎 Add content to its Folio… or 📄 Add a new page inside this record.</li>
+        <li>📎 Add content… (⠿ Block menu, a record's ⋯, a page's ⋯): files from this device or a cloud drive the device offers.</li>
+        <li>Icons: in the icon window, tick Multi; each click adds an icon, the same one again for a copy (up to 4); under "Picked", 🎨 tints each one and ✕ removes it. A DB Table's ⋯ → ⇲ Icon size sets how large its records' icons show. A tab's right-click menu → ☺ Icon… manages the page's icon; Tab icons → Size has Extra-large.</li>
+        <li>An inline DB Table: ▾ folds it to its title line (▸ unfolds). Moving a DB Table in the side panel takes its block along to the new page.</li>
+        <li>📌 in the side panel (MB, TAB, a narrow window): keeps it open after you open a page.</li>
+        <li>🔍 Picture view: up to 400% of the screen size; drag to move around. A record's small Thumbnail opens the full-size picture from its Folio. PDFs get a Thumbnail of their first page that is not blank.</li>
         <li>↶ ↷ Undo everywhere: Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) undo whichever changed last: the page text, a DB Table (cells, records added, moved or trashed, fields, views) or a page (name, icon, place, Trash). MB: ↶ ↷ in the top bar. A pop-up says what was undone.</li>
         <li>Views: ＋ View asks ▦ DB Table or 🖼 Gallery; a view's ⋯ switches it. A view still called "Gallery" or "DB Table" is renamed with it; your own names stay.</li>
-        <li>🏁 A checkered corner flag on a record's name: its page body has content (tap it to open the record).</li>
+        <li>🏁 A checkered corner flag on a record's name: its Folio has content (tap it to open the record).</li>
         <li>🎨 Tint (in every icon window): lays your color over the icon; ✕ None takes it off. An inline DB Table: tap its icon, or ⋯ → Change icon…; its ⋯ also has Duplicate and Move to….</li>
         <li>Share → Cortex (Android): pictures and any other file. Name renames it, Description goes into the record (or under it on a page), and a DB Table's 🖼 Thumbnail gets a small picture of it.</li>
-        <li>✏️ Bulk edit → 📝 Add to each record's page body. A file's ⋯ holds Save, Save in folder, Rename, Width, Caption and Delete.</li>
+        <li>✏️ Bulk edit → 📝 Add to each record's Folio. A file's ⋯ holds Save, Save in folder, Rename, Width, Caption and Delete.</li>
         <li>Android: Share → Cortex for pictures and screenshots: pick a page or a DB Table (a new record) and an optional 🏷 caption.</li>
         <li>The table's search box: choose a field or ALL FIELDS. Ticks: choose a tick field and type T or F, or type the field's name, a colon and T or F (e.g. on list:t). The Filters button has a ✕ that clears every filter.</li>
         <li>Sub-items in a sort: database ⋯ → Sub-items: Nested (under their parent, the default) or Flat (every row on its own line, with ↰ and its parent).</li>
