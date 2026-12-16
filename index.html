@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W06w</title>
+<title>Cortex W06x</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1033,7 +1033,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06w</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W06x</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sidePin" class="plain" title="📌 Lock the side panel open (it stays open after you open a page)">📌</button>
@@ -1170,7 +1170,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W06w'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W06x'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -5225,6 +5225,7 @@ async function openIconPicker(pid, onPick, label, opt = {}){
       <label class="tog" title="Show each icon's name under it"><input type="checkbox" id="icNames" ${IC.names ? 'checked' : ''}> Names</label>
       ${onPick ? '' : `<button id="icTint" class="${p.iconTint ? 'on' : ''}" style="--tc:${esc(p.iconTint || 'transparent')}" title="🎨 Tint: lay a color over this icon (its shading stays). ✕ None in the colors takes it off.">🎨 Tint</button>`}
       <button id="icRemove" title="Show no icon on this page (side panel, tabs, title)">🚫 Remove icon</button>
+      ${opt.after ? '<button id="icDone" class="on" title="Finish: the icons are written into the text">✓ Done</button>' : ''}
       <button id="icClose" class="plain" title="Close">✕</button></div>
     <div id="icCur"></div><div id="icPicked"></div>${onPick ? "" : icSizeArea(p)}
     <div class="top"><button id="icImport" title="Add your own icons (PNG, JPG, WebP, SVG, GIF)">⤒ Import icon</button><input type="file" id="icFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" multiple hidden>
@@ -5253,7 +5254,8 @@ async function openIconPicker(pid, onPick, label, opt = {}){
   $('#icFile').onchange = (e) => importIcons([...e.target.files]).finally(() => { e.target.value = ''; });
   if ($('#icNone')) $('#icNone').onclick = () => { icApply([]); closeIconPicker(); };
   $('#icRemove').onclick = () => { icApply('none'); closeIconPicker(); };
-  $('#icUseTyped').onclick = () => { const v = $('#icType').value.trim(); if (!v) return; if (IC.multi) toggleSel(v); else { icApply([v]); closeIconPicker(); } };
+  $('#icUseTyped').onclick = () => { const v = $('#icType').value.trim(); if (!v) return; if (IC.multi) toggleSel(v); else { icApply([v]); icDoneOrStay(); } };
+  if ($('#icDone')) $('#icDone').onclick = closeIconPicker;   /* W06x (CX-37: 6.1.1) */
   $('#icUse').onclick = () => { icApply(IC.sel); closeIconPicker(); };
   $('#icPicked').onclick = (e) => { const x = e.target.closest('.pkX'), t = e.target.closest('.pkT'); if (x) { const i = +x.dataset.i; IC.sel.splice(i, 1); IC.tints.splice(i, 1); renderIconGrid(); } else if (t) { const i = +t.dataset.i; colorPick(t, IC.tints[i] || '', (c) => { IC.tints[i] = c || null; renderPicked(); }, '🎨 Tint this icon only', 'tint'); } };   /* W06u (CX-34: 8.2.2) */
   $('#icModal').onmousedown = (e) => { if (e.target.id === 'icModal') closeIconPicker(); };
@@ -5407,8 +5409,10 @@ function showFly(cell, touch){
 function hideFly(){ $('#icFly').classList.remove('show', 'touch'); }
 function pickCell(r){
   if (IC.multi) { toggleSel(r); return; }
-  icApply([r]); closeIconPicker();
+  icApply([r]); icDoneOrStay();
 }
+/* W06x (CX-37: 6.1.1) — a block's icon window stays open after a pick (tint, size, more icons) until ✓ Done or ✕; other icon windows close at once */
+function icDoneOrStay(){ if (IC && IC.after) { renderIcCur(); renderIconGrid(); toast('☺ Picked. Set its 🎨 tint or ⇲ size, then ✓ Done.'); } else closeIconPicker(); }
 function iconGroupMenu(anchor, r){
   const items = iconGroups.map(g => [`${inGroup(g, r) ? '✓ ' : '　'}${g.name}`, async () => { const on = toggleInGroup(g, r); await saveGroups(); toast(on ? `Added to “${g.name}”.` : `Removed from “${g.name}”.`); hideFly(); renderIconGrid(); }]);
   items.unshift([icNick(r) ? `✎ Nickname: ${icNick(r)}…` : '✎ Give it a nickname…', () => nickDialog(r)], null);
@@ -7675,8 +7679,8 @@ function viewDialog(d, v, focus){
     $('#vdFreeze').onchange = (e) => { freeze = e.target.value; };
     $('#vdCancel').onclick = closeModal; enterSaves('#vdOk');
     $('#vdX').onclick = closeModal; $('#vdOk2').onclick = () => $('#vdOk').click();   /* W06u (CX-34 add. 1.1.1–1.1.2) — ✕ Close and Save at the top; Delete this view */
-    $('#vdActs').onclick = async (e) => { const b = e.target.closest('[data-va]'); if (!b) return; const it = viewMenuItems(d, v)[+b.dataset.va]; if (!it) return; if (/Rename/.test(it[0])) { $('#vdName').focus(); $('#vdName').select(); return; } closeModal(); await it[1](); renderAllDbs(); };   /* W06w (CX-36: 5.6.1) */
-    if ($('#vdDel')) $('#vdDel').onclick = async () => { const i = d.db.views.indexOf(v); if (i < 0 || d.db.views.length < 2 || !confirm(`Delete the view “${v.name}”? (Its records are not deleted.)`)) return; closeModal(); d.db.views.splice(i, 1); d.db.view = d.db.views[0].id; await saveDb(d); renderDb(); toast(`View “${v.name}” deleted.`); };
+    $('#vdActs').onclick = async (e) => { const b = e.target.closest('[data-va]'); if (!b) return; const it = viewMenuItems(d, v)[+b.dataset.va]; if (!it) return; if (/Rename/.test(it[0])) { $('#vdName').focus(); $('#vdName').select(); return; } const ids = new Set(d.db.views.map(x => x.id)); await $('#vdOk').onclick(); await it[1](); renderAllDbs(); const nv = d.db.views.find(x => !ids.has(x.id)); viewDialog(d, nv || (d.db.views.includes(v) ? v : d.db.views[0])); };   /* W06w (CX-36: 5.6.1); W06x (CX-37: 5.2.1) — saves this window's edits, runs the action, then stays open: on the new view (Duplicate, New Gallery view) or on this one */
+    if ($('#vdDel')) $('#vdDel').onclick = async () => { const i = d.db.views.indexOf(v); if (i < 0 || d.db.views.length < 2 || !confirm(`Delete the view “${v.name}”? (Its records are not deleted.)`)) return; closeModal(); d.db.views.splice(i, 1); d.db.view = d.db.views[0].id; await saveDb(d); renderAllDbs(); toast(`View “${v.name}” deleted.`); };
     $('#vdOk').onclick = async () => {
       const seen = new Set();
       v.name = name.trim() || v.name; v.cols = cols; v.sort = sorts.filter(s => !seen.has(s.p) && seen.add(s.p));
@@ -7684,7 +7688,7 @@ function viewDialog(d, v, focus){
       v.group = group || null; v.freeze = freeze || null; if (flat) v.flat = true; else delete v.flat;
       for (const [k, f] of Object.entries(filters)) if (typeof f === 'object' && !['empty', 'filled'].includes(f.op) && !String(f.v ?? '').trim()) delete filters[k];
       v.filters = filters;
-      closeModal(); await saveDb(d); renderDb();
+      closeModal(); await saveDb(d); renderAllDbs();   /* W06x — inline DB Tables redraw too */
     };
   };
   draw();
@@ -9541,9 +9545,9 @@ async function aboutDialog(){
         <li>A record is a record, not a page: ↗ Open the record; inside its Folio you can add Folio pages (record ⋯ or the open record's own ⋯).</li>
         <li>An inline DB Table that says "This page is no longer a database" offers ↩ Put it back here when its DB Table was moved into a page inside it.</li>
         <li>⚙ Settings → 🩺 Check DB Tables… looks at every DB Table block in every page and lists the ones that cannot show their DB Table (in the Trash, moved into a page inside it, no longer a database), each with its fix: ↩ Restore it, ↩ Put it back, or ↗ Open the page.</li>
-        <li>Edit view (double-click a view's name) has the same actions as the view's ⋯ menu as buttons: rename, Gallery, new view, duplicate, and move it left or right when there are several views.</li>
+        <li>Edit view (double-click a view's name) has the same actions as the view's ⋯ menu as buttons: rename, Gallery, new view, duplicate, and move it left or right when there are several views. The window saves your edits, does the action and stays open (on the new view after Duplicate or New Gallery view) until ✕ Close.</li>
         <li>Records vs rows: a <b>record</b> is one entry in a DB Table, however it is shown (a row, an open record, a card). <b>Row</b> means only the line in the grid (row height, row lines), and the rows of a simple Table in the text.</li>
-        <li>☺ Icons on a toggle list's title go inside the title. Turn into → ☺ Icon at the cursor… puts icons right where the cursor is, inside the line. While you set a size, the Picked and Current icons show that size and their 🎨 tints. On a DB Table opened as a page, a click on the icon beside its name changes it.</li>
+        <li>☺ Icons on a toggle list's title go inside the title. A block's icon window stays open after a pick (add a tint, a size, more icons) until ✓ Done or ✕. Turn into → ☺ Icon at the cursor… puts icons right where the cursor is, inside the line. While you set a size, the Picked and Current icons show that size and their 🎨 tints. On a DB Table opened as a page, a click on the icon beside its name changes it.</li>
         <li>Text added to a Folio (✏️ Bulk edit, record ⋯ → Add content) goes on the first line right under "Folio", with no empty line above it.</li>
         <li>🔍 Picture view: up to 400% of the screen size; drag to move around. A record's small Thumbnail opens the full-size picture from its Folio. PDFs get a Thumbnail of their first page that is not blank.</li>
         <li>↶ ↷ Undo everywhere: Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z) undo whichever changed last: the page text, a DB Table (cells, records added, moved or trashed, fields, views) or a page (name, icon, place, Trash). MB: ↶ ↷ in the top bar. A pop-up says what was undone.</li>
