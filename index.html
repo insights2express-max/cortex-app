@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W07a</title>
+<title>Cortex W07b</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,7 +17,7 @@
   --bg:#f6f5f2; --panel:#ffffff; --side:#fbfaf8; --ink:#1f2328; --muted:#646b73; --line:#dedbd4;
   --accent:#2f6fde; --accent-ink:#ffffff; --hover:#eceae4; --code:#f0eee9; --ok:#1f8a4c; --warn:#b5651d; --bad:#c0392b;
   --sel:#d7e5ff; --green:#39d353; --green-ink:#000; --shadow:0 6px 24px rgba(0,0,0,.18);
-  --page-font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; --page-size:16px; --page-width:860px; --side-w:270px;
+  --page-font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; --app-font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; --ui-k:1; --page-size:16px; --page-width:860px; --side-w:270px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -31,7 +31,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:14.5px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:calc(14.5px*var(--ui-k,1))/1.5 var(--app-font);display:flex;flex-direction:column;overflow:hidden}
 button,select,input,textarea{font:inherit;color:inherit}
 button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer;min-height:32px}
 button:hover{background:var(--hover)}
@@ -40,10 +40,10 @@ button.plain{border-color:transparent;background:transparent}
 button.plain:hover{background:var(--hover)}
 select,input[type=text],input[type=search],input[type=url],input[type=number]{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 7px;min-height:32px}
 input:not([type]),input[type=password],textarea{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 7px;min-height:32px;font:inherit}   /* W06: every text box dark-mode friendly */
-.small{font-size:12.5px}
+.small{font-size:calc(12.5px*var(--ui-k,1))}
 /* top bar */
 #topbar{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
-#crumbs{flex:1;min-width:0;display:flex;align-items:center;gap:2px;overflow:hidden;white-space:nowrap;font-size:13.5px}
+#crumbs{flex:1;min-width:0;display:flex;align-items:center;gap:2px;overflow:hidden;white-space:nowrap;font-size:calc(13.5px*var(--ui-k,1))}
 #crumbs a{cursor:pointer;padding:2px 6px;border-radius:5px;overflow:hidden;text-overflow:ellipsis;max-width:220px}
 #crumbs a:hover{background:var(--hover)}
 #crumbs .slash{color:var(--muted)}
@@ -52,7 +52,7 @@ input:not([type]),input[type=password],textarea{background:var(--panel);color:va
 #search.active{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
 #searchClear{position:absolute;right:2px;min-height:26px;height:26px;padding:0 7px;border:0;background:transparent;display:none}
 #search.active + #searchClear{display:block;color:var(--green-ink)}
-#saveState{font-size:12px;color:var(--muted);white-space:nowrap}
+#saveState{font-size:calc(12px*var(--ui-k,1));color:var(--muted);white-space:nowrap}
 #installBtn{display:none}
 /* icons (emoji, 3D icons, imported icons; up to 4 side by side) */
 .ic{display:inline-flex;align-items:center;gap:1px;vertical-align:middle;line-height:1}
@@ -67,19 +67,19 @@ input:not([type]),input[type=password],textarea{background:var(--panel);color:va
 #sideGrip:hover,#sideGrip.drag{background:linear-gradient(90deg,transparent 6px,var(--green) 6px,var(--green) 8px,transparent 8px)}
 @media (hover:none){ #sideGrip{right:-12px;width:24px} #sideGrip::after{left:7px;width:10px;height:64px;margin-top:-32px} }
 #sideHead{display:flex;align-items:center;gap:4px;padding:8px 8px 6px 10px}
-#sideHead b{font-size:15px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#sideHead b{font-size:calc(15px*var(--ui-k,1));white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 #sideHead > *:not(b){flex:none}
-.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer;min-height:0;border:0;line-height:1.5}
+.pill{display:inline-block;font-size:calc(11px*var(--ui-k,1));font-weight:700;padding:1px 7px;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer;min-height:0;border:0;line-height:1.5}
 #sideHead .grow{flex:1}
 #sideHead button.plain{min-height:28px;padding:0 6px}
 #tree{flex:1;overflow:auto;padding:2px 6px 30px}
 .trow{display:flex;align-items:center;gap:2px;padding:2px 4px;border-radius:6px;cursor:pointer;min-height:30px;position:relative;user-select:none}
 .trow:hover{background:var(--hover)}
 .trow.cur{background:var(--green);color:#000;font-weight:700}
-.trow .chev{width:22px;height:22px;min-height:0;padding:0;border:0;background:transparent;color:var(--muted);font-size:11px;flex:none;border-radius:4px}
+.trow .chev{width:22px;height:22px;min-height:0;padding:0;border:0;background:transparent;color:var(--muted);font-size:calc(11px*var(--ui-k,1));flex:none;border-radius:4px}
 .trow .chev:hover{background:var(--line)}
 .trow .chev.none{visibility:hidden}
-.trow .ticon{min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:4px;font-size:15px;padding:0 1px}
+.trow .ticon{min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:4px;font-size:calc(15px*var(--ui-k,1));padding:0 1px}
 .trow .ticon:hover{background:var(--line)}
 .trow .ticon .ic img{width:19px;height:19px}
 .trow .ticon .ic.multi img{width:15px;height:15px}
@@ -94,7 +94,7 @@ input:not([type]),input[type=password],textarea{background:var(--panel);color:va
 .trow.drop-inside{outline:2px solid var(--accent);outline-offset:-2px}
 #treeEnd{height:40px;border-radius:6px}
 #treeEnd.drop-inside{outline:2px dashed var(--accent);outline-offset:-4px}
-#sideFoot{border-top:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+#sideFoot{border-top:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:6px;font-size:calc(12.5px*var(--ui-k,1))}
 #sideFoot .row{display:flex;gap:6px;flex-wrap:wrap}
 #backupAge.warn{color:var(--warn);font-weight:600}
 #autoDue{display:none;background:var(--warn);color:#000;border-color:var(--warn);font-weight:600}
@@ -114,7 +114,7 @@ input:not([type]),input[type=password],textarea{background:var(--panel);color:va
 .view{flex:1;overflow:auto;display:none;padding:18px 16px 80px}
 .view.show{display:block}
 .paper{max-width:var(--page-width);margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 30px 30px 58px;position:relative}   /* W04: a left margin for the block handle */
-#pathLine{display:flex;flex-wrap:wrap;align-items:center;gap:2px 2px;font-size:13px;color:var(--muted);margin:0 0 6px;line-height:1.35}
+#pathLine{display:flex;flex-wrap:wrap;align-items:center;gap:2px 2px;font-size:calc(13px*var(--ui-k,1));color:var(--muted);margin:0 0 6px;line-height:1.35}
 #pathLine.below{margin:2px 0 10px}
 #pathLine.off{display:none}
 #pathLine a,.crumbBlock a{cursor:pointer;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
@@ -122,11 +122,11 @@ input:not([type]),input[type=password],textarea{background:var(--panel);color:va
 #pathLine b{padding:1px 4px;color:var(--ink);overflow-wrap:anywhere}
 #pathLine .sl,.crumbBlock .sl{opacity:.6}
 #pageHead{display:flex;align-items:flex-start;gap:8px}
-#pageIcon{font-size:30px;min-height:46px;min-width:48px;padding:0 4px;border-color:transparent;background:transparent;flex:none}
+#pageIcon{font-size:calc(30px*var(--ui-k,1));min-height:46px;min-width:48px;padding:0 4px;border-color:transparent;background:transparent;flex:none}
 #pageIcon:hover{background:var(--hover)}
-#pageTitle{flex:1;min-width:0;font-size:30px;font-weight:700;border:0;background:transparent;padding:4px 0;outline:none;resize:none;overflow:hidden;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere;height:auto}
+#pageTitle{flex:1;min-width:0;font-size:calc(30px*var(--ui-k,1));font-weight:700;border:0;background:transparent;padding:4px 0;outline:none;resize:none;overflow:hidden;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere;height:auto}
 #pageTitle.clip{white-space:pre;overflow-wrap:normal}
-.pageFoot{margin-top:22px;border-top:1px dashed var(--line);padding-top:10px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.pageFoot{margin-top:22px;border-top:1px dashed var(--line);padding-top:10px;font-size:calc(13px*var(--ui-k,1));color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .pageFoot a{color:var(--accent);cursor:pointer;margin-right:12px;display:inline-block}
 body.booting #toolbar,body.booting #pageHead,body.booting #pathLine,body.booting .pageFoot{visibility:hidden}
 /* editor content */
@@ -172,16 +172,16 @@ body.booting #toolbar,body.booting #pageHead,body.booting #pathLine,body.booting
 .fileBlock{border:1px solid var(--line);border-radius:8px;margin:.5em 0;overflow:hidden;background:var(--panel)}
 .fileBlock.ProseMirror-selectednode{outline:2px solid var(--accent)}
 .fbImg{display:block;max-width:100%;max-height:520px;margin:0 auto}
-.fbBar{display:flex;align-items:center;gap:6px;padding:6px 8px;font-size:13.5px;flex-wrap:wrap}
+.fbBar{display:flex;align-items:center;gap:6px;padding:6px 8px;font-size:calc(13.5px*var(--ui-k,1));flex-wrap:wrap}
 .fbImg+.fbBar{border-top:1px solid var(--line)}
-.fbIc{font-size:20px}.fbName{flex:1;min-width:120px;overflow-wrap:anywhere}.fbName small{color:var(--muted)}
-.fbBar button{min-height:28px;padding:0 8px;font-size:12.5px}
+.fbIc{font-size:calc(20px*var(--ui-k,1))}.fbName{flex:1;min-width:120px;overflow-wrap:anywhere}.fbName small{color:var(--muted)}
+.fbBar button{min-height:28px;padding:0 8px;font-size:calc(12.5px*var(--ui-k,1))}
 /* block handle (CX-6 additional 3): ＋ adds a line, ⠿ drags the block and opens its menu */
 #blockHandle{position:fixed;z-index:40;display:none;align-items:center;gap:0}
 #blockHandle.show{display:flex}
-#blockHandle button{min-height:24px;height:24px;width:22px;padding:0;border:0;background:transparent;color:var(--muted);font-size:15px;line-height:1;border-radius:4px}
+#blockHandle button{min-height:24px;height:24px;width:22px;padding:0;border:0;background:transparent;color:var(--muted);font-size:calc(15px*var(--ui-k,1));line-height:1;border-radius:4px}
 #blockHandle button:hover{background:var(--hover);color:var(--ink)}
-#bhDrag{cursor:grab;font-size:17px!important}
+#bhDrag{cursor:grab;font-size:calc(17px*var(--ui-k,1))!important}
 body.touch #bhAdd{display:none}
 /* databases (W03) */
 #dbHost{margin:8px 0 14px}
@@ -196,11 +196,11 @@ body.touch #bhAdd{display:none}
 #dbQ.active{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
 #dbQx{position:absolute;right:2px;top:2px;min-height:28px;height:28px;border:0;background:transparent;display:none;padding:0 7px;color:var(--green-ink)}
 #dbQx.show{display:block}
-.dbCount{font-size:12.5px;color:var(--muted);margin-left:auto}
+.dbCount{font-size:calc(12.5px*var(--ui-k,1));color:var(--muted);margin-left:auto}
 #dbFiltBtn.green{background:var(--green);color:#000;font-weight:700;border-color:var(--green)}
 .dbFilters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ff{display:inline-flex;align-items:stretch;max-width:100%}
-.ff select{max-width:210px;font-weight:700;font-size:13px}
+.ff select{max-width:210px;font-weight:700;font-size:calc(13px*var(--ui-k,1))}
 .ff select option{font-weight:400}
 .ff select option:first-child{font-weight:700}
 .ff select.on{background:var(--green);color:#000;border-color:var(--green);border-radius:6px 0 0 6px}
@@ -209,12 +209,15 @@ body.touch #bhAdd{display:none}
 @media (min-width:821px){ #dbFiltBtn{display:none} }
 .dbSelBar{display:none;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .dbSelBar.show{display:flex}
+.dbWrap.vrt{overflow-anchor:none}   /* W07b (P7) — drawn rows change while scrolling: no browser scroll anchoring */
+.dbt tr.vsp td{padding:0!important;border:0!important;background:transparent!important}
+.galMore{display:block;margin:8px auto}
 .dbWrap{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:72vh;position:relative;background:var(--panel)}
-.dbt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14px}
+.dbt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:calc(14px*var(--ui-k,1))}
 .dbt th,.dbt td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 .dbt thead th{position:sticky;top:0;background:var(--hover);z-index:2;font-weight:600;user-select:none;touch-action:none;cursor:pointer}
 .dbt thead th.ck,.dbt thead th.addCol{cursor:default}
-.dbt tfoot td{position:sticky;bottom:0;background:var(--side);font-size:12.5px;color:var(--muted);z-index:1}
+.dbt tfoot td{position:sticky;bottom:0;background:var(--side);font-size:calc(12.5px*var(--ui-k,1));color:var(--muted);z-index:1}
 .dbt td.wrap{white-space:normal;overflow-wrap:anywhere}
 .dbt tbody tr:hover td{background:var(--hover)}
 .dbt tr.sel td{background:var(--green);color:#000;font-weight:700}
@@ -223,8 +226,8 @@ body.touch #bhAdd{display:none}
 .dbt td.ck,.dbt th.ck{text-align:center;padding:5px 2px}
 .thIn{display:flex;align-items:center;gap:3px}
 .thName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.sortMk{color:#000;background:var(--green);font-size:11px;font-weight:700;border-radius:4px;padding:0 3px;flex:none}
-.wrapT{min-height:20px!important;height:20px;padding:0 4px!important;font-size:11px;border:0!important;background:transparent!important;color:var(--muted)}
+.sortMk{color:#000;background:var(--green);font-size:calc(11px*var(--ui-k,1));font-weight:700;border-radius:4px;padding:0 3px;flex:none}
+.wrapT{min-height:20px!important;height:20px;padding:0 4px!important;font-size:calc(11px*var(--ui-k,1));border:0!important;background:transparent!important;color:var(--muted)}
 .wrapT.on{background:var(--green)!important;color:#000;font-weight:700}
 .grip{position:absolute;right:-1px;top:0;bottom:0;width:8px;cursor:col-resize;z-index:3}
 .grip:hover{background:var(--accent);opacity:.5}
@@ -237,15 +240,15 @@ td.wrap .tcell .tt{white-space:normal}
 .tcell .ricon{flex:none}
 /* CX-15: 2.2.1, 2.3.2 — a field's Align also moves the primary field's names and numbers (they had their own fixed alignment) */
 td.cell[style*="text-align"] .tcell .tt, td.cell[style*="text-align"] .num{text-align:inherit}
-.cec{min-height:24px!important;height:24px;width:34px;padding:0!important;overflow:visible;border:0!important;background:transparent!important;color:var(--muted);font-size:33px;line-height:1;flex:none}   /* W04: 3× */
+.cec{min-height:24px!important;height:24px;width:34px;padding:0!important;overflow:visible;border:0!important;background:transparent!important;color:var(--muted);font-size:calc(33px*var(--ui-k,1));line-height:1;flex:none}   /* W04: 3× */
 .cec:hover{color:var(--ink)}
 .cec0{width:34px;flex:none}
-.kn{font-size:22px;line-height:1.25;font-weight:800;color:#ff7a00;background:var(--hover);border-radius:16px;padding:0 10px;flex:none}   /* W04: 2×, bold bright orange */
-.openRow,.rowAct button{min-height:22px!important;height:22px;padding:0 6px!important;font-size:12px;visibility:hidden;flex:none}
+.kn{font-size:calc(22px*var(--ui-k,1));line-height:1.25;font-weight:800;color:#ff7a00;background:var(--hover);border-radius:16px;padding:0 10px;flex:none}   /* W04: 2×, bold bright orange */
+.openRow,.rowAct button{min-height:22px!important;height:22px;padding:0 6px!important;font-size:calc(12px*var(--ui-k,1));visibility:hidden;flex:none}
 .rowAct button{border:0;background:transparent}
 .dbt tr:hover .openRow,.dbt tr:hover .rowAct button{visibility:visible}
 @media (hover:none){ .openRow,.rowAct button{visibility:visible} }
-.chip{display:inline-block;padding:0 8px;border-radius:10px;color:#1f2328;font-size:12.5px;line-height:1.65;margin:1px 3px 1px 0;white-space:nowrap}
+.chip{display:inline-block;padding:0 8px;border-radius:10px;color:#1f2328;font-size:calc(12.5px*var(--ui-k,1));line-height:1.65;margin:1px 3px 1px 0;white-space:nowrap}
 .cbx{display:inline-block;width:18px;height:18px;border:2px solid var(--muted);border-radius:4px;vertical-align:middle;background:var(--panel)}
 .cbx.on{background:var(--green) var(--tick) center/80% no-repeat;border-color:#1a7f37}
 .num{display:block;text-align:right;font-variant-numeric:tabular-nums}
@@ -256,24 +259,24 @@ td.cell[style*="text-align"] .tcell .tt, td.cell[style*="text-align"] .num{text-
 .ckList label{display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer}
 .ckList label:hover{background:var(--hover)}
 .cdot{width:22px;min-height:22px!important;height:22px;padding:0!important;border-radius:50%!important}
-#propsHost{margin:4px 0 12px;padding:6px 0 10px;border-bottom:1px solid var(--line);font-size:14px}
-.pIn{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+#propsHost{margin:4px 0 12px;padding:6px 0 10px;border-bottom:1px solid var(--line);font-size:calc(14px*var(--ui-k,1))}
+.pIn{font-size:calc(12.5px*var(--ui-k,1));color:var(--muted);margin-bottom:4px}
 .pIn a,.pSubs a{color:var(--accent);cursor:pointer;margin-right:10px;display:inline-block}
 .pRow{display:flex;gap:10px;align-items:flex-start}
-.pName{width:150px;flex:none;color:var(--muted);font-size:13.5px;padding:5px 0}
+.pName{width:150px;flex:none;color:var(--muted);font-size:calc(13.5px*var(--ui-k,1));padding:5px 0}
 .pVal{flex:1;min-width:0;min-height:30px;padding:4px 6px;border-radius:6px;cursor:pointer;overflow-wrap:anywhere}
-.pVal.lnClip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lnCtl{flex:none;display:flex;gap:2px;padding-top:3px}.lnCtl button{min-height:24px!important;height:24px;padding:0 6px!important;font-size:12.5px}   /* W06z (CX-39 add. 1.3.1) */
+.pVal.lnClip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lnCtl{flex:none;display:flex;gap:2px;padding-top:3px}.lnCtl button{min-height:24px!important;height:24px;padding:0 6px!important;font-size:calc(12.5px*var(--ui-k,1))}   /* W06z (CX-39 add. 1.3.1) */
 .pVal:hover{background:var(--hover)}
-.pSubs{margin-top:8px;font-size:13.5px}
+.pSubs{margin-top:8px;font-size:calc(13.5px*var(--ui-k,1))}
 @media (max-width:820px){ .pName{width:105px} }
 /* search + trash */
 .list{max-width:var(--page-width);margin:0 auto}
-.list h2{font-size:18px;margin:4px 0 12px}
+.list h2{font-size:calc(18px*var(--ui-k,1));margin:4px 0 12px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
 .hit{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:8px;cursor:pointer}
 .hit:hover{border-color:var(--accent)}
-.hit .path{font-size:12px;color:var(--muted)}
-.hit .snip{font-size:13px;margin-top:3px;color:var(--muted)}
+.hit .path{font-size:calc(12px*var(--ui-k,1));color:var(--muted)}
+.hit .snip{font-size:calc(13px*var(--ui-k,1));margin-top:3px;color:var(--muted)}
 .hit mark{background:var(--green);color:var(--green-ink);border-radius:3px;padding:0 1px}
 .trashItem{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px;flex-wrap:wrap}
 .trashItem .grow{flex:1;min-width:150px}
@@ -284,26 +287,26 @@ td.cell[style*="text-align"] .tcell .tt, td.cell[style*="text-align"] .num{text-
 #fontPop{width:300px;z-index:92}
 #fontQ{width:100%}
 #fontList{max-height:320px;overflow:auto;margin-top:6px}
-#fontList .grp{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:8px 4px 3px}
-#fontList .fi{padding:5px 8px;border-radius:5px;cursor:pointer;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fontList .grp{font-size:calc(11px*var(--ui-k,1));text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:8px 4px 3px}
+#fontList .fi{padding:5px 8px;border-radius:5px;cursor:pointer;font-size:calc(16px*var(--ui-k,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fontList .fi:hover,#fontList .fi.cur{background:var(--hover)}
-#fontList .note{font-size:12px;color:var(--muted);padding:4px 8px}
+#fontList .note{font-size:calc(12px*var(--ui-k,1));color:var(--muted);padding:4px 8px}
 #colorPop{width:262px}
 #colorPop .sw,.swr{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
 #colorPop .sw button,.swr button{width:21px;height:21px;min-height:0;padding:0;border-radius:4px;border:1px solid rgba(128,128,128,.4)}
 #colorPop .row{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
-#colorPop h4{margin:0 0 6px;font-size:12px;color:var(--muted);font-weight:600}
+#colorPop h4{margin:0 0 6px;font-size:calc(12px*var(--ui-k,1));color:var(--muted);font-weight:600}
 #menuPop{z-index:79;min-width:220px;max-width:min(340px,94vw);max-height:calc(100vh - 70px);overflow:auto;padding:5px}
 #menuPop>button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px}
 #menuPop>button:hover{background:var(--hover)}
 #menuPop>button.cur{background:var(--green);color:#000;font-weight:700}
-#menuPop .mh{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px 2px}
+#menuPop .mh{font-size:calc(11px*var(--ui-k,1));text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px 2px}
 #menuPop .chips{display:flex;flex-wrap:wrap;gap:3px;padding:3px 6px}
 #menuPop .chips button{min-width:40px;min-height:30px;padding:0 7px}
 #menuPop .chips button.cur{background:var(--green);color:#000;border-color:var(--green);font-weight:700}
 #menuPop hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 #linkCard{width:min(330px,92vw)}
-#lcUrl{font-size:13px;overflow-wrap:anywhere;padding:2px 4px 8px;color:var(--muted)}
+#lcUrl{font-size:calc(13px*var(--ui-k,1));overflow-wrap:anywhere;padding:2px 4px 8px;color:var(--muted)}
 #linkCard .row{display:flex;gap:5px;flex-wrap:wrap}
 #bubble{position:fixed;z-index:55;display:none;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:3px}
 #bubble.show{display:flex}
@@ -316,8 +319,8 @@ td.cell[style*="text-align"] .tcell .tt, td.cell[style*="text-align"] .num{text-
 #modal.show{display:flex}
 #modalBox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;width:100%;max-width:460px;max-height:88vh;overflow:auto}
 #modalBox.wide{max-width:620px}
-#modalBox h3{margin:0 0 10px;font-size:16px}
-#modalBox h4{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+#modalBox h3{margin:0 0 10px;font-size:calc(16px*var(--ui-k,1))}
+#modalBox h4{margin:14px 0 4px;font-size:calc(13px*var(--ui-k,1));text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 #modalBox .f{display:flex;flex-direction:column;gap:4px;margin:8px 0}
 #modalBox .fr{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
 #modalBox .fr label{min-width:150px}
@@ -327,12 +330,12 @@ td.cell[style*="text-align"] .tcell .tt, td.cell[style*="text-align"] .num{text-
 .pickList div:hover,.pickList div.cur{background:var(--sel)}
 .dragList .dr{display:flex;align-items:center;gap:6px;padding:4px;border:1px solid var(--line);border-radius:6px;margin-bottom:4px;background:var(--panel)}
 .dragList .dr.dragging{opacity:.6;outline:2px solid var(--accent)}
-.dragList .hd{cursor:grab;touch-action:none;padding:4px 6px;color:var(--muted);user-select:none;font-size:18px;line-height:1}
+.dragList .hd{cursor:grab;touch-action:none;padding:4px 6px;color:var(--muted);user-select:none;font-size:calc(18px*var(--ui-k,1));line-height:1}
 .dragList .dr input{flex:1;min-width:0}
 .dragList .dr input[type=checkbox]{flex:none;width:18px;height:18px;min-width:18px}   /* CX-9: 5.6.1 / 5.7.1 — tick boxes keep their square shape */
 .bpick{display:flex;flex-wrap:wrap;gap:3px}
 .bpick button{min-width:30px;min-height:30px;padding:0}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:90;display:none;max-width:90vw;font-size:13.5px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:90;display:none;max-width:90vw;font-size:calc(13.5px*var(--ui-k,1))}
 #toast.show{display:block}
 #toast .tUndo{margin-left:10px;background:#ff8c1a;color:#000;font-weight:800;border:0;border-radius:999px;padding:3px 12px;min-height:28px;cursor:pointer}
 #boot{padding:40px;text-align:center;color:var(--muted)}
@@ -343,8 +346,8 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
 #icModal.show{display:flex}
 #icBox{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:100%;max-width:780px;height:min(88vh,740px);display:flex;flex-direction:column;padding:12px;gap:8px}
 #icBox .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#icBox .top h3{margin:0;font-size:16px;flex:1;min-width:140px;overflow-wrap:anywhere}
-#icBox .tog{display:flex;align-items:center;gap:4px;font-size:13px;white-space:nowrap;cursor:pointer}
+#icBox .top h3{margin:0;font-size:calc(16px*var(--ui-k,1));flex:1;min-width:140px;overflow-wrap:anywhere}
+#icBox .tog{display:flex;align-items:center;gap:4px;font-size:calc(13px*var(--ui-k,1));white-space:nowrap;cursor:pointer}
 #icQ{flex:1;min-width:150px}
 #icQ.active{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
 #icGroup{max-width:220px}
@@ -354,39 +357,39 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
 .icCell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5px 2px;min-height:54px;border:1px solid transparent;border-radius:8px;background:transparent;-webkit-touch-callout:none;user-select:none}
 .icCell:hover{background:var(--hover)}
 .icCell img{width:36px;height:36px;object-fit:contain;pointer-events:none}
-.icCell .em{font-size:29px;line-height:36px;height:36px}
-.icCell .cap{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.15;margin-top:3px;overflow-wrap:anywhere;display:none}
+.icCell .em{font-size:calc(29px*var(--ui-k,1));line-height:36px;height:36px}
+.icCell .cap{font-size:calc(10.5px*var(--ui-k,1));color:var(--muted);text-align:center;line-height:1.15;margin-top:3px;overflow-wrap:anywhere;display:none}
 #icGrid.names .cap{display:block}
 .icCell.sel{border-color:var(--green);background:var(--sel);box-shadow:inset 0 0 0 1px var(--green)}
 /* W06j (CX-19: 3.1.2) — current icons, sections, back to top, nicknames */
 #icCur{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--hover)}
-#icCur .lb{font-size:12.5px;font-weight:700;align-self:center;margin-right:2px}
+#icCur .lb{font-size:calc(12.5px*var(--ui-k,1));font-weight:700;align-self:center;margin-right:2px}
 .icCurIt{display:inline-flex;align-items:flex-end;gap:1px}
 .icJump{display:flex;flex-direction:column;align-items:center;min-height:0;padding:3px 6px;border-radius:8px;background:var(--panel)}
-.icJump img{width:30px;height:30px;object-fit:contain}.icJump > span:not(.nk){font-size:24px;line-height:30px}
-.icNickB{min-height:0;padding:2px 6px;font-size:13px;border:1px solid var(--muted)!important;background:var(--panel)!important;color:var(--ink)!important;border-radius:6px}
-.icCell .nk,.icJump .nk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%;font-size:10px;font-weight:700;line-height:1.2;color:var(--ink);background:var(--line);border-radius:4px;padding:0 4px;margin-bottom:2px;overflow:hidden;overflow-wrap:anywhere;text-align:center}
+.icJump img{width:30px;height:30px;object-fit:contain}.icJump > span:not(.nk){font-size:calc(24px*var(--ui-k,1));line-height:30px}
+.icNickB{min-height:0;padding:2px 6px;font-size:calc(13px*var(--ui-k,1));border:1px solid var(--muted)!important;background:var(--panel)!important;color:var(--ink)!important;border-radius:6px}
+.icCell .nk,.icJump .nk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-width:100%;font-size:calc(10px*var(--ui-k,1));font-weight:700;line-height:1.2;color:var(--ink);background:var(--line);border-radius:4px;padding:0 4px;margin-bottom:2px;overflow:hidden;overflow-wrap:anywhere;text-align:center}
 #icQ::-webkit-search-cancel-button{display:none}
-#icFly .nkB{display:inline-block;font-size:14px;font-weight:700;background:var(--line);border-radius:6px;padding:1px 8px;margin-bottom:4px;overflow-wrap:anywhere}
+#icFly .nkB{display:inline-block;font-size:calc(14px*var(--ui-k,1));font-weight:700;background:var(--line);border-radius:6px;padding:1px 8px;margin-bottom:4px;overflow-wrap:anywhere}
 #icGridWrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 #icGridWrap #icGrid{min-height:0}
-.icSec{grid-column:1/-1;position:sticky;top:-4px;z-index:1;background:var(--panel);font-size:12px;font-weight:700;padding:5px 6px;margin:0;border-bottom:1px solid var(--line)}
-#icTop{position:absolute;right:18px;bottom:14px;display:none;border-radius:50%;width:42px;height:42px;min-height:0;padding:0;font-size:18px;box-shadow:var(--shadow);background:var(--panel);z-index:2}
+.icSec{grid-column:1/-1;position:sticky;top:-4px;z-index:1;background:var(--panel);font-size:calc(12px*var(--ui-k,1));font-weight:700;padding:5px 6px;margin:0;border-bottom:1px solid var(--line)}
+#icTop{position:absolute;right:18px;bottom:14px;display:none;border-radius:50%;width:42px;height:42px;min-height:0;padding:0;font-size:calc(18px*var(--ui-k,1));box-shadow:var(--shadow);background:var(--panel);z-index:2}
 #icTop.show{display:block}
 #icQx{min-height:0;padding:2px 8px;display:none}#icQx.show{display:inline-block}
 .icCell.flash{animation:icFlash 1.2s ease-out 3}
 @keyframes icFlash{0%{box-shadow:0 0 0 4px var(--green);background:var(--green)}100%{box-shadow:0 0 0 4px transparent}}
 .tcell .tt .ricon{cursor:pointer;border-radius:4px}.tcell .tt .ricon:hover{outline:2px solid var(--green)}
-.icCell .num{position:absolute;top:2px;right:2px;background:var(--accent);color:var(--accent-ink);border-radius:50%;width:18px;height:18px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.icCell .num{position:absolute;top:2px;right:2px;background:var(--accent);color:var(--accent-ink);border-radius:50%;width:18px;height:18px;font-size:calc(11px*var(--ui-k,1));font-weight:700;display:flex;align-items:center;justify-content:center}
 #icBox .foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #icBox .foot .grow{flex:1}
-#icCount{font-size:12px;color:var(--muted)}
+#icCount{font-size:calc(12px*var(--ui-k,1));color:var(--muted)}
 #icFly{position:fixed;z-index:78;display:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px;text-align:center;pointer-events:none;max-width:260px}
 #icFly.show{display:block}
 #icFly.touch{pointer-events:auto}
 #icFly .big img{width:108px;height:108px;object-fit:contain}
-#icFly .big .em{font-size:88px;line-height:108px}
-#icFly .nm{font-size:13px;font-weight:600;margin-top:4px;overflow-wrap:anywhere}
+#icFly .big .em{font-size:calc(88px*var(--ui-k,1));line-height:108px}
+#icFly .nm{font-size:calc(13px*var(--ui-k,1));font-weight:600;margin-top:4px;overflow-wrap:anywhere}
 #icFly .row{display:flex;gap:5px;justify-content:center;margin-top:8px;flex-wrap:wrap}
 /* phones and narrow windows */
 @media (max-width:820px){
@@ -402,7 +405,7 @@ details.about summary{cursor:pointer;font-weight:600;margin:8px 0}
   #toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:5px 8px}
   .view{padding:10px 8px 80px}
   .paper{padding:14px 14px 22px 34px}
-  #pageTitle,#pageIcon{font-size:24px}
+  #pageTitle,#pageIcon{font-size:calc(24px*var(--ui-k,1))}
   #saveState{display:none}
 }
 @media (min-width:821px){
@@ -419,32 +422,32 @@ input[type=checkbox]:checked{background:var(--green) var(--tick) center/80% no-r
 input[type=checkbox]:indeterminate{background:var(--green) var(--dash) center/80% no-repeat;border-color:#1a7f37}
 input[type=checkbox]:disabled{opacity:.55;cursor:default}
 /* database: column menu chevron, search-in-field, groups, frozen columns, totals */
-.thMenu{min-height:22px!important;height:22px;padding:0 4px!important;font-size:12px;border:0!important;background:transparent!important;color:var(--muted);flex:none}
+.thMenu{min-height:22px!important;height:22px;padding:0 4px!important;font-size:calc(12px*var(--ui-k,1));border:0!important;background:transparent!important;color:var(--muted);flex:none}
 .thMenu:hover{color:var(--ink);background:var(--line)!important}
-.foldAll{min-height:24px!important;height:24px;padding:0 4px!important;font-size:14px;border:0!important;background:transparent!important;color:var(--muted);font-weight:700;letter-spacing:-3px;flex:none}
+.foldAll{min-height:24px!important;height:24px;padding:0 4px!important;font-size:calc(14px*var(--ui-k,1));border:0!important;background:transparent!important;color:var(--muted);font-weight:700;letter-spacing:-3px;flex:none}
 .dbQf{display:inline-flex;align-items:stretch}
-.dbQf select{max-width:170px;font-weight:700;font-size:13px}
+.dbQf select{max-width:170px;font-weight:700;font-size:calc(13px*var(--ui-k,1))}
 .dbQf select option{font-weight:400}.dbQf select option:first-child{font-weight:700}
 .dbQf select.on{background:var(--green);color:#000;border-color:var(--green);border-radius:6px 0 0 6px}
 .dbQf .x,.fchip .x{border-radius:0 6px 6px 0;border:1px solid var(--green);border-left:0;background:var(--green);color:#000;font-weight:700;padding:0 8px}
 .fchip{display:inline-flex;align-items:stretch}
-.fchip span{background:var(--green);color:#000;font-weight:700;border-radius:6px 0 0 6px;padding:4px 8px;font-size:13px;cursor:pointer}
+.fchip span{background:var(--green);color:#000;font-weight:700;border-radius:6px 0 0 6px;padding:4px 8px;font-size:calc(13px*var(--ui-k,1));cursor:pointer}
 .dbt tr.grp td{background:var(--side);font-weight:700}
-.dbt tr.grp button{min-height:26px;height:26px;border:0;background:transparent;padding:0 4px;font-size:18px}
+.dbt tr.grp button{min-height:26px;height:26px;border:0;background:transparent;padding:0 4px;font-size:calc(18px*var(--ui-k,1))}
 .dbt th.frz,.dbt td.frz{position:sticky;z-index:1;background:var(--panel)}
 .dbt thead th.frz{z-index:4;background:var(--hover)}
 .dbt tfoot td.frz{z-index:2;background:var(--side)}
 .dbt th.frzEdge,.dbt td.frzEdge{box-shadow:inset -2px 0 0 var(--accent)}
 .dbt tfoot td{cursor:pointer}
 .dbt tfoot td:hover{color:var(--ink)}
-.fdHead{display:flex;gap:6px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 4px 2px}
+.fdHead{display:flex;gap:6px;font-size:calc(11.5px*var(--ui-k,1));color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 4px 2px}
 .dragList .dr.off{opacity:.6}
-.dragList .dr .tg{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--muted);gap:1px;min-width:46px;flex:none}
+.dragList .dr .tg{display:flex;flex-direction:column;align-items:center;font-size:calc(10px*var(--ui-k,1));color:var(--muted);gap:1px;min-width:46px;flex:none}
 .bkRow{display:grid;grid-template-columns:24px minmax(90px,150px) 1fr;gap:6px;align-items:center;margin:4px 0;padding:2px 4px;border-radius:6px}
 .bkRow.on{background:color-mix(in srgb,var(--green) 22%,transparent)}
 .bkRow .v{display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-width:0}
 .bkRow .v>*{max-width:100%}
-.prevT{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.prevT{width:100%;border-collapse:collapse;font-size:calc(12.5px*var(--ui-k,1));margin-top:6px}
 .prevT td{border-bottom:1px solid var(--line);padding:3px 6px;vertical-align:top;overflow-wrap:anywhere}
 .prevT del{color:var(--bad)}.prevT ins{color:var(--ok);text-decoration:none;font-weight:700}
 #cpPresets{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
@@ -457,23 +460,23 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 #menuPop .rmBody>button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 10px}
 #menuPop .rmBody>button:hover{background:var(--hover)}
 #menuPop .rmBody>button.cur{background:var(--green);color:#000;font-weight:700}
-#menuPop .rmFoot{border-top:1px solid var(--line);margin-top:4px;padding:6px 10px 2px;font-size:12px;color:var(--muted);line-height:1.45}
+#menuPop .rmFoot{border-top:1px solid var(--line);margin-top:4px;padding:6px 10px 2px;font-size:calc(12px*var(--ui-k,1));color:var(--muted);line-height:1.45}
 #menuPop .rmFoot b{color:var(--ink);font-weight:600}
-#menuPop button .kbd{float:right;color:var(--muted);font-size:12px;margin-left:12px;font-weight:400}
+#menuPop button .kbd{float:right;color:var(--muted);font-size:calc(12px*var(--ui-k,1));margin-left:12px;font-weight:400}
 #menuPop button .sub{float:right;color:var(--ink);margin-left:12px;font-size:2em;font-weight:900;line-height:.62}   /* CX-13 add. 1.2: flyout pointers 2× and bold (white in dark mode) */
 #menuPop .rmBody>button.mBack{display:inline-block;width:auto;background:#ff8c1a;color:#000;font-weight:800;border-radius:999px;padding:4px 14px;margin:2px 4px 4px}   /* CX-13 add. 1.1 */
 #menuPop .rmBody>button.mBack:hover{background:#ffa64d}
 :root[data-theme="dark"] #menuPop button .sub{color:#fff}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #menuPop button .sub{color:#fff} }
 .dragList .mcSep .mcLine{flex:1;border-top:2px solid var(--muted);height:0}
-.dragList .mcHead{text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:var(--muted)}
+.dragList .mcHead{text-transform:uppercase;font-size:calc(12px*var(--ui-k,1));letter-spacing:.05em;color:var(--muted)}
 .cxBlockFlash{background:color-mix(in srgb,var(--green) 45%,transparent)!important;border-radius:4px}
-.cmMark{position:absolute;right:6px;min-height:24px!important;height:24px;padding:0 5px!important;font-size:13px;border-radius:12px;z-index:3}
+.cmMark{position:absolute;right:6px;min-height:24px!important;height:24px;padding:0 5px!important;font-size:calc(13px*var(--ui-k,1));border-radius:12px;z-index:3}
 @media (max-width:820px){ .cmMark{right:2px} }
 /* page tabs (CX-8: 5.2.1.1) */
 #tabBar{display:none;gap:2px;align-items:flex-end;padding:4px 8px 0;background:var(--side);border-bottom:1px solid var(--line);overflow-x:auto;flex:none;scrollbar-width:thin}
 #tabBar.show{display:flex}
-.ptab{display:flex;align-items:center;gap:4px;padding:2px 3px 2px 8px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--bg);cursor:pointer;font-size:13px;flex:none;user-select:none;min-height:30px}
+.ptab{display:flex;align-items:center;gap:4px;padding:2px 3px 2px 8px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--bg);cursor:pointer;font-size:calc(13px*var(--ui-k,1));flex:none;user-select:none;min-height:30px}
 .ptab .tt{display:inline-block;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:max-width .25s;vertical-align:middle}
 .ptab:hover .tt{max-width:420px}
 /* CX-17 add. 2 — tab modes and 📌 pinned tabs */
@@ -488,20 +491,20 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 .ptab .tic{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;padding:1px;flex:none}
 .ptab .tic.pl-light{background:#f2f2f2;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .ptab .tic.pl-dark{background:#1b1d22;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-#tabBar.ti-m .ptab .tic{font-size:20px} #tabBar.ti-l .ptab .tic{font-size:27px;padding:2px}
+#tabBar.ti-m .ptab .tic{font-size:calc(20px*var(--ui-k,1))} #tabBar.ti-l .ptab .tic{font-size:calc(27px*var(--ui-k,1));padding:2px}
 #tabBar.ti-m .ptab,#tabBar.ti-l .ptab,#tabBar.ti-x .ptab{padding-top:3px;padding-bottom:3px}
-#tabBar.ti-x .ptab .tic{font-size:40px;padding:2px}
-.ptab .x{min-height:22px;height:22px;width:22px;padding:0;border:0;background:transparent;font-size:12px;border-radius:4px;color:inherit}
+#tabBar.ti-x .ptab .tic{font-size:calc(40px*var(--ui-k,1));padding:2px}
+.ptab .x{min-height:22px;height:22px;width:22px;padding:0;border:0;background:transparent;font-size:calc(12px*var(--ui-k,1));border-radius:4px;color:inherit}
 .ptab .x:hover{background:var(--line)}
 .ptab.dropL{box-shadow:inset 3px 0 0 var(--accent)}.ptab.dropR{box-shadow:inset -3px 0 0 var(--accent)}
 /* favorites + color tags in the side panel */
-.favHead{display:flex;align-items:center;gap:4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 4px 2px;cursor:pointer;user-select:none;border-radius:6px}
+.favHead{display:flex;align-items:center;gap:4px;font-size:calc(11.5px*var(--ui-k,1));text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 4px 2px;cursor:pointer;user-select:none;border-radius:6px}
 .favHead.drop-inside{outline:2px dashed var(--accent);outline-offset:-2px}
-.tpar{font-weight:400;color:var(--muted);font-size:11.5px}
+.tpar{font-weight:400;color:var(--muted);font-size:calc(11.5px*var(--ui-k,1))}
 .trow.cur .tpar{color:#1d3b1f;font-weight:600}   /* CX-17: 1.3.1 — readable on the green (highlighted) record */
-.cntPill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:11.5px;font-weight:700;color:var(--ink);background:var(--hover);text-transform:none;letter-spacing:0;line-height:20px;white-space:nowrap}
-.treeSortBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:4px 4px 3px}
-.treeSortBar .pill{border-radius:999px;min-height:24px;padding:0 10px;font-size:12px;text-transform:none;letter-spacing:0}
+.cntPill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:calc(11.5px*var(--ui-k,1));font-weight:700;color:var(--ink);background:var(--hover);text-transform:none;letter-spacing:0;line-height:20px;white-space:nowrap}
+.treeSortBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:calc(11.5px*var(--ui-k,1));text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:4px 4px 3px}
+.treeSortBar .pill{border-radius:999px;min-height:24px;padding:0 10px;font-size:calc(12px*var(--ui-k,1));text-transform:none;letter-spacing:0}
 .treeSortBar .pill.on{background:var(--green);color:#000;font-weight:800;border-color:var(--green)}
 .favSep{border-top:1px solid var(--line);margin:6px 4px}
 .trow .tag{width:5px;align-self:stretch;border-radius:3px;flex:none;margin-right:2px}
@@ -510,7 +513,7 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 #avatarBtn img{width:100%;height:100%;object-fit:cover}
 #avatarBtn .ini{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#000;background:var(--green)}
 .avPick{display:flex;flex-wrap:wrap;gap:4px}
-.avPick button{width:40px;height:40px;min-height:0;padding:0;font-size:22px;border-radius:50%;overflow:hidden}
+.avPick button{width:40px;height:40px;min-height:0;padding:0;font-size:calc(22px*var(--ui-k,1));border-radius:50%;overflow:hidden}
 .avPick button img{width:100%;height:100%;object-fit:cover}
 .avPick button.cur{outline:3px solid var(--green);outline-offset:1px}
 /* ===== W05 (CX-9) ===== */
@@ -520,23 +523,23 @@ body.bhDragging [class*="dropcursor"]{display:none!important}
 #focusBar{display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin:4px 0 10px;border:2px solid var(--green);border-radius:8px;background:color-mix(in srgb,var(--green) 14%,transparent)}
 #focusBar.show{display:flex}
 #focusBar span{flex:1;min-width:200px}
-.kn{font-size:16px;line-height:1.35;padding:0 8px;border-radius:12px}   /* CX-10: 4.6.1 — midway between W04 (22px) and W05 (11px) */
+.kn{font-size:calc(16px*var(--ui-k,1));line-height:1.35;padding:0 8px;border-radius:12px}   /* CX-10: 4.6.1 — midway between W04 (22px) and W05 (11px) */
 button.kn{-webkit-touch-callout:none;user-select:none;border:1px solid transparent;min-height:0;display:inline-flex;align-items:center;gap:3px;cursor:pointer;white-space:nowrap}   /* W06i (CX-18: 8.2a): the pill folds and shows the sub-items */
 button.kn:hover{border-color:#ff7a00;background:var(--hover)}
 .kn .knD{color:#ff7a00;font-weight:800}
 .kn .knL{color:#3d9bff;font-weight:800;padding-left:5px;border-left:2px solid var(--line);margin-left:2px}   /* CX-18: 9.2.1; W06j→W06k (CX-21: 1.2a) — the lowest records, in blue */
 /* W06k (CX-21) — pill tip lines, the ☺＋ spot, ✕ inside Filters, footers that wrap, the Typography panel */
-#cxTip .pl{display:block}#cxTip .pl.c{text-align:center;color:var(--muted);font-size:12px}#cxTip .pl.k{margin-top:4px}
+#cxTip .pl{display:block}#cxTip .pl.c{text-align:center;color:var(--muted);font-size:calc(12px*var(--ui-k,1))}#cxTip .pl.k{margin-top:4px}
 #cxTip .o{color:#ff7a00;font-weight:700}#cxTip .bl{color:#3d9bff;font-weight:700}
 #cxTip.keep{pointer-events:auto;cursor:pointer}
 #cxTip.wide{max-width:min(460px,calc(100vw - 16px))}
 .dbt td.cell.t .tcell{position:relative}
-.tcell .addIc{display:none;flex:none;margin-left:2px;font-size:11px;line-height:1;padding:3px 4px;border-radius:5px;background:var(--panel);border:1px dashed var(--muted);color:var(--muted);cursor:pointer;opacity:.95}
+.tcell .addIc{display:none;flex:none;margin-left:2px;font-size:calc(11px*var(--ui-k,1));line-height:1;padding:3px 4px;border-radius:5px;background:var(--panel);border:1px dashed var(--muted);color:var(--muted);cursor:pointer;opacity:.95}
 @media (hover:hover){ .dbt tr:hover .tcell .addIc{display:inline-block} .tcell .addIc:hover{border-color:var(--green);color:var(--ink)} }
 #dbFiltBtn .fx{margin-left:6px;padding:0 6px;border-left:1px solid rgba(0,0,0,.35);font-weight:800}
 .dbt tfoot td.calcOn{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
 .dbt tfoot td{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}.dbt.footClip tfoot td{white-space:nowrap;overflow-wrap:normal;text-overflow:ellipsis}.dbt.footClip tfoot .calcK{display:inline;margin-left:5px}.dbt.footFree tfoot td{bottom:auto}
-.dbt tfoot td.ftCtl{cursor:default;padding:3px 2px;white-space:nowrap;vertical-align:middle;text-align:center}.ftCtl button{min-height:22px!important;height:22px;min-width:24px;padding:0 3px!important;font-size:13px;margin:0 1px}.ftCtl button:not(.on){opacity:.75}   /* W06z (CX-39 add. 1.1) */
+.dbt tfoot td.ftCtl{cursor:default;padding:3px 2px;white-space:nowrap;vertical-align:middle;text-align:center}.ftCtl button{min-height:22px!important;height:22px;min-width:24px;padding:0 3px!important;font-size:calc(13px*var(--ui-k,1));margin:0 1px}.ftCtl button:not(.on){opacity:.75}   /* W06z (CX-39 add. 1.1) */
 .cellImg{display:block;width:100%;height:auto;max-height:var(--imgH,none);object-fit:contain;object-position:left center;border-radius:5px;cursor:pointer}   /* W06n (CX-25: 1.2.1): follows the column width and the row height */
 #propsHost .pCover{display:block;margin:0 0 10px;max-width:480px}
 .clPic img{display:block;max-width:100%;max-height:200px;margin:0 auto 8px;border-radius:8px;border:1px solid var(--line)}
@@ -545,14 +548,14 @@ button.kn:hover{border-color:#ff7a00;background:var(--hover)}
 .clFields .fr label:first-child{min-width:110px}
 .clBm{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--green);color:#000;font-weight:700;text-decoration:none;cursor:grab}
 #propsHost .pCover img{display:block;width:100%;max-height:270px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-.dbt tfoot .calcK{display:block;text-align:center;color:#0a2a8c;font-weight:700;font-size:11px;margin-top:1px}
+.dbt tfoot .calcK{display:block;text-align:center;color:#0a2a8c;font-weight:700;font-size:calc(11px*var(--ui-k,1));margin-top:1px}
 #typoPanel{position:fixed;z-index:90;display:none;width:min(300px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px}
 #typoPanel.show{display:block}
-#typoPanel h4{margin:0 26px 8px 0;font-size:13.5px;overflow-wrap:anywhere}
+#typoPanel h4{margin:0 26px 8px 0;font-size:calc(13.5px*var(--ui-k,1));overflow-wrap:anywhere}
 #typoPanel .x{position:absolute;top:6px;right:6px;min-height:0;width:26px;height:26px;padding:0;border:0;background:transparent}
 #typoPanel .row{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-#typoPanel .row > label{font-size:12px;color:var(--muted);min-width:76px}
-#typoPanel .tg{min-width:36px;font-size:15px}
+#typoPanel .row > label{font-size:calc(12px*var(--ui-k,1));color:var(--muted);min-width:76px}
+#typoPanel .tg{min-width:36px;font-size:calc(15px*var(--ui-k,1))}
 #typoPanel .tg.on{background:var(--green);color:#000;border-color:var(--green);font-weight:800}
 #typoPanel .sw{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:100%}
 #typoPanel .sw button{min-height:0;height:20px;padding:0;border:1px solid var(--line);border-radius:3px}
@@ -567,16 +570,16 @@ td.wrap .tcell .tt{flex:1 1 auto;min-width:min(6em,100%)}
 .thIn{flex-direction:column;align-items:stretch;gap:1px}   /* CX-9 additional 1.1: title row, then a row of controls */
 .thTop{display:flex;align-items:center;gap:3px;min-width:0}
 .thBot{display:flex;align-items:center;gap:3px;min-height:20px}
-.thBot .pic{color:var(--muted);font-size:12px;flex:1;min-width:0}
+.thBot .pic{color:var(--muted);font-size:calc(12px*var(--ui-k,1));flex:1;min-width:0}
 th.wrapH .thName{white-space:normal;overflow-wrap:anywhere}
-.dbCount{font-size:14px;font-weight:800;color:var(--green);background:#000;border:1px solid var(--green);border-radius:999px;padding:2px 10px;margin-left:auto;white-space:nowrap}   /* CX-9: 5.4.1 */
-.dbCount.on{background:var(--green);color:#000;font-size:15px}
+.dbCount{font-size:calc(14px*var(--ui-k,1));font-weight:800;color:var(--green);background:#000;border:1px solid var(--green);border-radius:999px;padding:2px 10px;margin-left:auto;white-space:nowrap}   /* CX-9: 5.4.1 */
+.dbCount.on{background:var(--green);color:#000;font-size:calc(15px*var(--ui-k,1))}
 .dbt tr.grp td{overflow:visible}
 .gIn{position:sticky;left:8px;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}   /* CX-9: 5.5.1 */
 .dbt tfoot td.calcOn{background:var(--green);color:#000;font-weight:700}   /* CX-9: 5.5.2 */
 .dbt tfoot td.calcOn:hover{color:#000}
 .rowH{display:flex;align-items:center;justify-content:flex-end;gap:0}   /* CX-9: 2.3.1 record handles */
-.rowH button{min-height:22px!important;height:22px;width:20px;padding:0!important;border:0!important;background:transparent!important;color:var(--muted);font-size:15px;line-height:1;visibility:hidden;flex:none}
+.rowH button{min-height:22px!important;height:22px;width:20px;padding:0!important;border:0!important;background:transparent!important;color:var(--muted);font-size:calc(15px*var(--ui-k,1));line-height:1;visibility:hidden;flex:none}
 .rowH .rH{cursor:grab;touch-action:none}
 .rowH input{margin-left:3px!important}
 .dbt tr:hover .rowH button{visibility:visible}
@@ -593,14 +596,14 @@ body.rowDragging,body.rowDragging *{cursor:grabbing!important;user-select:none}
 .cmMark.done{background:var(--hover)!important;color:var(--muted)}
 .cmTh{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:6px 0}
 .cmTh.done{opacity:.62}
-.cmTh .who{font-size:12px;color:var(--muted)}
+.cmTh .who{font-size:calc(12px*var(--ui-k,1));color:var(--muted)}
 .cmTh .tx{white-space:pre-wrap;margin-top:3px}
 .cmR{margin:6px 0 0 22px;border-left:3px solid var(--line);padding-left:8px}
 .cmAct{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
-.cmAct button{min-height:28px;font-size:13px}
-.cmState{font-size:11px;font-weight:800;border-radius:8px;padding:0 6px;margin-left:6px}
+.cmAct button{min-height:28px;font-size:calc(13px*var(--ui-k,1))}
+.cmState{font-size:calc(11px*var(--ui-k,1));font-weight:800;border-radius:8px;padding:0 6px;margin-left:6px}
 #pageBar{display:flex;justify-content:flex-end;gap:2px;margin:-6px 0 0}   /* CX-9 additional 1.3 */
-#pageBar button{min-height:32px;height:32px;padding:0 9px;border:0;background:transparent;font-size:17px;border-radius:6px}
+#pageBar button{min-height:32px;height:32px;padding:0 9px;border:0;background:transparent;font-size:calc(17px*var(--ui-k,1));border-radius:6px}
 #pageBar button:hover{background:var(--hover)}
 #pageBar button.on{background:var(--green);color:#000}
 #tbDel:disabled{opacity:.35}
@@ -612,32 +615,32 @@ body.present #presentX{display:block}
 .avBg button{width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line)}
 .avBg button.cur{outline:3px solid var(--green);outline-offset:1px}
 /* ===== W06 (CX-10) ===== */
-.trow .chev{font-size:33px;line-height:1;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;overflow:visible}   /* CX-10 add. 1.2 — 3× chevrons */
+.trow .chev{font-size:calc(33px*var(--ui-k,1));line-height:1;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;overflow:visible}   /* CX-10 add. 1.2 — 3× chevrons */
 .trow.cur .tact button,.trow.cur .chev{color:#000;font-weight:900}   /* CX-10 add. 1.1 — bold black on the green record */
 .trow.cur .tact button:hover,.trow.cur .chev:hover{background:rgba(0,0,0,.14);color:#000}
 .ic.none{display:none}
 #pageIcon .ic.none{display:inline-flex}
 #pageIcon .ic.none::before{content:'☺';opacity:.28}
 .tiptap h4{font-size:1.08em;margin:.7em 0 .3em}   /* CX-11: 3.3b — Heading 4 is smaller than Heading 3 (standard order) */
-#navBack,#navFwd{font-size:17px;font-weight:700;min-width:30px}
+#navBack,#navFwd{font-size:calc(17px*var(--ui-k,1));font-weight:700;min-width:30px}
 #navBack:disabled,#navFwd:disabled{opacity:.35;cursor:default}
 .mgList{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
 .mgRow{padding:6px 8px;border-bottom:1px solid var(--line)}.mgRow:last-child{border-bottom:0}.mgRow.skip .mgHead{opacity:.45}
-.mgPrev{margin:8px 0 0}.mgPrev>summary{cursor:pointer}.mgPrevW{max-height:30vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:4px}.mgPrevW table{border-collapse:collapse;font-size:12px;width:max-content;min-width:100%}.mgPrevW th,.mgPrevW td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top;max-width:220px;overflow-wrap:anywhere}.mgPrevW th{position:sticky;top:0;background:var(--panel)}   /* W06y (CX-38: 5.1) */
+.mgPrev{margin:8px 0 0}.mgPrev>summary{cursor:pointer}.mgPrevW{max-height:30vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:4px}.mgPrevW table{border-collapse:collapse;font-size:calc(12px*var(--ui-k,1));width:max-content;min-width:100%}.mgPrevW th,.mgPrevW td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top;max-width:220px;overflow-wrap:anywhere}.mgPrevW th{position:sticky;top:0;background:var(--panel)}   /* W06y (CX-38: 5.1) */
 .mfRow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:5px 8px;border-bottom:1px solid var(--line)}.mfRow:last-child{border-bottom:0}.mfRow .mfN{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.mfRow select{max-width:260px}.mfRow.skip .mfN{opacity:.5}
 .mfList{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0}   /* W06y (CX-38: 5.2) */
-details.stG>summary{display:flex;align-items:center;gap:4px}details.stG>summary .hd{margin-left:auto;cursor:grab;touch-action:none;padding:2px 8px;color:var(--muted);font-size:18px;line-height:1;user-select:none}details.stG.dragging{opacity:.6;outline:2px solid var(--accent)}
+details.stG>summary{display:flex;align-items:center;gap:4px}details.stG>summary .hd{margin-left:auto;cursor:grab;touch-action:none;padding:2px 8px;color:var(--muted);font-size:calc(18px*var(--ui-k,1));line-height:1;user-select:none}details.stG.dragging{opacity:.6;outline:2px solid var(--accent)}
 details.stG.stHid{display:none!important}.stHidNote{color:#f5c400;font-weight:700;margin-top:4px}.mgSub{margin:8px 0 0;padding:6px 8px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:4px}.mgSub.warn{border-left-color:#f5c400;background:color-mix(in srgb,#f5c400 14%,transparent)}hr.stLine{border:0;border-top:2px solid var(--muted);margin:10px 0}.stCfgRow{margin:4px 0 8px}   /* W06y (CX-38 add. 2.1–2.2) */
-.mX{position:sticky;top:-10px;float:right;margin:-8px -8px 0 8px;z-index:5;min-width:34px;font-weight:700}.clTop .dr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.clTop .dr>.hd{cursor:grab;touch-action:none;padding:2px 4px;color:var(--muted);font-size:18px;line-height:1;user-select:none;flex:none}.clTop .dr.dragging{opacity:.6;outline:2px solid var(--accent)}.clTop .dr>.fr{flex:1;margin:0}.clTop .clWeb{flex-basis:100%}label[for=clDb],#clDb{font-weight:700}   /* W06z */
+.mX{position:sticky;top:-10px;float:right;margin:-8px -8px 0 8px;z-index:5;min-width:34px;font-weight:700}.clTop .dr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.clTop .dr>.hd{cursor:grab;touch-action:none;padding:2px 4px;color:var(--muted);font-size:calc(18px*var(--ui-k,1));line-height:1;user-select:none;flex:none}.clTop .dr.dragging{opacity:.6;outline:2px solid var(--accent)}.clTop .dr>.fr{flex:1;margin:0}.clTop .clWeb{flex-basis:100%}label[for=clDb],#clDb{font-weight:700}   /* W06z */
 #modalBox.mSrching details.stG.stHid.stHidHit{display:block!important;outline:3px solid #f5c400;outline-offset:2px;border-radius:6px}.stHidTag{display:none}#modalBox.mSrching .stHidHit>.stHidTag{display:block;background:#f5c400;color:#000;font-weight:700;padding:4px 8px;border-radius:4px;margin:4px 0}   /* W07a (CX-40: C3.1) — a hidden Settings group that matches the search */
-.clFields .dr{display:flex;align-items:center;gap:6px}.clFields .dr>.hd{cursor:grab;touch-action:none;padding:2px 4px;color:var(--muted);font-size:18px;line-height:1;user-select:none;flex:none}.clFields .dr.dragging{opacity:.6;outline:2px solid var(--accent)}.clFields .dr>.fr{flex:1;margin:0}   /* W06y (CX-38 add. 1.2) */
+.clFields .dr{display:flex;align-items:center;gap:6px}.clFields .dr>.hd{cursor:grab;touch-action:none;padding:2px 4px;color:var(--muted);font-size:calc(18px*var(--ui-k,1));line-height:1;user-select:none;flex:none}.clFields .dr.dragging{opacity:.6;outline:2px solid var(--accent)}.clFields .dr>.fr{flex:1;margin:0}   /* W06y (CX-38 add. 1.2) */
 .clBody::after{content:'';display:block;clear:both}.clBody .clPic{float:left;position:relative;margin:2px 12px 8px 0;max-width:100%}.clBody .clPic:empty{display:none}.clBody .clPic img{display:block;width:100%;height:auto;max-height:none;margin:0;border-radius:6px;border:1px solid var(--line)}.cpH{position:absolute;width:14px;height:14px;background:var(--panel);border:2px solid var(--accent);border-radius:3px;touch-action:none;z-index:2}.cpH.tl{left:-6px;top:-6px;cursor:nwse-resize}.cpH.tr{right:-6px;top:-6px;cursor:nesw-resize}.cpH.bl{left:-6px;bottom:-6px;cursor:nesw-resize}.cpH.br{right:-6px;bottom:-6px;cursor:nwse-resize}
-.clList .dr{display:flex;align-items:flex-start;gap:4px;margin:0 0 6px}.clList .dr>.hd{cursor:grab;touch-action:none;padding:6px 3px 0;color:var(--muted);font-size:18px;line-height:1;user-select:none;flex:none}.clList .dr.dragging{opacity:.6;outline:2px solid var(--accent)}.clList .drB{flex:1;min-width:0}.clList .fr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 8px;margin:0}.clList .fr>label:first-child{min-width:96px;padding-top:7px}.clList .fr>select,.clList .fr>input:not([type=checkbox]),.clList .fr>textarea{flex:1 1 150px;min-width:0;max-width:100%;box-sizing:border-box}.clGrow{resize:none;overflow:hidden;min-height:34px;font:inherit;line-height:1.35;overflow-wrap:anywhere}#clDb{font-weight:700;white-space:normal}   /* W07a (CX-40: 5.1.1–5.1.5) — Save to Cortex: one list, a small picture at the left */
-#dbJump{position:fixed;display:none;flex-direction:column;gap:8px;z-index:30;pointer-events:none}#dbJump.show{display:flex}#dbJump button{pointer-events:auto;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;font-size:20px;font-weight:700;background:var(--panel);box-shadow:var(--shadow);opacity:.82}#dbJump button:hover{opacity:1;background:var(--green);color:#000}#dbJump button:disabled{opacity:.3}body.cxDragging #dbJump{display:none}   /* W07a (CX-40 add. 1.1.1) — ⤒ ⤓ */
+.clList .dr{display:flex;align-items:flex-start;gap:4px;margin:0 0 6px}.clList .dr>.hd{cursor:grab;touch-action:none;padding:6px 3px 0;color:var(--muted);font-size:calc(18px*var(--ui-k,1));line-height:1;user-select:none;flex:none}.clList .dr.dragging{opacity:.6;outline:2px solid var(--accent)}.clList .drB{flex:1;min-width:0}.clList .fr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 8px;margin:0}.clList .fr>label:first-child{min-width:96px;padding-top:7px}.clList .fr>select,.clList .fr>input:not([type=checkbox]),.clList .fr>textarea{flex:1 1 150px;min-width:0;max-width:100%;box-sizing:border-box}.clGrow{resize:none;overflow:hidden;min-height:34px;font:inherit;line-height:1.35;overflow-wrap:anywhere}#clDb{font-weight:700;white-space:normal}   /* W07a (CX-40: 5.1.1–5.1.5) — Save to Cortex: one list, a small picture at the left */
+#dbJump{position:fixed;display:none;flex-direction:column;gap:8px;z-index:30;pointer-events:none}#dbJump.show{display:flex}#dbJump button{pointer-events:auto;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;font-size:calc(20px*var(--ui-k,1));font-weight:700;background:var(--panel);box-shadow:var(--shadow);opacity:.82}#dbJump button:hover{opacity:1;background:var(--green);color:#000}#dbJump button:disabled{opacity:.3}body.cxDragging #dbJump{display:none}   /* W07a (CX-40 add. 1.1.1) — ⤒ ⤓ */
 .mgHead{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mgTo{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:3px}.mgTo select,.mgTo input{max-width:100%;min-width:0}.mgTo input{flex:1 1 120px}
 .fxChips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
-.fxChips button{padding:2px 8px;min-height:0;font-size:12.5px}
+.fxChips button{padding:2px 8px;min-height:0;font-size:calc(12.5px*var(--ui-k,1))}
 .fxOut{margin:6px 0 8px;padding:6px 8px;border:1px dashed var(--line);border-radius:6px;min-height:22px}
 .fxErr{color:var(--warn);font-weight:700}
 #fxT{font-family:Consolas,monospace;padding:6px 8px}
@@ -647,14 +650,14 @@ details.stG.stHid{display:none!important}.stHidNote{color:#f5c400;font-weight:70
 .fxDec{display:inline-flex;align-items:center;gap:4px}
 .fxDec button{min-height:0;padding:2px 8px}
 /* W06c (CX-12 add. 1.1): the side panel's ↵ ＋ « at 2×, bold; active = bright green (a plain button kept its clear background before) */
-#sideHead button.plain{font-size:26px;font-weight:900;min-height:40px;min-width:40px;padding:0 4px;line-height:1}
+#sideHead button.plain{font-size:calc(26px*var(--ui-k,1));font-weight:900;min-height:40px;min-width:40px;padding:0 4px;line-height:1}
 #sideHead button.plain.on,#bubble button.on,button.plain.on{background:var(--green)!important;color:#000!important;border-color:var(--green);font-weight:900}
-.trow.cur .tact button{color:#000;font-weight:900;font-size:17px}   /* CX-12 add. 1.1.2 */
+.trow.cur .tact button{color:#000;font-weight:900;font-size:calc(17px*var(--ui-k,1))}   /* CX-12 add. 1.1.2 */
 .trow.cur .tact button:hover{background:rgba(0,0,0,.18);color:#000}
 .trow.cur .chev{color:#000}
 #fontList .fi.cur{background:var(--green);color:#000;font-weight:700}   /* CX-12 add. 3.1 */
 #colorPop .sw button.cur{outline:3px solid var(--green);outline-offset:1px;box-shadow:inset 0 0 0 2px #000}
-#colorPop .cpCur{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#000;font-weight:700;border-radius:6px;padding:2px 8px;font-size:12px;margin-bottom:6px}
+#colorPop .cpCur{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#000;font-weight:700;border-radius:6px;padding:2px 8px;font-size:calc(12px*var(--ui-k,1));margin-bottom:6px}
 #colorPop .cpCur i{display:inline-block;width:14px;height:14px;border:1px solid #000;border-radius:3px}
 /* formula window: the Functions list (⠿ order, 3-state sort, search) and the help card (CX-12: 2.6.1, add. 4.4.1) */
 .fxFnTools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
@@ -665,9 +668,9 @@ details.stG.stHid{display:none!important}.stHidNote{color:#f5c400;font-weight:70
 #fxFnList .dr.cur{background:var(--green);color:#000}
 #fxFnList .dr.cur .muted{color:#000}
 #fxFnList .fnN{font-family:Consolas,monospace;font-weight:700;min-width:96px}
-#fxFnList .fnD{flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fxHelp{height:176px;overflow:auto;box-sizing:border-box;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;background:var(--side);font-size:13.5px;line-height:1.45}
-.fxHelp .syn{font-family:Consolas,monospace;font-size:14.5px}
+#fxFnList .fnD{flex:1;min-width:0;font-size:calc(12.5px*var(--ui-k,1));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fxHelp{height:176px;overflow:auto;box-sizing:border-box;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;background:var(--side);font-size:calc(13.5px*var(--ui-k,1));line-height:1.45}
+.fxHelp .syn{font-family:Consolas,monospace;font-size:calc(14.5px*var(--ui-k,1))}
 .fxHelp .syn b.arg{background:var(--green);color:#000;border-radius:3px;padding:0 2px}
 .fxHelp ul{margin:4px 0;padding-left:18px}
 .fxHelp code{font-family:Consolas,monospace;background:var(--code);border-radius:4px;padding:0 4px}
@@ -680,12 +683,12 @@ input.cellEd.dateEd::placeholder{color:#999}
 .calBtn{min-height:26px!important;height:26px;padding:0 5px!important;background:#000!important;color:#fff;border:1px solid #777!important;flex:none}
 #calPop{background:#000;color:#fff;border:1px solid #777;padding:8px;width:268px;z-index:90}
 #calPop .cH{display:flex;align-items:center;gap:4px;margin-bottom:6px}
-#calPop .cH b{flex:1;text-align:center;font-size:15px}
+#calPop .cH b{flex:1;text-align:center;font-size:calc(15px*var(--ui-k,1))}
 #calPop button{background:#000;color:#fff;border:1px solid #777;min-height:30px}
 #calPop button:hover{background:#333}
 #calPop .cG{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-#calPop .cG .wd{text-align:center;font-size:11px;color:#bbb;font-weight:700;padding:2px 0}
-#calPop .cG button{padding:0;min-height:32px;font-size:14px}
+#calPop .cG .wd{text-align:center;font-size:calc(11px*var(--ui-k,1));color:#bbb;font-weight:700;padding:2px 0}
+#calPop .cG button{padding:0;min-height:32px;font-size:calc(14px*var(--ui-k,1))}
 #calPop .cG button.out{color:#888}
 #calPop .cG button.today{background:var(--green);color:#000;font-weight:900;border-color:var(--green)}
 #calPop .cG button.pick{outline:2px solid #fff;outline-offset:1px;font-weight:900}
@@ -696,23 +699,23 @@ input.cellEd.dateEd::placeholder{color:#999}
 .dbWrap.rzR,.dbWrap.rzR td,.dbWrap.rzR th{cursor:row-resize!important}
 .dbt td.rzOn{box-shadow:inset -3px 0 0 var(--accent)}
 /* CX-13: 2.2.1 — a database inside the page's text */
-.dbEmbed{margin:.8em 0;border:1px solid var(--line);border-radius:10px;padding:6px 8px 4px;background:var(--panel);font:14.5px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);white-space:normal}
-.dbEmbed .deHead,#dbHost .deHead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;padding:2px 2px 6px}
+.dbEmbed{margin:.8em 0;border:1px solid var(--line);border-radius:10px;padding:6px 8px 4px;background:var(--panel);font:calc(14.5px*var(--ui-k,1))/1.5 var(--app-font);color:var(--ink);white-space:normal}
+.dbEmbed .deHead,#dbHost .deHead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:calc(16px*var(--ui-k,1));padding:2px 2px 6px}
 .dbEmbed .deT,#dbHost .deT{cursor:pointer;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dbEmbed .deT:hover,#dbHost .deT:hover{text-decoration:underline}
-.dbEmbed .deHead button,#dbHost .deHead button{font-size:20px;font-weight:900;min-height:30px;padding:0 8px}
+.dbEmbed .deHead button,#dbHost .deHead button{font-size:calc(20px*var(--ui-k,1));font-weight:900;min-height:30px;padding:0 8px}
 .inPar{font-weight:400;font-size:.85em;color:var(--muted)}
 .tiptap .dbEmbed.ProseMirror-selectednode{outline:2px solid var(--accent)}
 .dbEmbed .dbWrap{max-height:60vh}
 .dbEmbed a{text-decoration:none}
 /* CX-13: 4.3.1 — date format window */
-.dfPrev{font-size:20px;font-weight:700;padding:6px 10px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;margin-bottom:8px}
+.dfPrev{font-size:calc(20px*var(--ui-k,1));font-weight:700;padding:6px 10px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;margin-bottom:8px}
 .dfList{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px;max-height:230px;overflow:auto;margin-bottom:8px}
 .dfList button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:5px 8px;min-height:0}
 .dfList button.on{background:var(--green);color:#000;border-color:var(--green)}
 .dfList button.on .muted{color:#000}
 .dfTok{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.dfTok button{min-height:28px;padding:0 7px;font-size:12.5px}
+.dfTok button{min-height:28px;padding:0 7px;font-size:calc(12.5px*var(--ui-k,1))}
 .dfTok code{font-family:Consolas,monospace;font-weight:700}
 /* CX-13 add. 3.1 — currency layout and looks */
 #fxLayW{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
@@ -720,34 +723,34 @@ input.cellEd.dateEd::placeholder{color:#999}
 .fxPart{border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin:5px 0}
 .fxPH{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
 .fxPR{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:3px 0}
-.fxPL{min-width:4.6em;font-size:12.5px;color:var(--muted)}
+.fxPL{min-width:4.6em;font-size:calc(12.5px*var(--ui-k,1));color:var(--muted)}
 .cAmt{white-space:nowrap}
 td.cell.roll{background:color-mix(in srgb, var(--green) 10%, transparent)}
-.rollM{float:left;font-weight:800;color:var(--green);margin-right:4px;font-size:12px}
+.rollM{float:left;font-weight:800;color:var(--green);margin-right:4px;font-size:calc(12px*var(--ui-k,1))}
 td.cell.roll{position:relative}
 .rollF{position:absolute;top:0;right:0;width:22px;height:22px;cursor:help;font-style:normal}   /* CX-17: 1.5.1.1 — 🔴 counts hidden sub-items too; W06i: a bigger spot to click */
 .rollF::before{content:'';position:absolute;top:0;right:0;width:0;height:0;border-top:11px solid #ff3b30;border-left:11px solid transparent}
 .rollS .rollF::before{border-top-color:var(--green)}   /* 1.5.1.2 — 🟢 only the sub-items the view shows */
 /* W06i (CX-18 add. 1) — tips that wrap inside the window; click (DT) or tap (MB) a flag to keep its tip open */
-#cxTip{position:fixed;z-index:95;display:none;max-width:min(340px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:7px 10px;font-size:13px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;pointer-events:none}
+#cxTip{position:fixed;z-index:95;display:none;max-width:min(340px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:7px 10px;font-size:calc(13px*var(--ui-k,1));line-height:1.4;white-space:normal;overflow-wrap:anywhere;pointer-events:none}
 #cxTip.show{display:block}
 #cxTip.pin{border:2px solid var(--green);pointer-events:auto;padding-right:30px}
 #cxTip .tx{position:absolute;top:2px;right:2px;min-height:0;width:24px;height:24px;padding:0;border:0;background:transparent;display:none}
 #cxTip.pin .tx{display:block}
-#cxTip .hint{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
+#cxTip .hint{display:block;margin-top:4px;font-size:calc(11px*var(--ui-k,1));color:var(--muted)}
 .fxPart button{min-height:28px;min-width:30px;padding:0 7px}
 .fxPart button.on{background:var(--green);color:#000;border-color:var(--green)}
-.fxPart .fxPS{min-width:120px;font-size:15px}
+.fxPart .fxPS{min-width:120px;font-size:calc(15px*var(--ui-k,1))}
 .fxPart .fxSw{display:inline-block;width:14px;height:14px;border:1px solid var(--muted);border-radius:3px;vertical-align:middle}
-.fxLays button{display:inline-flex;gap:6px;align-items:baseline;font-size:13.5px}
-.fxLays button code{font-size:11.5px;opacity:.8;background:none;color:inherit;padding:0}
+.fxLays button{display:inline-flex;gap:6px;align-items:baseline;font-size:calc(13.5px*var(--ui-k,1))}
+.fxLays button code{font-size:calc(11.5px*var(--ui-k,1));opacity:.8;background:none;color:inherit;padding:0}
 .fxLays button.on code{opacity:1}
 /* CX-15: 4.1.1 — the chosen layout: green frame and a green [1] [2] label; its sample keeps the normal background, so your colors stay readable */
 #modalBox .fxLays button code{background:var(--hover);color:var(--ink);padding:0 4px;border-radius:4px;opacity:1}
 #modalBox .fxLays button.on{background:var(--panel);color:var(--ink);border:3px solid var(--green);box-shadow:0 0 0 2px var(--green);font-weight:400}   /* CX-17 (CX-16: 2.1.1) — a bright green frame only, no green fill */
 #modalBox .fxLays button.on code{background:var(--hover);color:var(--ink);font-weight:800}
 .fxLayL{display:flex;gap:6px;align-items:center;margin:4px 0}
-.fxPrev{font-size:18px;padding:6px 10px;margin:4px 0 8px;border:1px dashed var(--line);border-radius:8px;background:var(--bg)}
+.fxPrev{font-size:calc(18px*var(--ui-k,1));padding:6px 10px;margin:4px 0 8px;border:1px dashed var(--line);border-radius:8px;background:var(--bg)}
 .fxPart input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line);vertical-align:middle}
 .fxSw{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid var(--line)}
 .cuUsd button{margin-right:4px;min-height:28px}
@@ -759,12 +762,12 @@ td.cell.roll{position:relative}
 .mgPlace{margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
 .lnkBlock{margin:6px 0;border:1.5px solid #9b7bff;border-left-width:5px;border-radius:8px;background:color-mix(in srgb,#9b7bff 7%,transparent)}   /* CX-10: 2.1.1 — linked block */
 .lnkBlock.ProseMirror-selectednode{outline:2px solid var(--green)}
-.lbTag{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding:2px 6px 2px 8px;border-bottom:1px dashed color-mix(in srgb,#9b7bff 55%,transparent)}
+.lbTag{display:flex;align-items:center;gap:6px;font-size:calc(12px*var(--ui-k,1));color:var(--muted);padding:2px 6px 2px 8px;border-bottom:1px dashed color-mix(in srgb,#9b7bff 55%,transparent)}
 .lbTag b{color:var(--ink)}
 .lbTag .grow{flex:1}
-.lbTag button{min-height:0;padding:1px 7px;font-size:12px}
+.lbTag button{min-height:0;padding:1px 7px;font-size:calc(12px*var(--ui-k,1))}
 .lbBody .tiptap{outline:none;padding:2px 10px;min-height:1.6em}
-#syncBtn{width:100%;margin-top:6px;font-size:13px}
+#syncBtn{width:100%;margin-top:6px;font-size:calc(13px*var(--ui-k,1))}
 #syncBtn.busy{opacity:.75}
 #syncBtn.err{border-color:var(--warn);color:var(--warn)}
 .lbBody .tiptap>:first-child{margin-top:.2em}.lbBody .tiptap>:last-child{margin-bottom:.2em}
@@ -785,7 +788,7 @@ td.cell.roll{position:relative}
 #fxCvIn{border-left:3px solid var(--green);padding:4px 0 4px 10px;margin:4px 0 6px}
 .cfBox{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:8px 0}
 .cfWarn{color:var(--warn);margin:4px 0}
-.fsVRow button{min-width:46px;min-height:36px;font-size:18px;font-weight:700;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.fsVRow button{min-width:46px;min-height:36px;font-size:calc(18px*var(--ui-k,1));font-weight:700;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 .fsVRow.on button{background:#fff;color:#000;border:2px solid #000}
 ::highlight(cxHit){background-color:#00e676;color:#000}
 ::highlight(cxMHit){background-color:#00e676;color:#000}
@@ -800,7 +803,7 @@ td.cell.roll{position:relative}
 /* pictures in a page (CX-26: 7.2): bar on top with ▸ fold, buttons; the picture below at its chosen width */
 .fileBlock.isImg .fbBar{border-top:0}
 .fileBlock.isImg .fbImg+.fbBar,.fileBlock .fbBar+.fbImg{border-top:1px solid var(--line)}
-.fbFold{min-width:34px;font-size:15px;font-weight:700}
+.fbFold{min-width:34px;font-size:calc(15px*var(--ui-k,1));font-weight:700}
 .fbFold.open{background:var(--green);color:#000;border-color:var(--green)}
 .fileBlock .fbImg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;margin:0;padding:6px}
 .fileBlock.fbShut .fbImg{display:none}
@@ -811,17 +814,17 @@ td.cell.roll{position:relative}
 .clOpera{background:#fff3cd;color:#000;border-radius:6px;padding:6px 8px}
 .clOperaSteps{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:8px 0}
 .imgBox{position:relative;display:block}
-.zoomB{position:absolute;top:3px;right:3px;padding:0 5px;min-height:0;font-size:12px;line-height:1.6;border-radius:5px;background:rgba(255,255,255,.9);color:#000;border:1px solid #999;opacity:0;cursor:zoom-in}
+.zoomB{position:absolute;top:3px;right:3px;padding:0 5px;min-height:0;font-size:calc(12px*var(--ui-k,1));line-height:1.6;border-radius:5px;background:rgba(255,255,255,.9);color:#000;border:1px solid #999;opacity:0;cursor:zoom-in}
 .imgBox:hover .zoomB,.pCover:hover .zoomB,.zoomB:focus{opacity:1}
 @media (hover:none){.zoomB{opacity:.92}}
 #propsHost .pCover{position:relative}
-#propsHost .pCover .zoomB{top:8px;right:8px;font-size:15px}
+#propsHost .pCover .zoomB{top:8px;right:8px;font-size:calc(15px*var(--ui-k,1))}
 #picV{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.93);display:flex;flex-direction:column}
 #picV .pvBar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px;background:#111;color:#fff}
-#picV .pvBar button,#picV .pvBtn{background:#333;color:#fff;border:1px solid #666;border-radius:6px;padding:4px 10px;text-decoration:none;font-size:14px}
+#picV .pvBar button,#picV .pvBtn{background:#333;color:#fff;border:1px solid #666;border-radius:6px;padding:4px 10px;text-decoration:none;font-size:calc(14px*var(--ui-k,1))}
 #picV .pvBar .pvX{font-weight:700}
 #picV #pvR{width:min(180px,30vw)}
-#picV .pvP{min-width:44px;text-align:center;font-size:13px}
+#picV .pvP{min-width:44px;text-align:center;font-size:calc(13px*var(--ui-k,1))}
 #picV .grow{flex:1}
 #picV .pvBody{flex:1;overflow:auto;display:flex;touch-action:none}
 #picV .pvBody img{margin:auto;max-width:none;max-height:none;flex:none;cursor:grab;user-select:none;-webkit-user-drag:none}
@@ -838,16 +841,16 @@ body.dbFull #dbHost .dbWrap{max-height:calc(100dvh - 48px - 44px);border-radius:
 #fsBar button{min-height:36px;padding:0 10px}
 #fsView{max-width:min(52vw,360px);display:flex;align-items:center;gap:6px;font-weight:700}
 #fsViewN{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#fsQ small,#fsAll small{font-size:9px;margin-left:3px;font-weight:700;letter-spacing:.03em}
+#fsQ small,#fsAll small{font-size:calc(9px*var(--ui-k,1));margin-left:3px;font-weight:700;letter-spacing:.03em}
 #fsQ.green{background:var(--green);color:var(--green-ink);border-color:var(--green)}
 #fsSearch{display:none;position:absolute;inset:5px 8px;gap:6px;align-items:center;background:var(--panel)}
 #fsSearch.show{display:flex}
-#fsIn{flex:1;font-size:16px;height:38px;min-width:0}
+#fsIn{flex:1;font-size:calc(16px*var(--ui-k,1));height:38px;min-width:0}
 #fsIn.active{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
 #modalBox.full{max-width:none;width:100%;height:100%;max-height:100%;border-radius:0}
 #modal:has(#modalBox.full){padding:0}
 .fsVList{display:flex;flex-direction:column;gap:5px}
-.fsVRow{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:16px}
+.fsVRow{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:calc(16px*var(--ui-k,1))}
 .fsVRow.on{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
 .fsVRow .fsVN{flex:1;overflow-wrap:anywhere}
 .srRows{display:flex;gap:6px;align-items:flex-start;margin:4px 0 8px}
@@ -882,7 +885,7 @@ details.abG ul{margin:4px 0 8px;padding-left:20px}
 #trClose{font-weight:700}
 /* 1.3.1 / 5.1.1 — search reports: 📑 Sections / 🔎 Instances (windows) and 📋 Records / 🔎 Instances (DB Tables) */
 .mTabs,.dbTabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
-.mTabs button,.dbTabs button{font-size:13px}
+.mTabs button,.dbTabs button{font-size:calc(13px*var(--ui-k,1))}
 .mTabs button.on,.dbTabs button.on{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
 .mHead{position:sticky;top:-16px;z-index:3;background:var(--panel);margin:-16px -16px 6px;padding:12px 16px 2px;border-bottom:1px solid var(--line)}
 .mHead h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
@@ -890,35 +893,35 @@ details.abG ul{margin:4px 0 8px;padding-left:20px}
 .mHead .mHeadBtns .mClose{font-weight:700}
 .mHead .mSrch{position:static;margin:0 0 6px;padding:0}
 #modalBox.mInstOn > :not(h3):not(.mHead):not(.mSrch):not(.mTabs):not(.mInst):not(.btns){display:none!important}
-.mInst .hit,.dbInst .hit{padding:6px 10px;margin-bottom:6px;font-size:13.5px}
+.mInst .hit,.dbInst .hit{padding:6px 10px;margin-bottom:6px;font-size:calc(13.5px*var(--ui-k,1))}
 .dbInst{max-height:60vh;overflow:auto;padding:2px}
 .mFlash{animation:mFlash 2.2s ease}
 @keyframes mFlash{0%,60%{background:var(--green);color:var(--green-ink)}100%{background:transparent}}
 ::highlight(cxDbHit){background-color:#00e676;color:#000}
 /* add. 3.2 — ⚙ Settings groups fold like the About tips */
 details.stG{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;padding:0 10px}
-details.stG>summary{cursor:pointer;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;padding:9px 0;list-style:none}
+details.stG>summary{cursor:pointer;font-weight:700;font-size:calc(13px*var(--ui-k,1));text-transform:uppercase;letter-spacing:.04em;padding:9px 0;list-style:none}
 details.stG>summary::-webkit-details-marker{display:none}
 details.stG>summary::before{content:"▸ ";color:var(--muted)}
 details.stG[open]>summary::before{content:"▾ "}
 details.stG[open]{padding-bottom:8px}
 /* 13.2 — captions */
-.fbCap{font-size:13px;color:var(--muted);text-align:center;padding:2px 8px 6px;font-style:italic}
+.fbCap{font-size:calc(13px*var(--ui-k,1));color:var(--muted);text-align:center;padding:2px 8px 6px;font-style:italic}
 /* add. 1.6 — ＋ New: medium-light blue (bright green means "on" / active) */
 .dbTools button.newB{background:#64b5f6;color:#000;font-weight:700;border-color:#42a5f5}
 .dbTools button.newB:hover{background:#90caf9}
 /* add. 1.7 — 📎 in the corner of the name cell: the record's Folio has content */
-.dbt td.cell.t .attB{position:absolute;right:3px;bottom:2px;font-size:14px;line-height:1;cursor:pointer;background:#000;border:1px solid #ff8c1a;border-radius:9px;padding:1px 4px;opacity:1}   /* W06r (CX-29: 5.3.1) — bigger, black pill, bright orange outline */
+.dbt td.cell.t .attB{position:absolute;right:3px;bottom:2px;font-size:calc(14px*var(--ui-k,1));line-height:1;cursor:pointer;background:#000;border:1px solid #ff8c1a;border-radius:9px;padding:1px 4px;opacity:1}   /* W06r (CX-29: 5.3.1) — bigger, black pill, bright orange outline */
 .dbt tr:hover td.cell.t .attB{border-color:#ffa94d}
 /* add. 1.8.1 — ⊞ Gallery view */
 .dbGal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding:8px 2px}
 .gCard{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;min-width:0}
 .gCard:hover{box-shadow:var(--shadow)}
 .gCard.sel{outline:2px solid var(--green)}
-.gCov{height:110px;display:flex;align-items:center;justify-content:center;background:var(--side);font-size:34px;overflow:hidden}
+.gCov{height:110px;display:flex;align-items:center;justify-content:center;background:var(--side);font-size:calc(34px*var(--ui-k,1));overflow:hidden}
 .gCov.img img{width:100%;height:100%;object-fit:cover}
 .gT{font-weight:700;padding:7px 10px 3px;overflow-wrap:anywhere}
-.gF{font-size:12.5px;padding:1px 10px;overflow-wrap:anywhere}
+.gF{font-size:calc(12.5px*var(--ui-k,1));padding:1px 10px;overflow-wrap:anywhere}
 .gF:last-child{padding-bottom:8px}
 .gK{color:var(--muted);margin-right:4px}
 /* add. 2.1 — tabs keep their size on hover (the ✕ stays put); the full title shows in a card below */
@@ -926,7 +929,7 @@ details.stG[open]{padding-bottom:8px}
 #tabBar.tm-full .ptab:not(.pin):hover .tt{max-width:none}
 #tabBar.tm-icon .ptab:hover .tt,#tabBar .ptab.pin:hover .tt{max-width:0}
 #tabBar.tm-icon .ptab:not(.cur):not(:hover) .x{display:inline-block;visibility:hidden}
-#tabTip{position:fixed;z-index:80;display:none;max-width:min(420px,90vw);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12.5px;box-shadow:var(--shadow);pointer-events:none;overflow-wrap:anywhere}
+#tabTip{position:fixed;z-index:80;display:none;max-width:min(420px,90vw);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:calc(12.5px*var(--ui-k,1));box-shadow:var(--shadow);pointer-events:none;overflow-wrap:anywhere}
 /* ===== W06s ===== */
 .trHead{flex-direction:column;align-items:stretch;gap:6px;padding:4px 0 6px;border-bottom:1px solid var(--line)}
 .trTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -938,7 +941,7 @@ details.stG[open]{padding-bottom:8px}
 .trashItem.sel{outline:2px solid var(--green);outline-offset:-1px}
 .trPath{color:var(--muted)}
 .trPath img{width:14px;height:14px;vertical-align:-2px}
-.pickList .pkH{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:8px 8px 2px;cursor:default;pointer-events:none;border-top:1px solid var(--line)}
+.pickList .pkH{font-weight:700;font-size:calc(12px*var(--ui-k,1));text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:8px 8px 2px;cursor:default;pointer-events:none;border-top:1px solid var(--line)}
 .pickList .pkH:first-child{border-top:0}
 .tiptap .details.is-open>div>[data-type="detailsContent"]{border-left:2px solid var(--line);padding-left:.55rem;margin-left:-.1rem;transition:border-color .15s,border-width .15s}
 .tiptap .details.is-open>div>[data-type="detailsContent"].railHot{border-left:5px solid var(--green);padding-left:calc(.55rem - 3px);cursor:pointer}
@@ -954,7 +957,7 @@ details.stG[open]{padding-bottom:8px}
 .dbt td.cell.t.hasBody .tcell{padding-right:35px}
 .gCard{position:relative}
 .lfSrch .lfOk{flex:none;font-weight:700}
-.trTop h2 .cntPill{font-size:13px;vertical-align:middle;margin-left:6px}
+.trTop h2 .cntPill{font-size:calc(13px*var(--ui-k,1));vertical-align:middle;margin-left:6px}
 #icTint{box-shadow:inset 0 -4px 0 var(--tc)}   /* CX-33 add. 1.5 — the tint in use shows as a stripe */
 .dbEmbed .deIc{cursor:pointer;border-radius:6px;padding:1px 2px}@media (hover:hover){.dbEmbed .deIc:hover{outline:2px solid var(--green)}}
 #mrList .mrG{border:1px solid var(--line);border-radius:8px;margin:0 0 6px;background:var(--panel)}
@@ -962,22 +965,22 @@ details.stG[open]{padding-bottom:8px}
 #mrList .mrG summary{cursor:pointer;padding:6px 8px;display:flex;align-items:center;gap:6px;list-style:none}
 #mrList .mrG summary::-webkit-details-marker{display:none}
 #mrList .mrG summary::before{content:'▸';font-weight:900}#mrList .mrG details[open] summary::before{content:'▾'}
-#mrList .mrG .hd{cursor:grab;touch-action:none;padding:0 6px;font-size:18px;line-height:1;color:var(--muted)}
+#mrList .mrG .hd{cursor:grab;touch-action:none;padding:0 6px;font-size:calc(18px*var(--ui-k,1));line-height:1;color:var(--muted)}
 #mrList .mrG summary.dragWhole{cursor:grab}#mrList .mrG.dragging summary{cursor:grabbing}
 #mrList .mrG .pickList{margin:0 6px 6px}
 #backupAge .bkNewest{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .fbBar .fbMore{display:none}.fbBar .fbMoreB{font-weight:900;min-width:34px}.fbBar .fbName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fbBar{flex-wrap:nowrap}
 /* ===== W06u ===== */
-#icPicked{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;margin-top:6px;border:1px dashed var(--line);border-radius:8px}#icPicked .lb{font-size:12.5px;font-weight:700}
-#icPicked .icPk{display:inline-flex;align-items:center;gap:2px;padding:2px 4px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:22px}#icPicked .icPk img{width:26px;height:26px}
-#icPicked .icPk button{font-size:12px;min-height:22px;padding:0 5px}#icPicked .pkT{box-shadow:inset 0 -3px 0 var(--tc)}
+#icPicked{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;margin-top:6px;border:1px dashed var(--line);border-radius:8px}#icPicked .lb{font-size:calc(12.5px*var(--ui-k,1));font-weight:700}
+#icPicked .icPk{display:inline-flex;align-items:center;gap:2px;padding:2px 4px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:calc(22px*var(--ui-k,1))}#icPicked .icPk img{width:26px;height:26px}
+#icPicked .icPk button{font-size:calc(12px*var(--ui-k,1));min-height:22px;padding:0 5px}#icPicked .pkT{box-shadow:inset 0 -3px 0 var(--tc)}
 .lfSrch .lfN{flex:none}
 .tcell .tt .ricon,.gCard .gCov>span>.ic{font-size:var(--ricPx,1em)}.tcell .tt .ricon{vertical-align:middle}   /* W06u (CX-34: 8.2.3) */
-#propsHost::after{content:'📜 Folio';display:block;margin:12px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--muted)}   /* W06u (CX-34: C1) — the Folio starts here */
-.vdTop{display:flex;align-items:center;gap:8px}.vdTop .vdT{flex:1;font-size:16px}   /* W06u (CX-34 add. 1.1.2) */
-.deFolded{display:none!important}.dbEmbed .deHead .deFold{font-size:16px;min-width:28px}   /* W06u (CX-34 add. 1.3) */
-#sidePin{display:none;font-size:15px}@media (max-width:820px){#sidePin{display:inline-flex}}#sidePin.on{background:var(--green);color:#000;font-weight:800;border-radius:6px}   /* W06u (CX-34 add. 2.1) */
+#propsHost::after{content:'📜 Folio';display:block;margin:12px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:calc(12.5px*var(--ui-k,1));font-weight:800;letter-spacing:.04em;color:var(--muted)}   /* W06u (CX-34: C1) — the Folio starts here */
+.vdTop{display:flex;align-items:center;gap:8px}.vdTop .vdT{flex:1;font-size:calc(16px*var(--ui-k,1))}   /* W06u (CX-34 add. 1.1.2) */
+.deFolded{display:none!important}.dbEmbed .deHead .deFold{font-size:calc(16px*var(--ui-k,1));min-width:28px}   /* W06u (CX-34 add. 1.3) */
+#sidePin{display:none;font-size:calc(15px*var(--ui-k,1))}@media (max-width:820px){#sidePin{display:inline-flex}}#sidePin.on{background:var(--green);color:#000;font-weight:800;border-radius:6px}   /* W06u (CX-34 add. 2.1) */
 /* ===== W06v ===== */
 /* CX-35: 3.3.1 — every slider: a rounded track, green up to the knob, a round white knob with a green ring */
 input[type=range]{-webkit-appearance:none;appearance:none;height:24px;background:transparent;cursor:pointer;padding:0;border:0;--pct:50%;accent-color:var(--green)}
@@ -991,17 +994,17 @@ input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background
 input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--green);box-shadow:0 1px 4px rgba(0,0,0,.45)}
 /* the size control (icon windows, ⇲ Icon size…) */
 .szCtl{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:color-mix(in srgb,var(--panel) 85%,var(--hover))}
-.szHead{display:flex;align-items:center;gap:8px;margin-bottom:4px}.szL{flex:1;font-weight:600;font-size:13px}
-.szV{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line);min-width:58px;text-align:center}
+.szHead{display:flex;align-items:center;gap:8px;margin-bottom:4px}.szL{flex:1;font-weight:600;font-size:calc(13px*var(--ui-k,1))}
+.szV{font-size:calc(12px*var(--ui-k,1));font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line);min-width:58px;text-align:center}
 .szV.on{background:var(--green);color:#000;border-color:var(--green)}
 .szRow{display:flex;align-items:center;gap:8px}.szRow input[type=range]{flex:1;min-width:90px}
-.szB{width:34px;height:34px;border-radius:50%;padding:0;font-weight:700;font-size:12px;line-height:1;flex:none}.szB.big{font-size:17px}.szB small{font-size:10px}
-.szD{border-radius:999px;font-size:12px;padding:5px 10px;flex:none}
-.szNote{font-size:12px;color:var(--muted);margin-top:6px}
+.szB{width:34px;height:34px;border-radius:50%;padding:0;font-weight:700;font-size:calc(12px*var(--ui-k,1));line-height:1;flex:none}.szB.big{font-size:calc(17px*var(--ui-k,1))}.szB small{font-size:calc(10px*var(--ui-k,1))}
+.szD{border-radius:999px;font-size:calc(12px*var(--ui-k,1));padding:5px 10px;flex:none}
+.szNote{font-size:calc(12px*var(--ui-k,1));color:var(--muted);margin-top:6px}
 .szPrev{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;padding:10px 4px 2px}.szPrev .szPi{display:flex;flex-direction:column;align-items:center;gap:3px}
-.szPrev .szPi .ic{font-size:var(--ricPx,17px)}.szPrev small{color:var(--muted);font-size:11px}
+.szPrev .szPi .ic{font-size:var(--ricPx,17px)}.szPrev small{color:var(--muted);font-size:calc(11px*var(--ui-k,1))}
 #icSizes{margin:4px 0 2px;border:1px solid var(--line);border-radius:10px;padding:2px 10px}
-#icSizes>summary{cursor:pointer;font-weight:600;font-size:13px;padding:6px 0;user-select:none}
+#icSizes>summary{cursor:pointer;font-weight:600;font-size:calc(13px*var(--ui-k,1));padding:6px 0;user-select:none}
 #icSizes .szCtl{margin:4px 0 8px}
 /* CX-35 add. 1.1 — icons inside a block */
 .cxIc{display:inline-flex;vertical-align:-.18em;margin-right:.3em;cursor:pointer;border-radius:5px}
@@ -1015,8 +1018,8 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 /* CX-36: 5.1.1 — the icon window previews the chosen size and tints in Current icon and Picked */
 #icCur .icJump{font-size:var(--pvPx,22px)}#icCur .icJump img{width:1.2em;height:1.2em}
 #icPicked .icPk{font-size:var(--pvPx,22px)}#icPicked .icPk img{width:1.2em;height:1.2em}
-.vdActs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.vdActs button{font-size:12.5px;padding:4px 9px;border-radius:999px}   /* CX-36: 5.6.1 — the view ⋯ menu inside Edit view */
-.dbEmbed .deHead .deFold{font-size:24px;min-width:34px;line-height:1;color:var(--muted)}.dbEmbed:not(:has(.deFolded)) .deHead .deFold{color:var(--green);font-weight:700}   /* CX-36 add. 1.1 — 50% bigger; bright green while unfolded */
+.vdActs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.vdActs button{font-size:calc(12.5px*var(--ui-k,1));padding:4px 9px;border-radius:999px}   /* CX-36: 5.6.1 — the view ⋯ menu inside Edit view */
+.dbEmbed .deHead .deFold{font-size:calc(24px*var(--ui-k,1));min-width:34px;line-height:1;color:var(--muted)}.dbEmbed:not(:has(.deFolded)) .deHead .deFold{color:var(--green);font-weight:700}   /* CX-36 add. 1.1 — 50% bigger; bright green while unfolded */
 .ckRow{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}.ckBtns{display:flex;gap:6px;flex-wrap:wrap;flex:none}   /* CX-36: P1 */
 </style>
 <style id="listCss"></style>
@@ -1047,7 +1050,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07a</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07b</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sidePin" class="plain" title="📌 Lock the side panel open (it stays open after you open a page)">📌</button>
@@ -1184,7 +1187,7 @@ import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W07a'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W07b'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1214,6 +1217,10 @@ function applyDefaults(){
   const D = settings.defaults, r = document.documentElement.style;
   r.setProperty('--page-font', D.font ? `"${D.font}", ${FONT_STACK}` : FONT_STACK);
   r.setProperty('--page-size', (+D.fontSize || 16) + 'px');
+  /* W07b (CX-41: 10.1 N, CX-42: C4) — the app font and size reach the whole app (menus, side panel, DB Tables, windows), not only page text.
+     --app-font is on body; every text size in the stylesheet is multiplied by --ui-k (16 px = 1). A page, Folio, DB Table or DB Field with its own style still wins. */
+  r.setProperty('--app-font', D.font ? `"${D.font}", ${FONT_STACK}` : FONT_STACK);
+  r.setProperty('--ui-k', String(Math.round(((+D.fontSize || 16) / 16) * 1000) / 1000));
   r.setProperty('--cx-lh', D.lineHeight || '1.5');
   r.setProperty('--cx-sb', (D.spaceBefore ?? 4) + 'pt');
   r.setProperty('--cx-sa', (D.spaceAfter ?? 4) + 'pt');
@@ -3466,7 +3473,7 @@ document.addEventListener('keydown', (e) => {
   const hadPop = !!popOpen; closePops();
   if ($('#modal').classList.contains('show')) closeModal();
   else if ($('#icModal').classList.contains('show')) closeIconPicker();
-  else if (!hadPop && dbState.sel.size && currentId && isDb(dbCur())) { dbState.sel.clear(); renderDb(); }
+  else if (!hadPop && dbState.sel.size && currentId && isDb(dbCur())) { dbState.sel.clear(); dbSelSync(); }
 });
 /* items: [label, fn, isCurrent] · null = line · {h} = heading · {chips:[[label, fn, isCurrent]…]} = row of small buttons */
 /* ⚙ Configure this menu… (CX-12 add. 2.1; CX-13: 2.1.1–2.1.3): every action menu can hide items, change their order and add lines between groups.
@@ -5899,7 +5906,7 @@ const isoDate = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStar
 const toIso = (s) => { s = String(s).trim().replace(/^@/, '').split(/\s*(?:→|–|—|\s-\s|\bto\b)\s*/)[0].replace(/\s*\((?:GMT|UTC)[^)]*\)\s*$/i, '').trim(); if   /* W06y (CX-38: 5.1) — a date and time keeps its date; a range (start → end) gives its start date */ (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10); const t = Date.parse(s); return isNaN(t) ? null : isoDate(new Date(t)); };
 /* several databases can show on one page (the page's own, plus any inside its text: CX-13: 2.2.1–2.2.2). dbCtx = the one being drawn or used;
    each keeps its own selection, search and filter bar. A tap or focus inside a database makes it the one in use. */
-const newDbState = () => ({ sel: new Set(), q: '', qf: '', showFilters: false, fShut: new Set() });   /* fShut: records folded while a search or filter is on (W06j, CX-19: 10.1) */
+const newDbState = () => ({ sel: new Set(), q: '', qf: '', showFilters: false, fShut: new Set(), onlySel: false, vh: new Map(), vEst: 0, galN: 200 });   /* W07b: onlySel = 👁 Only ticked · vh / vEst = measured row heights (P7) · galN = gallery cards shown */   /* fShut: records folded while a search or filter is on (W06j, CX-19: 10.1) */
 let dbState = newDbState(), dbCtx = null;
 const dbStates = new Map();
 function useDb(id, host){ dbCtx = { id, host }; if (!dbStates.has(id)) dbStates.set(id, newDbState()); dbState = dbStates.get(id); }
@@ -6564,7 +6571,9 @@ const filterLabel = (p, f) => `${p.name} ${(opsFor(p).find(o => o[0] === f.op) |
 let lvlParC = { t: 0, s: null };
 const lvlPar = () => { if (!lvlParC.s || Date.now() - lvlParC.t > 400) { const s = new Set(); for (const x of pages.values()) if (x.rowOf && live(x)) s.add(x.parentId); lvlParC = { t: Date.now(), s }; } return lvlParC.s; };
 const rowLevel = (r) => { let n = 1, q = r; const seen = new Set(); while (q && q.parentId && q.parentId !== q.rowOf && !seen.has(q.parentId)) { seen.add(q.parentId); q = pages.get(q.parentId); if (!q || q.rowOf !== r.rowOf) break; n++; } return n; };
-const lvlMatch = (r, want) => want === 'par' ? lvlPar().has(r.id) : want === 'leaf' ? !lvlPar().has(r.id) : rowLevel(r) === +want;
+/* W07b (CX-41: 4.4.1, CX-42: C3) — 'subs' every sub-item (any level) · 'fam' every parent with all its sub-items (every level) */
+const lvlMatch = (r, want) => want === 'par' ? lvlPar().has(r.id) : want === 'leaf' ? !lvlPar().has(r.id) : want === 'subs' ? rowLevel(r) >= 2 : want === 'fam' ? (rowLevel(r) >= 2 || lvlPar().has(r.id)) : rowLevel(r) === +want;
+const LVL_MORE = [['subs', 'All sub-items (every level)'], ['fam', 'Parents with all their sub-items (every level)'], ['par', 'With sub-items'], ['leaf', 'Without sub-items']];
 const LVL_NAME = (n) => n === 1 ? '1 · Top-level records' : n === 2 ? '2 · Sub-items' : `${n} · Sub-items of level ${n - 1}`;
 const activeFilters = (d, v) => [...Object.entries(v.filters || {}).filter(([pid, f]) => !isEmpty(f) && propOf(d, pid)), ...(v.lvl ? [['__lvl', v.lvl]] : [])];
 function rowMatch(d, v, r, res){
@@ -6590,7 +6599,7 @@ function sortKey(prop, r){
   const v = prop.type === 'title' ? titleOf(r) : rv(prop, r);
   if (prop.type === 'number') return isEmpty(v) ? null : +v;
   if (prop.type === 'formula' && typeof v === 'number') return v;
-  if (prop.type === 'check') return v ? 1 : 0;
+  if (prop.type === 'check') return v ? 0 : 1;   /* W07b (CX-41 add. 1.2.2) — the first sort (A → Z, ▲) puts TICKED records first */
   if (prop.type === 'select') { const i = (prop.opts || []).findIndex(o => o.n === v); return i < 0 ? null : i; }
   if (prop.type === 'date') return isEmpty(v) ? null : String(v);   /* dates sort by the date, whatever the format */
   return valText(prop, v).toLowerCase() || null;
@@ -6614,10 +6623,11 @@ function tickQuery(d, q){
 function dbList(d, v){
   const all = [...pages.values()].filter(r => live(r) && r.rowOf === d.id);
   const by = new Map(); all.forEach(r => { if (!by.has(r.parentId)) by.set(r.parentId, []); by.get(r.parentId).push(r); });
-  const tq = dbState.q ? tickQuery(d, dbState.q) : { rest: '', ticks: [] };
+  const only = !!(dbState.onlySel && dbState.sel.size);   /* W07b (CX-41: 4.2.1, CX-42: C2) — 👁 Only ticked: the ticked records (and the parents above them, dimmed); search and filters set aside */
+  const tq = dbState.q && !only ? tickQuery(d, dbState.q) : { rest: '', ticks: [] };
   const res = tq.rest ? toRegex(tq.rest) : null;
-  const rowMatch = (d, v, r, res) => tq.ticks.every(t => !!fieldVal(t.p, r) === t.want) && rowMatchQ(d, v, r, res);
-  const filtering = !!(res || tq.ticks.length || activeFilters(d, v).length);
+  const rowMatch = only ? (d, v, r) => dbState.sel.has(r.id) : (d, v, r, res) => tq.ticks.every(t => !!fieldVal(t.p, r) === t.want) && rowMatchQ(d, v, r, res);
+  const filtering = !!(only || res || tq.ticks.length || activeFilters(d, v).length);
   const sorts = (v.sort || []).map(s => ({ s, p: propOf(d, s.p) })).filter(x => x.p);   /* CX-8: 4.1.1 — sort levels */
   const cmp = (a, b) => {
     for (const { s, p } of sorts) { const x = sortKey(p, a), y = sortKey(p, b); if (x !== y) { if (x == null) return 1; if (y == null) return -1; return (x < y ? -1 : 1) * (s.d === 'desc' ? -1 : 1); } }
@@ -6749,11 +6759,12 @@ const dbMark = (s, res) => { let h = esc(s); for (const r of res) h = h.replace(
 /* W06q (CX-28 add. 1.8.1) — ⊞ Gallery: each record is a card (its first picture on top, then the fields this view shows). Tap a card to open its page. */
 function galHTML(d, cols, shown){
   const fields = cols.filter(x => x.p.type !== 'title');
-  const cards = shown.filter(o => !o.dim).map(({ r }) => {
+  const list = shown.filter(o => !o.dim), lim = dbState.galN || 200;   /* W07b (P7) — 200 cards at a time; "Show more" adds 200 */
+  const cards = list.slice(0, lim).map(({ r }) => {
     const lines = fields.map(x => { const t = fieldText(x.p, r); return t ? `<div class="gF"${x.p.look ? ` style="${esc(fieldLookCss(x.p))}"` : ''}><span class="gK">${esc(x.p.name)}</span> ${x.p.type === 'select' || x.p.type === 'multi' ? [].concat(rv(x.p, r) || []).map(k => chip(x.p, k)).join(' ') : esc(t.length > 140 ? t.slice(0, 140) + '…' : t)}</div>` : ''; }).join('');
     return `<div class="gCard${dbState.sel.has(r.id) ? ' sel' : ''}" data-id="${r.id}" data-act="open" title="Open the record “${esc(titleOf(r))}”"><div class="gCov" data-fids="${esc((r.files || []).join(','))}"><span>${iconHTML(r)}</span></div><div class="gT">${esc(titleOf(r))}</div>${rowHasBody(r) ? '<span class="bodyFlag" title="🏁 Its Folio has content"></span>' : ''}${lines}</div>`;
   }).join('');
-  return `<div class="dbGal">${cards || '<p class="muted">No records here yet — tap ＋ New.</p>'}</div>`;
+  return `<div class="dbGal">${cards || '<p class="muted">No records here yet — tap ＋ New.</p>'}</div>${list.length > lim ? `<button class="galMore" data-act="galMore">⊞ Show ${Math.min(200, list.length - lim)} more (${lim} of ${list.length} shown)</button>` : ''}`;
 }
 async function galCovers(host){
   for (const c of host.querySelectorAll('.gCov[data-fids]')) {
@@ -6772,6 +6783,49 @@ function dbHitMarks(host, res){
   const all = [...dbHitMap.values()].flat();
   if (all.length) CSS.highlights.set('cxDbHit', new Highlight(...all)); else CSS.highlights.delete('cxDbHit');
 }
+/* ================= W07b (CX-41: C3.1, P7) — draw only the records on screen =================
+   A DB Table with more than VIRT_MIN lines draws the lines near the visible part (about VIRT_PAD px above and below) and two empty spacer rows
+   that stand for the rest, so the scroll bar, ⤒ ⤓ and the sticky header and footer behave as if every record were there. Scrolling draws the next ones.
+   Each drawn line's height is remembered (dbState.vh), so the spacers match the real rows once they have been seen. The footer still counts every record. */
+const VIRT_MIN = 300, VIRT_PAD = 1000;
+function vModel(items, ncols){
+  const S = dbState, n = items.length; let a = 0, b = 0, cum = null;
+  const calc = () => { const e = S.vEst || 34; cum = new Float64Array(n + 1); for (let i = 0; i < n; i++) cum[i + 1] = cum[i] + (S.vh.get(items[i].k) ?? e); };
+  const idxAt = (y) => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m + 1] <= y) lo = m + 1; else hi = m; } return Math.min(lo, n); };
+  const range = (top, h) => { calc(); return [idxAt(Math.max(0, top - VIRT_PAD)), Math.min(n, idxAt(top + h + VIRT_PAD) + 1)]; };
+  const sp = (px, k) => `<tr class="vsp" data-vsp="${k}" aria-hidden="true"><td colspan="${ncols}" style="height:${Math.max(0, Math.round(px))}px"></td></tr>`;
+  const body = (fn) => sp(cum[a], 'top') + items.slice(a, b).map(fn).join('') + sp(cum[n] - cum[b], 'bot');
+  return {
+    html(top, h, fn){ [a, b] = range(top, h); return body(fn); },
+    draw(tb, wrap, fn, force){
+      const top = wrap.scrollTop, h = wrap.clientHeight, [na, nb] = range(top, h);
+      if (!force && (a === 0 || cum[a] <= top - 300) && (b === n || cum[b] >= top + h + 300)) return false;   /* what you see is still drawn */
+      a = na; b = nb; tb.innerHTML = body(fn); return true;
+    },
+    measure(tb){ let s = 0, c = 0; for (const tr of tb.children) { const k = tr.dataset.id || tr.dataset.vk; if (!k) continue; const hh = tr.offsetHeight; if (hh) { S.vh.set(k, hh); s += hh; c++; } } if (!S.vEst && c) S.vEst = s / c; },
+    top(i){ calc(); return cum[Math.max(0, Math.min(i, n))]; },
+    range: () => [a, b, n]
+  };
+}
+/* W07b — the selection bar (also redrawn on its own when ticks change) */
+function dbSelBarInner(d){
+  const sel = dbState.sel;
+  return `<button data-act="selClear" class="on" title="Clear the selection (Esc)">✕ ${sel.size} selected</button><button data-act="selOnly" class="${dbState.onlySel ? 'on' : ''}" title="${dbState.onlySel ? '👁 Only ticked is ON: only the ticked records show (a ticked sub-item shows under its parent, dimmed if the parent is not ticked). Tap to show every record again' : '👁 Only ticked: show only the ticked records (search and filters are set aside while it is on). It turns off when you clear the selection'}">👁 Only ticked</button><button data-act="selKids" title="Tick every sub-item of the ticked records too, at every level, folded or not">☑＋ Their sub-items</button><button data-act="bulk" title="Change several fields in every selected record">✏️ Bulk edit…</button><button data-act="btext" title="Replace, add or remove text in one field of every selected record, like a file renamer">✂ Change text…</button><button data-act="selSet">✎ Set a field…</button><button data-act="selMove" title="Move or copy the selected records: in this DB Table, to another DB Table or to a page">↪ Move to…</button><button data-act="selDup">⧉ Duplicate</button><button data-act="selTrash">🗑 Trash</button>${lastBulk && lastBulk.dbId === d.id ? `<button data-act="undoBulk" title="${esc(lastBulk.label)}">↶ Undo bulk edit</button>` : ''}`;
+}
+/* W07b (CX-41 AP 2) — instant ticking: a tick, ☑ all, ☑＋ Their sub-items or ✕ change only the ticked rows, the ☑ box and the selection bar (no full redraw).
+   With 👁 Only ticked on, the list itself changes, so the DB Table is drawn again. */
+function dbSelSync(){
+  const h = dbCtx && dbCtx.host, d = dbCtx && pages.get(dbCtx.id);
+  if (!h || !isDb(d) || !h._shownIds || dbState.onlySel) { renderDb(); return; }
+  const sel = dbState.sel;
+  h.querySelectorAll('tbody tr[data-id]').forEach(tr => { const on = sel.has(tr.dataset.id); tr.classList.toggle('sel', on); const c = tr.querySelector('input[data-ck]'); if (c) c.checked = on; });
+  h.querySelectorAll('.gCard[data-id]').forEach(c => c.classList.toggle('sel', sel.has(c.dataset.id)));
+  const bar = h.querySelector('.dbSelBar'); if (bar) { bar.classList.toggle('show', sel.size > 0); bar.innerHTML = dbSelBarInner(d); }
+  const all = h.querySelector('#dbAll'), ids = h._shownIds; if (all) { all.checked = sel.size > 0 && ids.length > 0 && ids.every(id => sel.has(id)); all.indeterminate = sel.size > 0 && !all.checked; }
+  $('#tbDel').disabled = !sel.size;
+}
+/* W07b (P7) — a record's row, drawn first if it was off screen (search jumps, a new record) */
+function dbRowEl(id){ const h = dbCtx && dbCtx.host; if (!h) return null; return h.querySelector(`tr[data-id="${id}"]`) || (h._vGo ? h._vGo(id) : null); }
 function renderDb(){
   setTimeout(dbJumpUpd, 60);   /* W07a — the ⤒ ⤓ buttons follow the DB Table */
   if (!dbCtx || !dbCtx.host.isConnected || (dbCtx.host.id === 'dbHost' && dbCtx.id !== currentId)) useDb(currentId, $('#dbHost'));
@@ -6786,6 +6840,7 @@ function renderDb(){
   if (dbState.qf && !propOf(d, dbState.qf)) dbState.qf = '';
   const cols = v.cols.filter(c => !c.hide).map(c => ({ c, p: propOf(d, c.id) })).filter(x => x.p && !x.p.hidden);
   const cw = (x) => x.p.type === 'title' && innerWidth < 600 ? Math.min(x.c.w || 150, 170) : (x.c.w || 150);   /* MB: a narrower title column */
+  [...dbState.sel].forEach(id => { if (!live(pages.get(id))) dbState.sel.delete(id); }); if (dbState.onlySel && !dbState.sel.size) dbState.onlySel = false;   /* W07b: 👁 Only ticked ends with the selection */
   const { out, total, matched, filtering, match } = dbList(d, v);
   const { qres, instL, instN } = dbInstances(d, out, match), instOn = !!qres && dbState.tab === 'inst'; const gal = v.layout === 'gallery' && !instOn;   /* W06q (CX-28 add. 1.8.1) */   /* W06q (CX-28: 5.1.1, 5.1.1.1) */
   rollView = viewRolls(d, match);
@@ -6799,7 +6854,7 @@ function renderDb(){
   const parIds = new Set(allRows.map(k => k.parentId)), parents = allRows.filter(r => parIds.has(r.id));   /* W07a (CX-40: P6) — one pass (was every record against every record) */
   const anyClosed = parents.some(r => !rowOpen(r, filtering));
   const maxLvl = parents.length ? Math.max(2, ...allRows.map(rowLevel)) : 0;   /* W07a (CX-40: 3.2.1) — LEVEL, when the DB Table has sub-items */
-  const lvlF = maxLvl || v.lvl ? `<span class="ff"><select data-lvl class="${v.lvl ? 'on' : ''}" title="Filter by level: top-level records, sub-items, their sub-items…"><option value="">ANY LEVEL</option>${[...Array.from({ length: Math.max(maxLvl, 2) }, (_, i) => [String(i + 1), LVL_NAME(i + 1)]), ['par', 'With sub-items'], ['leaf', 'Without sub-items']].map(([k, l]) => `<option value="${k}" ${k === v.lvl ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${v.lvl ? '<button class="x" data-unlvl title="Back to ANY LEVEL">✕</button>' : ''}</span>` : '';
+  const lvlF = maxLvl || v.lvl ? `<span class="ff"><select data-lvl class="${v.lvl ? 'on' : ''}" title="Filter by level: top-level records, sub-items, their sub-items…"><option value="">ANY LEVEL</option>${[...Array.from({ length: Math.max(maxLvl, 2) }, (_, i) => [String(i + 1), LVL_NAME(i + 1)]), ...LVL_MORE].map(([k, l]) => `<option value="${k}" ${k === v.lvl ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${v.lvl ? '<button class="x" data-unlvl title="Back to ANY LEVEL">✕</button>' : ''}</span>` : '';
   const ff = lvlF + fprops.map(p => {
     const val = typeof v.filters[p.id] === 'string' ? v.filters[p.id] : '';
     let opts = p.type === 'check' ? [['yes', '☑ Ticked'], ['no', '☐ Not ticked']]
@@ -6816,7 +6871,14 @@ function renderDb(){
   const rowHTML = ({ r, depth, dim, kidsN, kidsShown, inParent }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}"${(v.rowH || {})[r.id] ? ` style="height:${v.rowH[r.id]}px;--imgH:${Math.max(16, v.rowH[r.id] - 14)}px"` : ''}><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a record below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: record menu · touch and hold ½ s, then slide: move' : 'Click: record menu · drag: move this record'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown)).join('')}<td class="rowAct"><button data-act="rowMenu" title="Record menu">⋯</button></td></tr>`;
   const G = v.group ? groupOut(d, v, out) : null;
   const gfold = new Set(v.gfold || []);
-  const rowsHtml = G ? G.groups.map(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); return `<tr class="grp"><td colspan="${cols.length + 2}"><span class="gIn"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></span></td></tr>` + (f ? '' : g.units.flat().map(rowHTML).join('')); }).join('') : out.map(rowHTML).join('');
+  /* W07b (CX-41: C3.1, P7) — every line of the DB Table is an item (a record, or a group's title line); only the items near the visible part are drawn */
+  const items = [];
+  if (G) G.groups.forEach(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); items.push({ k: 'g:' + g.k, g: `<tr class="grp" data-vk="g:${esc(g.k)}"><td colspan="${cols.length + 2}"><span class="gIn"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></span></td></tr>` }); if (!f) g.units.flat().forEach(o => items.push({ k: o.r.id, o })); });
+  else out.forEach(o => items.push({ k: o.r.id, o }));
+  const itemHTML = (it) => it.g != null ? it.g : rowHTML(it.o);
+  const virt = !gal && !instOn && items.length > VIRT_MIN;
+  const V = virt ? vModel(items, cols.length + 2) : null;
+  const rowsHtml = virt ? V.html(st, Math.round(innerHeight * 0.72), itemHTML) : items.map(itemHTML).join('');
   const foot = cols.map(x => { const fn = calcOf(v, x.p); return `<td data-calc="${x.p.id}" class="${fn === 'none' ? '' : 'calcOn'}" title="Tap to choose a calculation (${esc(CALCS[fn])})">${fn === 'none' ? '<span style="opacity:.45">Calculate ▾</span>' : fxIsNum(x.p) && curStyled(x.p) ? calcText(x.p, rollRows(x.p, shown.map(o => o.r)), fn, true) : esc(calcText(x.p, rollRows(x.p, shown.map(o => o.r)), fn))}${fn === 'none' ? '' : `<span class="calcK">[${esc(CALCS[fn])}]</span>`}</td>`; }).join('');   /* W06l (CX-22: 6.2.1) — the calculation's name, centered below */
   const CKW = isTouch ? 58 : 72;   /* the tick column also holds ＋ and ⠿ (CX-9: 2.3.1) */
   const tw = CKW + 44 + cols.reduce((a, x) => a + cw(x), 0);
@@ -6834,15 +6896,15 @@ function renderDb(){
       <span class="dbUR">${(() => { const u = histLast('undo', d.id), rd = histLast('redo', d.id); return `<button data-act="dbUndo" data-db="${d.id}" ${u ? '' : 'disabled'} title="${esc(u ? 'Undo in this DB Table: ' + u.label : 'Undo in this DB Table (nothing yet)')}">↶</button><button data-act="dbRedo" data-db="${d.id}" ${rd ? '' : 'disabled'} title="${esc(rd ? 'Redo in this DB Table: ' + rd.label : 'Redo in this DB Table (nothing yet)')}">↷</button>`; })()}</span>
       <button data-act="more" title="Edit view, sort levels, layout, CSV">⋯</button>
       <button data-act="fsOn" title="Full screen: only the records (best on phones)">⛶</button>
-      <span class="dbCount${filtering ? ' on' : ''}" title="${filtering ? 'Records that match the search and filters' : 'Every record in this database'}">${filtering ? `${matched} of ${total} records` : `${total} record${total === 1 ? '' : 's'}`}</span>
+      <span class="dbCount${filtering ? ' on' : ''}" title="${dbState.onlySel ? '👁 Only ticked: the ticked records' : filtering ? 'Records that match the search and filters' : 'Every record in this database'}">${dbState.onlySel ? `👁 ${matched} ticked of ${total}` : filtering ? `${matched} of ${total} records` : `${total} record${total === 1 ? '' : 's'}`}</span>
     </div>
     <div class="dbFilters${dbState.showFilters ? ' open' : ''}">${ff}<button data-act="addFilter" class="plain" title="Filter any field: contains, starts with, is empty, greater than…">＋ Filter…</button>${nAct ? '<button data-act="clearFilters" class="plain" title="Clear every filter">✕ Clear all filters</button>' : ''}</div>
   </div>
   ${qres ? `<div class="dbTabs"><button data-act="dbTabRec" class="${instOn ? '' : 'on'}" title="The table, narrowed to the matching records (matches in green)">📋 Records (${matched})</button><button data-act="dbTabInst" class="${instOn ? 'on' : ''}" title="Every field that holds the words, one line each: tap one to go to its record">🔎 Instances (${instN})</button></div>` : ''}
-  <div class="dbSelBar${sel.size ? ' show' : ''}"><button data-act="selClear" class="on" title="Clear the selection (Esc)">✕ ${sel.size} selected</button><button data-act="selKids" title="Tick every sub-item of the ticked records too, at every level, folded or not">☑＋ Their sub-items</button><button data-act="bulk" title="Change several fields in every selected record">✏️ Bulk edit…</button><button data-act="btext" title="Replace, add or remove text in one field of every selected record, like a file renamer">✂ Change text…</button><button data-act="selSet">✎ Set a field…</button><button data-act="selMove" title="Move or copy the selected records: in this DB Table, to another DB Table or to a page">↪ Move to…</button><button data-act="selDup">⧉ Duplicate</button><button data-act="selTrash">🗑 Trash</button>${lastBulk && lastBulk.dbId === d.id ? `<button data-act="undoBulk" title="${esc(lastBulk.label)}">↶ Undo bulk edit</button>` : ''}</div>
+  <div class="dbSelBar${sel.size ? ' show' : ''}">${dbSelBarInner(d)}</div>
   ${instOn ? `<div class="dbInst">${instL.length ? instL.slice(0, 500).map((x, i) => `<div class="hit" data-act="dbInstGo" data-id="${x.r.id}"><div class="path">${iconHTML(x.r)} ${esc(titleOf(x.r))} · <i>${esc(x.nm)}${x.n > 1 ? ` · ${x.n} matches` : ''}</i></div><div>${dbMark(x.t, qres)}</div></div>`).join('') : '<p class="muted">Nothing found.</p>'}</div>` : ''}
   ${gal ? galHTML(d, cols, shown) : ''}
-  <div class="dbWrap"${instOn || gal ? ' style="display:none"' : ''}><table class="dbt${v.footClip ? ' footClip' : ''}${v.footFree ? ' footFree' : ''}" style="width:${tw}px${d.db.look ? ';' + esc(fieldLookCss(d.db)) : ''}"><colgroup><col style="width:${CKW}px">${cols.map(x => `<col style="width:${cw(x)}px">`).join('')}<col style="width:44px"></colgroup>
+  <div class="dbWrap${virt ? ' vrt' : ''}"${instOn || gal ? ' style="display:none"' : ''}><table class="dbt${v.footClip ? ' footClip' : ''}${v.footFree ? ' footFree' : ''}" style="width:${tw}px${d.db.look ? ';' + esc(fieldLookCss(d.db)) : ''}"><colgroup><col style="width:${CKW}px">${cols.map(x => `<col style="width:${cw(x)}px">`).join('')}<col style="width:44px"></colgroup>
   <thead><tr><th class="ck"><input type="checkbox" id="dbAll" title="Select every record shown · tap again to clear"></th>${th}<th class="addCol"><button data-act="addProp" title="Add a field (column)">＋</button></th></tr></thead>
   <tbody>${rowsHtml || `<tr><td></td><td colspan="${cols.length + 1}" class="muted">${filtering ? 'No records match the search or filters.' : 'No records yet — tap ＋ New.'}</td></tr>`}</tbody>
   <tfoot><tr><td class="ftCtl"><button data-act="footWrap" title="${v.footClip ? 'Footer: Clipped (one line). Tap to Wrap (show all)' : 'Footer: Wrapped (show all). Tap to Clip (one line)'}">${v.footClip ? '⇥' : '↵'}</button><button data-act="footPin" class="${v.footFree ? '' : 'on'}" title="${v.footFree ? 'Footer: Scrolls with the records. Tap to make it Sticky (always at the bottom of the screen)' : 'Footer: Sticky (always at the bottom of the screen). Tap to let it scroll with the records'}">📌</button></td>${foot}<td></td></tr></tfoot></table></div>
@@ -6852,12 +6914,23 @@ function renderDb(){
   const all = dbEl('#dbAll'); all.checked = sel.size > 0 && shown.length > 0 && shown.every(o => sel.has(o.r.id)); all.indeterminate = sel.size > 0 && !all.checked;
   /* freeze (CX-8: 4.1.2.1): the tick column and every column up to the chosen one stay put while the table scrolls sideways */
   const fi = v.freeze ? cols.findIndex(x => x.c.id === v.freeze) : -1;
-  if (fi >= 0) {
-    const lefts = [0]; let acc = CKW; cols.forEach((x, j) => { lefts.push(acc); acc += cw(x); });
-    host.querySelectorAll('.dbt tr').forEach(tr => {
-      if (tr.classList.contains('grp') || tr.children.length !== cols.length + 2) return;
+  const lefts = [0]; { let acc = CKW; cols.forEach((x, j) => { lefts.push(acc); acc += cw(x); }); }
+  const freezeIn = (root) => {
+    if (fi < 0) return;
+    root.querySelectorAll('tr').forEach(tr => {
+      if (tr.classList.contains('grp') || tr.classList.contains('vsp') || tr.children.length !== cols.length + 2) return;
       for (let j = 0; j <= fi + 1; j++) { const c = tr.children[j]; c.classList.add('frz'); c.style.left = lefts[j] + 'px'; if (j === fi + 1) c.classList.add('frzEdge'); }
     });
+  };
+  freezeIn(host.querySelector('.dbt') || host);
+  /* W07b (P7) — drawing only what is on screen: scrolling draws the next records; ticks, search marks and frozen columns follow */
+  host._shownIds = shown.map(o => o.r.id); host._vGo = null;
+  if (virt) {
+    const tb = wrapEl.querySelector('tbody');
+    const redraw = (force) => { if (!tb.isConnected) return; if (V.draw(tb, wrapEl, itemHTML, force)) { freezeIn(tb); dbHitMarks(host, qres); } V.measure(tb); };
+    V.measure(tb); let raf = 0;
+    wrapEl.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; redraw(false); }); }, { passive: true });
+    host._vGo = (id) => { const i = items.findIndex(it => it.k === id); if (i < 0) return null; wrapEl.scrollTop = Math.max(0, V.top(i) - wrapEl.clientHeight / 2); redraw(true); return wrapEl.querySelector(`tr[data-id="${id}"]`); };
   }
   host.onclick = (e) => dbClick(e, d, v, cols, out);
   host.onpointerdown = (e) => rowDragStart(e, d, v, out);
@@ -6951,13 +7024,13 @@ async function dbClick(e, d, v, cols, out){
   if (t.closest('[data-rowh]')) return;   /* the record handle works on its own (rowDragStart) */
   if (t.id === 'dbQx') { dbState.q = ''; renderDb(); return; }
   if (t.id === 'dbQfx') { dbState.qf = ''; renderDb(); return; }
-  if (t.matches('input[data-ck]') && r) { t.checked ? dbState.sel.add(r.id) : dbState.sel.delete(r.id); renderDb(); return; }
+  if (t.matches('input[data-ck]') && r) { t.checked ? dbState.sel.add(r.id) : dbState.sel.delete(r.id); dbSelSync(); return; }   /* W07b — instant: only this row and the bar change */
   if (t.id === 'dbAll') {   /* W07a (CX-40: 3.2.1) — ☑ ticks every record the search and filters allow, sub-items folded away (▸) included */
-    if (dbState.sel.size) { dbState.sel.clear(); renderDb(); return; }
+    if (dbState.sel.size) { dbState.sel.clear(); dbSelSync(); return; }
     const L = dbList(d, v), shown = new Set(out.filter(o => !o.dim).map(o => o.r.id));
     const all = [...pages.values()].filter(r => live(r) && r.rowOf === d.id && (!L.filtering || L.match(r)));
     all.forEach(r => dbState.sel.add(r.id)); const fold = all.filter(r => !shown.has(r.id)).length;
-    renderDb(); if (fold) toast(`☑ ${all.length} records ticked, ${fold} of them sub-items folded away (▸).`, 3500); return;
+    dbSelSync(); if (fold) toast(`☑ ${all.length} records ticked, ${fold} of them sub-items folded away (▸).`, 3500); return;
   }
   const vb = t.closest('[data-view]'); if (vb) { if (vb.dataset.view === v.id) { viewDialog(d, v); return; } d.db.view = vb.dataset.view; dbState.sel.clear(); await saveDb(d); renderDb(); return; }
   const wb = t.closest('[data-wrap]'); if (wb) { const c = v.cols.find(c => c.id === wb.dataset.wrap); c.wrap = !c.wrap; await saveDb(d); renderDb(); return; }
@@ -6981,14 +7054,16 @@ async function dbClick(e, d, v, cols, out){
     case 'dbHeadMenu': ownDbMenu(actEl, d, await dbShownIn(d)); return;   /* W06v (CX-35 add. 2.1) */
     case 'dbTabRec': dbState.tab = 'rec'; renderDb(); return;
     case 'dbTabInst': dbState.tab = 'inst'; renderDb(); return;
-    case 'dbInstGo': { const rid = actEl.dataset.id, h = dbCtx.host; dbState.tab = 'rec'; renderDb(); const tr = h.querySelector(`tr[data-id="${rid}"]`); if (tr) { tr.scrollIntoView({ block: 'center', behavior: 'smooth' }); tr.classList.add('mFlash'); setTimeout(() => tr.classList.remove('mFlash'), 2200); } return; }
+    case 'dbInstGo': { const rid = actEl.dataset.id; dbState.tab = 'rec'; renderDb(); const tr = dbRowEl(rid); if (tr) { tr.scrollIntoView({ block: 'center', behavior: 'smooth' }); tr.classList.add('mFlash'); setTimeout(() => tr.classList.remove('mFlash'), 2200); } return; }
     case 'newView': newViewMenu(actEl, d, v); return;
     case 'viewMenu': viewMenu(actEl, d, v); return;
     case 'footWrap': if (v.footClip) delete v.footClip; else v.footClip = true; await saveDb(d); renderDb(); return;   /* W06z (CX-39 add. 1.1) — the footer: Wrap / Clip, Sticky / Scrolls */
     case 'footPin': if (v.footFree) delete v.footFree; else v.footFree = true; await saveDb(d); renderDb(); toast(v.footFree ? 'The footer now scrolls with the records (at the end of the DB Table).' : 'The footer stays at the bottom of the screen (sticky).'); return;
     case 'fsOn': if (dbCtx.host.id === 'dbHost') fsEnter(d.id); else { await openPage(d.id); fsEnter(d.id); } return;
-    case 'selClear': dbState.sel.clear(); renderDb(); return;
-    case 'selKids': { let n = 0; for (const id of [...dbState.sel]) for (const x of descendants(id)) if (live(x) && x.rowOf === d.id && !dbState.sel.has(x.id)) { dbState.sel.add(x.id); n++; } renderDb(); toast(n ? `☑ ${n} sub-item${n === 1 ? '' : 's'} ticked too.` : 'No more sub-items to tick.', 2500); return; }   /* W07a (CX-40: 3.2.1) */
+    case 'selClear': dbState.sel.clear(); dbSelSync(); return;
+    case 'selOnly': { dbState.onlySel = !dbState.onlySel; if (dbState.onlySel) dbState.q = ''; renderDb(); const w = dbEl('.dbWrap'); if (w) w.scrollTop = 0; toast(dbState.onlySel ? `👁 Only the ${dbState.sel.size} ticked record${dbState.sel.size === 1 ? '' : 's'} (search and filters set aside). Tap 👁 again, or clear the selection, to see every record.` : '👁 Every record shows again.', 3500); return; }   /* W07b (CX-41: 4.2.1, CX-42: C2) */
+    case 'galMore': dbState.galN = (dbState.galN || 200) + 200; renderDb(); return;   /* W07b (P7) — the gallery shows 200 cards at a time */
+    case 'selKids': { let n = 0; for (const id of [...dbState.sel]) for (const x of descendants(id)) if (live(x) && x.rowOf === d.id && !dbState.sel.has(x.id)) { dbState.sel.add(x.id); n++; } dbSelSync(); toast(n ? `☑ ${n} sub-item${n === 1 ? '' : 's'} ticked too.` : 'No more sub-items to tick.', 2500); return; }   /* W07a (CX-40: 3.2.1) */
     case 'selTrash': deleteSelectedRows(); return;
     case 'selMove': moveRowsDialog([...dbState.sel]); return;   /* W06s (CX-30: 3.3) */
     case 'selSet': selSetMenu(actEl, d); return;
@@ -7372,7 +7447,7 @@ async function addRow(d, parentId, startEdit = true, at = null){   /* at = { id,
   await savePages(ch);
   if (dbShown(d.id)) {
     renderDb();
-    const td = dbHostEl().querySelector(`tr[data-id="${r.id}"] td.cell.t`);
+    const td = (dbRowEl(r.id) || dbHostEl()).querySelector(`tr[data-id="${r.id}"] td.cell.t`);
     if (startEdit && td) { td.scrollIntoView({ block: 'nearest' }); editValue(d, titleProp(d), r, td, renderDb); }
   } else renderProps();
   return r;
@@ -7481,7 +7556,7 @@ function rowDragStart(e, d, v, out){
     const wr = wrap.getBoundingClientRect(), pr = pv.getBoundingClientRect();
     if (lastY < wr.top + 40 && wrap.scrollTop > 0) wrap.scrollTop -= 12; else if (lastY > wr.bottom - 40) wrap.scrollTop += 12;
     if (lastY < pr.top + 50) pv.scrollTop -= 12; else if (lastY > pr.bottom - 50) pv.scrollTop += 12;
-    st.target = target(lastY); dragGhost(tr); raf = requestAnimationFrame(loop);
+    st.target = target(lastY); dragGhost(tr.isConnected ? tr : dbHostEl().querySelector(`tr[data-id="${r.id}"]`)); raf = requestAnimationFrame(loop);   /* W07b (P7): the row may have been drawn again while scrolling */
   };
   const flatOn = v.flat && [...pages.values()].some(x => live(x) && x.rowOf === d.id && x.parentId && x.parentId !== d.id);   /* CX-15: 8.1 — Flat: the sort decides the order */
   const begin = () => { if (flatOn) { if (!st.noDrag) { st.noDrag = true; st.moved = true; toast('Flat view: the sort decides the order, so records can\'t be dragged. Database ⋯ → ↰ Sub-items: Nested lets you drag them.', 7000); } return; } st.on = true; document.body.classList.add('rowDragging'); if (touch && navigator.vibrate) navigator.vibrate(15); dragGhost(tr); raf = requestAnimationFrame(loop); };
@@ -7536,9 +7611,20 @@ function relayoutView(d, v, to){
 }
 function newViewMenu(anchor, d, v){
   openMenu(anchor, [
+    ['💾 Save current settings as a New View…', () => saveAsNewView(d, v)],   /* W07b (CX-41 add. 1.2.3) */
+    null,
     ['▦ New DB Table view…', () => newView(d, v, 'table')],
     ['⊞ New Gallery view… (one card per record)', () => newView(d, v, 'gallery')]
   ], 'New view', 'view');
+}
+/* W07b (CX-41 add. 1.2.3) — 💾 Save current settings as a New View: a copy of everything this view shows now (layout, sorts, filters, LEVEL,
+   columns and their order, widths, Wrap / Clip, freeze, group, footer, row heights), then the Edit view window opens on it to check or change */
+async function saveAsNewView(d, v){
+  const name = (prompt('Name of the new view (it starts with the current layout, sorts, filters, columns, widths, wrap and freeze):', freeViewName(d, v.name)) || '').trim(); if (!name) return;
+  const nv = JSON.parse(JSON.stringify(v)); nv.id = newId(); nv.name = name;
+  const i = d.db.views.indexOf(v); d.db.views.splice(i + 1, 0, nv); d.db.view = nv.id;
+  await saveDb(d); renderDb(); toast(`New view “${name}” saved with the current settings. Check or change it here; ✕ Close keeps it as it is.`, 6000);
+  viewDialog(d, nv);
 }
 async function newView(d, v, layout = 'table'){
   const name = (prompt('Name of the new view:', layout === 'gallery' ? freeViewName(d, 'Gallery') : 'View ' + (d.db.views.length + 1)) || '').trim(); if (!name) return;
@@ -8793,8 +8879,9 @@ function mapGridDialog(grid, d, done, place){
   const width = Math.max(...grid.rows.map(r => r.length));
   const numLike = (x) => /^[-+$€£¥₫฿\d.,%\s]+$/.test(x);
   const pg = place && pages.get(place.id), canHere = !!(pg && live(pg) && !isDb(pg) && !pg.rowOf);   /* CX-12 add. 7.1: this page, or a new page */
-  const canInline = !!(pg && live(pg) && !pg.rowOf && pg.id === currentId && editor && !editor.isDestroyed);   /* CX-13: 2.2.1 — or inside the text */
-  const st = { head: grid.head ?? (grid.rows.length > 1 && grid.rows[0].every(x => x && !numLike(x))), map: [], name: grid.csv || 'New database', where: grid.csv && pg ? 'newpg' : canInline ? 'inline' : canHere ? 'top' : 'newpg', upd: false, prev: false };   /* W06q: Inline first · W06y: a CSV file gets a page of its own */
+  const curEd = !!(pg && pg.id === currentId && editor && !editor.isDestroyed);
+  const canInline = !!(pg && live(pg) && !pg.rowOf && (grid.csv || curEd));   /* CX-13: 2.2.1 — or inside the text · W07b (CX-42: C1) — an import goes inline into the page (opened first if needed) */
+  const st = { head: grid.head ?? (grid.rows.length > 1 && grid.rows[0].every(x => x && !numLike(x))), map: [], name: grid.csv || 'New database', where: canInline ? 'inline' : canHere ? 'top' : 'newpg', upd: false, prev: false };   /* W06q: Inline first · W06y: a CSV file gets a page of its own */
   const fields = d ? d.db.props.filter(p => p.type !== 'formula') : [];
   const build = () => ({
     hdr: Array.from({ length: width }, (_, i) => (st.head && (grid.rows[0][i] || '').trim()) || 'Column ' + (i + 1)),
@@ -8831,10 +8918,10 @@ function mapGridDialog(grid, d, done, place){
     if (grid.nx) subHTML += `<div class="mgSub small">📝 ${grid.nx} record page${grid.nx === 1 ? '' : 's'} (.md) found in the folder: after this window, a list shows which record each one goes to (its Folio).</div>`;
     modal(`<h3>${d ? (grid.csv ? `⤒ Import “${esc(grid.csv)}” into “${esc(titleOf(d))}”` : `📋 Paste records into “${esc(titleOf(d))}”`) : grid.csv ? `⤒ New database from “${esc(grid.csv)}”` : '🗃️ New database from a table'}</h3>
       ${!d && pg ? `<div class="mgPlace"><label class="small"><b>Where the database goes</b><br><select id="mgWhere" style="width:100%">
-          <option value="inline" ${canInline ? '' : 'disabled'}>↔ Inline: ${place.fromTable ? 'in the text, where the table is' : 'in the text, at the cursor'}${grid.csv ? '' : ' · default'}</option>
+          <option value="inline" ${canInline ? '' : 'disabled'}>↔ Inline: ${place.fromTable ? 'in the text, where the table is' : grid.csv && !curEd ? `in the text of “${esc(titleOf(pg))}”, at its end` : 'in the text, at the cursor'} · default</option>
           <option value="top" ${canHere ? '' : 'disabled'}>⬆ This page, at the top (above the text)</option>
           <option value="bottom" ${canHere ? '' : 'disabled'}>⬇ This page, at the bottom (below the text)</option>
-          <option value="newpg">📄 A new page inside “${esc(titleOf(pg))}”${grid.csv ? ' · default' : ''}</option>${grid.csv ? '<option value="toplvl">🗂 A new page at the top level (side panel)</option>' : ''}</select></label>
+          <option value="newpg">📄 A new page inside “${esc(titleOf(pg))}” (the DB Table fills that page)</option>${grid.csv ? '<option value="toplvl">🗂 A new page at the top level (side panel)</option>' : ''}</select></label>
         <div class="small muted">${st.where === 'toplvl' ? 'A new page at the top level of the side panel.' : st.where === 'newpg' ? (place.fromTable ? 'The table’s place becomes a link to the new page.' : 'A new page inside this one.') : st.where === 'inline' ? `The database shows inside the text${place.fromTable ? ' in place of the table' : ''}; it is also a page inside this one (side panel). A page can hold any number of these.` : `The page itself holds the database (one per page)${place.fromTable ? '; the table is taken out' : ''}.`}${!canHere ? ' Top and Bottom: this page already holds a database.' : ''}</div></div>` : ''}
       ${d || (pg && (st.where === 'top' || st.where === 'bottom')) ? '' : `<label class="small">Database name<br><input id="mgName" value="${esc(st.name)}" style="width:100%"></label>`}
       <label class="tog small" style="margin:8px 0"><input type="checkbox" id="mgHead" ${st.head ? 'checked' : ''}> The first record is headings (field names)</label>
@@ -8863,7 +8950,7 @@ function mapGridDialog(grid, d, done, place){
       keep(); if (!data.length) { toast('There are no records to add.'); return; }
       if (st.map.some(m => m.to === 'new' && !m.name.trim())) { toast('Every new field needs a name.'); return; }
       if (!st.map.some(m => m.to !== 'skip')) { toast('Match at least one column to a field.'); return; }
-      const where = pg ? st.where : 'newpg';
+      const where = pg ? st.where : grid.csv ? 'newInline' : 'newpg';   /* W07b (CX-42: C1) — no page open: a new page holds the imported DB Table inline */
       closeModal(); done({ name: st.name.trim() || 'New database', hdr, data, map: st.map, where, here: where === 'top' || where === 'bottom', upd: !!(d && st.upd) });
     };
   };
@@ -8934,7 +9021,15 @@ async function newDbFromGrid(res, parentId){
     toast(`This page now holds the database (${made.length} records), ${p.dbPos === 'bottom' ? 'at the bottom below' : 'at the top above'} its text. ⚙ DB Fields changes names and types.`, 6500);
     return p;
   }
-  if (res.where === 'inline' && parentId && parentId === currentId && editor) return dbInlineAt(pages.get(parentId), null, res.at ?? editor.state.selection.from, res);
+  if (res.where === 'inline' && parentId && live(pages.get(parentId))) {   /* W07b (CX-42: C1) — inline in that page's text: at the cursor when it is open, else at its end */
+    const wasHere = currentId === parentId && editor && !editor.isDestroyed;
+    if (!wasHere) await openPage(parentId);
+    if (currentId === parentId && editor) return dbInlineAt(pages.get(parentId), null, res.at ?? (wasHere ? editor.state.selection.from : editor.state.doc.content.size), res);
+  }
+  if (res.where === 'newInline') {   /* W07b (CX-42: C1) — no page was open: a new page (top level) holds the DB Table inline */
+    const p = makePage(null, res.name || 'Imported'); p.style = { width: 'wide' }; await savePages([p]); renderTree(); await openPage(p.id);
+    if (currentId === p.id && editor) return dbInlineAt(p, null, 0, res);
+  }
   const { d, made } = await gridToDb(res, null, parentId);
   renderTree(); await openPage(d.id);
   toast(`New database “${titleOf(d)}”: ${made.length} records. ⚙ DB Fields changes names and types.`, 6000);
@@ -9679,8 +9774,8 @@ async function settingsDialog(section){
     <div class="fr"><label>Clicking a web link</label><select id="stLink">${opt('card', 'Shows a link card first', s.linkClick)}${opt('open', 'Opens it at once', s.linkClick)}</select></div>
     <h4>Fonts &amp; text style</h4>
     <p class="small muted" style="margin:0 0 4px">Five levels. When two disagree, the more specific one wins: <b>1 · selected text</b> (the toolbar's font ▾ and size) › <b>2 · a DB Field</b> (Aa in its column ▾ menu or in DB Fields…) › <b>3 · a page or a record's Folio</b> (page ⋯ → Page style…) › <b>4 · a DB Table</b> (its ⋯ → Text style of this DB Table…) › <b>5 · the whole app</b> (here).</p>
-    <div class="fr"><label>App font (every page)</label><button id="stFont" title="The default font of every page on this device">${esc(s.defaults.font || 'Segoe UI (system)')} ▾</button></div>
-    <div class="fr"><label>App text size</label><select id="stFSize">${[12, 13, 14, 15, 16, 17, 18, 20, 22, 24].map(n => opt(String(n), n + ' px' + (n === 16 ? ' (first setting)' : ''), String(s.defaults.fontSize))).join('')}</select></div>
+    <div class="fr"><label>App font (the whole app)</label><button id="stFont" title="The font of the whole app on this device: menus, side panel, DB Tables, windows and every page without its own font">${esc(s.defaults.font || 'Segoe UI (system)')} ▾</button></div>
+    <div class="fr"><label>App text size (the whole app)</label><select id="stFSize">${[12, 13, 14, 15, 16, 17, 18, 20, 22, 24].map(n => opt(String(n), n + ' px' + (n === 16 ? ' (first setting)' : ''), String(s.defaults.fontSize))).join('')}</select></div>
     <h4>Lists</h4>
     <div class="fr"><label>Default numbered style</label><select id="stNum">${NUM_FORMATS.map(([k, l]) => opt(k, l, s.numDefault)).join('')}</select></div>
     <div class="fr"><label>Default bullet style</label><select id="stBul">${allSchemes().map(x => opt(x.id, `${x.levels.join(' ')}  ${x.name}`, s.bulletDefault)).join('')}</select></div>
@@ -9869,7 +9964,13 @@ async function aboutDialog(){
         <li>☑ in a DB Table's heading ticks every record the search and filters allow, sub-items folded away (▸) included. ☑＋ Their sub-items (selection bar) ticks every sub-item of the ticked records. Ticks stay after ↪ Move to… until you clear them (✕ N selected or Esc) (W07a).</li>
         <li>LEVEL filter (when a DB Table has sub-items): 1 · Top-level records, 2 · Sub-items, 3 · their sub-items…, With / Without sub-items. With ☑ it ticks one level at once (W07a).</li>
         <li>⤒ / ⤓ float at the right of a tall DB Table, halfway down the part you see: ⤒ jumps to its first record, ⤓ to its last (W07a).</li>
-        <li>Notion import: parent names that carry Notion's link (“Rice Blend (Rice%20Blend….csv)”) now find their parent, so sub-items keep their place (W07a).</li></ul></details>
+        <li>Notion import: parent names that carry Notion's link (“Rice Blend (Rice%20Blend….csv)”) now find their parent, so sub-items keep their place (W07a).</li>
+        <li>⚡ Big DB Tables (W07b): a DB Table with more than 300 records draws only the records near the part you see; scrolling draws the next ones at once. The scroll bar, ⤒ ⤓, sorting, search, the footer totals and ☑ all still cover every record. A gallery shows 200 cards at a time (⊞ Show more at its end).</li>
+        <li>☑ Ticks are instant (W07b): a tick, ☑ all, ☑＋ Their sub-items and ✕ N selected change only the ticks and the selection bar, not the whole DB Table.</li>
+        <li>👁 Only ticked (selection bar, W07b): shows only the ticked records; a ticked sub-item shows under its parent (dimmed when the parent is not ticked). Search and filters are set aside while it is on (green). Tap it again, or clear the selection, to see every record. Tip: ☑ a parent → ☑＋ Their sub-items → 👁 Only ticked shows just that family.</li>
+        <li>LEVEL filter, two more choices (W07b): All sub-items (every level) and Parents with all their sub-items (every level), after the numbered levels.</li>
+        <li>☑ Checkbox fields sort TICKED first on the first sort (▲); tap again (▼) for unticked first (W07b).</li>
+        <li>⤒ Imports go inline (W07b): Import a CSV… and Import a Notion export… put the new DB Table INLINE in the text of the page that is open (at the cursor; or at the end of a page picked from its ⋯). With no page open, a new page is made to hold it. The window's “Where the database goes” still offers a page of its own.</li></ul></details>
       <details class="abG"><summary>📋 DB Tables: records, columns, views</summary><ul>
         <li>⊞ Gallery: a view's ⋯ → Show this view as a gallery (cards). Each record is a card with its first picture on top and the fields the view shows. Tap a card to open it.</li>
         <li>Records open as full pages (↗). ＋ New puts the new record at the top (a sorted view still decides the order). ▸ shows sub-items; ▾▾ / ▸▸ shows or folds them all. The sub-item pill folds and opens the record: orange = direct sub-items; violet, when different = the lowest records, which the totals count.</li>
@@ -9877,6 +9978,8 @@ async function aboutDialog(){
         <li>Record icons sit right before the name; tap one to change it. DT: hover a record with no icon for ☺＋. Database ⋯ → Icon for new records.</li>
         <li>Column ▾ menu (it has its own 🔍 search): ⚙ DB Field, ✎ Rename field, 💱 Currency, Aa Typography, sort (＋ Add as next sort level; DT: Shift+click a heading), filter, search in this field, group, wrap or clip, freeze, hide, insert, duplicate, calculate.</li>
         <li>Aa Typography: bold, italic, underline, strikethrough, font, size, text color and background for one field (and its heading); the panel stays open for several changes.</li>
+         <li>💾 Save current settings as a New View… (W07b): first item of ＋ View. It copies everything the view shows now (layout, sorts, filters, LEVEL, columns, widths, Wrap / Clip, freeze, group, footer) into a new view, then opens Edit view on it to check or change.</li>
+         <li>Aa App font and size (⚙ Settings → Fonts &amp; text style, W07b): the font now changes the whole app (menus, side panel, DB Tables, windows) and every page or Folio without its own font. The size scales the whole app’s text (16 = the first setting); page and Folio text use it as their size. A page, a Folio, a DB Table or a DB Field with its own style keeps it.</li>
          <li>Aa per field (W07a): DB Fields… has Aa on each field, the same panel as the column ▾ menu. ⬜ White / ⬛ Black text in one tap; for ▾ Select and ☰ Multi-select fields, Chip text: Auto, White, Black or a color. The style shows in the DB Table, the open record and gallery cards. A whole DB Table: its ⋯ → Text style of this DB Table…; ⚙ Settings → Fonts &amp; text style explains the five levels and sets the app's font and size.</li>
         <li>DT: drag the border between two cells to change a column's width; drag the line under a row to change its height (double-click that line: back to normal; ⋯ → Reset row heights).</li>
         <li>🔍 ⚙ DB Fields and ✏️ Bulk edit have a search box to find a field fast (W06r). Tick records for ✏️ Bulk edit (several fields at once, icons, ID # prefix) or ✂ Change text (replace, add, remove, capitals, numbering) with a live preview and ↶ Undo.</li>
