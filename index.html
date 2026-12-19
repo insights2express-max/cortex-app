@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W07c</title>
+<title>Cortex W07d</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -298,7 +298,8 @@ td.cell[style*="text-align"] .tcell .tt, td.cell[style*="text-align"] .num{text-
 #fontPop{width:300px;z-index:92}
 #fontQ{width:100%}
 #fontList{max-height:320px;overflow:auto;margin-top:6px}
-#fontPrev{margin-top:6px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}#fontPrev .fpN{font-size:calc(11px*var(--ui-k,1));color:var(--muted);font-family:var(--app-font)}#fontPrev .fpT{font-size:calc(17px*var(--ui-k,1));line-height:1.3;overflow-wrap:anywhere}   /* W07c (CX-43: 1.1.2) */
+#fontPrev{margin-top:6px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);height:calc(104px*var(--ui-k,1));box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}#fontPrev .fpN{font-size:calc(11px*var(--ui-k,1));color:var(--muted);font-family:var(--app-font);flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#fontPrev .fpT{flex:1;min-height:0;overflow:hidden;line-height:1.25;overflow-wrap:anywhere}   /* W07d (CX-44: 6.1.1.1) — a fixed size: the text shrinks to fit, so the list never jumps */
+#fontQW{position:relative;display:block}#fontQW #fontQ{padding-right:28px;box-sizing:border-box}#fontQW #fontQ.has{background:var(--green,#39d353);color:#000;font-weight:700}#fontQx{position:absolute;right:3px;top:50%;transform:translateY(-50%);border:0;background:transparent;padding:2px 7px;cursor:pointer;font-size:14px;line-height:1;color:inherit;display:none}#fontQW #fontQ.has+#fontQx{display:block;color:#000}   /* W07c (CX-43: 1.1.2) */
 #fontList .fi.defF{border-bottom:1px solid var(--line);border-radius:5px 5px 0 0;margin-bottom:2px}
 #fontList .grp{font-size:calc(11px*var(--ui-k,1));text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:8px 4px 3px}
 #fontList .fi{padding:5px 8px;border-radius:5px;cursor:pointer;font-size:calc(16px*var(--ui-k,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -530,7 +531,7 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 .treeSortBar .pill{border-radius:999px;min-height:24px;padding:0 10px;font-size:calc(12px*var(--ui-k,1));text-transform:none;letter-spacing:0}
 .treeSortBar .pill.on{background:var(--green);color:#000;font-weight:800;border-color:var(--green)}
 .favSep{border-top:1px solid var(--line);margin:6px 4px}
-.trow .tag{width:5px;align-self:stretch;border-radius:3px;flex:none;margin-right:2px}
+.trow .tag{width:5px;align-self:stretch;border-radius:3px;flex:none;margin-right:2px}.trow .tag.fx{width:10px}
 /* avatar in the top bar (CX-8: 5.3.1) */
 #avatarBtn{border:0;background:transparent;padding:0;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;flex:none;line-height:1}
 #avatarBtn img{width:100%;height:100%;object-fit:cover}
@@ -1096,7 +1097,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07c</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07d</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sidePin" class="plain" title="📌 Lock the side panel open (it stays open after you open a page)">📌</button>
@@ -1124,6 +1125,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
       <button data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
       <button data-cmd="underline" title="Underline (Ctrl+U)"><u>U</u></button>
       <button data-cmd="strike" title="Strikethrough"><s>S</s></button>
+      <button data-cmd="code" title="Code: monospace text (Ctrl+E)" class="tbMk">‹›</button><button data-cmd="sub" title="Subscript: small, below the line (H₂O)" class="tbMk">x<sub>2</sub></button><button data-cmd="sup" title="Superscript: small, above the line (m²)" class="tbMk">x<sup>2</sup></button>
       <span class="sep"></span>
       <button id="fontBtn" data-pop="font" title="Font">Default font ▾</button>
       <button id="sizeBtn" data-menu="size" title="Font size">Size ▾</button>
@@ -1184,7 +1186,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
   <button data-cmd="link" title="Link">🔗</button>
 </div>
 <div id="fontPop" class="pop">
-  <input id="fontQ" type="text" placeholder="Search, or type any font name + Enter" aria-label="Font search">
+  <span id="fontQW"><input id="fontQ" type="text" placeholder="Search, or type any font name + Enter" aria-label="Font search"><button id="fontQx" type="button" title="Clear the search">✕</button></span>
   <div id="fontPrev" title="Font preview: point at a font in the list (DT), or pick one (MB)"><div class="fpN"></div><div class="fpT">The quick brown fox jumps over the lazy dog.<br>THE QUICK BROWN FOX · 0123456789 · ! ? &amp; @ # $ % ( ) , . ; : ’ “ ”</div></div>
   <div id="fontList"></div>
 </div>
@@ -1231,10 +1233,12 @@ import { Details, DetailsSummary, DetailsContent } from 'https://esm.sh/@tiptap/
 import { TableKit } from 'https://esm.sh/@tiptap/extension-table@3.34.0';
 import { TextAlign } from 'https://esm.sh/@tiptap/extension-text-align@3.34.0';
 import { Placeholder } from 'https://esm.sh/@tiptap/extensions@3.34.0';
+import { Subscript } from 'https://esm.sh/@tiptap/extension-subscript@3.34.0';   /* W07d (CX-44: P2.1) */
+import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0';
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W07c'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W07d'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1608,17 +1612,39 @@ function refHTML(r){
 const tintDone = new Set();
 /* W07c (CX-41 add. 1.3.1.1) — a tint can carry its Strength (0–100 %) and Mode: "#rrggbb~60~r". Plain "#rrggbb" = Tint at 100 % (as before).
    Mode t = Tint (the color's hue, the icon's own lightness) · r = Recolor (multiply: light parts take the color, lines stay dark) · s = Solid (the whole shape) */
-function tintParse(t){ const [hex, s, m] = String(t || '').split('~'); return { hex: /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : '', s: s == null || s === '' || !isFinite(+s) ? 100 : Math.max(0, Math.min(100, +s)), m: ['t', 'r', 's'].includes(m) ? m : 't' }; }
-const tintJoin = (hex, T) => !hex ? '' : (T.s === 100 && T.m === 't') ? hex : `${hex}~${T.s}~${T.m}`;
+/* W07d (CX-44: 5.2.2–5.2.4) — Strength reaches 1.5 × the old full effect (the slider stays 0–100 %; about 67 % = the old 100 %) ·
+   two more modes: g = Glow (colored light around the edge; "~d" = how far it reaches, 0–100) · d = 3D (the icon stands out; Strength = depth) */
+function tintParse(t){ const [hex, s, m, dd] = String(t || '').split('~'); return { hex: /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : '', s: s == null || s === '' || !isFinite(+s) ? 100 : Math.max(0, Math.min(100, +s)), m: ['t', 'r', 's', 'g', 'd'].includes(m) ? m : 't', d: dd == null || dd === '' || !isFinite(+dd) ? 40 : Math.max(0, Math.min(100, +dd)) }; }
+const tintJoin = (hex, T) => !hex ? '' : (T.s === 100 && T.m === 't') ? hex : `${hex}~${T.s}~${T.m}${T.m === 'g' ? '~' + T.d : ''}`;
 function tintFilter(tint){
   const T = tintParse(tint), k = T.hex.replace('#', '').toLowerCase(); if (!k) return '';
-  const id = 'cxT' + k + (T.m === 't' && T.s === 100 ? '' : T.m + T.s);
+  const id = 'cxT' + k + (T.m === 't' && T.s === 100 ? 'x' : T.m + T.s + (T.m === 'g' ? 'd' + T.d : ''));
   if (!tintDone.has(id)) {
     let svg = document.getElementById('cxTints');
     if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'cxTints'; svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.style.position = 'absolute'; svg.setAttribute('aria-hidden', 'true'); document.body.appendChild(svg); }
-    const fx = T.m === 's' ? `<feComposite in="c" in2="SourceGraphic" operator="in" result="e"/>` : `<feBlend in="c" in2="SourceGraphic" mode="${T.m === 'r' ? 'multiply' : 'color'}" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in" result="e"/>`;
-    const mix = T.s === 100 ? '' : `<feComposite in="e" in2="SourceGraphic" operator="arithmetic" k1="0" k2="${T.s / 100}" k3="${1 - T.s / 100}" k4="0"/>`;
-    svg.insertAdjacentHTML('beforeend', `<filter id="${id}" color-interpolation-filters="sRGB"><feFlood flood-color="#${k}" result="c"/>${fx}${mix}</filter>`);
+    const S = T.s / 100; let body, region = '';
+    if (T.m === 'g') {   /* Glow: a blurred, colored copy of the shape behind the icon (sizes are shares of the icon's own size, so it fits every icon size) */
+      const sd = (0.02 + T.d / 100 * 0.16).toFixed(3), a = (S * 3).toFixed(2);
+      region = ' x="-60%" y="-60%" width="220%" height="220%" primitiveUnits="objectBoundingBox"';
+      body = `<feGaussianBlur in="SourceAlpha" stdDeviation="${sd}" result="b"/><feFlood flood-color="#${k}" result="c"/><feComposite in="c" in2="b" operator="in" result="g0"/><feComponentTransfer in="g0" result="g"><feFuncA type="linear" slope="${a}"/></feComponentTransfer><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>`;
+    } else if (T.m === 'd') {   /* 3D: side walls in a darker copy of the color, stepped down-right, a soft shadow, and light on the top-left edges */
+      const dep = 0.01 + S * 0.09, n = 6, st = dep / n;
+      region = ' x="-20%" y="-20%" width="150%" height="150%" primitiveUnits="objectBoundingBox"';
+      const steps = Array.from({ length: n }, (_, i) => `<feOffset in="side" dx="${(st * (i + 1)).toFixed(4)}" dy="${(st * (i + 1)).toFixed(4)}" result="o${i}"/>`).join('');
+      body = `<feFlood flood-color="#${k}" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="c1"/><feComponentTransfer in="c1" result="side"><feFuncR type="linear" slope="0.55"/><feFuncG type="linear" slope="0.55"/><feFuncB type="linear" slope="0.55"/></feComponentTransfer>${steps}
+        <feGaussianBlur in="SourceAlpha" stdDeviation="${(dep * 0.6).toFixed(4)}" result="sb"/><feOffset in="sb" dx="${(dep * 1.3).toFixed(4)}" dy="${(dep * 1.5).toFixed(4)}" result="sh0"/><feComponentTransfer in="sh0" result="sh"><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.02" result="ab"/><feSpecularLighting in="ab" surfaceScale="3" specularConstant="0.7" specularExponent="18" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3="${(0.25 + S * 0.35).toFixed(2)}" k4="0" result="top"/>
+        <feMerge><feMergeNode in="sh"/>${Array.from({ length: n }, (_, i) => `<feMergeNode in="o${n - 1 - i}"/>`).join('')}<feMergeNode in="top"/></feMerge>`;
+    } else {
+      const B = S * 1.5;   /* up to 1.5 × the old full strength */
+      const fx = T.m === 's' ? `<feComposite in="c" in2="SourceGraphic" operator="in" result="e"/>` : `<feBlend in="c" in2="SourceGraphic" mode="${T.m === 'r' ? 'multiply' : 'color'}" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in" result="e"/>`;
+      if (T.m === 's' || B <= 1) body = `<feFlood flood-color="#${k}" result="c"/>${fx}${T.m === 's' ? (S >= 1 ? '' : `<feComposite in="e" in2="SourceGraphic" operator="arithmetic" k1="0" k2="${S}" k3="${1 - S}" k4="0"/>`) : B >= 1 ? '' : `<feComposite in="e" in2="SourceGraphic" operator="arithmetic" k1="0" k2="${B.toFixed(3)}" k3="${(1 - B).toFixed(3)}" k4="0"/>`}`;
+      else {   /* past the old full strength: toward a deeper version (the color laid over once more, multiplied), still keeping the icon's shading */
+        const x = ((B - 1) * 2).toFixed(3);
+        body = `<feFlood flood-color="#${k}" result="c"/>${fx}<feBlend in="c" in2="e" mode="multiply" result="m2"/><feComposite in="m2" in2="SourceGraphic" operator="in" result="e2"/><feComposite in="e2" in2="e" operator="arithmetic" k1="0" k2="${x}" k3="${(1 - x).toFixed(3)}" k4="0"/>`;
+      }
+    }
+    svg.insertAdjacentHTML('beforeend', `<filter id="${id}" color-interpolation-filters="sRGB"${region}>${body}</filter>`);
     tintDone.add(id);
   }
   return `url(#${id})`;
@@ -2504,6 +2530,7 @@ function cxExtensions(mini){
     Details.configure({ persist: true, HTMLAttributes: { class: 'details' } }), DetailsSummary.extend({ content: 'inline*' }), DetailsContent,   /* W06w (CX-36: 6.1.1) — a toggle's title line can hold icons */
     TableKit.configure({ table: { resizable: true } }),
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
+    Subscript, Superscript,
     Placeholder.configure({ placeholder: mini ? '' : () => ((pages.get(currentId) || {}).rowOf ? 'Add Folio content here…' : 'Add content here…') }),   /* W06u (CX-34: C1) — a record's Folio says so */
     RepeatBlock, BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, LinkNote, FileBlock, LinkedBlock, DbEmbed, CxIcon, EmbedWatch, BlkSel, BlockMeta
   ];
@@ -2700,7 +2727,7 @@ function renderTree(){
     if (settings.favOpen !== false) favs.forEach(p => {
       const row = document.createElement('div');
       row.className = 'trow fav' + (p.id === currentId ? ' cur' : ''); row.dataset.id = p.id; row.style.paddingLeft = '4px';
-      row.innerHTML = `${p.tag ? `<span class="tag" style="background:${esc(p.tag)}"></span>` : ''}<span class="ticon">${iconHTML(p)}</span><span class="ttitle">${esc(titleOf(p))}</span><span class="tact"><button data-a="menu" title="More">⋯</button></span>`;
+      row.innerHTML = `${p.tag ? `<span class="tag${p.tagFx ? ' fx' : ''}" style="background:${esc(fxCss(p.tag, p.tagFx))}"></span>` : ''}<span class="ticon">${iconHTML(p)}</span><span class="ttitle">${esc(titleOf(p))}</span><span class="tact"><button data-a="menu" title="More">⋯</button></span>`;
       row.draggable = !isTouch;
       row.onclick = (e) => { const a = e.target.closest('button'); if (a && a.dataset.a === 'menu') { pageMenu(p.id, a, true); return; } if (e.ctrlKey || e.metaKey || settings.sideNewTab) openInNewTab(p.id); else openPage(p.id); };
       row.addEventListener('auxclick', (e) => { if (e.button === 1) { e.preventDefault(); openInNewTab(p.id); } });
@@ -2736,7 +2763,7 @@ function renderTree(){
       row.className = 'trow' + (p.id === currentId ? ' cur' : '');
       row.dataset.id = p.id;
       row.style.paddingLeft = (4 + depth * 16) + 'px';
-      row.innerHTML = `<button class="chev ${hasKids ? '' : 'none'}" title="${p.open ? 'Fold' : 'Unfold'}">${p.open ? '▾' : '▸'}</button>${p.tag ? `<span class="tag" style="background:${esc(p.tag)}" title="Color tag"></span>` : ''}<span class="ticon" title="Change icon">${iconHTML(p)}</span><span class="ttitle">${esc(titleOf(p))}${par ? `<span class="tpar" title="Inside “${esc(titleOf(par))}”"> ↰ ${esc(titleOf(par))}</span>` : ''}</span><span class="tact"><button data-a="add" title="Add a page inside">＋</button><button data-a="menu" title="More">⋯</button></span>`;
+      row.innerHTML = `<button class="chev ${hasKids ? '' : 'none'}" title="${p.open ? 'Fold' : 'Unfold'}">${p.open ? '▾' : '▸'}</button>${p.tag ? `<span class="tag${p.tagFx ? ' fx' : ''}" style="background:${esc(fxCss(p.tag, p.tagFx))}" title="Color tag"></span>` : ''}<span class="ticon" title="Change icon">${iconHTML(p)}</span><span class="ttitle">${esc(titleOf(p))}${par ? `<span class="tpar" title="Inside “${esc(titleOf(par))}”"> ↰ ${esc(titleOf(par))}</span>` : ''}</span><span class="tact"><button data-a="add" title="Add a page inside">＋</button><button data-a="menu" title="More">⋯</button></span>`;
       row.draggable = !isTouch && !flat;
       row.onclick = (e) => {
         const a = e.target.closest('button');
@@ -2794,8 +2821,13 @@ const TAG_COLORS = [['Red', '#e53935'], ['Orange', '#fb8c00'], ['Yellow', '#fdd8
 const dot = (c) => `<span style="display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-1px;background:${c};border:1px solid rgba(0,0,0,.25)"></span>`;
 function tagEntries(id){
   const p = pages.get(id);
-  const set = async (c) => { if (c) p.tag = c; else delete p.tag; await savePages([p], 0); renderTree(); };
-  return [{ t: 'No color tag', ic: '○', cur: !p.tag, fn: () => set(null) }, ...TAG_COLORS.map(([n, c]) => ({ t: n, icHtml: dot(c), cur: p.tag === c, fn: () => set(c) }))];
+  const set = async (c, fx) => { if (c) p.tag = c; else delete p.tag; if (c && fx) p.tagFx = fx; else delete p.tagFx; await savePages([p], 0); renderTree(); };
+  const fxPick = () => {   /* W07d (CX-44: P1.1) — ▸ Effects for a color tag: hatch, grid, split, gradient (the tag is drawn wider so the pattern shows) */
+    const a = document.querySelector(`#tree .trow[data-id="${p.id}"]`) || document.querySelector('#tree') || document.body;
+    pickOptColor(a, p.tag || TAG_COLORS[0][1], (c) => set(c, null), { fx: p.tagFx || { k: 'hatch', a: 45, t: 2, s: 4 }, onFx: (c, fx) => set(c, fx) });
+    requestAnimationFrame(() => { const cp = $('#colorPop .cpFx'); if (cp) cp.open = true; });
+  };
+  return [{ t: 'No color tag', ic: '○', cur: !p.tag, fn: () => set(null) }, ...TAG_COLORS.map(([n, c]) => ({ t: n, icHtml: dot(c), cur: p.tag === c && !p.tagFx, fn: () => set(c) })), { t: p.tagFx ? '▸ Effects… (on)' : '▸ Effects… (hatch, grid, split, gradient)', ic: '✨', cur: !!p.tagFx, fn: fxPick }];
 }
 /* ---------- page tabs (CX-8: 5.2.1.1): each open page shows as a tab above the toolbar (when 2 or more are open) ---------- */
 const tabs = { list: [], cur: 0, pin: [], ...ls.get('cx-tabs', {}) };
@@ -4580,6 +4612,7 @@ document.querySelectorAll('[data-menu]').forEach(b => {
 const CMDS = {
   bold: () => chain().toggleBold().run(), italic: () => chain().toggleItalic().run(),
   underline: () => chain().toggleUnderline().run(), strike: () => chain().toggleStrike().run(),
+  code: () => chain().toggleCode().run(), sub: () => chain().unsetSuperscript().toggleSubscript().run(), sup: () => chain().unsetSubscript().toggleSuperscript().run(),   /* W07d (CX-44: P2.1) */
   sink: () => { chain().sinkListItem('listItem').run() || chain().sinkListItem('taskItem').run(); },
   lift: () => { chain().liftListItem('listItem').run() || chain().liftListItem('taskItem').run(); },
   link: () => linkDialog(),
@@ -4617,6 +4650,7 @@ function syncToolbar(){
   const t = currentType();
   $('#typeBtn').textContent = (TYPES.find(x => x[0] === t) || TYPES[0])[1] + ' ▾';
   for (const k of ['bold', 'italic', 'underline', 'strike']) document.querySelectorAll(`[data-cmd="${k}"]`).forEach(b => b.classList.toggle('on', e.isActive(k)));
+  for (const [k, m] of [['code', 'code'], ['sub', 'subscript'], ['sup', 'superscript']]) document.querySelectorAll(`[data-cmd="${k}"]`).forEach(b => b.classList.toggle('on', e.isActive(m)));
   const ts = e.getAttributes('textStyle');
   const fam = (ts.fontFamily || '').split(',')[0].trim().replace(/^["']|["']$/g, '').trim();
   $('#fontBtn').textContent = (fam || 'Default font') + ' ▾';
@@ -5073,11 +5107,12 @@ function openFontPop(anchor, target = 'text'){
   if (target === 'text' && titleMode() && anchor.closest('#toolbar')) target = 'titleLive';
   fontTarget = target;
   const pop = $('#fontPop'); pop.dataset.for = 'font' + (anchor.closest('#bubble,#toolbar')?.id || '');
-  $('#fontQ').value = '';
+  $('#fontQ').value = ''; $('#fontQ').classList.remove('has');
   renderFontList('');
   placePop(pop, anchor);
   const fc = [...document.querySelectorAll('#fontList .fi.cur')].pop(); if (fc) fc.scrollIntoView({ block: 'nearest' });
   if (!isTouch) setTimeout(() => $('#fontQ').focus(), 0);
+  requestAnimationFrame(fontPrevFit);   /* W07d — fit the preview once the list is on screen */
 }
 function renderFontList(q){
   const ql = q.toLowerCase();
@@ -5122,13 +5157,21 @@ async function loadInstalledFonts(){
     toast(`${installedFonts.length} installed fonts listed. Type in the box to find one.`);
   } catch (err) { toast('The browser did not allow reading the font list: ' + err.message, 6000); }
 }
-$('#fontQ').addEventListener('input', (e) => renderFontList(e.target.value.trim()));
+$('#fontQ').addEventListener('input', (e) => { e.target.classList.toggle('has', !!e.target.value); renderFontList(e.target.value.trim()); });
+$('#fontQx').addEventListener('mousedown', (e) => e.preventDefault());
+$('#fontQx').addEventListener('click', () => { const q = $('#fontQ'); q.value = ''; q.classList.remove('has'); renderFontList(''); if (!isTouch) q.focus(); });   /* W07d (CX-44: 6.1.2) — ✕ clears the font search */
 $('#fontQ').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') { e.preventDefault(); const q = e.target.value.trim(); const first = $('#fontList .fi'); applyFont(q && first && first.dataset.f.toLowerCase() === q.toLowerCase() ? first.dataset.f : (q || (first ? first.dataset.f : ''))); }
 });
 $('#fontList').addEventListener('mousedown', (e) => { if (e.target.closest('.fi')) e.preventDefault(); });
 /* W07c (CX-43: 1.1.2) — the preview shows the font under the pointer (DT) or the font in use */
-function fontPrevShow(n){ const p = $('#fontPrev'); if (!p) return; p.querySelector('.fpN').textContent = n ? n : (fontTarget === 'appfont' || fontTarget === 'default' ? 'Segoe UI · Cortex default' : 'Default font'); p.querySelector('.fpT').style.fontFamily = n ? `"${n}", var(--app-font)` : (fontTarget === 'appfont' || fontTarget === 'default' ? '"Segoe UI", system-ui, sans-serif' : 'var(--page-font, var(--app-font))'); }
+function fontPrevShow(n){ const p = $('#fontPrev'); if (!p) return; p.querySelector('.fpN').textContent = n ? n : (fontTarget === 'appfont' || fontTarget === 'default' ? 'Segoe UI · Cortex default' : 'Default font'); p.querySelector('.fpT').style.fontFamily = n ? `"${n}", var(--app-font)` : (fontTarget === 'appfont' || fontTarget === 'default' ? '"Segoe UI", system-ui, sans-serif' : 'var(--page-font, var(--app-font))'); fontPrevFit(); }
+function fontPrevFit(){   /* W07d (CX-44: 6.1.1.1) — the largest size (up to 17 px) at which the whole sample fits the fixed box */
+  const t = $('#fontPrev .fpT'); if (!t || !t.clientHeight) return; const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui-k')) || 1;
+  let lo = 7, hi = Math.round(17 * k), best = lo;
+  while (lo <= hi) { const m = (lo + hi) >> 1; t.style.fontSize = m + 'px'; if (t.scrollHeight <= t.clientHeight + 1 && t.scrollWidth <= t.clientWidth + 1) { best = m; lo = m + 1; } else hi = m - 1; }
+  t.style.fontSize = best + 'px';
+}
 $('#fontList').addEventListener('mouseover', (e) => { const it = e.target.closest('.fi[data-f]'); if (it) fontPrevShow(it.dataset.f); });
 $('#fontList').addEventListener('mouseleave', () => { const c = $('#fontList .fi.cur'); fontPrevShow(c ? c.dataset.f : ''); });
 $('#fontList').addEventListener('click', (e) => { const it = e.target.closest('.fi'); if (!it) return; if (it.dataset.act === 'setdef') { fontTarget = 'default'; renderFontList(''); return; } applyFont(it.dataset.f); });
@@ -5162,8 +5205,10 @@ function colorPick(anchor, cur, onPick, title = 'A · Text color', mode = 'fg'){
   const sw = (list) => list.map(c => `<button style="background:${c}" data-c="${c}" title="${c}${isCur(c) ? ' (in use)' : ''}"${isCur(c) ? ' class="cur"' : ''}></button>`).join('');
   pop.innerHTML = `<h4>${esc(title)}</h4>
     <div class="cpCur">${cur ? `In use: <i style="background:${esc(cur)}"></i> ${esc(cur)}` : 'In use: none (the default)'}</div>
-    ${T ? `<div class="row tnRow"><label title="How strongly the color covers the icon">Strength <input type="range" id="tnS" min="0" max="100" step="5" value="${T.s}"></label><b id="tnSv">${T.s} %</b></div>
-    <div class="row tnRow"><span>Mode</span>${[['t', 'Tint', 'The color\u2019s hue; the icon keeps its own light and dark (as before)'], ['r', 'Recolor', 'Light parts take the color; lines stay dark'], ['s', 'Solid', 'The whole shape in the color']].map(([k, l, h]) => `<button data-tm="${k}" class="${T.m === k ? 'on' : ''}" title="${h}">${l}</button>`).join('')}</div>` : ''}
+    ${T ? `<div class="row tnRow tnModes"><span>Mode</span>${[['t', 'Tint', 'The color\u2019s hue; the icon keeps its own light and dark'], ['r', 'Recolor', 'Light parts take the color; lines stay dark'], ['s', 'Solid', 'The whole shape in the color'], ['g', '✺ Glow', 'Colored light around the icon\u2019s edge; the icon itself stays as it is'], ['d', '⬙ 3D', 'The icon stands out toward you, with side walls in the color']].map(([k, l, h]) => `<button data-tm="${k}" class="${T.m === k ? 'on' : ''}" title="${h}">${l}</button>`).join('')}</div>
+    <div class="row tnRow"><label id="tnSl" title="How strongly the color covers the icon (Glow: how bright · 3D: how deep)">${T.m === 'd' ? 'Depth' : T.m === 'g' ? 'Brightness' : 'Strength'} <input type="range" id="tnS" min="0" max="100" step="5" value="${T.s}"></label><b id="tnSv">${T.s} %</b></div>
+    <div class="row tnRow" id="tnDRow" style="${T.m === 'g' ? '' : 'display:none'}"><label title="How far the glow reaches beyond the icon's edge">Distance <input type="range" id="tnD" min="0" max="100" step="5" value="${T.d}"></label><b id="tnDv">${T.d} %</b></div>
+    <div class="small muted tnNote">The window stays open while you try colors: click outside it, Esc or ✕ None to close it.</div>` : ''}
     <div class="sw">${sw(PALETTE)}</div>
     ${recent.length ? `<h4 style="margin-top:8px">Recent</h4><div class="sw">${sw(recent)}</div>` : ''}
     <div class="row"><label>Custom <input type="color" id="cpCustom" value="${/^#[0-9a-f]{6}$/i.test(cur) ? cur : '#c0392b'}"></label><span style="flex:1"></span><button data-c="" class="${cur ? '' : 'on'}">✕ None</button></div>`;
@@ -5171,10 +5216,13 @@ function colorPick(anchor, cur, onPick, title = 'A · Text color', mode = 'fg'){
   if (T) {
     $('#tnS').oninput = (e) => { T.s = +e.target.value; $('#tnSv').textContent = T.s + ' %'; };
     $('#tnS').onchange = () => { if (cur) onPick(tintJoin(cur, T)); };
-    pop.querySelectorAll('[data-tm]').forEach(b => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { T.m = b.dataset.tm; pop.querySelectorAll('[data-tm]').forEach(x => x.classList.toggle('on', x === b)); if (cur) onPick(tintJoin(cur, T)); }; });
+    $('#tnD').oninput = (e) => { T.d = +e.target.value; $('#tnDv').textContent = T.d + ' %'; };
+    $('#tnD').onchange = () => { if (cur) onPick(tintJoin(cur, T)); };
+    pop.querySelectorAll('[data-tm]').forEach(b => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { T.m = b.dataset.tm; pop.querySelectorAll('[data-tm]').forEach(x => x.classList.toggle('on', x === b)); $('#tnDRow').style.display = T.m === 'g' ? '' : 'none'; $('#tnSl').firstChild.textContent = (T.m === 'd' ? 'Depth' : T.m === 'g' ? 'Brightness' : 'Strength') + ' '; if (cur) onPick(tintJoin(cur, T)); }; });
   }
-  pop.querySelectorAll('button[data-c]').forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { closePops(); apply(b.dataset.c); }; });
-  $('#cpCustom').onchange = (e) => { closePops(); apply(e.target.value); };
+  const mark = (c) => { cur = c || ''; pop.querySelectorAll('button[data-c]').forEach(x => { const on = !!cur && x.dataset.c && x.dataset.c.toLowerCase() === cur.toLowerCase(); x.classList.toggle('cur', on); }); const cc = pop.querySelector('.cpCur'); if (cc) cc.innerHTML = cur ? `In use: <i style="background:${esc(cur)}"></i> ${esc(cur)}` : 'In use: none (the default)'; };
+  pop.querySelectorAll('button[data-c]').forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { if (T && b.dataset.c) { apply(b.dataset.c); mark(b.dataset.c); return; } closePops(); apply(b.dataset.c); }; });   /* W07d (CX-44: 5.2.1) — 🎨 Tint stays open while you try colors; ✕ None closes it */
+  $('#cpCustom').onchange = (e) => { if (T) { apply(e.target.value); mark(e.target.value); return; } closePops(); apply(e.target.value); };
   placePop(pop, anchor);
 }
 function openColorPop(anchor, mode){
@@ -5360,13 +5408,13 @@ function icSizeArea(p){
   const rd = p.rowOf ? pages.get(p.rowOf) : isDb(p) ? p : null;
   const t = sizeCtl('icSzT', { label: p.blk ? 'Size of the icons in this block' : p.rowOf ? 'Title icon of this record (when it is open)' : isDb(p) ? 'Title icon (its page title and its DB Table title line)' : 'Title icon of this page', val: p.iconPx || 0, def: p.blk ? 18 : 30, min: p.blk ? 12 : 14, max: 96 });
   const r = rd && isDb(rd) ? sizeCtl('icSzR', { label: `Icons of all records in “${esc(titleOf(rd))}”`, val: rd.db.icPx || 0, def: 17, min: 12, max: 56 }) : '';
-  return `<details id="icSizes" ${ls.get('cx-ic-size', false) ? 'open' : ''}><summary>⇲ Size <span class="muted small">${p.iconPx ? p.iconPx + ' px' : 'Default'}</span></summary><div class="icSzBody">${t}${r}</div></details>`;
+  return `<details id="icSizes" ${ls.get('cx-ic-size', false) ? 'open' : ''}><summary>⇲ Size <span class="muted small">${p.iconPx ? p.iconPx + ' px' : 'Default · ' + (p.blk ? 18 : 30) + ' px'}</span></summary><div class="icSzBody">${t}${r}</div></details>`;
 }
 function wireIcSize(p){
   $('#icBox').style.setProperty('--pvPx', (p.iconPx || (p.blk ? 18 : 30)) + 'px');   /* W06w (CX-36: 5.1.1) — Current icon and Picked show the size and tints live */
   const box = $('#icSizes'); if (!box) return; box.ontoggle = () => ls.set('cx-ic-size', box.open);
   const rd = p.rowOf ? pages.get(p.rowOf) : isDb(p) ? p : null;
-  wireSize($('#icSzT'), { def: p.blk ? 18 : 30, live: (v) => { $('#icBox').style.setProperty('--pvPx', (v || (p.blk ? 18 : 30)) + 'px'); if (v) p.iconPx = v; else delete p.iconPx; if (p.id === currentId) renderHeadIcon(); if (isDb(p)) renderAllDbs(); box.querySelector('summary .muted').textContent = v ? v + ' px' : 'Default'; },
+  wireSize($('#icSzT'), { def: p.blk ? 18 : 30, live: (v) => { $('#icBox').style.setProperty('--pvPx', (v || (p.blk ? 18 : 30)) + 'px'); if (v) p.iconPx = v; else delete p.iconPx; if (p.id === currentId) renderHeadIcon(); if (isDb(p)) renderAllDbs(); box.querySelector('summary .muted').textContent = v ? v + ' px' : 'Default · ' + (p.blk ? 18 : 30) + ' px'; },
     done: async () => { p.updated = Date.now(); await savePages([p], 1); } });
   if (rd && isDb(rd)) wireSize($('#icSzR'), { def: 17, live: (v) => { if (v) rd.db.icPx = v; else delete rd.db.icPx; renderAllDbs(); }, done: () => saveDb(rd) });
 }
@@ -6411,14 +6459,14 @@ function rangeFill(el){ if (!el) return; const mn = +el.min || 0, mx = +el.max |
 document.addEventListener('input', (e) => { if (e.target && e.target.matches && e.target.matches('input[type=range]')) rangeFill(e.target); }, true);
 new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) { if (n.matches('input[type=range]')) rangeFill(n); else if (n.firstElementChild) n.querySelectorAll('input[type=range]').forEach(rangeFill); } }).observe(document.body, { childList: true, subtree: true });
 function sizeCtl(id, o){
-  return `<div class="szCtl" id="${id}"><div class="szHead"><span class="szL">${o.label}</span><span class="szV">${o.val ? o.val + ' px' : 'Default'}</span></div>
-    <div class="szRow"><button type="button" class="szB" data-s="-" title="Smaller">A<small>−</small></button><input type="range" min="${o.min}" max="${o.max}" step="1" value="${o.val || o.def}" aria-label="${esc(String(o.label).replace(/<[^>]+>/g, ''))}"><button type="button" class="szB big" data-s="+" title="Larger">A<small>＋</small></button><button type="button" class="szD" title="Back to the default size">↺ Default</button></div>
+  return `<div class="szCtl" id="${id}"><div class="szHead"><span class="szL">${o.label}</span><span class="szV" data-v="${o.val || 0}">${o.val ? o.val + ' px' : 'Default · ' + o.def + ' px'}</span></div>
+    <div class="szRow"><button type="button" class="szB" data-s="-" title="Smaller">A<small>−</small></button><input type="range" min="${o.min}" max="${o.max}" step="1" value="${o.val || o.def}" aria-label="${esc(String(o.label).replace(/<[^>]+>/g, ''))}"><button type="button" class="szB big" data-s="+" title="Larger">A<small>＋</small></button><button type="button" class="szD" title="Back to the default size (${o.def} px)">↺ Default · ${o.def} px</button></div>
     ${o.note ? `<div class="szNote">${o.note}</div>` : ''}</div>`;
 }
 function wireSize(box, o){   /* o: { def, live(v), done(v) } — v = 0 means the default size */
   if (!box) return; const r = box.querySelector('input[type=range]'), pill = box.querySelector('.szV'); rangeFill(r);
-  let raf = 0, cur = +box.querySelector('.szV').textContent.replace(/\D/g, '') || 0;
-  const show = (v) => { cur = v; pill.textContent = v ? v + ' px' : 'Default'; pill.classList.toggle('on', !!v); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => o.live(v)); };
+  let raf = 0, cur = +pill.dataset.v || 0;   /* W07d (CX-44: 8.6.1) — the pill shows the default's size too ("Default · 30 px") */
+  const show = (v) => { cur = v; pill.dataset.v = v; pill.textContent = v ? v + ' px' : 'Default · ' + o.def + ' px'; pill.classList.toggle('on', !!v); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => o.live(v)); };
   pill.classList.toggle('on', !!cur);
   const fin = () => { cancelAnimationFrame(raf); o.live(cur); if (o.done) o.done(cur); };   /* the size is set before it is saved */
   r.oninput = () => show(+r.value); r.onchange = fin;
@@ -6650,7 +6698,11 @@ function valHTML(prop, v, r){   /* r: the record (W06z — a web link's short na
   switch (prop.type) {
     case 'select': return chip(prop, v);
     case 'multi': return [].concat(v).map(n => chip(prop, n)).join('');
-    case 'url': { const nm = r && r.lnName && r.lnName[prop.id]; return `<a class="cellLink" href="${esc(v)}" target="_blank" rel="noopener"${nm ? ` title="${esc(v)}"` : ''}>${nm ? '🔗 ' + esc(nm) : esc(String(v).replace(/^https?:\/\/(www\.)?/, ''))}</a>`; }   /* W06z (CX-39 add. 1.3.1.1) — a short name instead of the long address */
+    case 'url': {   /* W06z (CX-39 add. 1.3.1.1) — a short name instead of the long address · W07d (CX-44: 8.1–8.2) — only the web address itself is the link ("LINKS:" and other words never go into it); several addresses: one link each, on its own line */
+      const nm = r && r.lnName && r.lnName[prop.id], s = String(v), us = urlsIn(s), list = us.length ? us : [webHref(s)].filter(Boolean);
+      if (!list.length) return esc(s);
+      return list.map((u, i) => `<a class="cellLink" href="${esc(u)}" target="_blank" rel="noopener"${nm && !i ? ` title="${esc(u)}"` : ''}>${nm && !i ? '🔗 ' + esc(nm) : esc(u.replace(/^https?:\/\/(www\.)?/, ''))}</a>`).join('<br>');
+    }
     case 'image': return /^(https?:|data:image\/)/i.test(String(v)) ? `<span class="imgBox"><img class="cellImg" src="${esc(v)}" alt="" loading="lazy" referrerpolicy="no-referrer" title="Click: open the web page · 🔍: view larger" onerror="this.parentNode.replaceWith(Object.assign(document.createElement('span'),{className:'muted small',textContent:'🖼 (picture not available)'}))"><button class="zoomB" data-zoom="${esc(v)}" title="View larger (zoom)">🔍</button></span>` : esc(v);   /* W06m (CX-24: 2.3); W06n (CX-25: 1.2.2, 3.1.4.2) */
     case 'relation': return [].concat(v).map(id => pages.get(id)).filter(live).map(x => `<a class="relChip" data-open="${x.id}">${iconHTML(x)} ${esc(titleOf(x))}</a>`).join('');
     case 'number': return `<span class="num">${fmtNum(prop, v, true)}</span>`;
@@ -7281,8 +7333,9 @@ const fieldLookCss = (p) => {
   if (l.b) s += 'font-weight:700;'; if (l.i) s += 'font-style:italic;';
   const dec = [l.u && 'underline', l.s && 'line-through'].filter(Boolean).join(' '); if (dec) s += `text-decoration:${dec};`;
   if (l.font) s += `font-family:"${String(l.font).replace(/["<>]/g, '')}",${FONT_STACK};`; if (l.size) s += `font-size:${+l.size}px;`;
-  if (l.fg) s += `color:${l.fg};`; if (l.bg) s += `background-color:${l.bg};`;
+  if (l.fg) s += `color:${l.fg};`; if (l.bg) s += l.bgfx ? `background:${fxCss(l.bg, l.bgfx)};` : `background-color:${l.bg};`;   /* W07d (CX-44: 5.1.1, P1.1) — Aa background effects */
   if (l.bg && !l.fg) { const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(l.bg); if (m) { const [r, g, b] = m.slice(1).map(h => parseInt(h, 16) / 255); s += `color:${0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55 ? '#1f2328' : '#ffffff'};`; } }   /* readable on its background in Light and Dark */
+  if (l.bg && l.bgfx) { const ink = l.fg || (/color:#ffffff;$/.test(s) ? '#ffffff' : '#1f2328'); s += fxOutline(/^#f/i.test(ink) ? '#fff' : '#000').slice(1) + ';'; }   /* W07d — a thin outline keeps the text readable on a patterned background */
   return s;
 };
 const cellCss = (p) => { const s = (p.align ? `text-align:${p.align};` : '') + fieldLookCss(p); return s ? ` style="${esc(s)}"` : ''; };
@@ -7293,11 +7346,13 @@ function typoPanel(anchor, d, p, after){   /* after: W07a — called after each 
   let pn = $('#typoPanel');
   if (!pn) {
     pn = document.createElement('div'); pn.id = 'typoPanel'; document.body.appendChild(pn);
-    document.addEventListener('pointerdown', (e) => { if (pn.classList.contains('show') && !pn.contains(e.target) && !(e.target.closest && e.target.closest('#fontPop'))) pn.classList.remove('show'); }, true);
+    document.addEventListener('pointerdown', (e) => { if (pn.classList.contains('show') && !pn.contains(e.target) && !(e.target.closest && e.target.closest('#fontPop,#colorPop'))) pn.classList.remove('show'); }, true);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pn.classList.contains('show') && !$('#fontPop').classList.contains('show')) pn.classList.remove('show'); });
   }
   const set = async (k, val) => {
-    const l = { ...(p.look || {}) }; if (val == null || val === '' || val === false) delete l[k]; else l[k] = val;
+    const l = { ...(p.look || {}) }, kv = typeof k === 'object' ? k : { [k]: val };
+    if ('bg' in kv && !('bgfx' in kv)) kv.bgfx = null;   /* a plain background color takes any effect off */
+    for (const [kk, vv] of Object.entries(kv)) { if (vv == null || vv === '' || vv === false) delete l[kk]; else l[kk] = vv; }
     if (Object.keys(l).length) p.look = l; else delete p.look;
     await saveDb(d); renderDb(); renderProps(); draw(); if (after) after();
   };
@@ -7311,7 +7366,7 @@ function typoPanel(anchor, d, p, after){   /* after: W07a — called after each 
       <div class="row"><label>Size</label><select data-sz style="flex:1"><option value="">Default</option>${[10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28].map(n => `<option value="${n}" ${L.size === n ? 'selected' : ''}>${n} px</option>`).join('')}</select></div>
       <div class="row"><label>A Text color</label><input type="color" data-cc="fg" value="${hex(L.fg) ? L.fg : '#c0392b'}" title="Custom color"><button data-none="fg" class="${L.fg ? '' : 'on'}">✕ None</button><button data-c="#ffffff" data-k="fg" class="${String(L.fg || '').toLowerCase() === '#ffffff' ? 'on' : ''}" title="White text">⬜ White</button><button data-c="#000000" data-k="fg" class="${L.fg === '#000000' ? 'on' : ''}" title="Black text">⬛ Black</button><div class="sw">${sw('fg')}</div></div>
       ${p.type === 'select' || p.type === 'multi' ? `<div class="row"><label>▾ Chip text</label>${[['', 'Auto', 'Black or white, whichever reads best on each choice\'s color'], ['#ffffff', '⬜ White', 'White text on every chip'], ['#000000', '⬛ Black', 'Black text on every chip']].map(([c, l, t]) => `<button data-chip="${c}" class="${(L.chip || '') === c ? 'on' : ''}" title="${t}">${l}</button>`).join('')}<input type="color" data-cc="chip" value="${hex(L.chip) ? L.chip : '#000000'}" title="Another color for the chip text"></div>` : ''}
-      <div class="row"><label>🖍 Background</label><input type="color" data-cc="bg" value="${hex(L.bg) ? L.bg : '#fff2cc'}" title="Custom color"><button data-none="bg" class="${L.bg ? '' : 'on'}">✕ None</button><div class="sw">${sw('bg')}</div></div>
+      <div class="row"><label>🖍 Background</label><input type="color" data-cc="bg" value="${hex(L.bg) ? L.bg : '#fff2cc'}" title="Custom color"><button data-none="bg" class="${L.bg ? '' : 'on'}">✕ None</button><button data-bgfx class="${L.bgfx ? 'on' : ''}" title="Hatch, grid, split or gradient for this background">▸ Effects…</button><div class="sw">${sw('bg')}</div></div>
       ${p._db ? '' : `<div class="row"><label style="min-width:0;color:var(--ink);font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-hd ${L.noHead ? '' : 'checked'}> Also style the column heading</label></div>`}
       <div class="row" style="margin-bottom:0"><button data-reset style="flex:1">⌫ Reset: plain text, no background</button></div>`;   /* W06l (CX-22: 3.1.1) — the heading matches its cells unless unticked */
   };
@@ -7322,6 +7377,7 @@ function typoPanel(anchor, d, p, after){   /* after: W07a — called after each 
     const ck = t.closest('[data-chip]'); if (ck) { set('chip', ck.dataset.chip || null); return; }
     const c = t.closest('[data-c]'); if (c) { set(c.dataset.k, c.dataset.c); return; }
     const n = t.closest('[data-none]'); if (n) { set(n.dataset.none, null); return; }
+    const bx = t.closest('[data-bgfx]'); if (bx) { const L = p.look || {}; pickOptColor(bx, L.bg || '#fff2cc', (c) => set({ bg: c, bgfx: null }), { fx: L.bgfx, onFx: (c, fx) => set({ bg: c, bgfx: fx }) }); requestAnimationFrame(() => { const cp = $('#colorPop .cpFx'); if (cp) cp.open = true; }); return; }   /* W07d (CX-44: 5.1.1, P1.1) */
     if (t.closest('[data-reset]')) { delete p.look; saveDb(d).then(() => { renderDb(); renderProps(); draw(); if (after) after(); }); return; }
     const f = t.closest('[data-font]'); if (f) { fontFieldCb = (nm) => set('font', nm); fontFieldCur = (p.look || {}).font || ''; openFontPop(f, 'field'); }
   };
@@ -7680,7 +7736,7 @@ function webLinkDialog(d, r){
     <div class="btns"><button id="wlOpen">↗ Open the web page</button><span style="flex:1"></span><button id="wlCancel">Cancel</button><button id="wlOk" class="on">Save</button></div>`);
   let np = nt;
   if ($('#wlNf')) $('#wlNf').onchange = (e) => { np = propOf(d, e.target.value); $('#wlN').value = v(np); };
-  $('#wlOpen').onclick = () => { const u = document.querySelector('#modalBox [data-u]')?.value.trim(); if (u) window.open(/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : 'https://' + u, '_blank', 'noopener'); };
+  $('#wlOpen').onclick = () => { const u = document.querySelector('#modalBox [data-u]')?.value.trim(); const h = u && (urlsIn(u)[0] || webHref(u)); if (h) window.open(h, '_blank', 'noopener'); else if (u) toast('There is no web address in it.'); };   /* W07d — "LINKS: https://…" opens the address itself */
   $('#wlCancel').onclick = closeModal;
   $('#wlOk').onclick = async () => {
     const t = $('#wlT').value.trim(); if (!t) { toast('The title can’t be empty.'); return; }
@@ -8794,16 +8850,18 @@ async function saveProps(d, work, vw){
         const one = (x) => ren.has(x) ? ren.get(x) : (op.opts || []).some(o => o.n === x) ? null : x;
         v = Array.isArray(v) ? v.map(one).filter(Boolean) : one(v);
       }
-      if (op.type !== p.type && p.type === 'url') {   /* W07c (CX-43 add. 1.1.1) — more than one web address: the others go to a new Text field "… · more links" */
+      const tidy = p.type === 'url' && op.type === 'url' && (() => { const s = String(v).trim(), us = urlsIn(s); return !(us.length === 1 && us[0] === s) && !(us.length === 0 && webHref(s)); })();   /* W07d (CX-44: 8.2.1) — a Web link field that still holds "LINKS: https://…" (changed before W07c) is tidied on Save too */
+      if ((op.type !== p.type && p.type === 'url') || tidy) {   /* W07c (CX-43 add. 1.1.1) — more than one web address: the others go to a new Text field "… · more links" */
         const tx = Array.isArray(v) ? v.join(' ') : String(v), us = urlsIn(tx), more = us.length ? us.slice(1) : tx.trim() ? [tx.trim()] : [];   /* text with no web address moves there too */
-        if (more.length) { let mp = moreLn.get(p.id); if (!mp) { mp = { id: newId(), name: p.name + ' · more links', type: 'text' }; moreLn.set(p.id, mp); } pr[mp.id] = more.join('\n'); changed.add(r); }
+        if (more.length) { let mp = moreLn.get(p.id) || (() => { const nmM = p.name + ' · more links', ex = work.find(x => x.name === nmM && x.type === 'text'); return ex ? { id: ex.id, name: nmM, type: 'text', _ex: true } : null; })(); if (!mp) mp = { id: newId(), name: p.name + ' · more links', type: 'text' }; moreLn.set(p.id, mp); const had = pr[mp.id]; pr[mp.id] = had && !String(had).includes(more[0]) ? had + '\n' + more.join('\n') : had || more.join('\n'); changed.add(r); }
+        if (tidy) v = us[0] || null;
       }
       if (op.type !== p.type) v = convertVal(v, op, p);
       if (JSON.stringify(v) !== JSON.stringify(pr[p.id])) { if (isEmpty(v)) delete pr[p.id]; else pr[p.id] = v; changed.add(r); }
     }
     r.props = pr;
   }
-  for (const [pid, mp] of moreLn) { const i = work.findIndex(x => x.id === pid); work.splice(i + 1, 0, mp); keep.add(mp.id); toast(`Some records had more than one web address in “${mp.name.replace(/ · more links$/, '')}”: the first is the web link; the others are in the new Text field “${mp.name}”.`, 9000); }
+  for (const [pid, mp] of moreLn) { if (!mp._ex) { const i = work.findIndex(x => x.id === pid); work.splice(i + 1, 0, mp); } keep.add(mp.id); toast(`Some records had more than one web address in “${mp.name.replace(/ · more links$/, '')}”: the first is the web link; the others are in the new Text field “${mp.name}”.`, 9000); }
   d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, _swap, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'date' || !q.df) delete q.df; if (!q.align) delete q.align; if (!q.roll || (q.type !== 'number' && q.type !== 'formula')) delete q.roll; if (!q.roll || !q.rollShown) delete q.rollShown; if (!q.roll || !q.rollIf || !work.some(w => w.id === q.rollIf)) delete q.rollIf; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
   const ren = d.db.props.filter(p => !sw || (p.id !== sw.id && p.type !== 'title')).map(p => [old.get(p.id)?.name, p.name]).filter(([a, b]) => a && a !== b);   /* a primary swap moves names with their values: formulas stay right */   /* CX-11: 4.1.4.1 — formulas follow renamed fields */
   if (ren.length) for (const p of d.db.props) if (p.type === 'formula' && p.formula) p.formula = fxRename(p.formula, ren);
@@ -9127,12 +9185,18 @@ function gridFromText(s, loose){
 const gridFrom = (cd) => cd ? gridFromHtml(cd.getData('text/html')) || gridFromText(cd.getData('text/plain')) : null;
 /* W07c (CX-43 add. 1.1.1) — web addresses inside text: Notion exports a text cell with several links as "LINKS:" + the addresses run together
    (…/https://…). urlsIn finds each address (also when glued to the next one); urlLabel = the text around them is only a short label */
+/* W07d (CX-44: P3.1) — Notion's CSV writes a parent or sub-item as "Name (Name%20…<32-letter id>.csv)" or "Name (https://www.notion.so/…)":
+   notionName keeps the name; notionList splits "A (…csv), B (…csv)" (names may hold commas and brackets) */
+const NOTION_LN = /\s*\((?:\S*?[0-9a-f]{32}\.(?:csv|md|html?)|https?:\/\/(?:www\.)?notion\.(?:so|site)\/\S*?)\)/gi;
+const notionName = (s) => String(s ?? '').replace(NOTION_LN, '').replace(/\s+/g, ' ').trim();
+const notionList = (s) => String(s ?? '').split(/(?<=\.(?:csv|md|html?)\)|notion\.(?:so|site)\/\S*?\)),\s*/i).map(notionName).filter(Boolean);
 function urlsIn(t){
   t = String(t ?? ''); const out = [], re = /https?:\/\//gi; let m; const at = [];
   while ((m = re.exec(t))) at.push(m.index);
   at.forEach((s, i) => { let u = t.slice(s, i + 1 < at.length ? at[i + 1] : t.length); u = u.split(/\s/)[0].replace(/[),.;:!?'"”’\]]+$/, ''); if (u.length > 10) out.push(u); });
   return out;
 }
+const webHref = (t) => { const s = String(t ?? '').trim(); return /^https?:\/\//i.test(s) ? s.split(/\s/)[0] : /^(www\.)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(s) ? 'https://' + s : ''; };   /* W07d — a bare "example.com" opens as https://example.com */
 const urlLabel = (t) => { let rest = String(t ?? ''); urlsIn(t).forEach(u => { rest = rest.replace(u, ' '); }); rest = rest.replace(/https?:\/\/\S*/gi, ' ').replace(/\s+/g, ' ').trim(); return rest.length <= 24; };
 function cellVal(p, s){
   s = String(s ?? '').trim(); if (!s) return null;
@@ -9184,10 +9248,16 @@ function mapGridDialog(grid, d, done, place){
       const nm = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().toLowerCase(), orig = new Map();
       for (const s of [...(tci >= 0 ? data.map(r => r[tci]) : []), ...(d ? [...pages.values()].filter(x => live(x) && x.rowOf === d.id).map(titleOf) : [])]) { const k = nm(s); if (k && !orig.has(k)) orig.set(k, String(s).trim()); }
       const cnt = new Map(); let miss = 0;
-      data.forEach(r => { const v = String(r[pci] || ''); if (!v.trim()) return; const k = orig.has(nm(v)) ? nm(v) : orig.has(nm(v.split(/,\s*/)[0])) ? nm(v.split(/,\s*/)[0]) : null; if (k) cnt.set(k, (cnt.get(k) || 0) + 1); else miss++; });
+      data.forEach(r => { const v = notionName(r[pci]); if (!v.trim()) return; const k = orig.has(nm(v)) ? nm(v) : orig.has(nm(v.split(/,\s*/)[0])) ? nm(v.split(/,\s*/)[0]) : null; if (k) cnt.set(k, (cnt.get(k) || 0) + 1); else miss++; });
       const subs = [...cnt.values()].reduce((a, b) => a + b, 0), top = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
       subHTML = `<div class="mgSub small${subs > data.length / 2 ? ' warn' : ''}">↰ <b>${subs} of ${data.length} record${data.length === 1 ? '' : 's'} become sub-items</b>${cnt.size ? ` of ${cnt.size} parent record${cnt.size === 1 ? '' : 's'}: ${top.map(([k, n]) => `“${esc(orig.get(k))}” (${n})`).join(', ')}${cnt.size > 5 ? ', …' : ''}` : ''}; the rest stay at the top level.${miss ? ` ${miss} name a parent that isn't in the file${d ? ' or the DB Table' : ''}, so they stay at the top level too.` : ''}${subs ? ` Not what you expect? Set “${esc(hdr[pci])}” to — Skip this column: every record then comes in at the top level.` : ''}</div>`;
     }
+    { const sci = hdr.findIndex(h => /^sub-?items?$/i.test(String(h).trim()));   /* W07d (CX-44: P3.1) — Notion's "Sub-item" column nests too: records it names that have no parent yet */
+      if (sci >= 0 && st.map[sci].to === 'skip' && tci >= 0) {
+        const nm = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().toLowerCase(), titles = new Set(data.map(r => nm(r[tci]))), hasPar = new Set(pci >= 0 ? data.filter(r => notionName(r[pci])).map(r => nm(r[tci])) : []);
+        const kids = new Set(); data.forEach(r => notionList(r[sci]).forEach(k => { const x = nm(k); if (titles.has(x) && !hasPar.has(x) && x !== nm(r[tci])) kids.add(x); }));
+        if (kids.size) subHTML += `<div class="mgSub small">↰ <b>${kids.size} more record${kids.size === 1 ? ' becomes a sub-item' : 's become sub-items'}</b> through the “${esc(hdr[sci])}” column (the records it names under each parent).</div>`;
+      } }
     if (grid.nx) subHTML += `<div class="mgSub small">📝 ${grid.nx} record page${grid.nx === 1 ? '' : 's'} (.md) found in the folder: after this window, a list shows which record each one goes to (its Folio).</div>`;
     modal(`<h3>${d ? (grid.csv ? `⤒ Import “${esc(grid.csv)}” into “${esc(titleOf(d))}”` : `📋 Paste records into “${esc(titleOf(d))}”`) : grid.csv ? `⤒ New database from “${esc(grid.csv)}”` : '🗃️ New database from a table'}</h3>
       ${!d && pg ? `<div class="mgPlace"><label class="small"><b>Where the database goes</b><br><select id="mgWhere" style="width:100%">
@@ -9264,9 +9334,22 @@ async function gridToDb(res, d, parentId){
     const byT = new Map(), byId = new Map([...recs, ...made].map(x => [x.id, x]));
     for (const x of [...made, ...recs]) { const k = norm(x.title); if (k && !byT.has(k)) byT.set(k, x); }
     res.data.forEach((r, n) => {
-      const pv = String(r[pcol] || ''), x = out[n], par = byT.get(norm(pv)) || byT.get(norm(pv.split(/,\s*/)[0])); if (!par || par === x) return;   /* W06z — the whole name first: names may hold commas ("Rice, red") */
+      const pv = notionName(r[pcol]), x = out[n], par = byT.get(norm(pv)) || byT.get(norm(notionList(r[pcol])[0] || '')) || byT.get(norm(pv.split(/,\s*/)[0])); if (!par || par === x) return;   /* W06z — the whole name first: names may hold commas ("Rice, red") · W07d — without Notion's "(…csv)" */
       for (let q = par; q && q.parentId !== d.id; q = byId.get(q.parentId)) if (q === x) return;   /* never under its own sub-item */
       if (x.parentId !== par.id) { x.parentId = par.id; if (!made.includes(x) && !updated.includes(x)) updated.push(x); }
+    });
+  }
+  const scol = (res.hdr || []).findIndex(h => /^sub-?items?$/i.test(String(h).trim()));
+  if (scol >= 0 && res.map[scol] && res.map[scol].to === 'skip' && (pcol >= 0 || !res.map.some(m => m.to === 'parent'))) {   /* W07d (CX-44: P3.1) — Notion's "Sub-item" column nests too (records with no parent yet) */
+    const byT = new Map(), byId = new Map([...recs, ...made].map(x => [x.id, x]));
+    for (const x of [...made, ...recs]) { const k = norm(x.title); if (k && !byT.has(k)) byT.set(k, x); }
+    res.data.forEach((r, n) => {
+      const par = out[n]; if (!par) return;
+      for (const nmK of notionList(r[scol])) {
+        const x = byT.get(norm(nmK)); if (!x || x === par || x.parentId !== d.id) continue;
+        let loop = false; for (let q = par; q && q.parentId !== d.id; q = byId.get(q.parentId)) if (q === x) { loop = true; break; } if (loop) continue;
+        x.parentId = par.id; if (!made.includes(x) && !updated.includes(x)) updated.push(x);
+      }
     });
   }
   d.updated = Date.now();
@@ -9530,7 +9613,8 @@ async function clipDialog(c0, dbId){
     db: `<div class="fr"><label for="clDb">Save into</label><select id="clDb">${dbs.map(x => `<option value="${x.id}" ${x.id === cur ? 'selected' : ''}>${esc(iconText(x) + ' ' + titleOf(x))}</option>`).join('')}<option value="new" ${cur === 'new' ? 'selected' : ''}>＋ A new database: 🔗 Online Resources</option></select></div>`,
     u: `<div class="fr"><label for="clU">Link</label><textarea id="clU" class="clGrow" rows="1" data-enter inputmode="url" spellcheck="false" placeholder="https://… (paste a web address)">${esc(c.u)}</textarea></div>
     <div id="clWeb" class="clWeb small" style="display:none"><span id="clWebMsg">Cortex can't read this site's name and picture by itself.</span> <button id="clWebGo">✨ Fill in from the web page</button>
-      <label class="tog"><input type="checkbox" id="clWebAuto" ${S.web ? 'checked' : ''}> Always (don't ask)</label><br><span class="muted">This sends the link (only the link) to <b>microlink.io</b>, a free outside service (about 50 links a day).</span></div>`,
+      <label class="tog"><input type="checkbox" id="clWebAuto" ${S.web ? 'checked' : ''}> Always (don't ask)</label><br><span class="muted">This sends the link (only the link) to <b>microlink.io</b>, a free outside service (about 50 links a day).</span></div>
+    <div id="clYt" class="clWeb small" style="display:none"></div>`,   /* W07d (CX-44: 4.2.1) — the YouTube channel found (or not), and ✨ to look it up */
     t: `<div class="fr"><label for="clT">Name</label><textarea id="clT" class="clGrow" rows="1" data-enter placeholder="the page's title">${esc(c.t)}</textarea></div>`,
     d: `<div class="fr"><label for="clD">Description</label><textarea id="clD" class="clGrow" rows="2">${esc(c.d || '')}</textarea></div>`,
     i: `<div class="fr"><label for="clI">Thumbnail</label><textarea id="clI" class="clGrow" rows="1" data-enter spellcheck="false" placeholder="a picture's web address (optional)">${esc(c.i || '')}</textarea></div>`
@@ -9579,6 +9663,22 @@ async function clipDialog(c0, dbId){
     if (x.t && !$('#clT').value.trim()) $('#clT').value = x.t; if (x.i && !$('#clI').value.trim()) { $('#clI').value = x.i; pic(); } if (x.d && !$('#clD').value.trim()) $('#clD').value = x.d; growAll();
     $('#clWeb').style.display = web || need() ? '' : 'none';
     $('#clWebMsg').textContent = web ? (x.ok ? '✓ Filled in from the web page by microlink.io.' : `⚠ microlink.io couldn't read it (${x.err || 'no answer'}). Fill in the name yourself, or try again.`) : 'Cortex can\'t read this site\'s name and picture by itself.';
+    ytLine();
+  };
+  let ytAuto = false;
+  const ytLine = () => {   /* W07d (CX-44: 4.2.1) — shows the channel that goes into "YT Channel"; none found → ✨ asks YouTube (an outside call, only on ✨ or Always) */
+    const el = $('#clYt'); if (!el || !$('#clU')) return; const u = $('#clU').value.trim();
+    if (!ytId(u)) { el.style.display = 'none'; return; } el.style.display = '';
+    const ok = chan && chan.n && (chan.for === u || ytId(chan.for) === ytId(u)), old = c0 && c0.t2 !== undefined && c0.bv == null;
+    el.innerHTML = ok ? `▶ <b>YT Channel:</b> ${esc(chan.n)} <span class="muted">· saved in the “YT Channel” field (added right before Link when the DB Table doesn't have it)</span>`
+      : `▶ <b>YT Channel:</b> not found. <button id="clYtGo">✨ Look it up</button> <span class="muted">(asks YouTube; only the link is sent)</span>${old ? '<br>⚠ This “Save to Cortex” bookmark is an older one that can\'t read the channel. Get the new one: in Cortex, ⋯ at the top right → 🔖 Get the “Save to Cortex” button…' : ''}`;
+    const b = $('#clYtGo'); if (!b) return;
+    b.onclick = async () => {
+      b.disabled = true; b.textContent = '⏳ Asking YouTube…';
+      try { const ac = new AbortController(); setTimeout(() => ac.abort(), 6000); const j = await (await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(u), { signal: ac.signal })).json(); if (j && j.author_name) { chan = { n: j.author_name, u: j.author_url || '', for: u }; if (j.title && !$('#clT').value.trim()) $('#clT').value = j.title; } } catch {}
+      if (!(chan && chan.for === u)) toast('YouTube didn\'t answer. Try ✨ again later.'); ytLine();
+    };
+    if (S.web && !ytAuto) { ytAuto = true; b.click(); }
   };
   $('#clWebGo').onclick = () => look(true);
   $('#clWebAuto').onchange = (e) => { S.web = e.target.checked || undefined; saveSettings(); if (S.web) look(true); };
@@ -9634,7 +9734,7 @@ if (clipBC) clipBC.onmessage = async (e) => {
 };
 function clipBookmarklet(){
   const app = location.origin + location.pathname;
-  const js = `(()=>{const q=s=>{const e=document.querySelector(s);return e?e.content:''};const o=document.querySelector('ytd-watch-metadata #owner #channel-name a,#owner #channel-name a,ytd-video-owner-renderer a.yt-simple-endpoint[href*="/@"]');const c={u:location.href,t:q('meta[property="og:title"]')||document.title,t2:document.title,d:q('meta[property="og:description"]')||q('meta[name="description"]'),i:q('meta[property="og:image"]'),ch:o?o.textContent.trim():'',chu:o?o.href:''};window.open(${JSON.stringify(app)}+'#clip='+encodeURIComponent(JSON.stringify(c)),'cortexClip','width=560,height=760')})()`;
+  const js = `(()=>{const q=s=>{const e=document.querySelector(s);return e?e.content:''};let o=null;for(const s of ['ytd-watch-metadata #owner #channel-name a','#owner #channel-name a','#upload-info #channel-name a','ytd-reel-channel-bar-view-model a','#channel-name a']){const e=document.querySelector(s);if(e&&e.textContent.trim()){o=e;break}}let ch=o?o.textContent.trim():'',chu=o?o.href:'';if(/youtu/.test(location.host)&&!ch){try{const p=document.querySelector('#movie_player');ch=(p&&p.getVideoData&&p.getVideoData().author)||''}catch(e){}if(!ch){const n=document.querySelector('[itemprop="author"] [itemprop="name"]');ch=n?n.getAttribute('content')||'':''}if(!chu){const a=document.querySelector('ytd-video-owner-renderer a[href*="/@"],#owner a[href*="/@"],[itemprop="author"] [itemprop="url"]');chu=a?(a.href||a.getAttribute('href')||''):''}}const c={u:location.href,t:q('meta[property="og:title"]')||document.title,t2:document.title,d:q('meta[property="og:description"]')||q('meta[name="description"]'),i:q('meta[property="og:image"]'),ch:ch,chu:chu,bv:2};window.open(${JSON.stringify(app)}+'#clip='+encodeURIComponent(JSON.stringify(c)),'cortexClip','width=560,height=760')})()`;
   return 'javascript:' + encodeURIComponent(js).replace(/%2C/g, ',').replace(/%3A/g, ':').replace(/%3D/g, '=').replace(/%2F/g, '/');
 }
 /* W06n (CX-25: 1.2.2, 3.1.4.2) — a picture in a table: a click opens the record's web page (its first 🔗 link field; none → it shows larger);
@@ -9642,7 +9742,7 @@ function clipBookmarklet(){
 function rowLinkOf(el){
   const tr = el.closest('tr[data-id]'), r = tr ? pages.get(tr.dataset.id) : el.closest('#propsHost') ? pages.get(currentId) : null;
   const d = r && pages.get(r.rowOf); if (!isDb(d)) return { r, d: null, link: '' };
-  const lp = d.db.props.find(p => p.type === 'url' && rv(p, r)); return { r, d, link: lp ? String(rv(lp, r)) : '' };
+  const lp = d.db.props.find(p => p.type === 'url' && rv(p, r)), raw = lp ? String(rv(lp, r)) : ''; return { r, d, link: raw ? (urlsIn(raw)[0] || webHref(raw)) : '' };   /* W07d — the address only, never "LINKS:" */
 }
 document.addEventListener('click', (e) => {
   const z = e.target.closest('[data-zoom]'), im = !z && e.target.closest('img.cellImg'); if (!z && !im) return;
@@ -9691,11 +9791,10 @@ function picView(src, link, edit){
 }
 function clipHelpDialog(){
   modal(`<h3>🔖 Save web pages into Cortex</h3>
-    ${/\bOPR\//.test(navigator.userAgent) ? '<p class="small clOpera"><b>You are in Opera:</b> dragging the button makes a broken bookmark there (it opens “about:blank#blocked”). Use the Opera steps below instead.</p>' : ''}
-    <p class="small"><b>DT · Chrome and Edge:</b> drag this button onto your bookmarks bar:</p>
+    <p class="small"><b>DT · Opera, Chrome and Edge:</b> drag this button onto your bookmarks bar. If you have an older “Save to Cortex” bookmark, delete it first (right-click it → Delete), so only the new one is left:</p>
     <p style="text-align:center"><a class="clBm" href="${esc(clipBookmarklet())}" onclick="event.preventDefault()" title="Drag me to the bookmarks bar">🔖 Save to Cortex</a></p>
     <p class="small muted">Then, on any page (a YouTube video too), click it: a small Cortex window opens with the page's name, link, description and picture. Pick the database, fill in your fields, Save. Your last database and its field values are remembered.</p>
-    <div class="small clOperaSteps"><b>DT · Opera:</b> if you dragged the button before, delete that bookmark first (right-click it → Delete).
+    <div class="small clOperaSteps"><b>DT · If dragging doesn't work</b> (any browser: the bookmark opens “about:blank#blocked” or nothing happens), make it by hand:
       <ol style="margin:4px 0;padding-left:22px">
         <li><button id="clCopy">📋 Copy the button's code</button></li>
         <li>On any web page, press <b>Ctrl+D</b> (Mac: ⌘D). Name it <b>Save to Cortex</b>, choose the folder <b>Bookmarks bar</b>, and save.</li>
@@ -10035,6 +10134,7 @@ const TB_CL = [
   ['nav', '← → Back / Forward (pages)', '← →', ['#navBack', '#navFwd']],
   ['undo', '↶ ↷ Undo / Redo', '↶ ↷', ['[data-cmd="undo"]', '[data-cmd="redo"]']],
   ['type', 'Text type (Turn into: heading, list…)', 'Text', ['#typeBtn']],
+  ['marks', 'Code, subscript, superscript', '‹› x₂', ['[data-cmd="code"]', '[data-cmd="sub"]', '[data-cmd="sup"]']],   /* W07d (CX-44: P2.1) */
   ['font', 'Font and size', 'Aa', ['#fontBtn', '#sizeBtn']],
   ['style', 'B I U S (bold, italic, underline, strikethrough)', 'B I U', ['[data-cmd="bold"]', '[data-cmd="italic"]', '[data-cmd="underline"]', '[data-cmd="strike"]']],
   ['colors', 'Colors (text, highlight)', 'A 🖍', ['[data-pop="fg"]', '[data-pop="bg"]']],
@@ -10044,10 +10144,10 @@ const TB_CL = [
   ['clear', 'Clear formatting', '⌫', ['[data-cmd="clear"]']],
   ['page', 'Page style · 🗑 ticked records', 'Aa 🗑', ['[data-cmd="pageStyle"]', '#tbDel']]
 ];
-const TB_DEF = ['nav', '|', 'type', 'style', '|', 'font', 'colors', 'align', 'lists', '|', 'insert', 'clear', 'undo', '|', 'page'];
+const TB_DEF = ['nav', '|', 'type', 'style', 'marks', '|', 'font', 'colors', 'align', 'lists', '|', 'insert', 'clear', 'undo', '|', 'page'];
 function tbCfg(){
   const S = settings.tb || {}, items = Array.isArray(S.items) ? S.items.filter(k => k === '|' || TB_CL.some(x => x[0] === k)) : [...TB_DEF];
-  TB_CL.forEach(([k]) => { if (!items.includes(k)) items.push(k); });
+  TB_CL.forEach(([k]) => { if (items.includes(k)) return; const prev = TB_DEF[TB_DEF.indexOf(k) - 1], i = items.indexOf(prev); if (i >= 0) items.splice(i + 1, 0, k); else items.push(k); });   /* W07d — a new group lands where it sits in the default order */
   return { items, fold: { ...(S.fold || {}) }, off: { ...(S.off || {}) }, wrap: S.wrap || 'auto' };
 }
 function tbBuild(){
@@ -10343,6 +10443,14 @@ async function aboutDialog(){
         <li>👁 Only ticked (selection bar, W07b): shows only the ticked records; a ticked sub-item shows under its parent (dimmed when the parent is not ticked). Search and filters are set aside while it is on (green). Tap it again, or clear the selection, to see every record. Tip: ☑ a parent → ☑＋ Their sub-items → 👁 Only ticked shows just that family.</li>
         <li>LEVEL filter, two more choices (W07b): All sub-items (every level) and Parents with all their sub-items (every level), after the numbered levels.</li>
         <li>☑ Checkbox fields sort TICKED first on the first sort (▲); tap again (▼) for unticked first (W07b).</li>
+        <li>🔗 Web link fields (W07d): only the web address itself is the link, so “LINKS:” or other words in front never break it; several addresses show as one link each. Open DB Fields and Save once: a Web link field that still holds words or extra addresses is tidied (the first address stays; the rest go to “… · more links”).</li>
+        <li>↰ Notion sub-items (W07d): importing a Notion CSV now nests records by its “Parent item” (or “Sub-item”) column; Notion's “(Name%20…csv)” file links after the names are ignored. Already imported flat? Import the same CSV again into that DB Table with “Update records with the same name” ticked.</li>
+        <li>🎨 Icon tint (W07d): the window stays open while you try colors (click outside it, Esc or ✕ None closes it). Strength now goes to 1.5 × the old full effect (about 67 % = the old 100 %). New modes: ✺ Glow (colored light around the icon; Brightness and Distance) and ⬙ 3D (the icon stands out; Depth).</li>
+        <li>✨ Effects (W07d) also for a field's Aa background (DB Fields → Aa → 🖍 Background → ▸ Effects…) and for color tags (⋯ → Color tag → ▸ Effects…).</li>
+        <li>‹› x₂ x² (W07d): toolbar buttons for code, subscript and superscript (⋯ → Configure this menu lists them as their own group).</li>
+        <li>Aa Font list (W07d): the preview box keeps one size (the sample shrinks to fit), so the list no longer jumps while you point at fonts; ✕ clears the font search.</li>
+        <li>⇲ Icon size (W07d): “Default · 30 px” shows the size the default stands for.</li>
+        <li>▶ YT Channel (W07d): the Save to Cortex window shows the channel it found; none found → ✨ Look it up. Get the newest Save to Cortex button (⋯ at the top right → 🔖 Get the “Save to Cortex” button…) so it can read the channel from the YouTube page.</li>
         <li>LEVEL shows only in a DB Table whose records are nested in Cortex (a record inside another one, with ▸ / ▾ in front of it). A DB Table with only flat records has no LEVEL filter. Imported from Notion: records become sub-items only through the “Parent item” column at import; a column such as “Sub-item” that only names other records does not nest them (W07c).</li>
         <li>⚲ Filters with several choices (W07c): a Select, Multi-select, Relation or Checkbox filter can hold more than one choice. Filter bar: ☰ Choose several…; Edit view → Filters: tick as many as you like. A record shows when it has ANY of the ticked choices.</li>
         <li>❄ Frozen records (W07c): Record ⋯ → Freeze up to here keeps that record and those above it under the column headings while you scroll (not while the view is grouped). Record ⋯ → Unfreeze records ends it.</li>
