@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W07f</title>
+<title>Cortex W07g</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -38,7 +38,7 @@ button:hover{background:var(--hover)}
 button.on{background:var(--green);color:var(--green-ink);border-color:var(--green);font-weight:700}   /* W04 (CX-8 additional 2.1): active = bright green, bold black */
 button.plain{border-color:transparent;background:transparent}
 button.plain:hover{background:var(--hover)}
-select,input[type=text],input[type=search],input[type=url],input[type=number]{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 7px;min-height:32px}
+select,input[type=text],input[type=search],input[type=url],input[type=number],input[type=email],input[type=tel]{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 7px;min-height:32px}
 input:not([type]),input[type=password],textarea{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 7px;min-height:32px;font:inherit}   /* W06: every text box dark-mode friendly */
 .small{font-size:calc(12.5px*var(--ui-k,1))}
 /* top bar */
@@ -741,6 +741,21 @@ details.stG.stHid{display:none!important}.stHidNote{color:#f5c400;font-weight:70
 input.cellEd.dateEd{background:#000!important;color:#fff!important;border:1px solid #777;border-radius:5px;color-scheme:dark;font-weight:600;flex:1;min-width:0;font-variant-numeric:tabular-nums}
 input.cellEd.dateEd::selection{background:var(--green);color:#000}
 input.cellEd.dateEd::placeholder{color:#999}
+input.darkEd,input.ctIn{background:#000!important;color:#fff!important;border:1px solid #777!important;border-radius:5px;color-scheme:dark}input.darkEd::placeholder,input.ctIn::placeholder{color:#999}   /* W07g (CX-47: 5.1.1) — the new field types type in black boxes with white text */
+.pRow.hasMap{flex-wrap:wrap}.pMap{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px 18px}.pMap iframe{width:100%;height:230px;border:1px solid var(--line);border-radius:8px;background:var(--hover)}
+.rowH .rO{display:none}.dbt.tAway .rowH .rO{display:inline-block;visibility:visible;color:var(--green);font-weight:700}.dbt.tAway .rowH .rA{display:none}
+.dbt.tAway td.ck,.dbt.tAway th.ck{position:sticky;left:0;z-index:3;background:var(--panel);box-shadow:2px 0 4px rgba(0,0,0,.18)}.dbt.tAway thead th.ck{z-index:5;background:var(--hover)}
+.fsVRow .hd{cursor:grab;touch-action:none;color:var(--muted);padding:0 6px;font-weight:700}.dbViews button.vDragOver{box-shadow:-3px 0 0 var(--green)}
+#olSec{border-top:1px solid var(--line);display:flex;flex-direction:column;min-height:0;flex:none}#olSec.open{max-height:45%}
+#olHead{text-align:left;font-weight:800;font-size:calc(12px*var(--ui-k,1));letter-spacing:.04em;padding:6px 10px;background:transparent;border:0;color:var(--muted);min-height:30px}#olSec.open #olHead{color:#ff8c00}
+#olList{overflow:auto;padding:0 6px 6px;min-height:0}
+.olI{display:flex;gap:6px;width:100%;text-align:left;background:transparent!important;border:0!important;padding:3px 6px!important;border-radius:6px;min-height:26px!important;align-items:baseline;color:var(--ink)}.olI:hover{background:var(--hover)!important}
+.olIc{flex:none;width:24px;color:var(--muted);font-size:calc(11px*var(--ui-k,1));font-weight:700;text-align:center}.olT{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.olH .olT{font-weight:700}.olNone{padding:4px 8px}
+#dailyBtn{font-size:calc(13px*var(--ui-k,1));padding:0 4px}
+.olFlash{outline:2px solid var(--green)!important;outline-offset:3px;border-radius:4px}
+.palList{max-height:min(55vh,460px);overflow:auto;margin:8px 0 4px;display:flex;flex-direction:column;gap:1px}.palH{font-size:calc(11px*var(--ui-k,1));font-weight:800;color:#ff8c00;padding:6px 8px 2px;letter-spacing:.04em}
+.palI{display:flex;gap:8px;align-items:center;text-align:left;background:transparent!important;border:0!important;padding:5px 8px!important;border-radius:6px;min-height:32px!important;color:var(--ink)}.palI.on,.palI:hover{background:var(--hover)!important;box-shadow:inset 3px 0 0 var(--green)}
+.palIc{flex:none;width:22px;text-align:center}.palIc img,.palIc svg{width:18px!important;height:18px!important}.palT{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.palM{flex:none;font-size:calc(11px*var(--ui-k,1));color:var(--muted);max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .calBtn{min-height:26px!important;height:26px;padding:0 5px!important;background:#000!important;color:#fff;border:1px solid #777!important;flex:none}
 #calPop{background:#000;color:#fff;border:1px solid #777;padding:8px;width:268px;z-index:90}
 #calPop .cH{display:flex;align-items:center;gap:4px;margin-bottom:6px}
@@ -1130,13 +1145,15 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07f</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07g</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
+      <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sidePin" class="plain" title="📌 Lock the side panel open (it stays open after you open a page)">📌</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
     </div>
     <div id="tree"></div>
+    <div id="olSec"><button id="olHead" title="☰ Page outline: every top-level block of the page you have open · tap a line to go there">▸ PAGE OUTLINE</button><div id="olList"></div></div>
     <div id="sideFoot">
       <button id="autoDue" title="Automatic backup is waiting for your OK to write into the backup folder">⏱ Auto backup due — tap to save</button>
       <div class="row"><button id="trashBtn" class="plain">🗑 Trash <span id="trashCount" class="muted"></span></button><button id="settingsBtn" class="plain">⚙ Settings</button></div>
@@ -1271,7 +1288,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W07f'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W07g'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -2324,6 +2341,7 @@ async function dbEmbedClick(e, v){
     { t: 'Move to the bottom of the page text', ic: '⤓', k: 'bottom', fn: () => moveEmbed(v, false) },
     { t: d.db.tClip ? 'Wrap the title (show all of it)' : 'Clip the title to one line', ic: d.db.tClip ? '↵' : '⇥', k: 'tWrap', fn: async () => { if (!live(d)) return; if (d.db.tClip) delete d.db.tClip; else d.db.tClip = true; await saveDb(d); renderAllDbs(); } },   /* W07c (CX-43 add. 1.2.1) */
     { t: 'Hide this title line (⋯ beside DB Fields brings it back)', ic: '🙈', k: 'noHead', fn: async () => { if (!live(d)) return; d.db.noHead = true; await saveDb(d); renderAllDbs(); toast('Title line hidden: ⋯ beside DB Fields → Show the title line brings it back.', 6000); } },
+    ...(live(d) ? [oneLineEntry(d, curView(d))] : []),   /* W07g (CX-47: 8.1.1) */
     { t: 'DB Fields…', ic: '⚙', fn: () => live(d) && fieldsDialog(d) },
     ...(live(d) ? [null, ...dbImportItems(d)] : []),
     null,
@@ -2760,6 +2778,7 @@ async function openPage(id, seedHtml, o = {}){
     if (seedHtml) editor.commands.setContent(seedHtml);
     else if (p.tmp && p.seed && !saved) editor.commands.insertContentAt(0, p.seed);   /* W06t (CX-33: 5.3.1) — a block or picture tab looks the same when you come back to it */
     ydoc.on('update', scheduleSave);
+    editor.on('update', olSched); olSched();   /* W07g (CX-47: C5.5) */
     $('#pageTitle').value = p.title || '';
     renderHeadIcon();
     applyPageStyle(p);
@@ -3931,7 +3950,9 @@ const MENU_NAMES = {
 };
 const mTip = (k) => `data-tipk="menu" data-tipn="${esc(MENU_NAMES[k][0])}" data-tip="${esc(MENU_NAMES[k][1])}" data-tiphint="" aria-label="${esc(MENU_NAMES[k][0].toLowerCase())}"`;
 const mNameHTML = (k) => k && MENU_NAMES[k] ? `<div class="mName">${esc(MENU_NAMES[k][0])}</div>` : '';
+let menuCapture = null;   /* W07g — while set, menus are collected for the ⌘ palette instead of shown */
 function richMenu(anchor, entries, opt = {}){
+  if (menuCapture) { menuCapture.push({ entries, opt }); return; }
   const m = $('#menuPop'); const stack = [];
   m.innerHTML = mNameHTML(opt.name) + (opt.title ? `<div class="muted" style="padding:4px 10px;font-size:12px;overflow-wrap:anywhere">${esc(opt.title)}</div>` : '') +
     `<input type="search" class="rmQ" placeholder="🔍 Search actions…" aria-label="Search actions">` + menuFavHTML(opt.fav) + `<div class="rmBody"></div>` + (opt.foot ? `<div class="rmFoot">${opt.foot}</div>` : '');
@@ -4439,6 +4460,9 @@ $('#modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal') 
 $('#moreBtn').onclick = (e) => {
   const p = pages.get(currentId);
   richMenu(e.currentTarget, [
+    { t: 'Find anything… (Ctrl+K: pages, records, commands)', ic: '⌘', k: 'palette', fn: () => cmdPalette() },   /* W07g (CX-47: C5.1) */
+    { t: 'Today\'s daily note', ic: '📅', k: 'daily', fn: () => dailyNote() },   /* W07g (CX-47: C5.3) */
+    { t: settings.olOpen ? 'Page outline: shown (tap to hide)' : 'Page outline (in the side panel)', ic: '☰', k: 'outline', cur: !!settings.olOpen, fn: () => olToggle() },   /* W07g (CX-47: C5.5) */
     { h: 'New' },   /* CX-12: 4.4.1 — moved up: it was below the fold */
     { t: 'New database from a table (paste)…', ic: '📋', fn: () => { const c = pages.get(currentId), par = c && live(c) && !c.rowOf ? c.id : null; pasteGridDialog('🗃️ New database from a table', (g) => mapGridDialog(g, null, (res) => newDbFromGrid(res, par), par ? { id: par } : null)); } },
     { t: 'New database (top level)', ic: '🗃️', fn: () => addDatabase(null) },
@@ -6302,13 +6326,18 @@ async function runButton(d, prop, r){
   else if (b.act === 'open') { const u = cur && (urlsIn(String(cur))[0] || webHref(String(cur))); if (u) window.open(u, '_blank', 'noopener'); else toast(`“${f.name}” is empty on this record.`); return; }
   renderDb();
 }
+/* W07g (CX-47: 5.3.1) — 📍 Place: the map shows inside an open record, on a tap (or always, once "Always show maps" is ticked). It comes from Google Maps,
+   so nothing is asked of Google until then. DB Table rows keep the 🗺 link: a live map in every row would load a whole map per row. */
+const mapSrc = (a) => `https://www.google.com/maps?q=${encodeURIComponent(String(a || ''))}&output=embed`;
+const placeMapHTML = (a) => `<div class="pMap" data-a="${esc(String(a))}">${settings.mapsOn ? `<iframe src="${esc(mapSrc(a))}" loading="lazy" referrerpolicy="no-referrer" title="Map"></iframe><button class="plain small" data-act="mapAlways" title="Maps show by themselves in open records. Tap to stop (then 🗺 Show the map here asks each time)">✓ Always show maps</button>`
+  : `<button class="plain small" data-act="mapShow" title="Show this place on a map here (from Google Maps)">🗺 Show the map here</button><button class="plain small" data-act="mapAlways" title="Show maps by themselves in every open record (each asks Google Maps)">Always show maps</button>`}</div>`;
 function contactDialog(d, prop, cur, set){
   const kind = prop.type, list = ctParse(cur); if (!list.length) list.push({ l: CT_LBL[kind][0], v: '' });
   const labels = () => [...new Set([...CT_LBL[kind], ...(prop.labels || [])])];
   const draw = () => {
     modal(`<h3>${kind === 'email' ? '✉' : '☎'} ${esc(prop.name)}</h3>
       <p class="small muted" style="margin-top:0">One line per ${kind === 'email' ? 'email address' : 'phone number'}, each with a label (the same label may be used more than once). ＋ Custom label… adds your own label to this field's list.</p>
-      <div class="dragList" id="ctList">${list.map((e, i) => `<div class="dr" data-i="${i}"><span class="hd">⠿</span><select data-l>${labels().map(l => `<option ${l === e.l ? 'selected' : ''}>${esc(l)}</option>`).join('')}${e.l && !labels().includes(e.l) ? `<option selected>${esc(e.l)}</option>` : ''}<option value="__new">＋ Custom label…</option></select><input type="${kind === 'email' ? 'email' : 'tel'}" data-v value="${esc(e.v)}" placeholder="${kind === 'email' ? 'name@example.com' : '+1 555 123 4567'}" style="flex:1;min-width:150px"><button data-x title="Remove this line">✕</button></div>`).join('')}</div>
+      <div class="dragList" id="ctList">${list.map((e, i) => `<div class="dr" data-i="${i}"><span class="hd">⠿</span><select data-l>${labels().map(l => `<option ${l === e.l ? 'selected' : ''}>${esc(l)}</option>`).join('')}${e.l && !labels().includes(e.l) ? `<option selected>${esc(e.l)}</option>` : ''}<option value="__new">＋ Custom label…</option></select><input type="${kind === 'email' ? 'email' : 'tel'}" class="ctIn" data-v value="${esc(e.v)}" placeholder="${kind === 'email' ? 'name@example.com' : '+1 555 123 4567'}" style="flex:1;min-width:150px"><button data-x title="Remove this line">✕</button></div>`).join('')}</div>
       <div class="fr"><button id="ctAdd">＋ Add another</button></div>
       <div class="btns"><button id="ctCancel">Cancel</button><button id="ctOk" class="on">Save</button></div>`);
     const box = $('#ctList'), read = () => box.querySelectorAll('.dr').forEach((rw, i) => { const s = rw.querySelector('[data-l]').value; if (s !== '__new') list[i].l = s; list[i].v = rw.querySelector('[data-v]').value; });
@@ -7347,7 +7376,7 @@ function renderDb(){
   }).join('');
   const frzIds = new Set();
   const rhOf = (id) => (v.rowH || {})[id];   /* W07c (CX-43: 2.2.2) — a set row height wins over wrapped text: the cells clip to it */
-  const rowHTML = ({ r, depth, dim, kidsN, kidsShown, inParent }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}${rhOf(r.id) ? ' rhSet' : ''}${frzIds.has(r.id) ? ' frzR' : ''}"${rhOf(r.id) ? ` style="height:${v.rowH[r.id]}px;--imgH:${Math.max(16, v.rowH[r.id] - 14)}px;--rhc:${Math.max(12, v.rowH[r.id] - 11)}px"` : ''}><td class="ck"><div class="rowH"><button class="rA" data-act="rowAdd" title="Add a record below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: record menu · touch and hold ½ s, then slide: move' : 'Click: record menu · drag: move this record'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => rhOf(r.id) ? rhWrap(cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown)) : cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown)).join('')}<td class="rowAct"><button data-act="rowMenu" ${mTip('row')}>⋯</button></td></tr>`;
+  const rowHTML = ({ r, depth, dim, kidsN, kidsShown, inParent }) => `<tr data-id="${r.id}" class="${dim ? 'dim' : ''}${sel.has(r.id) ? ' sel' : ''}${rhOf(r.id) ? ' rhSet' : ''}${frzIds.has(r.id) ? ' frzR' : ''}"${rhOf(r.id) ? ` style="height:${v.rowH[r.id]}px;--imgH:${Math.max(16, v.rowH[r.id] - 14)}px;--rhc:${Math.max(12, v.rowH[r.id] - 11)}px"` : ''}><td class="ck"><div class="rowH"><button class="rO" data-act="open" title="Open this record (shown while its name is scrolled out of sight)">↗</button><button class="rA" data-act="rowAdd" title="Add a record below (Alt+click: above)">＋</button><button class="rH" data-rowh title="${isTouch ? 'Tap: record menu · touch and hold ½ s, then slide: move' : 'Click: record menu · drag: move this record'}">⠿</button><input type="checkbox" data-ck ${sel.has(r.id) ? 'checked' : ''}></div></td>${cols.map(x => rhOf(r.id) ? rhWrap(cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown)) : cellHTML(x, r, depth, kidsN, filtering, inParent, kidsShown)).join('')}<td class="rowAct"><button data-act="rowMenu" ${mTip('row')}>⋯</button></td></tr>`;
   const G = v.group ? groupOut(d, v, out) : null;
   const gfold = new Set(v.gfold || []);
   /* W07b (CX-41: C3.1, P7) — every line of the DB Table is an item (a record, or a group's title line); only the items near the visible part are drawn */
@@ -7430,7 +7459,29 @@ function renderDb(){
   q.oninput = () => { q.classList.toggle('active', !!q.value.trim()); clearTimeout(dbQT); dbQT = setTimeout(() => { dbState.q = q.value.trim(); renderDb(); }, 220); };
   q.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); dbState.q = ''; renderDb(); } };
   if (qFocus) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
-  wireHeader(d, v, cols); wireResize(d, v, cols);
+  wireHeader(d, v, cols); wireResize(d, v, cols); wireViewDrag(d);
+  requestAnimationFrame(() => document.querySelectorAll('.dbWrap').forEach(tAwayChk));
+}
+/* W07g (CX-47 add. 1.1.1) — when a DB Table is scrolled sideways so far that the records' names are out of sight, the ⠿ ☐ column stays at the
+   left edge and gets a green ↗ that opens the record */
+function tAwayChk(w){
+  const t = w && w.querySelector(':scope > table.dbt, table.dbt'); if (!t) return;
+  const c = t.querySelector('tbody td.cell.t'); if (!c || c.classList.contains('frz')) { t.classList.remove('tAway'); return; }
+  const ck = t.querySelector('tbody td.ck'), lim = w.getBoundingClientRect().left + (ck ? ck.offsetWidth : 0) + 20;
+  t.classList.toggle('tAway', w.scrollLeft > 0 && c.getBoundingClientRect().right < lim);
+}
+document.addEventListener('scroll', (e) => { const w = e.target; if (w && w.classList && w.classList.contains('dbWrap')) tAwayChk(w); }, true);
+/* W07g (CX-47 add. 1.2.3) — views can be dragged into a new order: the view tabs (DT, drag a tab) and the full-screen 👁 Views list (⠿ handles) */
+function wireViewDrag(d){
+  const bar = dbEl('.dbViews'); if (!bar || isTouch) return; let from = null;
+  bar.querySelectorAll('button[data-view]').forEach(b => {
+    b.draggable = true;
+    b.ondragstart = (e) => { from = b.dataset.view; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', b.textContent); } catch {} };
+    b.ondragover = (e) => { if (!from || from === b.dataset.view) return; e.preventDefault(); bar.querySelectorAll('.vDragOver').forEach(x => x.classList.remove('vDragOver')); b.classList.add('vDragOver'); };
+    b.ondragleave = () => b.classList.remove('vDragOver');
+    b.ondragend = () => { from = null; bar.querySelectorAll('.vDragOver').forEach(x => x.classList.remove('vDragOver')); };
+    b.ondrop = async (e) => { e.preventDefault(); const V = d.db.views, i = V.findIndex(x => x.id === from), j = V.findIndex(x => x.id === b.dataset.view); from = null; if (i < 0 || j < 0 || i === j) return; const [m] = V.splice(i, 1); V.splice(j, 0, m); await saveDb(d); renderDb(); toast('View moved.', 1600); };
+  });
 }
 /* ================= W06n (CX-25 add. 1.1) — ⛶ Full screen for a database: only its records, the full width; a slim bar stays on top:
    ✕ leave · the view (▾ all views, each with its ⋯ options) · 🔍 DB TABLE (search this DB Table; double-tap or hold = the big search) · 🔍 ALL (all of Cortex).
@@ -7471,10 +7522,11 @@ $('#fsAll').onclick = () => fsOpen('all');
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('dbFull') && !$('#modal').classList.contains('show') && !fs.mode && !document.querySelector('#picV') && !document.querySelector('.pop.show') && !document.querySelector('.tPanel')) fsExit(); }, true);
 $('#fsView').onclick = () => {
   const d = pages.get(fs.id); if (!isDb(d)) return;
-  const draw = () => { const v = curView(d); $('#fsVList').innerHTML = d.db.views.map(x => `<div class="fsVRow${x.id === v.id ? ' on' : ''}" data-v="${x.id}"><span class="fsVN">${esc(x.name)}</span><button data-vm="${x.id}" title="View options">⋯</button></div>`).join(''); };
+  const draw = () => { const v = curView(d); $('#fsVList').innerHTML = d.db.views.map(x => `<div class="fsVRow dr${x.id === v.id ? ' on' : ''}" data-v="${x.id}"><span class="hd" title="Drag to change the order of the views">⠿</span><span class="fsVN">${esc(x.name)}</span><button data-vm="${x.id}" title="View options">⋯</button></div>`).join(''); };
   modal(`<h3>👁 Views · ${esc(titleOf(d))}</h3><div id="fsVList" class="fsVList"></div>
     <div class="btns"><button id="fsVNew">＋ New view</button><button id="fsVClose" class="on">Close</button></div>`); $('#modalBox').classList.add('full'); draw();
   fsVDraw = draw;
+  enableDragList($('#fsVList'), async (f, t) => { const [m] = d.db.views.splice(f, 1); d.db.views.splice(t, 0, m); await saveDb(d); renderDb(); draw(); });   /* W07g (CX-47 add. 1.2.3) */
   $('#fsVList').onclick = async (e) => {
     const m = e.target.closest('[data-vm]'); if (m) { const v = d.db.views.find(x => x.id === m.dataset.vm); if (v.id !== curView(d).id) { d.db.view = v.id; dbState.sel.clear(); await saveDb(d); renderDb(); draw(); } viewMenu(m, d, curView(d)); return; }
     const r = e.target.closest('[data-v]'); if (!r) return; d.db.view = r.dataset.v; dbState.sel.clear(); closeModal(); await saveDb(d); renderDb(); fsDraw();
@@ -7687,6 +7739,7 @@ function colMenu(anchor, d, v, cols, i){
     { t: v.group === p.id ? 'Stop grouping' : 'Group by this', ic: '▤', fn: () => { v.group = v.group === p.id ? null : p.id; v.gfold = []; save(); } },
     null,
     { t: c.wrap ? 'Clip' : 'Wrap', ic: '↵', fn: () => { c.wrap = !c.wrap; save(); } },
+    oneLineEntry(d, v),   /* W07g (CX-47: 8.1.1) */
     { t: v.freeze === c.id ? 'Unfreeze' : 'Freeze up to here', ic: '❄', fn: () => { v.freeze = v.freeze === c.id ? null : c.id; save(); } },
     ...(isT ? [] : [{ t: 'Hide in this view', ic: '👁', fn: () => { c.hide = true; save(); toast(`“${p.name}” hidden in this view. ⚙ DB Fields → View brings it back.`, 5000); } },
       { t: 'Hide in this database', ic: '🚫', fn: () => { p.hidden = true; save(); toast(`“${p.name}” hidden in every view of this database. ⚙ DB Fields → Database brings it back.`, 6000); } }]),
@@ -7888,7 +7941,7 @@ function editValue(d, prop, r, anchor, done){
   if (prop.type === 'date') { inp.classList.add('dateEd'); inp.placeholder = 'yyyy-mm-dd'; inp.autocomplete = 'off'; if (isTouch) inp.readOnly = true; }
   if (prop.type === 'number') inp.step = 'any';
   if (prop.type === 'title') inp.placeholder = 'Name';
-  inp.className = 'cellEd' + (prop.type === 'date' ? ' dateEd' : ''); inp.value = cur ?? '';
+  inp.className = 'cellEd' + (prop.type === 'date' ? ' dateEd' : prop.type === 'place' ? ' darkEd' : '');   /* W07g (CX-47: 5.1.1) */ inp.value = cur ?? '';
   anchor.innerHTML = '';
   if (prop.type === 'date') {   /* CX-12 add. 6.1–6.2: black box, white text; 📅 opens the dark calendar (today in green) */
     const w = document.createElement('div'); w.className = 'cellEdW'; const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'calBtn'; cb.textContent = '📅'; cb.title = 'Calendar';
@@ -8153,6 +8206,7 @@ async function newView(d, v, layout = 'table'){
 function viewMenuItems(d, v){   /* W06w (CX-36: 5.6.1) — one list for the view's ⋯ menu and its Edit view window */
   const i = d.db.views.indexOf(v);
   const move = async (k) => { const [m] = d.db.views.splice(i, 1); d.db.views.splice(i + k, 0, m); await saveDb(d); renderDb(); };
+  const fsV = document.body.classList.contains('dbFull');
   return [
     ['👁 Edit this view… (fields, order, sort, group, freeze)', () => viewDialog(d, v)],
     ['✎ Rename this view…', async () => { const n = (prompt('View name:', v.name) || '').trim(); if (!n) return; v.name = n; await saveDb(d); renderDb(); }],
@@ -8160,12 +8214,15 @@ function viewMenuItems(d, v){   /* W06w (CX-36: 5.6.1) — one list for the view
       : ['⊞ Switch this view to a Gallery', async () => { const was = v.name; relayoutView(d, v, 'gallery'); await saveDb(d); renderAllDbs(); toast(`“${was}” is now a Gallery${was !== v.name ? ` named “${v.name}”` : ''}.`); }],   /* W06t (CX-31: 2.3.1) */
     ...(v.layout === 'gallery' ? [] : [['⊞ New Gallery view (this view stays a DB Table)', async () => { const n = freeViewName(d, 'Gallery'); const nv = JSON.parse(JSON.stringify(v)); nv.id = newId(); nv.name = n; nv.layout = 'gallery'; d.db.views.splice(i + 1, 0, nv); d.db.view = nv.id; await saveDb(d); renderDb(); toast(`New view “${n}”: one card per record. Its ⋯ edits, renames or deletes it like any view.`, 5000); }]]),   /* W06s (CX-30: 3.2a) */
     ['⧉ Duplicate this view', async () => { const nv = JSON.parse(JSON.stringify(v)); nv.id = newId(); nv.name = v.name + ' (copy)'; d.db.views.splice(i + 1, 0, nv); d.db.view = nv.id; await saveDb(d); renderDb(); }],
-    ...(i > 0 ? [['← Move it left', () => move(-1)]] : []),
-    ...(i < d.db.views.length - 1 ? [['→ Move it right', () => move(1)]] : []),
+    ...(i > 0 ? [[fsV ? '↑ Move it up' : '← Move it left', () => move(-1)]] : []),   /* W07g (CX-47 add. 1.2.1–1.2.2) — full screen lists the views top to bottom */
+    ...(i < d.db.views.length - 1 ? [[fsV ? '↓ Move it down' : '→ Move it right', () => move(1)]] : []),
     ...(d.db.views.length > 1 ? [null, ['🗑 Delete this view', async () => { if (!confirm(`Delete the view “${v.name}”? (Records are not deleted.)`)) return; d.db.views.splice(i, 1); d.db.view = d.db.views[0].id; await saveDb(d); renderDb(); toast(`View “${v.name}” deleted.`, 9000, async () => { d.db.views.splice(i, 0, v); d.db.view = v.id; await saveDb(d); renderDb(); }); }]] : [])
   ];
 }
 function viewMenu(anchor, d, v){ openMenu(anchor, viewMenuItems(d, v), 'View: ' + v.name, 'view', d.id, 'view'); }
+/* W07g (CX-47: 8.1.1) — ▭ One line per row is in the DB TABLE MENU, both DB TITLE MENUS and every COLUMN MENU (below Wrap / Clip): one switch for every row */
+const oneLineEntry = (d, v) => ({ t: v.oneLine ? 'One line per row: on (tap to turn off)' : 'One line per row (compact: every record on a single line)', ic: '▭', k: 'oneLine', cur: !!v.oneLine,
+  fn: async () => { if (v.oneLine) delete v.oneLine; else v.oneLine = true; await saveDb(d); renderAllDbs(); toast(v.oneLine ? '▭ One line per row: every record is one line high (row heights and Wrap wait until you turn it off).' : 'Rows are back to their own heights.', 5000); } });
 function dbMoreMenu(anchor, d, v, cols, out){
   richMenu(anchor, [
     { t: 'Edit this view… (fields, order, sort, group, freeze)', ic: '👁', fn: () => viewDialog(d, v) },
@@ -8180,7 +8237,7 @@ function dbMoreMenu(anchor, d, v, cols, out){
     null,
     { t: 'Wrap all columns', ic: '↵', fn: async () => { v.cols.forEach(c => { c.wrap = true; }); await saveDb(d); renderDb(); } },
     { t: 'Clip all columns', ic: '⇥', fn: async () => { v.cols.forEach(c => { c.wrap = false; }); await saveDb(d); renderDb(); } },
-    { t: v.oneLine ? 'One line per row: on (tap to turn off)' : 'One line per row (compact: every record on a single line)', ic: '▭', k: 'oneLine', cur: !!v.oneLine, fn: async () => { if (v.oneLine) delete v.oneLine; else v.oneLine = true; await saveDb(d); renderDb(); toast(v.oneLine ? '▭ One line per row: every record is one line high (row heights and Wrap wait until you turn it off).' : 'Rows are back to their own heights.', 5000); } },   /* W07f (CX-46 add. 2.1.1) */
+    oneLineEntry(d, v),   /* W07f (CX-46 add. 2.1.1) */
     { t: 'Reset layout (widths, order, wrap, freeze, row heights)', ic: '⟲', fn: async () => { v.cols = []; v.freeze = null; delete v.rowH; ensureCols(v, d); await saveDb(d); renderDb(); } },
     ...(v.rowH && Object.keys(v.rowH).length ? [{ t: 'Reset row heights', ic: '↕', fn: async () => { delete v.rowH; await saveDb(d); renderDb(); } }] : []),
     ...(lastBulk && lastBulk.dbId === d.id ? [{ t: 'Undo last bulk edit', ic: '↶', fn: undoBulk }] : []),
@@ -8209,6 +8266,7 @@ function ownDbMenu(anchor, d, shownIn){
     { t: d.dbPos === 'bottom' ? 'Move to the top of the page (above the text)' : 'Move to the bottom of the page (below the text)', ic: '↕', k: 'dbPos', fn: async () => { d.dbPos = d.dbPos === 'bottom' ? undefined : 'bottom'; await savePages([d], 1); renderAllDbs(); } },
     { t: d.db.tClip ? 'Wrap the title (show all of it)' : 'Clip the title to one line', ic: d.db.tClip ? '↵' : '⇥', k: 'tWrap', fn: async () => { if (d.db.tClip) delete d.db.tClip; else d.db.tClip = true; await saveDb(d); renderAllDbs(); } },   /* W07c (CX-43 add. 1.2.1) */
     { t: 'Hide this title line (⋯ beside DB Fields brings it back)', ic: '🙈', k: 'noHead', fn: async () => { d.db.noHead = true; await saveDb(d); renderDb(); } },
+    oneLineEntry(d, curView(d)),   /* W07g (CX-47: 8.1.1) */
     { t: 'DB Fields…', ic: '⚙', fn: () => fieldsDialog(d) },
     { t: 'Text style of this DB Table… (font, size, bold, colors)', ic: 'Aa', k: 'dbLook', cur: !!d.db.look, fn: () => dbLookPanel(anchor, d) },   /* W07a (CX-40: P4) */
     null, ...dbImportItems(d),
@@ -9217,7 +9275,7 @@ function renderProps(){
   fl.sort((a, b) => vI(a.id) - vI(b.id));
   const full = (p) => p.type === 'button' || p.type === 'formula' || (p.type === 'check' ? !!rv(p, r) : !isEmpty(p.sys === 'rowid' ? idText(p, r) : rv(p, r)));
   const showE = !!d.db.showEmpty, act = showE ? fl : fl.filter(full), emp = showE ? [] : fl.filter(p => !full(p));
-  const rowH = (p) => `<div class="pRow dr" data-k="${p.id}"><span class="hd pHd" title="Drag to change the field order (the DB Table's order too)">⠿</span><div class="pName">${picoH(p.type)} ${esc(p.name)}</div><div class="pVal cell ${p.type}${p.type === 'url' && !p.lnWrap ? ' lnClip' : ''}" data-p="${p.id}" tabindex="0"${p.look ? ` style="${esc(fieldLookCss(p))}"` : ''}>${(p.sys === 'rowid' ? esc(idText(p, r)) : valHTML(p, rv(p, r), r)) || '<span class="muted">Empty</span>'}</div>${p.type === 'url' && rv(p, r) ? `<span class="lnCtl"><button class="plain" data-lnname="${p.id}" title="Edit this link: its short name (shown instead of the long address) and the web address">✎ Edit</button><button class="plain" data-lnwrap="${p.id}" title="${p.lnWrap ? 'Wrapped: the whole address shows. Tap to Clip it to one line' : 'Clipped: one line. Tap to Wrap (show the whole address)'}">${p.lnWrap ? '⇥' : '↵'}</button></span>` : ''}</div>`;
+  const rowH = (p) => `<div class="pRow dr${p.type === 'place' && rv(p, r) ? ' hasMap' : ''}" data-k="${p.id}"><span class="hd pHd" title="Drag to change the field order (the DB Table's order too)">⠿</span><div class="pName">${picoH(p.type)} ${esc(p.name)}</div><div class="pVal cell ${p.type}${p.type === 'url' && !p.lnWrap ? ' lnClip' : ''}" data-p="${p.id}" tabindex="0"${p.look ? ` style="${esc(fieldLookCss(p))}"` : ''}>${(p.sys === 'rowid' ? esc(idText(p, r)) : valHTML(p, rv(p, r), r)) || '<span class="muted">Empty</span>'}</div>${p.type === 'place' && rv(p, r) ? placeMapHTML(rv(p, r)) : ''}${p.type === 'url' && rv(p, r) ? `<span class="lnCtl"><button class="plain" data-lnname="${p.id}" title="Edit this link: its short name (shown instead of the long address) and the web address">✎ Edit</button><button class="plain" data-lnwrap="${p.id}" title="${p.lnWrap ? 'Wrapped: the whole address shows. Tap to Clip it to one line' : 'Clipped: one line. Tap to Wrap (show the whole address)'}">${p.lnWrap ? '⇥' : '↵'}</button></span>` : ''}</div>`;
   const cAt = !covOn ? -1 : !d.db.coverBefore ? 0 : d.db.coverBefore === '__end' ? act.length : Math.max(0, act.findIndex(p => p.id === d.db.coverBefore));
   host.innerHTML = `<div class="pIn">in <a data-open="${d.id}">${iconHTML(d)} ${esc(titleOf(d))}</a></div>
     <div class="pList"${d.db.thumbW ? ` style="--thW:${d.db.thumbW}px"` : ''}>${act.map((p, i) => `${i === cAt ? covHTML : ''}${rowH(p)}`).join('')}${cAt === act.length ? covHTML : ''}</div>
@@ -9252,6 +9310,8 @@ function renderProps(){
     }
     if (e.target.closest('[data-act="addField"]')) { if (!lockedNow()) fieldsDialog(d, { addNew: true }); return; }   /* W07f (CX-46: 2.4.2) */
     if (e.target.closest('[data-act="empTog"]')) { pEmpOpen = !pEmpOpen; renderProps(); return; }
+    { const ms = e.target.closest('[data-act="mapShow"]'); if (ms) { const box = ms.closest('.pMap'); box.innerHTML = `<iframe src="${esc(mapSrc(box.dataset.a))}" loading="lazy" referrerpolicy="no-referrer" title="Map"></iframe>`; return; } }   /* W07g (CX-47: 5.3.1) */
+    if (e.target.closest('[data-act="mapAlways"]')) { if (settings.mapsOn) delete settings.mapsOn; else settings.mapsOn = true; saveSettings(); renderProps(); return; }
     if (e.target.closest('[data-act="empAlways"]')) { if (d.db.showEmpty) delete d.db.showEmpty; else d.db.showEmpty = true; await saveDb(d); renderProps(); return; }
     if (e.target.closest('[data-act="addSub"]')) { const k = await addRow(d, r.id, false); openPage(k.id).then(() => $('#pageTitle').focus()); return; }
     const pv = e.target.closest('.pVal'); if (pv) { if (lockedNow()) return; const p = propOf(d, pv.dataset.p); if (p) editValue(d, p, r, pv, renderProps); }
@@ -10472,6 +10532,107 @@ function clipSettingsHTML(){
 }
 /* ================= W07c (CX-40 P1 + P1.1) — the toolbar in clusters: ⋯ at its right end → ⚙ Configure this menu… (show / hide, order by ⠿,
    separators, each cluster in full or folded into one ▾ button) with a LIVE PREVIEW that applies only on Save; and Wrap / One line ================= */
+/* ================= W07g (CX-47: C5.1) — ⌘ Find anything (Ctrl+K): every page and record by name, and every APP MENU and PAGE / RECORD MENU command ================= */
+function palCmds(){
+  const out = [{ t: 'Today\'s daily note', ic: '📅', m: 'CORTEX', fn: () => dailyNote() }, { t: 'Page outline: show / hide', ic: '☰', m: 'CORTEX', fn: () => olToggle() }, { t: 'New page (top level)', ic: '＋', m: 'CORTEX', fn: () => addPage(null) }];
+  menuCapture = [];
+  try { $('#moreBtn').onclick({ currentTarget: $('#moreBtn') }); if (live(pages.get(currentId))) pageFullMenu($('#moreBtn')); } catch (err) { console.warn(err); }
+  const cap = menuCapture; menuCapture = null;
+  for (const { entries, opt } of cap) {
+    const nm = ((MENU_NAMES[opt.name] || [])[0] || 'MENU').replace(/ MENU$/, '');
+    const walk = (list, pre, n) => { for (const e of list) { if (!e || e.h || e.k === 'palette') continue; if (e.sub) { if (n < 2) { try { walk(e.sub(), pre + e.t + ' › ', n + 1); } catch {} } } else if (e.fn) out.push({ t: pre + e.t, ic: e.ic || '', m: nm, fn: e.fn }); } };
+    walk(entries, '', 0);
+  }
+  return out;
+}
+function cmdPalette(){
+  const cmds = palCmds(), pg = [...pages.values()].filter(p => live(p) && !p.tmp);
+  const path = (p) => ancestors(p.id).map(titleOf).join(' › ');
+  modal(`<h3>⌘ Find anything <span class="muted small">(Ctrl+K)</span></h3>
+    <input type="search" id="palQ" placeholder="🔍 A page, a record or a command (? * &quot;quotes&quot;)" autocomplete="off" style="width:100%;font-size:17px">
+    <div id="palList" class="palList"></div>
+    <p class="small muted" style="margin:4px 0 0">↑ ↓ choose · Enter: go · Ctrl+Enter: a page in a new tab · Esc: close</p>`);
+  const q = $('#palQ'), box = $('#palList'); let hits = [], on = 0;
+  const draw = () => {
+    const s = q.value.trim(), res = s ? toRegex(s) : []; q.classList.toggle('active', !!s);
+    const ok = (t) => res.every(r => r.test(t));
+    const P = (s ? pg.filter(p => ok(titleOf(p))) : pg.slice()).sort((a, b) => { const sa = s && titleOf(a).toLowerCase().startsWith(s.toLowerCase()) ? 0 : 1, sb = s && titleOf(b).toLowerCase().startsWith(s.toLowerCase()) ? 0 : 1; return sa - sb || (b.updated || 0) - (a.updated || 0); }).slice(0, s ? 40 : 12);
+    const C = (s ? cmds.filter(c => ok(c.t)) : cmds.slice(0, 3)).slice(0, 30);
+    hits = [...C.map(c => ({ c })), ...P.map(p => ({ p }))]; on = Math.min(on, Math.max(0, hits.length - 1));
+    const row = (h, i) => h.c ? `<button class="palI${i === on ? ' on' : ''}" data-i="${i}"><span class="palIc">${esc(h.c.ic)}</span><span class="palT">${s ? markRes(h.c.t, res) : esc(h.c.t)}</span><span class="palM">${esc(h.c.m)}</span></button>`
+      : `<button class="palI${i === on ? ' on' : ''}" data-i="${i}"><span class="palIc">${iconHTML(h.p)}</span><span class="palT">${s ? markRes(titleOf(h.p), res) : esc(titleOf(h.p))}</span><span class="palM">${esc(h.p.rowOf ? 'record · ' + path(h.p) : path(h.p))}</span></button>`;
+    box.innerHTML = (C.length ? `<div class="palH">${s ? 'COMMANDS' : 'QUICK'}</div>` + C.map((c, i) => row(hits[i], i)).join('') : '') + (P.length ? `<div class="palH">${s ? 'PAGES AND RECORDS' : 'RECENTLY CHANGED'}</div>` + P.map((p, i) => row(hits[C.length + i], C.length + i)).join('') : '') || '<div class="muted small" style="padding:6px 8px">Nothing matches.</div>';
+  };
+  const go = (i, tab) => { const h = hits[i]; if (!h) return; closeModal(); if (h.c) setTimeout(() => h.c.fn(), 0); else if (tab) openInNewTab(h.p.id); else openPage(h.p.id); };
+  q.oninput = () => { on = 0; draw(); };
+  q.onkeydown = (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); on = Math.max(0, Math.min(hits.length - 1, on + (e.key === 'ArrowDown' ? 1 : -1))); draw(); box.querySelector('.palI.on')?.scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'Enter') { e.preventDefault(); go(on, e.ctrlKey || e.metaKey); }
+  };
+  box.onmousedown = (e) => e.preventDefault();
+  box.onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i, e.ctrlKey || e.metaKey); };
+  draw(); setTimeout(() => q.focus(), 0);
+}
+document.addEventListener('keydown', (e) => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'k') return;
+  if ($('#modal').classList.contains('show') && !$('#palQ')) return;
+  e.preventDefault(); e.stopPropagation(); if ($('#palQ')) { closeModal(); return; } cmdPalette();
+}, true);
+/* W07g (CX-47: C5.3) — 📅 Today's daily note: a page named with today's date inside the page "Journal" (made the first time); the newest day is at the top */
+async function dailyNote(){
+  const iso = todayIso(), t = `${iso} · ${new Date().toLocaleDateString('en-US', { weekday: 'long' })}`;
+  let j = pages.get(settings.journalId), ch = [];
+  if (!live(j) || j.rowOf || isDb(j)) {
+    j = kids(null).find(p => !isDb(p) && (p.title || '').trim() === 'Journal');
+    if (!j) { j = makePage(null, 'Journal'); j.icon = '📅'; ch.push(j); }
+    settings.journalId = j.id; saveSettings();
+  }
+  const sib = kids(j.id); let p = sib.find(x => (x.title || '').startsWith(iso));
+  if (!p) { p = makePage(j.id, t); p.icon = '🗓️'; p.order = sib.length ? sib[0].order - 1 : 0; ch.push(p); if (!j.open) { j.open = true; ch.push(j); } }
+  if (ch.length) await savePages(ch);
+  await openPage(p.id); closeSidebar();
+  if (ch.includes(p)) toast(`📅 Today's note is ready (in “${titleOf(j)}”).`, 3000);
+}
+/* W07g (CX-47: C5.5) — ☰ PAGE OUTLINE: a sub-panel at the foot of the side panel (▸ / ▾). It lists every top-level block of the page you have open,
+   like a table of contents: headings, text, lists, toggles, DB Tables, tables, pictures… Tap a line to go to that block. It uses the side panel's own room. */
+let olT = 0;
+function olSched(){ clearTimeout(olT); olT = setTimeout(olDraw, 350); }
+function olToggle(force){ settings.olOpen = force != null ? !!force : !settings.olOpen; if (!settings.olOpen) delete settings.olOpen; saveSettings(); olDraw(); if (settings.olOpen && innerWidth < 900) $('#sidebar').classList.add('open'); }
+function olItem(n){
+  const ty = n.type.name, tx = (s) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 90), first = () => { const c = n.firstChild; return tx(!c ? '' : c.firstChild && !c.firstChild.isText ? c.firstChild.textContent : c.textContent); };   /* a list item's own line, not its nested items */
+  switch (ty) {
+    case 'paragraph': { const s = tx(n.textContent); return s ? ['¶', s] : null; }
+    case 'heading': return ['H' + (n.attrs.level || 1), tx(n.textContent) || '(empty heading)', 'olH'];
+    case 'bulletList': return ['•', first() + (n.childCount > 1 ? ` (+${n.childCount - 1})` : '')];
+    case 'orderedList': return ['1.', first() + (n.childCount > 1 ? ` (+${n.childCount - 1})` : '')];
+    case 'taskList': return ['☐', first() + (n.childCount > 1 ? ` (+${n.childCount - 1})` : '')];
+    case 'details': return ['▸', first() || 'Toggle list'];
+    case 'linkedBlock': { const d = pages.get(n.attrs.lp); return n.attrs.lb ? ['⧉', 'Linked block' + (d ? ' from ' + titleOf(d) : '')] : ['🗃', d ? (d.db && d.db.name) || titleOf(d) : 'DB Table']; }
+    case 'table': { const h = []; if (n.firstChild) n.firstChild.forEach(c => h.push(tx(c.textContent))); return ['▦', 'Table: ' + (h.filter(Boolean).join(' · ') || '(empty)')]; }
+    case 'blockquote': return ['❝', tx(n.textContent) || 'Quote'];
+    case 'codeBlock': return ['‹›', tx(n.textContent) || 'Code'];
+    case 'horizontalRule': return ['―', 'Divider'];
+    case 'image': return ['🖼', 'Picture'];
+    default: { const s = tx(n.textContent); return [ty === 'callout' ? '💡' : '▪', s || ty.replace(/([A-Z])/g, ' $1').toLowerCase()]; }
+  }
+}
+function olDraw(){
+  const sec = $('#olSec'), box = $('#olList'); if (!sec) return; const open = !!settings.olOpen;
+  sec.classList.toggle('open', open); $('#olHead').textContent = (open ? '▾' : '▸') + ' PAGE OUTLINE';
+  if (!open) { box.innerHTML = ''; return; }
+  if (!editor || editor.isDestroyed || !live(pages.get(currentId)) || !$('#pageView').classList.contains('show')) { box.innerHTML = '<div class="muted small olNone">Open a page to see its outline.</div>'; return; }
+  const out = []; editor.state.doc.forEach((n, off) => { const it = olItem(n); if (it) out.push(`<button class="olI ${it[2] || ''}" data-pos="${off}" title="${esc(it[1])}"><span class="olIc">${esc(it[0])}</span><span class="olT">${esc(it[1])}</span></button>`); });
+  box.innerHTML = out.join('') || '<div class="muted small olNone">This page has no blocks yet.</div>';
+}
+$('#olHead').onclick = () => olToggle();
+$('#olList').onclick = (e) => {
+  const b = e.target.closest('[data-pos]'); if (!b || !editor || editor.isDestroyed) return; const pos = +b.dataset.pos;
+  let dom = null; try { dom = editor.view.nodeDOM(pos); } catch {} if (!dom || !dom.scrollIntoView) return;
+  if (innerWidth < 900) closeSidebar();
+  dom.scrollIntoView({ block: 'start', behavior: 'smooth' }); dom.classList.add('olFlash'); setTimeout(() => dom.classList.remove('olFlash'), 1400);
+};
+$('#dailyBtn').onclick = () => dailyNote();
+olDraw();
 const TB_CL = [
   ['nav', '← → Back / Forward (pages)', '← →', ['#navBack', '#navFwd']],
   ['undo', '↶ ↷ Undo / Redo', '↶ ↷', ['[data-cmd="undo"]', '[data-cmd="redo"]']],
@@ -10797,6 +10958,11 @@ async function aboutDialog(){
         <li>👁 Only ticked (selection bar, W07b): shows only the ticked records; a ticked sub-item shows under its parent (dimmed when the parent is not ticked). Search and filters are set aside while it is on (green). Tap it again, or clear the selection, to see every record. Tip: ☑ a parent → ☑＋ Their sub-items → 👁 Only ticked shows just that family.</li>
         <li>LEVEL filter, two more choices (W07b): All sub-items (every level) and Parents with all their sub-items (every level), after the numbered levels.</li>
         <li>☑ Checkbox fields sort TICKED first on the first sort (▲); tap again (▼) for unticked first (W07b).</li>
+        <li>⌘ Find anything (W07g): Ctrl+K (or APP MENU → Find anything…) — type part of a page's or record's name, or of a command from the APP MENU or PAGE / RECORD MENU; ↑ ↓ and Enter (Ctrl+Enter: a new tab).</li>
+        <li>📅 Today's daily note (W07g): 📅 at the top of the side panel (or the APP MENU) opens today's page inside “Journal” (made the first time); the newest day is at the top.</li>
+        <li>☰ PAGE OUTLINE (W07g): ▸ PAGE OUTLINE at the foot of the side panel lists every top-level block of the open page (headings, text, lists, toggles, DB Tables…). Tap a line to go there.</li>
+        <li>DB Tables (W07g): ▭ One line per row is also in the DB TITLE MENU and every COLUMN MENU. Scrolled far to the right? The ⠿ ☐ column stays at the left edge with a green ↗ that opens the record. Views: drag a view tab (DT) or ⠿ in the full-screen 👁 Views list; full screen says Move it up / down.</li>
+        <li>📍 Place (W07g): an open record shows 🗺 Show the map here (or Always show maps). Email, Phone and Place type in black boxes.</li>
         <li>Menu names (W07f): every ⋯ menu shows its name in orange at the top and in its tip — APP MENU (top right), TOOLBAR MENU, PAGE MENU, RECORD MENU (an open record's ⋯), DB TITLE MENU, DB BLOCK MENU (⠿ left of a DB Table in a page), VIEW MENU, DB TABLE MENU (⋯ next to Filter), COLUMN MENU, ROW MENU (a record's ⋯ in its row). The APP MENU now holds app-wide items only; Rename, Open in a new tab, photos and pictures moved to the PAGE MENU.</li>
         <li>New field types (W07f): ✉ Email and ☎ Phone (several per record, each with a label such as Work or Mobile; ＋ Custom label…), 📍 Place (🗺 opens a map on tap), ▶ Button (one tap: tick a Checkbox, set a Date to today, open a Web link or set a Select). 🕓 Created time, 🕓 Last edited time and #️⃣ ID are built in: picking one shows that field.</li>
         <li>⇉ Merge into another Cortex DB Table (W07f): DB TABLE MENU → match the fields → the records join the other DB Table. Steps: ⚙ Settings → Help · Merging DB Tables.</li>
