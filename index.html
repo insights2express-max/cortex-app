@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W07d</title>
+<title>Cortex W07e</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -305,7 +305,18 @@ td.cell[style*="text-align"] .tcell .tt, td.cell[style*="text-align"] .num{text-
 #fontList .fi{padding:5px 8px;border-radius:5px;cursor:pointer;font-size:calc(16px*var(--ui-k,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fontList .fi:hover,#fontList .fi.cur{background:var(--hover)}
 #fontList .note{font-size:calc(12px*var(--ui-k,1));color:var(--muted);padding:4px 8px}
-#colorPop{width:262px}
+#colorPop{width:262px;z-index:96}   /* W07e (CX-45: 5.1.1) — above the Aa Typography panel (90) and the font list (92) */
+#colorPop[data-for="tint"]{width:min(310px,calc(100vw - 16px));max-height:calc(100vh - 16px);box-sizing:border-box;padding:0}#colorPop[data-for="tint"].show{display:flex;flex-direction:column}
+#colorPop .teBody{flex:1;min-height:0;overflow:auto;padding:8px}
+#colorPop .teHead{display:flex;align-items:center;gap:6px;margin:-2px 0 6px;position:sticky;top:-8px;background:var(--panel);z-index:2;padding-top:2px}#colorPop .teHead h4{margin:0;flex:1}
+#colorPop .pGrip{cursor:move;touch-action:none;user-select:none;font-size:16px;padding:0 4px;color:var(--muted);border-radius:4px}#colorPop .pGrip:hover{background:var(--green);color:#000}
+#colorPop .teX{border:0;background:transparent;padding:0 6px;font-size:15px;cursor:pointer;color:inherit}
+#colorPop .teL{border:1px solid var(--line);border-radius:8px;padding:2px 8px 6px;margin-top:6px}#colorPop .teL .row{margin-top:4px}#colorPop .teL.tgt{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}#colorPop .teL.off .row+.row{opacity:.45}
+#colorPop .teN{font-weight:700;min-width:62px;display:inline-flex;align-items:center;gap:4px}#colorPop .teL input[type=range]{width:120px;vertical-align:middle}
+#colorPop .teSw{width:30px;height:22px;min-height:0;padding:0;border-radius:5px;border:1px solid rgba(128,128,128,.6);font-size:10px;color:var(--muted);margin-left:auto}#colorPop .teSw.cur{outline:3px solid var(--green);outline-offset:1px}
+#colorPop .teFor{margin:6px 0 4px}#colorPop .teDirty{color:#000;font-weight:400}#colorPop .teBtns{position:sticky;bottom:-8px;background:var(--panel);padding:6px 0 2px}
+#colorPop .pRz{position:absolute;width:16px;height:16px;z-index:3;touch-action:none}#colorPop .pRz[data-c="nw"]{left:-3px;top:-3px;cursor:nwse-resize;border-left:3px solid var(--muted);border-top:3px solid var(--muted)}#colorPop .pRz[data-c="ne"]{right:-3px;top:-3px;cursor:nesw-resize;border-right:3px solid var(--muted);border-top:3px solid var(--muted)}#colorPop .pRz[data-c="sw"]{left:-3px;bottom:-3px;cursor:nesw-resize;border-left:3px solid var(--muted);border-bottom:3px solid var(--muted)}#colorPop .pRz[data-c="se"]{right:-3px;bottom:-3px;cursor:nwse-resize;border-right:3px solid var(--muted);border-bottom:3px solid var(--muted)}#colorPop .pRz:hover{border-color:var(--green)}
+@media (pointer:coarse){#colorPop .pRz{width:26px;height:26px}#colorPop .pGrip{font-size:20px;padding:2px 8px}}
 #colorPop .sw,.swr{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
 #colorPop .sw button,.swr button{width:21px;height:21px;min-height:0;padding:0;border-radius:4px;border:1px solid rgba(128,128,128,.4)}
 #colorPop .row{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
@@ -649,6 +660,9 @@ body.rowDragging,body.rowDragging *{cursor:grabbing!important;user-select:none}
 #pageBar button{min-height:32px;height:32px;padding:0 9px;border:0;background:transparent;font-size:calc(17px*var(--ui-k,1));border-radius:6px}
 #pageBar button:hover{background:var(--hover)}
 #pageBar button.on{background:var(--green);color:#000}
+#menuPop .mFav{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:6px 10px;margin:2px 0 4px;font-weight:600;cursor:pointer;color:inherit}#menuPop .mFav:hover{background:var(--hover)}#menuPop .mFavS{font-size:calc(19px*var(--ui-k,1));line-height:1;color:#f5b301}
+#pageBar .pbGrp{display:inline-flex;align-items:center;gap:1px;border:1.5px solid #8a8f98;border-radius:9px;padding:1px 2px}
+#pageBar .pbStar{font-size:calc(25.5px*var(--ui-k,1));line-height:1;padding:0 6px}#pageBar .pbStar.fav{color:#f5b301}
 #tbDel:disabled{opacity:.35}
 body.present #topbar,body.present #sidebar,body.present #toolbar,body.present #tabBar,body.present #pageBar,body.present #blockHandle{display:none!important}
 body.present .paper{font-size:1.18em}
@@ -856,6 +870,9 @@ td.cell.roll{position:relative}
 .clWeb{border:1px dashed var(--line);border-radius:8px;padding:6px 8px;margin:6px 0}
 .clWeb .tog{display:inline-flex;gap:4px;align-items:center;margin-left:6px}
 .clOpera{background:#fff3cd;color:#000;border-radius:6px;padding:6px 8px}
+.pico{width:1em;height:1em;vertical-align:-.15em;display:inline-block}
+.clOperaSteps>summary{cursor:pointer;margin:6px 0}.clSteps{margin:4px 0;padding-left:22px}.clSteps li{margin:8px 0}.clSteps li>div{margin-bottom:4px}
+.clPic{display:block;width:180px;max-width:100%;height:auto;cursor:zoom-in;border-radius:8px;transition:width .15s}.clPic.big{width:100%;cursor:zoom-out}
 .clOperaSteps{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:8px 0}
 .imgBox{position:relative;display:block}
 .zoomB{position:absolute;top:3px;right:3px;padding:0 5px;min-height:0;font-size:calc(12px*var(--ui-k,1));line-height:1.6;border-radius:5px;background:rgba(255,255,255,.9);color:#000;border:1px solid #999;opacity:0;cursor:zoom-in}
@@ -1004,7 +1021,7 @@ details.stG[open]{padding-bottom:8px}
 .trTop h2 .cntPill{font-size:calc(13px*var(--ui-k,1));vertical-align:middle;margin-left:6px}
 #icTint{box-shadow:inset 0 -4px 0 var(--tc)}
 .cpFx{margin:0 0 8px;border:1px solid var(--line);border-radius:8px;padding:4px 6px}.cpFx>summary{cursor:pointer;list-style:none}.cpFx[open]>summary b{color:var(--green)}.cpFx .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:5px 0}
-.fxSlot{min-width:30px;font-weight:700;border:2px solid var(--line)}.fxSlot.on{outline:3px solid var(--green);outline-offset:1px}.fxSw button{width:20px;height:20px}
+.fxSlot{min-width:30px;font-weight:700;border:2px solid var(--line)}.fxSlot.on{outline:3px solid var(--green);outline-offset:1px}.fxGrid button{width:20px;height:20px}
 #fxPrev{padding:3px 14px;font-weight:600}.tnRow{display:flex;gap:6px;align-items:center;margin:4px 0}.tnRow button.on{background:var(--green);color:#000;font-weight:700}   /* CX-33 add. 1.5 — the tint in use shows as a stripe */
 .dbEmbed .deIc{cursor:pointer;border-radius:6px;padding:1px 2px}@media (hover:hover){.dbEmbed .deIc:hover{outline:2px solid var(--green)}}
 #mrList .mrG{border:1px solid var(--line);border-radius:8px;margin:0 0 6px;background:var(--panel)}
@@ -1097,7 +1114,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07d</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07e</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sidePin" class="plain" title="📌 Lock the side panel open (it stays open after you open a page)">📌</button>
@@ -1238,7 +1255,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W07d'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W07e'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1612,44 +1629,137 @@ function refHTML(r){
 const tintDone = new Set();
 /* W07c (CX-41 add. 1.3.1.1) — a tint can carry its Strength (0–100 %) and Mode: "#rrggbb~60~r". Plain "#rrggbb" = Tint at 100 % (as before).
    Mode t = Tint (the color's hue, the icon's own lightness) · r = Recolor (multiply: light parts take the color, lines stay dark) · s = Solid (the whole shape) */
-/* W07d (CX-44: 5.2.2–5.2.4) — Strength reaches 1.5 × the old full effect (the slider stays 0–100 %; about 67 % = the old 100 %) ·
-   two more modes: g = Glow (colored light around the edge; "~d" = how far it reaches, 0–100) · d = 3D (the icon stands out; Strength = depth) */
-function tintParse(t){ const [hex, s, m, dd] = String(t || '').split('~'); return { hex: /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : '', s: s == null || s === '' || !isFinite(+s) ? 100 : Math.max(0, Math.min(100, +s)), m: ['t', 'r', 's', 'g', 'd'].includes(m) ? m : 't', d: dd == null || dd === '' || !isFinite(+dd) ? 40 : Math.max(0, Math.min(100, +dd)) }; }
-const tintJoin = (hex, T) => !hex ? '' : (T.s === 100 && T.m === 't') ? hex : `${hex}~${T.s}~${T.m}${T.m === 'g' ? '~' + T.d : ''}`;
+/* W07e (CX-45: 4.2.1, 4.4.1) — a tint holds up to three layers at once: Color (Tint / Recolor / Solid, Strength up to 1.5 × the old full effect),
+   ✺ Glow (its own color, Brightness, Distance) and ⬙ 3D (Depth; side walls in its own color, or in the icon's own colors when none is picked).
+   Stored as "#hex~S~m" + "~g:#hex:B:D" + "~d:#hex:S" (m: t / r / s, or n = no color layer). Older "#hex", "#hex~S~m" and "#hex~S~g~D" still read. */
+function tintParse(t){
+  const P = String(t || '').split('~'), hx = (x) => /^#[0-9a-f]{6}$/i.test(x || '') ? x : '', num = (x, d) => x == null || x === '' || !isFinite(+x) ? d : Math.max(0, Math.min(100, +x));
+  const T = { hex: hx(P[0]), s: num(P[1], 100), m: ['t', 'r', 's', 'n'].includes(P[2]) ? P[2] : 't', g: null, d3: null };
+  if (P[2] === 'g') { T.g = { c: T.hex || '#ffffff', b: T.s, d: num(P[3], 40) }; T.hex = ''; T.m = 'n'; T.s = 100; }
+  else if (P[2] === 'd') { T.d3 = { c: T.hex, s: T.s }; T.hex = ''; T.m = 'n'; T.s = 100; }
+  for (const x of P.slice(3)) { const q = x.split(':'); if (q[0] === 'g') T.g = { c: hx(q[1]) || '#ffffff', b: num(q[2], 80), d: num(q[3], 40) }; else if (q[0] === 'd') T.d3 = { c: hx(q[1]), s: num(q[2], 50) }; }
+  if (!T.hex) T.m = 'n';
+  return T;
+}
+function tintJoin(hex, T){
+  if (T === undefined && hex && typeof hex === 'object') { T = hex; hex = T.hex; }
+  const base = hex && T.m !== 'n';
+  if (!base && !T.g && !T.d3) return '';
+  if (base && !T.g && !T.d3 && T.s === 100 && T.m === 't') return hex;
+  return `${base ? hex : ''}~${T.s}~${base ? T.m : 'n'}${T.g ? `~g:${T.g.c}:${T.g.b}:${T.g.d}` : ''}${T.d3 ? `~d:${T.d3.c || ''}:${T.d3.s}` : ''}`;
+}
+const tintMain = (t) => { const T = tintParse(t); return T.hex || (T.g && T.g.c) || (T.d3 && T.d3.c) || (T.d3 ? '#888888' : ''); };   /* the color a 🎨 button shows */
 function tintFilter(tint){
-  const T = tintParse(tint), k = T.hex.replace('#', '').toLowerCase(); if (!k) return '';
-  const id = 'cxT' + k + (T.m === 't' && T.s === 100 ? 'x' : T.m + T.s + (T.m === 'g' ? 'd' + T.d : ''));
+  const T = tintParse(tint); if (!T.hex && !T.g && !T.d3) return '';
+  const id = 'cxT' + tintJoin(T).replace(/[^a-z0-9]/gi, '_');
   if (!tintDone.has(id)) {
     let svg = document.getElementById('cxTints');
     if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'cxTints'; svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.style.position = 'absolute'; svg.setAttribute('aria-hidden', 'true'); document.body.appendChild(svg); }
-    const S = T.s / 100; let body, region = '';
-    if (T.m === 'g') {   /* Glow: a blurred, colored copy of the shape behind the icon (sizes are shares of the icon's own size, so it fits every icon size) */
-      const sd = (0.02 + T.d / 100 * 0.16).toFixed(3), a = (S * 3).toFixed(2);
-      region = ' x="-60%" y="-60%" width="220%" height="220%" primitiveUnits="objectBoundingBox"';
-      body = `<feGaussianBlur in="SourceAlpha" stdDeviation="${sd}" result="b"/><feFlood flood-color="#${k}" result="c"/><feComposite in="c" in2="b" operator="in" result="g0"/><feComponentTransfer in="g0" result="g"><feFuncA type="linear" slope="${a}"/></feComponentTransfer><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>`;
-    } else if (T.m === 'd') {   /* 3D: side walls in a darker copy of the color, stepped down-right, a soft shadow, and light on the top-left edges */
-      const dep = 0.01 + S * 0.09, n = 6, st = dep / n;
-      region = ' x="-20%" y="-20%" width="150%" height="150%" primitiveUnits="objectBoundingBox"';
-      const steps = Array.from({ length: n }, (_, i) => `<feOffset in="side" dx="${(st * (i + 1)).toFixed(4)}" dy="${(st * (i + 1)).toFixed(4)}" result="o${i}"/>`).join('');
-      body = `<feFlood flood-color="#${k}" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in" result="c1"/><feComponentTransfer in="c1" result="side"><feFuncR type="linear" slope="0.55"/><feFuncG type="linear" slope="0.55"/><feFuncB type="linear" slope="0.55"/></feComponentTransfer>${steps}
-        <feGaussianBlur in="SourceAlpha" stdDeviation="${(dep * 0.6).toFixed(4)}" result="sb"/><feOffset in="sb" dx="${(dep * 1.3).toFixed(4)}" dy="${(dep * 1.5).toFixed(4)}" result="sh0"/><feComponentTransfer in="sh0" result="sh"><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
-        <feGaussianBlur in="SourceAlpha" stdDeviation="0.02" result="ab"/><feSpecularLighting in="ab" surfaceScale="3" specularConstant="0.7" specularExponent="18" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3="${(0.25 + S * 0.35).toFixed(2)}" k4="0" result="top"/>
-        <feMerge><feMergeNode in="sh"/>${Array.from({ length: n }, (_, i) => `<feMergeNode in="o${n - 1 - i}"/>`).join('')}<feMergeNode in="top"/></feMerge>`;
-    } else {
-      const B = S * 1.5;   /* up to 1.5 × the old full strength */
-      const fx = T.m === 's' ? `<feComposite in="c" in2="SourceGraphic" operator="in" result="e"/>` : `<feBlend in="c" in2="SourceGraphic" mode="${T.m === 'r' ? 'multiply' : 'color'}" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in" result="e"/>`;
-      if (T.m === 's' || B <= 1) body = `<feFlood flood-color="#${k}" result="c"/>${fx}${T.m === 's' ? (S >= 1 ? '' : `<feComposite in="e" in2="SourceGraphic" operator="arithmetic" k1="0" k2="${S}" k3="${1 - S}" k4="0"/>`) : B >= 1 ? '' : `<feComposite in="e" in2="SourceGraphic" operator="arithmetic" k1="0" k2="${B.toFixed(3)}" k3="${(1 - B).toFixed(3)}" k4="0"/>`}`;
-      else {   /* past the old full strength: toward a deeper version (the color laid over once more, multiplied), still keeping the icon's shading */
-        const x = ((B - 1) * 2).toFixed(3);
-        body = `<feFlood flood-color="#${k}" result="c"/>${fx}<feBlend in="c" in2="e" mode="multiply" result="m2"/><feComposite in="m2" in2="SourceGraphic" operator="in" result="e2"/><feComposite in="e2" in2="e" operator="arithmetic" k1="0" k2="${x}" k3="${(1 - x).toFixed(3)}" k4="0"/>`;
-      }
+    let body = '', out = 'SourceGraphic';
+    if (T.hex && T.m !== 'n') {   /* Color layer */
+      const k = T.hex, S = T.s / 100;
+      body += `<feFlood flood-color="${k}" result="c"/>` + (T.m === 's' ? `<feComposite in="c" in2="SourceGraphic" operator="in" result="e"/>` : `<feBlend in="c" in2="SourceGraphic" mode="${T.m === 'r' ? 'multiply' : 'color'}" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in" result="e"/>`);
+      const B = T.m === 's' ? Math.min(1, S) : S * 1.5;   /* up to 1.5 × the old full strength */
+      if (B <= 1) body += `<feComposite in="e" in2="SourceGraphic" operator="arithmetic" k1="0" k2="${B.toFixed(3)}" k3="${(1 - B).toFixed(3)}" k4="0" result="bs"/>`;
+      else { const x = ((B - 1) * 2).toFixed(3); body += `<feBlend in="c" in2="e" mode="multiply" result="m2"/><feComposite in="m2" in2="SourceGraphic" operator="in" result="e2"/><feComposite in="e2" in2="e" operator="arithmetic" k1="0" k2="${x}" k3="${(1 - x).toFixed(3)}" k4="0" result="bs"/>`; }
+      out = 'bs';
     }
+    if (T.d3) {   /* 3D layer: side walls stepped down-right, a soft shadow, light on the top-left edges */
+      const S = T.d3.s / 100, dep = 0.01 + S * 0.09, n = 6, st = dep / n;
+      body += T.d3.c ? `<feFlood flood-color="${T.d3.c}" result="c3"/><feComposite in="c3" in2="SourceAlpha" operator="in" result="c31"/><feComponentTransfer in="c31" result="side"><feFuncR type="linear" slope="0.55"/><feFuncG type="linear" slope="0.55"/><feFuncB type="linear" slope="0.55"/></feComponentTransfer>`
+        : `<feComponentTransfer in="${out}" result="side"><feFuncR type="linear" slope="0.5"/><feFuncG type="linear" slope="0.5"/><feFuncB type="linear" slope="0.5"/></feComponentTransfer>`;
+      body += Array.from({ length: n }, (_, i) => `<feOffset in="side" dx="${(st * (i + 1)).toFixed(4)}" dy="${(st * (i + 1)).toFixed(4)}" result="o${i}"/>`).join('');
+      body += `<feGaussianBlur in="SourceAlpha" stdDeviation="${(dep * 0.6).toFixed(4)}" result="sb"/><feOffset in="sb" dx="${(dep * 1.3).toFixed(4)}" dy="${(dep * 1.5).toFixed(4)}" result="sh0"/><feComponentTransfer in="sh0" result="sh"><feFuncA type="linear" slope="0.45"/></feComponentTransfer>`;
+      body += `<feGaussianBlur in="SourceAlpha" stdDeviation="0.02" result="ab"/><feSpecularLighting in="ab" surfaceScale="3" specularConstant="0.7" specularExponent="18" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="${out}" in2="sp2" operator="arithmetic" k1="0" k2="1" k3="${(0.25 + S * 0.35).toFixed(2)}" k4="0" result="top"/>`;
+      body += `<feMerge result="b3"><feMergeNode in="sh"/>${Array.from({ length: n }, (_, i) => `<feMergeNode in="o${n - 1 - i}"/>`).join('')}<feMergeNode in="top"/></feMerge>`;
+      out = 'b3';
+    }
+    if (T.g) {   /* Glow layer: a blurred, colored copy of the shape behind everything */
+      const sd = (0.02 + T.g.d / 100 * 0.16).toFixed(3), a = (T.g.b / 100 * 3).toFixed(2);
+      body += `<feGaussianBlur in="${out}" stdDeviation="${sd}" result="gb"/><feFlood flood-color="${T.g.c}" result="gc"/><feComposite in="gc" in2="gb" operator="in" result="g0"/><feComponentTransfer in="g0" result="gl"><feFuncA type="linear" slope="${a}"/></feComponentTransfer><feMerge><feMergeNode in="gl"/><feMergeNode in="${out}"/></feMerge>`;
+    }
+    const region = T.g ? ' x="-60%" y="-60%" width="220%" height="220%" primitiveUnits="objectBoundingBox"' : T.d3 ? ' x="-20%" y="-20%" width="150%" height="150%" primitiveUnits="objectBoundingBox"' : '';
     svg.insertAdjacentHTML('beforeend', `<filter id="${id}" color-interpolation-filters="sRGB"${region}>${body}</filter>`);
     tintDone.add(id);
   }
   return `url(#${id})`;
 }
-/* W06u (CX-34: 8.2.2) — several icons, even the same one more than once, each with its own 🎨 tint (iconTints); an icon with no tint of its own takes the page's tint */
+/* W07e (CX-45: 4.1.1, 4.2.1, 4.4.2) — the 🎨 Tint window: Color, ✺ Glow and ⬙ 3D together. Changes show on the icon at once (a preview);
+   ✓ Apply keeps them (the window stays open); Close, Esc or a click outside without Apply puts the icon back. ⠿ moves it; its corners resize it. */
+function tintEditor(anchor, cur, onPick, title, preview){
+  const pop = $('#colorPop'); pop.dataset.for = 'tint';
+  const T = tintParse(cur); let applied = tintJoin(T), tgt = T.hex ? 'b' : T.g ? 'g' : T.d3 ? 'd' : 'b';
+  const recent = ls.get('cx-recent-tint', []);
+  const swHTML = (list) => list.map(c => `<button style="background:${c}" data-c="${c}" title="${c}"></button>`).join('');
+  pop.innerHTML = `<div class="teBody"><div class="teHead"><span class="pGrip" title="Drag to move this window">⠿</span><h4>${esc(title)}</h4><button class="teX" title="Close (without unapplied changes)">✕</button></div>
+    <div class="cpCur teCur"></div>
+    <div class="teL" data-l="b"><div class="row"><b class="teN">Color</b>${[['n', 'None', 'No color layer'], ['t', 'Tint', 'The color\u2019s hue; the icon keeps its own light and dark'], ['r', 'Recolor', 'Light parts take the color; lines stay dark'], ['s', 'Solid', 'The whole shape in the color']].map(([k, l, h]) => `<button data-tm="${k}" title="${h}">${l}</button>`).join('')}<button class="teSw" data-tg="b" title="Pick this layer's color in the swatches below"></button></div>
+      <div class="row"><label>Strength <input type="range" id="teS" min="0" max="100" step="5"></label><b id="teSv"></b></div></div>
+    <div class="teL" data-l="g"><div class="row"><label class="teN"><input type="checkbox" id="teG"> ✺ Glow</label><button class="teSw" data-tg="g" title="Pick the glow's color in the swatches below"></button></div>
+      <div class="row"><label>Brightness <input type="range" id="teGb" min="0" max="100" step="5"></label><b id="teGbv"></b></div>
+      <div class="row"><label>Distance <input type="range" id="teGd" min="0" max="100" step="5"></label><b id="teGdv"></b></div></div>
+    <div class="teL" data-l="d"><div class="row"><label class="teN"><input type="checkbox" id="teD"> ⬙ 3D</label><button class="teSw" data-tg="d" title="Pick the side walls' color in the swatches below"></button><button id="teDown" class="small" title="Side walls in a darker copy of the icon's own colors">Icon's colors</button></div>
+      <div class="row"><label>Depth <input type="range" id="teDs" min="0" max="100" step="5"></label><b id="teDsv"></b></div></div>
+    <div class="small muted teFor"></div>
+    <div class="sw">${swHTML(PALETTE)}</div>
+    ${recent.length ? `<h4 style="margin-top:8px">Recent</h4><div class="sw">${swHTML(recent)}</div>` : ''}
+    <div class="row"><label>Custom <input type="color" id="teCustom" value="#c0392b"></label><span style="flex:1"></span><button id="teNone" title="Take every tint layer off (then ✓ Apply)">✕ None</button></div>
+    <div class="row teBtns"><button id="teClose">Close</button><span style="flex:1"></span><button id="teOk" title="Keep these settings (the window stays open)">✓ Apply</button></div></div>
+    <div class="pRz" data-c="nw"></div><div class="pRz" data-c="ne"></div><div class="pRz" data-c="sw"></div><div class="pRz" data-c="se"></div>`;
+  const now = () => tintJoin(T);
+  const draw = () => {
+    const s = now(), dirty = s !== applied;
+    pop.querySelectorAll('[data-tm]').forEach(b => b.classList.toggle('on', b.dataset.tm === (T.hex ? T.m : 'n')));
+    const sw = (k, c, own) => { const b = pop.querySelector(`.teSw[data-tg="${k}"]`); b.style.background = c || 'transparent'; b.textContent = c ? '' : own ? 'icon' : '—'; b.classList.toggle('cur', tgt === k); };
+    sw('b', T.hex); sw('g', T.g && T.g.c); sw('d', T.d3 && T.d3.c, !!T.d3);
+    $('#teS').value = T.s; $('#teSv').textContent = T.s + ' %';
+    $('#teG').checked = !!T.g; $('#teGb').value = T.g ? T.g.b : 80; $('#teGbv').textContent = (T.g ? T.g.b : 80) + ' %'; $('#teGd').value = T.g ? T.g.d : 40; $('#teGdv').textContent = (T.g ? T.g.d : 40) + ' %';
+    $('#teD').checked = !!T.d3; $('#teDs').value = T.d3 ? T.d3.s : 50; $('#teDsv').textContent = (T.d3 ? T.d3.s : 50) + ' %';
+    pop.querySelectorAll('.teL').forEach(l => { l.classList.toggle('tgt', l.dataset.l === tgt); l.classList.toggle('off', l.dataset.l === 'b' ? !T.hex : l.dataset.l === 'g' ? !T.g : !T.d3); });
+    pop.querySelector('.teFor').textContent = `Swatches below color: ${tgt === 'b' ? 'Color' : tgt === 'g' ? '✺ Glow' : '⬙ 3D side walls'} (tap a layer's color box to switch).`;
+    const parts = [T.hex && T.m !== 'n' ? `${({ t: 'Tint', r: 'Recolor', s: 'Solid' })[T.m]} ${T.hex} ${T.s} %` : '', T.g ? `Glow ${T.g.c}` : '', T.d3 ? `3D ${T.d3.c || 'icon colors'}` : ''].filter(Boolean);
+    pop.querySelector('.teCur').innerHTML = (parts.length ? 'Now: ' + esc(parts.join(' · ')) : 'Now: none (the default)') + (dirty ? ' <span class="teDirty">· not applied yet</span>' : '');
+    $('#teOk').classList.toggle('on', dirty); $('#teOk').disabled = !dirty;
+    if (preview) preview(s);
+  };
+  const setColor = (c) => {
+    if (!c) return; ls.set('cx-recent-tint', [c, ...recent.filter(x => x !== c)].slice(0, 10));
+    if (tgt === 'b') { T.hex = c; if (T.m === 'n') T.m = 't'; } else if (tgt === 'g') T.g = { b: 80, d: 40, ...(T.g || {}), c }; else T.d3 = { s: 50, ...(T.d3 || {}), c };
+    draw();
+  };
+  pop.querySelectorAll('[data-tm]').forEach(b => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { tgt = 'b'; if (b.dataset.tm === 'n') { T.m = 'n'; T.hex = ''; } else { T.m = b.dataset.tm; if (!T.hex) T.hex = recent[0] || '#e53935'; } draw(); }; });
+  pop.querySelectorAll('.teSw').forEach(b => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { tgt = b.dataset.tg; if (tgt === 'g' && !T.g) T.g = { c: T.hex || '#ffd54f', b: 80, d: 40 }; if (tgt === 'd' && !T.d3) T.d3 = { c: '', s: 50 }; draw(); }; });
+  $('#teS').oninput = (e) => { T.s = +e.target.value; draw(); };
+  $('#teG').onchange = (e) => { T.g = e.target.checked ? { c: T.hex || '#ffd54f', b: 80, d: 40 } : null; tgt = T.g ? 'g' : tgt === 'g' ? 'b' : tgt; draw(); };
+  $('#teGb').oninput = (e) => { T.g = { c: T.hex || '#ffd54f', d: 40, ...(T.g || {}), b: +e.target.value }; draw(); };
+  $('#teGd').oninput = (e) => { T.g = { c: T.hex || '#ffd54f', b: 80, ...(T.g || {}), d: +e.target.value }; draw(); };
+  $('#teD').onchange = (e) => { T.d3 = e.target.checked ? { c: '', s: 50 } : null; tgt = T.d3 ? 'd' : tgt === 'd' ? 'b' : tgt; draw(); };   /* 3D works with no color picked: the icon's own colors, darker */
+  $('#teDs').oninput = (e) => { T.d3 = { c: '', ...(T.d3 || {}), s: +e.target.value }; draw(); };
+  $('#teDown').onclick = () => { T.d3 = { s: 50, ...(T.d3 || {}), c: '' }; tgt = 'd'; draw(); };
+  pop.querySelectorAll('.sw button[data-c]').forEach(b => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => setColor(b.dataset.c); });
+  $('#teCustom').oninput = (e) => setColor(e.target.value);
+  $('#teNone').onclick = () => { T.hex = ''; T.m = 'n'; T.g = null; T.d3 = null; tgt = 'b'; draw(); };
+  $('#teOk').onclick = () => { applied = now(); onPick(applied || null); draw(); };
+  pop._onClose = () => { if (preview && now() !== applied) preview(applied, true); };   /* not applied → the icon goes back */
+  $('#teClose').onclick = pop.querySelector('.teX').onclick = () => closePops();
+  placePop(pop, anchor); popFrame(pop);
+  draw();
+}
+/* W07e (CX-45: 4.1.1) — a pop-up window (🎨 colors) can be moved by its ⠿ and resized by its four corners, like the other windows */
+function popFrame(pop){
+  pop.querySelectorAll('.pGrip,.pRz').forEach(h => h.onpointerdown = (e) => {
+    if (e.button !== 0) return; e.preventDefault(); e.stopPropagation();
+    const r = pop.getBoundingClientRect(), c = h.dataset.c || '', x0 = e.clientX, y0 = e.clientY;
+    const mv = (ev) => {
+      const dx = ev.clientX - x0, dy = ev.clientY - y0; let l = r.left, t = r.top, w = r.width, hh = r.height;
+      if (!c) { l += dx; t += dy; } else { if (c[1] === 'e') w = Math.max(220, r.width + dx); else { w = Math.max(220, r.width - dx); l = r.left + r.width - w; } if (c[0] === 's') hh = Math.max(160, r.height + dy); else { hh = Math.max(160, r.height - dy); t = r.top + r.height - hh; } }
+      l = Math.max(0, Math.min(l, innerWidth - 60)); t = Math.max(0, Math.min(t, innerHeight - 40));
+      Object.assign(pop.style, { left: l + 'px', top: t + 'px' }); if (c) Object.assign(pop.style, { width: w + 'px', height: hh + 'px', maxHeight: 'none' });
+    };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+}
 const tintRef = (h, f) => f ? h.replace(/^<(img|span)/, `<$1 style="filter:${f}"`) : h;
 function iconHTML(p){
   const refs = iconRefs(p), own = p && Array.isArray(p.iconTints) && p.iconTints.some(Boolean) && refs.length > 0;
@@ -1657,11 +1767,16 @@ function iconHTML(p){
   if (own) return `<span class="ic${refs.length > 1 ? ' multi' : ''}" data-tint="multi">${refs.map((r, i) => tintRef(refHTML(r), p.iconTints[i] ? tintFilter(p.iconTints[i]) : f)).join('')}</span>`;
   return `<span class="ic${refs.length > 1 ? ' multi' : ''}${refs.length ? '' : ' none'}"${f ? ` style="filter:${f}" data-tint="${esc(p.iconTint)}"` : ''}>${refs.map(refHTML).join('')}</span>`;
 }
+const tintPrevPage = (pid) => (s) => {   /* W07e — the 🎨 Tint window's live preview (not saved until ✓ Apply) */
+  const p = pages.get(pid); if (!p) return; if (s) p.iconTint = s; else delete p.iconTint;
+  if (p.id === currentId) renderHeadIcon(); const h = document.querySelector('#icBox .top h3 .ic'); if (h) h.outerHTML = iconHTML(p); if (IC && IC.pid === pid) renderIcCur();
+  const b = $('#icTint'); if (b) { b.classList.toggle('on', !!s); b.style.setProperty('--tc', tintMain(s) || 'transparent'); }
+};
 async function setIconTint(pid, c){
   const p = pages.get(pid); if (!p) return; if (c) p.iconTint = c; else delete p.iconTint; p.updated = Date.now();
   await savePages([p], 1); renderTree(); renderTabs(); renderHeadIcon(); renderAllDbs(); renderCrumbs();
   const h = document.querySelector('#icBox .top h3 .ic'); if (h) h.outerHTML = iconHTML(p);
-  const b = $('#icTint'); if (b) { b.classList.toggle('on', !!c); b.style.setProperty('--tc', tintParse(c).hex || 'transparent'); }
+  const b = $('#icTint'); if (b) { b.classList.toggle('on', !!c); b.style.setProperty('--tc', tintMain(c) || 'transparent'); }
   if (IC && IC.pid === pid) renderIcCur();
 }
 const iconText = (p) => iconRefs(p).map(refText).join('');
@@ -2191,7 +2306,7 @@ async function dbEmbedClick(e, v){
     null,
     { t: 'Take out of the text (it stays a page inside this one)', ic: '⤴', fn: () => { if (d) embedKeep.add(d.id); del(); toast('The database is no longer in the text; it is still in the side panel, inside this page.', 6000); } },
     { t: 'Trash (this DB Table and its records; restorable from 🗑 Trash)', ic: '🗑', fn: async () => { if (!live(d) || !confirm(`Trash the DB Table “${titleOf(d)}” and its records? The page around it stays. You can restore it from the 🗑 Trash.`)) return; embedKeep.add(d.id); d.wasEmbed = true; const at = typeof v.getPos === 'function' ? v.getPos() : null, pg = currentId; del(); await trashPage(d.id, () => { if (at != null && editor && currentId === pg) insertBlockAt(at, { type: 'dbEmbed', attrs: { db: d.id } }); }); } }
-  ], { title: d ? titleOf(d) : 'Database', cfg: 'dbBlock', cfgTitle: '🗃️ Database block ⋯' });
+  ], { title: d ? titleOf(d) : 'Database', cfg: 'dbBlock', cfgTitle: '🗃️ Database block ⋯', fav: d && d.id });
 }
 /* move a database block to the top or the bottom of the page's text (above a last empty line) */
 function moveEmbed(v, top){
@@ -3546,7 +3661,7 @@ function placePop(pop, anchor){
   pop.style.left = x + 'px'; pop.style.top = y + 'px';
   popOpen = pop;
 }
-function closePops(){ document.querySelectorAll('.pop.show').forEach(p => p.classList.remove('show')); popOpen = null; }
+function closePops(){ document.querySelectorAll('.pop.show').forEach(p => { p.classList.remove('show'); if (p._onClose) { const f = p._onClose; p._onClose = null; f(); } p.style.width = p.style.height = p.style.maxHeight = ''; }); popOpen = null; }   /* W07e — a pop may put things back when it closes (🎨 Tint preview); a resized pop opens at its normal size next time */
 document.addEventListener('mousedown', (e) => { if (popOpen && !e.target.closest('.pop') && !e.target.closest('[data-pop]') && !e.target.closest('[data-menu]') && !e.target.closest('#moreBtn') && !e.target.closest('.tact') && !e.target.closest('.tiptap a[href]')) closePops(); });
 /* CX-9 additional 1.4 — DT: Delete or Backspace deletes the ticked rows (after a confirmation) */
 document.addEventListener('keydown', (e) => {
@@ -3612,13 +3727,16 @@ function menuConfigDialog(id, title, items, after){   /* after: W06y — opens a
   draw();
 }
 const MENU_CFG_T = '⚙ Configure this menu…';
-function openMenu(anchor, items, heading, cfg){
+/* W07e (CX-45: 1.4) — DB menus: ☆ Add to Favorites (★ Remove…) right under the menu's search box */
+const menuFavHTML = (id) => { const p = id && pages.get(id); return p ? `<button class="mFav${p.fav ? ' on' : ''}" title="${p.fav ? 'Take this DB Table off ★ Favorites' : 'Put this DB Table in ★ Favorites (top of the side panel)'}"><span class="mFavS">${p.fav ? '★' : '☆'}</span> ${p.fav ? 'Remove from Favorites' : 'Add to Favorites'}</button>` : ''; };
+function menuFavWire(m, id){ const b = m.querySelector('.mFav'); if (!b) return; b.onmousedown = (e) => e.preventDefault(); b.onclick = async () => { closePops(); await toggleFav(id); renderPageBar(); }; }
+function openMenu(anchor, items, heading, cfg, fav){
   const items0 = items;
   if (cfg) { const all = items; items = [...menuLayout(cfg, all), null, [MENU_CFG_T, () => menuConfigDialog(cfg, heading || 'Menu', all)]]; }
   const m = $('#menuPop'); const fns = [];
   const btn = (it, cls = '') => { fns.push(it[1]); return `<button data-i="${fns.length - 1}" class="${it[2] ? 'cur' : ''} ${cls}">${esc(it[0])}</button>`; };
   m.innerHTML = (heading ? `<div class="muted" style="padding:4px 10px;font-size:12px;max-width:300px;overflow-wrap:anywhere">${esc(heading)}</div>` : '') +
-    `<input type="search" class="omQ" placeholder="🔍 Search this menu…" aria-label="Search this menu">` +   /* W06o (CX-26 add. 2.1) — every menu has a search box */
+    `<input type="search" class="omQ" placeholder="🔍 Search this menu…" aria-label="Search this menu">` + menuFavHTML(fav) +   /* W06o (CX-26 add. 2.1) — every menu has a search box */
     `<div class="omBody">` + items.map(it => !it ? '<hr>' : it.h ? `<div class="mh">${esc(it.h)}</div>` : it.chips ? `<div class="chips">${it.chips.map(c => btn(c)).join('')}</div>` : btn(it)).join('') + `</div>`;
   const rect = anchor.getBoundingClientRect();
   m.querySelectorAll('.omBody button').forEach(b => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => {
@@ -3633,6 +3751,7 @@ function openMenu(anchor, items, heading, cfg){
     bodyEl.querySelectorAll('.chips').forEach(c => { c.style.display = !s || [...c.children].some(b => b.style.display !== 'none') ? '' : 'none'; });
   };
   q.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); const b = [...bodyEl.querySelectorAll('button')].find(x => x.style.display !== 'none'); if (b) b.click(); } };
+  menuFavWire(m, fav);
   m.dataset.for = anchor.id || '';
   placePop(m, anchor);
 }
@@ -3775,7 +3894,7 @@ function armBack(fn){ backFn = fn; backAt = Date.now(); }
 function richMenu(anchor, entries, opt = {}){
   const m = $('#menuPop'); const stack = [];
   m.innerHTML = (opt.title ? `<div class="muted" style="padding:4px 10px;font-size:12px;overflow-wrap:anywhere">${esc(opt.title)}</div>` : '') +
-    `<input type="search" class="rmQ" placeholder="🔍 Search actions…" aria-label="Search actions"><div class="rmBody"></div>` + (opt.foot ? `<div class="rmFoot">${opt.foot}</div>` : '');
+    `<input type="search" class="rmQ" placeholder="🔍 Search actions…" aria-label="Search actions">` + menuFavHTML(opt.fav) + `<div class="rmBody"></div>` + (opt.foot ? `<div class="rmFoot">${opt.foot}</div>` : '');
   const body = m.querySelector('.rmBody'), q = m.querySelector('.rmQ'), foot = m.querySelector('.rmFoot');
   const flat = () => { const out = []; const walk = (list, pre) => { for (const e of list) { if (!e || e.h) continue; if (e.sub) walk(e.sub(), pre + e.t + ' › '); else out.push({ ...e, t: pre + e.t }); } }; walk(entries, ''); return out; };   /* search finds hidden items too */
   let fns = [], res = [];
@@ -3802,6 +3921,7 @@ function richMenu(anchor, entries, opt = {}){
     });
   };
   if (opt._stack) stack.push(...opt._stack);
+  menuFavWire(m, opt.fav);
   q.oninput = draw;
   q.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); const b = body.querySelector('button:not([data-back])'); if (b) b.click(); } };
   draw();
@@ -3848,7 +3968,7 @@ function pageActions(id, short){
 function renderPageBar(){
   const bar = $('#pageBar'), p = pages.get(currentId); if (!bar) return;
   if (!live(p)) { bar.innerHTML = ''; return; }
-  bar.innerHTML = `${p.locked ? '<button data-pb="lock" class="on" title="This page is locked (read only) · tap to unlock">🔒</button>' : ''}<button data-pb="link" title="Copy the link to this ${p.rowOf ? 'record' : 'page'}">🔗</button><button data-pb="fav" title="${p.fav ? 'Remove from ★ Favorites' : 'Add to ★ Favorites (top of the side panel)'}">${p.fav ? '★' : '☆'}</button><button data-pb="menu" title="Page menu: copy, duplicate, move, layout, lock, trash, present, import, export">⋯</button>`;
+  bar.innerHTML = `${p.locked ? '<button data-pb="lock" class="on" title="This page is locked (read only) · tap to unlock">🔒</button>' : ''}<span class="pbGrp"><button data-pb="link" title="Copy the link to this ${p.rowOf ? 'record' : 'page'}">🔗</button><button data-pb="fav" class="pbStar${p.fav ? ' fav' : ''}" title="${p.fav ? 'Remove from ★ Favorites' : 'Add to ★ Favorites (top of the side panel)'}">${p.fav ? '★' : '☆'}</button><button data-pb="menu" title="Page menu: copy, duplicate, move, layout, lock, trash, present, import, export">⋯</button></span>`;   /* W07e (CX-45: 1.3) — the three page icons in one framed group; the star 50 % larger */
 }
 $('#pageBar').onclick = async (e) => {
   const b = e.target.closest('[data-pb]'); if (!b) return; const id = currentId, p = pages.get(id); if (!live(p)) return;
@@ -5430,7 +5550,7 @@ async function openIconPicker(pid, onPick, label, opt = {}){
     <div class="top"><h3>${label ? esc(label) : `${iconHTML(p)} Page icon · ${esc(titleOf(p))}`}</h3>
       <label class="tog" title="Pick up to 4 icons that show side by side"><input type="checkbox" id="icMulti" ${IC.multi ? 'checked' : ''}> Multi</label>
       <label class="tog" title="Show each icon's name under it"><input type="checkbox" id="icNames" ${IC.names ? 'checked' : ''}> Names</label>
-      ${onPick ? '' : `<button id="icTint" class="${p.iconTint ? 'on' : ''}" style="--tc:${esc(tintParse(p.iconTint).hex || 'transparent')}" title="🎨 Tint: lay a color over this icon (its shading stays). ✕ None in the colors takes it off.">🎨 Tint</button>`}
+      ${onPick ? '' : `<button id="icTint" class="${p.iconTint ? 'on' : ''}" style="--tc:${esc(tintMain(p.iconTint) || 'transparent')}" title="🎨 Tint: lay a color over this icon (its shading stays). ✕ None in the colors takes it off.">🎨 Tint</button>`}
       <button id="icRemove" title="Show no icon on this page (side panel, tabs, title)">🚫 Remove icon</button>
       ${opt.after ? '<button id="icDone" class="on" title="Finish: the icons are written into the text">✓ Done</button>' : ''}
       <button id="icClose" class="plain" title="Close">✕</button></div>
@@ -5445,7 +5565,7 @@ async function openIconPicker(pid, onPick, label, opt = {}){
   $('#icModal').classList.add('show'); if (!onPick) wireIcSize(p);   /* W06v (CX-35: 3.3.2) */
   fillGroupSelect();
   $('#icClose').onclick = closeIconPicker;
-  if ($('#icTint')) $('#icTint').onclick = (e) => colorPick(e.currentTarget, p.iconTint || '', (c) => setIconTint(pid, c), '🎨 Icon tint (laid over the icon)', 'tint');   /* W06t (CX-33 add. 1.5) */
+  if ($('#icTint')) $('#icTint').onclick = (e) => tintEditor(e.currentTarget, p.iconTint || '', (c) => setIconTint(pid, c), '🎨 Icon tint', tintPrevPage(pid));   /* W06t (CX-33 add. 1.5) · W07e — Color + Glow + 3D, ✓ Apply */
   $('#icMulti').onchange = (e) => { IC.multi = e.target.checked; if (!IC.multi) { IC.sel = []; IC.tints = []; } renderIconGrid(); };
   $('#icNames').onchange = (e) => { IC.names = e.target.checked; ls.set('cx-ic-names', IC.names); $('#icGrid').classList.toggle('names', IC.names); };
   const setQ = (s) => { IC.q = s.trim(); $('#icQ').classList.toggle('active', !!IC.q); $('#icQx').classList.toggle('show', !!IC.q); renderIconGrid(); };
@@ -5466,7 +5586,7 @@ async function openIconPicker(pid, onPick, label, opt = {}){
   $('#icUseTyped').onclick = () => { const v = $('#icType').value.trim(); if (!v) return; if (IC.multi) toggleSel(v); else { icApply([v]); icDoneOrStay(); } };
   if ($('#icDone')) $('#icDone').onclick = closeIconPicker;   /* W06x (CX-37: 6.1.1) */
   $('#icUse').onclick = () => { icApply(IC.sel); closeIconPicker(); };
-  $('#icPicked').onclick = (e) => { const x = e.target.closest('.pkX'), t = e.target.closest('.pkT'); if (x) { const i = +x.dataset.i; IC.sel.splice(i, 1); IC.tints.splice(i, 1); renderIconGrid(); } else if (t) { const i = +t.dataset.i; colorPick(t, IC.tints[i] || '', (c) => { IC.tints[i] = c || null; renderPicked(); }, '🎨 Tint this icon only', 'tint'); } };   /* W06u (CX-34: 8.2.2) */
+  $('#icPicked').onclick = (e) => { const x = e.target.closest('.pkX'), t = e.target.closest('.pkT'); if (x) { const i = +x.dataset.i; IC.sel.splice(i, 1); IC.tints.splice(i, 1); renderIconGrid(); } else if (t) { const i = +t.dataset.i; tintEditor(t, IC.tints[i] || '', (c) => { IC.tints[i] = c || null; renderPicked(); }, '🎨 Tint this icon only', (s) => { IC.tints[i] = s || null; renderPicked(); }); } };   /* W06u (CX-34: 8.2.2) */
   $('#icModal').onmousedown = (e) => { if (e.target.id === 'icModal') closeIconPicker(); };
   renderIconGrid();
   if (!isTouch) setTimeout(() => $('#icQ').focus(), 0);
@@ -5567,7 +5687,7 @@ function renderPicked(){
   const box = $('#icPicked'); if (!box) return;
   if (!IC.multi || IC.onPick) { box.style.display = 'none'; box.innerHTML = ''; return; }
   box.style.display = '';
-  box.innerHTML = `<span class="lb">Picked (${IC.sel.length}/4):</span>` + (IC.sel.length ? IC.sel.map((r, i) => `<span class="icPk">${tintRef(refHTML(r), IC.tints[i] ? tintFilter(IC.tints[i]) : '')}<button class="pkT" data-i="${i}" title="🎨 Tint this icon only" style="--tc:${esc(IC.tints[i] || 'transparent')}">🎨</button><button class="pkX" data-i="${i}" title="Remove this one">✕</button></span>`).join('')
+  box.innerHTML = `<span class="lb">Picked (${IC.sel.length}/4):</span>` + (IC.sel.length ? IC.sel.map((r, i) => `<span class="icPk">${tintRef(refHTML(r), IC.tints[i] ? tintFilter(IC.tints[i]) : '')}<button class="pkT" data-i="${i}" title="🎨 Tint this icon only" style="--tc:${esc(tintMain(IC.tints[i]) || 'transparent')}">🎨</button><button class="pkX" data-i="${i}" title="Remove this one">✕</button></span>`).join('')
     : '<span class="muted small">Click icons below to add them; click the same one again for a copy (up to 4). Then 🎨 tints each one on its own, and ✓ Use saves.</span>');
 }
 function putIcons(p, refs){
@@ -6081,8 +6201,15 @@ ${LIST_CSS}
 /* ================= databases (P2 · W03) =================
    A database is a page with p.db = { props, views, view }. Its records are pages too (p.rowOf = database id), so every record
    can be opened as a full page. Sub-items: a record's parentId is another row (any depth). Records stay out of the side panel. */
-const PTYPES = [['text', '≡ Text'], ['number', '# Number'], ['select', '▾ Select'], ['multi', '☰ Multi-select'], ['date', '📅 Date'], ['check', '☑ Checkbox'], ['url', '🔗 Web link'], ['image', '🖼 Picture (from a web address)'], ['relation', '⇄ Relation (to a database)'], ['formula', 'ƒ Formula (worked out from other fields)']];
-const PICON = { title: 'Aa', text: '≡', number: '#', select: '▾', multi: '☰', date: '📅', check: '☑', url: '🔗', image: '🖼', relation: '⇄', formula: 'ƒ' };
+const PTYPES = [['text', '≡ Text'], ['number', '# Number'], ['select', 'ⓥ Select'], ['multi', '⟠ Multi-select'], ['date', '📅 Date'], ['check', '☑ Checkbox'], ['url', '🔗 Web link'], ['image', '🖼 Picture (from a web address)'], ['relation', '⇄ Relation (to a database)'], ['formula', 'ƒ Formula (worked out from other fields)']];
+/* W07e (CX-45: 2.3.1) — Select = a chevron in a circle; Multi-select = an up and a down chevron in an oval. Drawn as pictures where the app can show them (picoH);
+   lists that hold only text (drop-downs, menus) use the nearest symbols ⓥ and ⟠ */
+const PICO_SVG = {
+  select: '<svg class="pico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 6.9 8 9.7l2.8-2.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  multi: '<svg class="pico" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="8" rx="5.6" ry="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 6.6 8 4.4l2.4 2.2M5.6 9.4 8 11.6l2.4-2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const picoH = (t) => PICO_SVG[t] || esc(PICON[t] || '');
+const PICON = { title: 'Aa', text: '≡', number: '#', select: 'ⓥ', multi: '⟠', date: '📅', check: '☑', url: '🔗', image: '🖼', relation: '⇄', formula: 'ƒ' };
 const OPT_COLORS = ['#e3e2e0', '#eedfd8', '#fadec9', '#fdecc8', '#dbeddb', '#d3e5ef', '#e8deee', '#f5e0e9', '#ffe2dd', '#c9e7f5'];
 const isDb = (p) => !!(p && p.db && Array.isArray(p.db.props));
 const rowKids = (pid) => [...pages.values()].filter(p => live(p) && p.rowOf && p.parentId === pid).sort((a, b) => a.order - b.order);
@@ -7092,7 +7219,7 @@ function renderDb(){
   const sorts = (v.sort || []).filter(s => propOf(d, s.p));
   const th = cols.map((x, i) => {
     const si = sorts.findIndex(s => s.p === x.p.id), s = sorts[si];
-    return `<th data-i="${i}" class="${x.c.wrap ? 'wrapH' : ''}"${x.p.look && !x.p.look.noHead && fieldLookCss(x.p) ? ` style="${esc(fieldLookCss(x.p))}"` : ''}><div class="thIn"><div class="thTop">${x.p.type === 'title' && parents.length ? `<button class="foldAll" data-act="foldAll" title="${anyClosed ? 'Expand all sub-items' : 'Collapse all sub-items'}">${anyClosed ? '▾▾' : '▸▸'}</button>` : ''}<span class="thName" title="${esc(x.p.name)} · click to sort · drag to move · ▾ for more">${esc(x.p.name)}</span></div><div class="thBot"><span class="pic" title="Field type: ${esc((PTYPES.find(t => t[0] === x.p.type) || [0, 'Aa 🔑 Primary field: each record’s name (the title of its page)'])[1])}">${PICON[x.p.type] || ''}</span>${s ? `<span class="sortMk" title="Sort level ${si + 1}">${s.d === 'desc' ? '▼' : '▲'}${sorts.length > 1 ? si + 1 : ''}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button><button class="thMenu" data-colmenu="${i}" title="Sort, filter, group, hide, freeze, insert… (shortcut menu)">▾</button></div></div><span class="grip" title="Drag to change the width"></span></th>`;
+    return `<th data-i="${i}" class="${x.c.wrap ? 'wrapH' : ''}"${x.p.look && !x.p.look.noHead && fieldLookCss(x.p) ? ` style="${esc(fieldLookCss(x.p))}"` : ''}><div class="thIn"><div class="thTop">${x.p.type === 'title' && parents.length ? `<button class="foldAll" data-act="foldAll" title="${anyClosed ? 'Expand all sub-items' : 'Collapse all sub-items'}">${anyClosed ? '▾▾' : '▸▸'}</button>` : ''}<span class="thName" title="${esc(x.p.name)} · click to sort · drag to move · ▾ for more">${esc(x.p.name)}</span></div><div class="thBot"><span class="pic" title="Field type: ${esc((PTYPES.find(t => t[0] === x.p.type) || [0, 'Aa 🔑 Primary field: each record’s name (the title of its page)'])[1])}">${picoH(x.p.type)}</span>${s ? `<span class="sortMk" title="Sort level ${si + 1}">${s.d === 'desc' ? '▼' : '▲'}${sorts.length > 1 ? si + 1 : ''}</span>` : ''}<button class="wrapT${x.c.wrap ? ' on' : ''}" data-wrap="${x.c.id}" title="${x.c.wrap ? 'Wrapped (full text) — tap to clip to one line' : 'Clipped to one line — tap to wrap'}">↵</button><button class="thMenu" data-colmenu="${i}" title="Sort, filter, group, hide, freeze, insert… (shortcut menu)">▾</button></div></div><span class="grip" title="Drag to change the width"></span></th>`;
   }).join('');
   const frzIds = new Set();
   const rhOf = (id) => (v.rowH || {})[id];   /* W07c (CX-43: 2.2.2) — a set row height wins over wrapped text: the cells clip to it */
@@ -7894,7 +8021,7 @@ function viewMenuItems(d, v){   /* W06w (CX-36: 5.6.1) — one list for the view
     ...(d.db.views.length > 1 ? [null, ['🗑 Delete this view', async () => { if (!confirm(`Delete the view “${v.name}”? (Records are not deleted.)`)) return; d.db.views.splice(i, 1); d.db.view = d.db.views[0].id; await saveDb(d); renderDb(); toast(`View “${v.name}” deleted.`, 9000, async () => { d.db.views.splice(i, 0, v); d.db.view = v.id; await saveDb(d); renderDb(); }); }]] : [])
   ];
 }
-function viewMenu(anchor, d, v){ openMenu(anchor, viewMenuItems(d, v), 'View: ' + v.name, 'view'); }
+function viewMenu(anchor, d, v){ openMenu(anchor, viewMenuItems(d, v), 'View: ' + v.name, 'view', d.id); }
 function dbMoreMenu(anchor, d, v, cols, out){
   richMenu(anchor, [
     { t: 'Edit this view… (fields, order, sort, group, freeze)', ic: '👁', fn: () => viewDialog(d, v) },
@@ -7919,7 +8046,7 @@ function dbMoreMenu(anchor, d, v, cols, out){
     { t: 'Import a CSV as a new database…', ic: '⤒', fn: () => { csvParent = d.parentId || null; csvInto = null; $('#csvFile').click(); } },
     ...(d.db.noHead ? [null, { t: 'Show the title line (name and ⋯)', ic: '🗃️', k: 'showHead', fn: async () => { delete d.db.noHead; await saveDb(d); renderAllDbs(); } }] : []),
     ...(d.id === currentId && dbHostEl().id === 'dbHost' ? [null, { t: d.dbPos === 'bottom' ? 'Move to the top of the page (above the text)' : 'Move to the bottom of the page (below the text)', ic: '↕', k: 'dbPos', fn: async () => { d.dbPos = d.dbPos === 'bottom' ? undefined : 'bottom'; await saveDb(d); renderDb(); toast(`The database is now at the ${d.dbPos === 'bottom' ? 'bottom of the page, below' : 'top of the page, above'} the text.`); } }] : [])
-  ], { title: titleOf(d), cfg: "dbMore", cfgTitle: "Database ⋯" });
+  ], { title: titleOf(d), cfg: "dbMore", cfgTitle: "Database ⋯", fav: d.id });
 }
 /* CX-14: 3.2.1 — the page's own database gets the same title line as an Inline one: its own name and ⋯ */
 async function renameOwnDb(d){
@@ -7947,7 +8074,7 @@ function ownDbMenu(anchor, d, shownIn){
     { t: 'Make it an Inline database (into the text, like the others)', ic: '↔', k: 'toInline', fn: () => ownToInline(d) },
     { t: 'Trash this DB Table only (the page and its text stay; restorable)', ic: '🗑', k: 'trashOwn', fn: async () => { if (!confirm(`Trash the DB Table “${d.db.name || titleOf(d)}” and its records? The page “${titleOf(d)}” and its text stay. You can restore the DB Table from the 🗑 Trash (it comes back inside this page, in the text).`)) return; const n = await ownToInline(d, true); if (n) { n.wasEmbed = true; await trashPage(n.id); await openPage(d.id, undefined, { navI: nav.i }); } } }   /* W06q (CX-28 add. 1.1.1.2) */
     ])
-  ], { title: d.db.name || titleOf(d), cfg: 'dbOwn', cfgTitle: '🗃️ Database title line ⋯' });
+  ], { title: d.db.name || titleOf(d), cfg: 'dbOwn', cfgTitle: '🗃️ Database title line ⋯', fav: d.id });
 }
 /* W06v (CX-35 add. 2.1) — an inline DB Table opened as a full page still offered "Make it an Inline database": that moved the whole
    DB Table into a new page inside it, and its block on the page around it said "This page is no longer a database".
@@ -8045,7 +8172,7 @@ function viewDialog(d, v, focus){
     const p = propOf(d, pid); if (!p) return '';
     const ed = isChoiceType(p) ? `<div class="fdChk vdChk" style="flex-basis:100%">${fOpts(p).map(([k, l]) => `<label class="${fChoices(f).includes(k) ? 'cur' : ''}"><input type="checkbox" data-fv="${esc(k)}" ${fChoices(f).includes(k) ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>`   /* W07c (CX-43 add. 1.3.1.1) — tick one or several */
       : `<select data-fo>${opsFor(p).map(([k, l]) => `<option value="${k}" ${k === f.op ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${['empty', 'filled'].includes(f.op) ? '' : `<input data-fx type="${p.type === 'number' ? 'number' : p.type === 'date' ? 'date' : 'text'}" value="${esc(f.v ?? '')}" style="flex:1;min-width:100px" placeholder="value">`}`;
-    return `<div class="fr" data-fp="${pid}" style="flex-wrap:wrap"><b style="min-width:90px">${PICON[p.type]} ${esc(p.name)}</b>${ed}<button data-fdel title="Remove this filter">🗑</button></div>`;
+    return `<div class="fr" data-fp="${pid}" style="flex-wrap:wrap"><b style="min-width:90px">${picoH(p.type)} ${esc(p.name)}</b>${ed}<button data-fdel title="Remove this filter">🗑</button></div>`;
   }).join('') || '<p class="small muted" style="margin:0">No filters: every record shows.</p>';
   const draw = () => {
     modal(`<div class="mSrch vdTop"><button class="mClose" id="vdX" title="Close without saving (Esc)">✕ Close</button><b class="vdT">👁 Edit view</b><button class="on" id="vdOk2" title="The same as Save at the bottom">💾 Save</button></div>
@@ -8053,7 +8180,7 @@ function viewDialog(d, v, focus){
       <div class="vdActs" id="vdActs">${viewMenuItems(d, v).map((it, k) => it && k && !/Delete/.test(it[0]) ? `<button data-va="${k}">${esc(it[0])}</button>` : '').join('')}</div>
       <h4>Fields</h4><p class="small muted" style="margin:0 0 4px">Tick to show. Top to bottom = left to right. Drag ⠿ to change the order.</p>
       <div class="fr"><button id="vdShowAll" title="Tick every field">☑ Show ALL fields</button><button id="vdHideAll" title="Untick every field except the name">☐ Hide ALL fields</button></div>
-      <div class="dragList" id="vdCols">${cols.map((c, i) => { const p = propOf(d, c.id); if (!p) return ''; const dbh = !!p.hidden; return `<div class="dr${c.hide || dbh ? ' off' : ''}" data-i="${i}"><span class="hd">⠿</span><label style="flex:1;display:flex;gap:8px;align-items:center"><input type="checkbox" data-i="${i}" ${c.hide || dbh ? '' : 'checked'} ${p.type === 'title' || dbh ? 'disabled' : ''}> ${PICON[p.type]} ${esc(p.name)}${dbh ? ' <span class="small muted">(hidden in the database: ⚙ DB Fields)</span>' : ''}</label></div>`; }).join('')}</div>
+      <div class="dragList" id="vdCols">${cols.map((c, i) => { const p = propOf(d, c.id); if (!p) return ''; const dbh = !!p.hidden; return `<div class="dr${c.hide || dbh ? ' off' : ''}" data-i="${i}"><span class="hd">⠿</span><label style="flex:1;display:flex;gap:8px;align-items:center"><input type="checkbox" data-i="${i}" ${c.hide || dbh ? '' : 'checked'} ${p.type === 'title' || dbh ? 'disabled' : ''}> ${picoH(p.type)} ${esc(p.name)}${dbh ? ' <span class="small muted">(hidden in the database: ⚙ DB Fields)</span>' : ''}</label></div>`; }).join('')}</div>
       <h4>Filters <span style="text-transform:none;letter-spacing:0">— only records that match every filter show in this view</span></h4>
       <div id="vdFilt">${fRows()}</div>
       <div class="fr"><select id="vdFAdd"><option value="">＋ Add a filter on…</option>${props.filter(p => !p.hidden && !(p.id in filters)).sort((a, b) => a.name.localeCompare(b.name)).map(p => `<option value="${p.id}">${PICON[p.type]} ${esc(p.name)}</option>`).join('')}</select>${Object.keys(filters).length ? '<button id="vdFClr">✕ Clear all filters</button>' : ''}</div>
@@ -8258,7 +8385,7 @@ function formulaDialog(p, d, back, saveLabel, st){
     <textarea id="fxT" rows="3" spellcheck="false" data-enter style="width:100%;font-family:Consolas,monospace;font-size:15px">${esc(st ? st.text : p.formula || '')}</textarea>
     <div id="fxHelp" class="fxHelp"></div>
     <div id="fxOut" class="fxOut small"></div>
-    <details open><summary><b>Fields</b> · tap to put one in</summary><div class="fxChips">${others.map(x => `<button data-ins="[${esc(x.name)}]">${PICON[x.type] || ''} ${esc(x.name)}</button>`).join('')}</div></details>
+    <details open><summary><b>Fields</b> · tap to put one in</summary><div class="fxChips">${others.map(x => `<button data-ins="[${esc(x.name)}]">${picoH(x.type)} ${esc(x.name)}</button>`).join('')}</div></details>
     <details ${settings.fxFnOpen ? 'open' : ''} id="fxFnD"><summary><b>Functions</b> · tap one to put it in; its help shows above</summary>
       <div class="fxFnTools"><input type="search" id="fxFnQ" placeholder="🔍 Find a function (name or what it does)"><button id="fxFnSort" title="Tap to switch: Manual (drag ⠿) → A → Z → Z → A"></button></div>
       <div class="dragList" id="fxFnList"></div>
@@ -8389,7 +8516,7 @@ function pickOptColor(anchor, cur, done, fxo){   /* fxo (W07c P3 lite): { fx, on
   const fx = fxo ? { k: 'hatch', a: 45, t: 2, s: 6, n: 2, dir: 'tb', ...(fxo.fx || {}) } : null, cols = fxo ? [cur || '#39d353', (fxo.fx && fxo.fx.c2) || '#ffffff', (fxo.fx && fxo.fx.c3) || ''] : null; let slot = 1;
   pop.innerHTML = `${fxo ? `<details class="cpFx"${fxo.fx ? ' open' : ''}><summary><b>▸ Effects</b> <span class="small muted">hatch · grid · split · gradient (backgrounds)</span></summary>
       <div class="row"><span>Colors</span>${[0, 1, 2].map(i => `<button class="fxSlot${i === 1 ? ' on' : ''}" data-slot="${i}" title="${i === 2 ? 'Third color (gradient only; ✕ in the list = none)' : 'Tap, then pick a color below'}">${i + 1}</button>`).join('')}<button data-fxc="" title="No third color" class="small">✕ 3</button></div>
-      <div class="sw fxSw">${[...TAG_COLORS.map(x => x[1]), ...OPT_COLORS, '#ffffff', '#000000'].map(c => `<button style="background:${c}" data-fxc="${c}" title="${c}"></button>`).join('')}</div>
+      <div class="sw fxGrid">${[...TAG_COLORS.map(x => x[1]), ...OPT_COLORS, '#ffffff', '#000000'].map(c => `<button style="background:${c}" data-fxc="${c}" title="${c}"></button>`).join('')}</div>
       <div class="row"><select id="fxK"><option value="hatch">▤ Hatch</option><option value="grid">▦ Grid</option><option value="split">◩ Split</option><option value="grad">◐ Gradient</option></select><span id="fxP" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></span></div>
       <div class="row"><span class="chip" id="fxPrev">Preview</span><span style="flex:1"></span>${fxo.fx ? '<button id="fxOff" title="Plain color again">✕ No effect</button>' : ''}<button id="fxOk" class="on">✓ Apply effect</button></div>
     </details>` : ''}<h4>High contrast</h4><div id="cpPresets">${TAG_COLORS.map(([n, c]) => `<button style="background:${c}" data-c="${c}" title="${n}"></button>`).join('')}</div>
@@ -8681,7 +8808,7 @@ function bulkDialog(d, ids){
   modal(`<h3>✏️ Bulk edit · ${rows.length} record${rows.length === 1 ? '' : 's'}</h3>
     <p class="small muted" style="margin-top:0">Change as many fields as you like. A field you change gets a green tick, and only ticked fields are written, to all ${rows.length} selected record(s). Untick a field to leave it alone.</p>
     <p><button id="bkTx">✂ Change text inside a field… <span class="small muted">(replace, add, remove, spaces, capitals, numbering)</span></button> <button id="bkMv">↪ Move or copy these records… <span class="small muted">(to a record, another DB Table or a page)</span></button></p>
-    <div id="bkList"><div class="bkRow" data-body><input type="checkbox" data-on title="Add text or files to the Folio of every selected record"><span>📝 Add to each record's Folio</span><div class="v"><select data-bpos title="Where in the Folio"><option value="end">at the end</option><option value="top">at the top</option></select><textarea data-v rows="3" placeholder="Text to add (each line becomes its own line)" style="flex:1;min-width:180px"></textarea><button type="button" id="bkFiles" title="Pick files (pictures, PDFs, any file) to add to every selected record's Folio. Cortex keeps one copy, shared by the records.">📎 Files…</button><input type="file" id="bkFileIn" multiple hidden><span id="bkFileShow" class="small muted"></span></div></div><div class="bkRow" data-icon><input type="checkbox" data-on title="Change the icons"><span>🖼 Icon</span><div class="v"><button id="bkIcPick" title="Choose the icon for every selected record">Choose icon…</button><span id="bkIcShow" class="small muted">not chosen yet</span></div></div>${hasId ? `<div class="bkRow" data-idpx><input type="checkbox" data-on title="Change the ID # prefix of these records"><span>#️⃣ ID # prefix</span><div class="v"><select data-pxm><option value="set">Set to</option><option value="back">↺ Back to the database's prefix (${esc((propOf(d, 'rowid') || {}).px || 'none')})</option></select><input type="text" data-v maxlength="16" placeholder="this prefix for these records" style="flex:1;min-width:120px"></div></div>` : ""}${fields.map(p => `<div class="bkRow" data-p="${p.id}"><input type="checkbox" data-on title="Change this field"><span>${PICON[p.type]} ${esc(p.name)}</span><div class="v">${ed(p)}</div></div>`).join('')}</div>
+    <div id="bkList"><div class="bkRow" data-body><input type="checkbox" data-on title="Add text or files to the Folio of every selected record"><span>📝 Add to each record's Folio</span><div class="v"><select data-bpos title="Where in the Folio"><option value="end">at the end</option><option value="top">at the top</option></select><textarea data-v rows="3" placeholder="Text to add (each line becomes its own line)" style="flex:1;min-width:180px"></textarea><button type="button" id="bkFiles" title="Pick files (pictures, PDFs, any file) to add to every selected record's Folio. Cortex keeps one copy, shared by the records.">📎 Files…</button><input type="file" id="bkFileIn" multiple hidden><span id="bkFileShow" class="small muted"></span></div></div><div class="bkRow" data-icon><input type="checkbox" data-on title="Change the icons"><span>🖼 Icon</span><div class="v"><button id="bkIcPick" title="Choose the icon for every selected record">Choose icon…</button><span id="bkIcShow" class="small muted">not chosen yet</span></div></div>${hasId ? `<div class="bkRow" data-idpx><input type="checkbox" data-on title="Change the ID # prefix of these records"><span>#️⃣ ID # prefix</span><div class="v"><select data-pxm><option value="set">Set to</option><option value="back">↺ Back to the database's prefix (${esc((propOf(d, 'rowid') || {}).px || 'none')})</option></select><input type="text" data-v maxlength="16" placeholder="this prefix for these records" style="flex:1;min-width:120px"></div></div>` : ""}${fields.map(p => `<div class="bkRow" data-p="${p.id}"><input type="checkbox" data-on title="Change this field"><span>${picoH(p.type)} ${esc(p.name)}</span><div class="v">${ed(p)}</div></div>`).join('')}</div>
     <div class="btns"><button id="bkCancel">Cancel</button><button id="bkOk" class="on">Apply to ${rows.length} record${rows.length === 1 ? '' : 's'}</button></div>`, true);
   const list = $('#bkList');
   listFilter(list, '.bkRow', (r) => { const s = r.querySelector(':scope>span'); return s ? s.textContent : r.textContent; }, '🔍 Search the fields (e.g. date)', {}, ['#bkOk', '✓ Apply']);
@@ -8920,7 +9047,7 @@ function renderProps(){
   const covHTML = covOn ? `<div class="dr pCovRow" data-k="__cover"><span class="hd pHd" title="Drag to move the Cover among the DB Fields">⠿</span><div class="pCovW" style="width:${cz.w || 240}px;height:${cz.h || 135}px"><a class="pCover"${lnP ? ` href="${esc(rv(lnP, r))}" target="_blank" rel="noopener" title="Open ${esc(rv(lnP, r))}"` : ''}><img src="${esc(rv(imP, r))}" alt="" referrerpolicy="no-referrer" onerror="this.closest('.pCovRow').remove()"><button class="zoomB" data-zoom="${esc(rv(imP, r))}" title="View larger (zoom)">🔍</button></a><span class="pcRz" data-rz="e" title="Drag to resize the Cover (all records of this DB Table)"></span><span class="pcRz" data-rz="s" title="Drag to resize the Cover"></span><span class="pcRz" data-rz="se" title="Drag to resize the Cover · double-click: normal size"></span></div></div>` : '';
   const cAt = !covOn ? -1 : !d.db.coverBefore ? 0 : d.db.coverBefore === '__end' ? fl.length : Math.max(0, fl.findIndex(p => p.id === d.db.coverBefore));
   host.innerHTML = `<div class="pIn">in <a data-open="${d.id}">${iconHTML(d)} ${esc(titleOf(d))}</a></div>
-    <div class="pList"${d.db.thumbW ? ` style="--thW:${d.db.thumbW}px"` : ''}>${fl.map((p, i) => `${i === cAt ? covHTML : ''}<div class="pRow dr" data-k="${p.id}"><span class="hd pHd" title="Drag to change the field order (the DB Table's order too)">⠿</span><div class="pName">${PICON[p.type]} ${esc(p.name)}</div><div class="pVal cell ${p.type}${p.type === 'url' && !p.lnWrap ? ' lnClip' : ''}" data-p="${p.id}" tabindex="0"${p.look ? ` style="${esc(fieldLookCss(p))}"` : ''}>${(p.sys === 'rowid' ? esc(idText(p, r)) : valHTML(p, rv(p, r), r)) || '<span class="muted">Empty</span>'}</div>${p.type === 'url' && rv(p, r) ? `<span class="lnCtl"><button class="plain" data-lnname="${p.id}" title="Edit this link: its short name (shown instead of the long address) and the web address">✎ Edit</button><button class="plain" data-lnwrap="${p.id}" title="${p.lnWrap ? 'Wrapped: the whole address shows. Tap to Clip it to one line' : 'Clipped: one line. Tap to Wrap (show the whole address)'}">${p.lnWrap ? '⇥' : '↵'}</button></span>` : ''}</div>`).join('')}${cAt === fl.length ? covHTML : ''}</div>
+    <div class="pList"${d.db.thumbW ? ` style="--thW:${d.db.thumbW}px"` : ''}>${fl.map((p, i) => `${i === cAt ? covHTML : ''}<div class="pRow dr" data-k="${p.id}"><span class="hd pHd" title="Drag to change the field order (the DB Table's order too)">⠿</span><div class="pName">${picoH(p.type)} ${esc(p.name)}</div><div class="pVal cell ${p.type}${p.type === 'url' && !p.lnWrap ? ' lnClip' : ''}" data-p="${p.id}" tabindex="0"${p.look ? ` style="${esc(fieldLookCss(p))}"` : ''}>${(p.sys === 'rowid' ? esc(idText(p, r)) : valHTML(p, rv(p, r), r)) || '<span class="muted">Empty</span>'}</div>${p.type === 'url' && rv(p, r) ? `<span class="lnCtl"><button class="plain" data-lnname="${p.id}" title="Edit this link: its short name (shown instead of the long address) and the web address">✎ Edit</button><button class="plain" data-lnwrap="${p.id}" title="${p.lnWrap ? 'Wrapped: the whole address shows. Tap to Clip it to one line' : 'Clipped: one line. Tap to Wrap (show the whole address)'}">${p.lnWrap ? '⇥' : '↵'}</button></span>` : ''}</div>`).join('')}${cAt === fl.length ? covHTML : ''}</div>
     <div class="pSubs"><b>Sub-items (${subs.length}):</b> ${subs.map(s => `<a data-open="${s.id}">${iconHTML(s)} ${esc(titleOf(s))}</a>`).join('')}<a data-act="addSub">＋ Add a sub-item</a></div>
     ${from.length ? `<div class="pSubs"><b>Linked from:</b> ${from.map(x => `<a data-open="${x.id}">${iconHTML(x)} ${esc(titleOf(x))}</a>`).join('')}</div>` : ''}`;
   pListWire(host, d);
@@ -9633,7 +9760,7 @@ async function clipDialog(c0, dbId){
     for (const k of orderFor(d)) {
       if (topEl[k]) { list.appendChild(topEl[k]); continue; }
       const p = fl.find(x => 'f:' + x.id === k); if (!p) continue;
-      tmp.innerHTML = `<div class="dr" data-k="${k}">${HD}<div class="drB"><div class="fr"><label>${PICON[p.type] || ''} ${esc(p.name)}</label>${clipFieldEd(p, defs[p.id])}</div></div></div>`; list.appendChild(tmp.firstElementChild);
+      tmp.innerHTML = `<div class="dr" data-k="${k}">${HD}<div class="drB"><div class="fr"><label>${picoH(p.type)} ${esc(p.name)}</label>${clipFieldEd(p, defs[p.id])}</div></div></div>`; list.appendChild(tmp.firstElementChild);
     }
     $('#clF').innerHTML = notesHTML(d); growAll();
   };
@@ -9734,7 +9861,7 @@ if (clipBC) clipBC.onmessage = async (e) => {
 };
 function clipBookmarklet(){
   const app = location.origin + location.pathname;
-  const js = `(()=>{const q=s=>{const e=document.querySelector(s);return e?e.content:''};let o=null;for(const s of ['ytd-watch-metadata #owner #channel-name a','#owner #channel-name a','#upload-info #channel-name a','ytd-reel-channel-bar-view-model a','#channel-name a']){const e=document.querySelector(s);if(e&&e.textContent.trim()){o=e;break}}let ch=o?o.textContent.trim():'',chu=o?o.href:'';if(/youtu/.test(location.host)&&!ch){try{const p=document.querySelector('#movie_player');ch=(p&&p.getVideoData&&p.getVideoData().author)||''}catch(e){}if(!ch){const n=document.querySelector('[itemprop="author"] [itemprop="name"]');ch=n?n.getAttribute('content')||'':''}if(!chu){const a=document.querySelector('ytd-video-owner-renderer a[href*="/@"],#owner a[href*="/@"],[itemprop="author"] [itemprop="url"]');chu=a?(a.href||a.getAttribute('href')||''):''}}const c={u:location.href,t:q('meta[property="og:title"]')||document.title,t2:document.title,d:q('meta[property="og:description"]')||q('meta[name="description"]'),i:q('meta[property="og:image"]'),ch:ch,chu:chu,bv:2};window.open(${JSON.stringify(app)}+'#clip='+encodeURIComponent(JSON.stringify(c)),'cortexClip','width=560,height=760')})()`;
+  const js = `(()=>{const q=s=>{const e=document.querySelector(s);return e?e.content:''};let ch='',chu='';for(const e of document.querySelectorAll('#owner #channel-name a,#channel-name a'))if(e.textContent.trim()){ch=e.textContent.trim();chu=e.href;break}const c={u:location.href,t:q('meta[property="og:title"]')||document.title,t2:document.title,d:q('meta[property="og:description"]')||q('meta[name="description"]'),i:q('meta[property="og:image"]'),ch,chu,bv:2};window.open(${JSON.stringify(app)}+'#clip='+encodeURIComponent(JSON.stringify(c)),'cortexClip','width=560,height=760')})()`;
   return 'javascript:' + encodeURIComponent(js).replace(/%2C/g, ',').replace(/%3A/g, ':').replace(/%3D/g, '=').replace(/%2F/g, '/');
 }
 /* W06n (CX-25: 1.2.2, 3.1.4.2) — a picture in a table: a click opens the record's web page (its first 🔗 link field; none → it shows larger);
@@ -9789,18 +9916,35 @@ function picView(src, link, edit){
     else if (pan) { body.scrollLeft = pan.sl - (e.clientX - pan.x); body.scrollTop = pan.st - (e.clientY - pan.y); } };
   body.onpointerup = body.onpointercancel = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null; };
 }
+/* W07e (CX-45: 3.2.1) — small drawings for the hand-made bookmark steps (generic browser boxes, not any one browser's look) */
+const CL_PIC = (() => {
+  const box = (inner, h = 120) => `<svg class="clPic" viewBox="0 0 240 ${h}" role="img" aria-label="Example picture" tabindex="0"><rect x="1" y="1" width="238" height="${h - 2}" rx="8" fill="#2b2f36" stroke="#555"/>${inner}</svg>`;
+  const bar = (y, marks = '') => `<rect x="8" y="${y}" width="224" height="16" rx="4" fill="#3a3f47"/><text x="14" y="${y + 12}" font-size="9" fill="#aaa">★ Bookmarks bar ${marks}</text>`;
+  const addr = `<rect x="8" y="8" width="224" height="18" rx="9" fill="#1e2126" stroke="#666"/><text x="16" y="21" font-size="9" fill="#ccc">https://www.youtube.com/watch?v=…</text>`;
+  const g = '#39d353';
+  return [
+    box(`<rect x="40" y="40" width="160" height="34" rx="6" fill="#3a3f47" stroke="${g}" stroke-width="2"/><text x="120" y="62" font-size="13" fill="#fff" text-anchor="middle">📋 Copy the button's code</text><text x="120" y="100" font-size="11" fill="${g}" text-anchor="middle">✓ Copied</text>`),
+    box(`${addr}${bar(32)}<rect x="8" y="30" width="224" height="20" rx="5" fill="none" stroke="${g}" stroke-width="2"/><text x="120" y="80" font-size="11" fill="#fff" text-anchor="middle">Ctrl + Shift + B</text><text x="120" y="98" font-size="9" fill="#aaa" text-anchor="middle">the bar shows under the address bar</text>`),
+    box(`${addr}<rect x="30" y="34" width="180" height="80" rx="6" fill="#3a3f47" stroke="#777"/><text x="40" y="50" font-size="10" fill="#fff" font-weight="bold">Bookmark added</text><text x="40" y="66" font-size="8" fill="#aaa">Name</text><rect x="72" y="58" width="128" height="12" rx="2" fill="#1e2126" stroke="${g}"/><text x="76" y="67" font-size="8" fill="#fff">Save to Cortex</text><text x="40" y="84" font-size="8" fill="#aaa">Folder</text><rect x="72" y="76" width="128" height="12" rx="2" fill="#1e2126" stroke="${g}"/><text x="76" y="85" font-size="8" fill="#fff">Bookmarks bar ▾</text><rect x="160" y="94" width="40" height="14" rx="3" fill="${g}"/><text x="180" y="104" font-size="8" fill="#000" text-anchor="middle">Done</text>`),
+    box(`${bar(8, '· <tspan fill="#fff">Save to Cortex</tspan>')}<rect x="70" y="26" width="70" height="30" rx="4" fill="#3a3f47" stroke="#777"/><text x="76" y="38" font-size="8" fill="#aaa">Open</text><text x="76" y="50" font-size="8" fill="#fff" font-weight="bold">Edit…</text><rect x="20" y="62" width="200" height="52" rx="6" fill="#3a3f47" stroke="#777"/><text x="28" y="76" font-size="8" fill="#aaa">Name: Save to Cortex</text><text x="28" y="90" font-size="8" fill="#aaa">URL</text><rect x="48" y="82" width="164" height="12" rx="2" fill="#1e2126" stroke="${g}"/><text x="52" y="91" font-size="8" fill="#fff">javascript:(()=&gt;{const q=…</text><rect x="172" y="98" width="40" height="12" rx="3" fill="${g}"/><text x="192" y="107" font-size="8" fill="#000" text-anchor="middle">Save</text>`),
+    box(`${addr}${bar(30, '· <tspan fill="#fff">Save to Cortex</tspan>')}<rect x="60" y="52" width="150" height="62" rx="6" fill="#3a3f47" stroke="${g}"/><text x="70" y="68" font-size="10" fill="#fff" font-weight="bold">🔗 Save to Cortex</text><text x="70" y="84" font-size="8" fill="#aaa">Name: Me at the zoo</text><text x="70" y="98" font-size="8" fill="${g}">▶ YT Channel: jawed</text>`)
+  ];
+})();
 function clipHelpDialog(){
   modal(`<h3>🔖 Save web pages into Cortex</h3>
     <p class="small"><b>DT · Opera, Chrome and Edge:</b> drag this button onto your bookmarks bar. If you have an older “Save to Cortex” bookmark, delete it first (right-click it → Delete), so only the new one is left:</p>
-    <p style="text-align:center"><a class="clBm" href="${esc(clipBookmarklet())}" onclick="event.preventDefault()" title="Drag me to the bookmarks bar">🔖 Save to Cortex</a></p>
+    <p style="text-align:center"><a class="clBm" draggable="true" href="${esc(clipBookmarklet())}" onclick="event.preventDefault()" title="Drag me to the bookmarks bar">🔖 Save to Cortex</a></p>
     <p class="small muted">Then, on any page (a YouTube video too), click it: a small Cortex window opens with the page's name, link, description and picture. Pick the database, fill in your fields, Save. Your last database and its field values are remembered.</p>
-    <div class="small clOperaSteps"><b>DT · If dragging doesn't work</b> (any browser: the bookmark opens “about:blank#blocked” or nothing happens), make it by hand:
-      <ol style="margin:4px 0;padding-left:22px">
-        <li><button id="clCopy">📋 Copy the button's code</button></li>
-        <li>On any web page, press <b>Ctrl+D</b> (Mac: ⌘D). Name it <b>Save to Cortex</b>, choose the folder <b>Bookmarks bar</b>, and save.</li>
-        <li>Right-click the new bookmark on the bar → <b>Edit…</b> → click in the address (URL) box → select all (Ctrl+A) → paste (Ctrl+V) → Save.</li>
+    <details class="small clOperaSteps"><summary><b>DT · If dragging doesn't work: make the bookmark by hand (5 steps, with pictures)</b></summary>
+      <p class="muted" style="margin:4px 0">Tap a picture to see it larger (tap again to make it small). The pictures are drawings: your browser's boxes look a little different.</p>
+      <ol class="clSteps">
+        <li><div><b>Copy the button's code.</b> <button id="clCopy">📋 Copy the button's code</button><br><span class="muted">A message says “Copied”.</span></div>${CL_PIC[0]}</li>
+        <li><div><b>Show the bookmarks bar</b> if you don't see it under the address bar. Chrome and Edge: <b>Ctrl+Shift+B</b>. Opera: Settings → search “bookmarks bar” → turn it on.</div>${CL_PIC[1]}</li>
+        <li><div><b>Make a bookmark:</b> on any web page press <b>Ctrl+D</b> (Mac: ⌘D). In the box: Name = <b>Save to Cortex</b>, Folder = <b>Bookmarks bar</b>, then <b>Done</b> / <b>Save</b>.</div>${CL_PIC[2]}</li>
+        <li><div><b>Put the code in it:</b> right-click the new <b>Save to Cortex</b> on the bar → <b>Edit…</b> → click in the address (URL) box → <b>Ctrl+A</b> (select all) → <b>Ctrl+V</b> (paste) → <b>Save</b>. The address now starts with <code>javascript:</code>.</div>${CL_PIC[3]}</li>
+        <li><div><b>Try it:</b> open a YouTube video and click <b>Save to Cortex</b> on the bar. A small Cortex window opens with the video's name and ▶ YT Channel.</div>${CL_PIC[4]}</li>
       </ol>
-      <span class="muted">If the bookmarks bar is hidden: Opera Settings → search “bookmarks bar” → turn it on. Still blocked? In Opera use the paste route below: copy the page's address (Ctrl+L, Ctrl+C), then paste it on a Cortex table.</span></div>
+      <span class="muted">Still blocked? Copy the page's address (Ctrl+L, Ctrl+C), then paste it on a Cortex DB Table.</span></details>
     <p class="small"><b>Android:</b> add Cortex to your home screen (Chrome: ⋮ → Add to home screen / Install app). Then, in YouTube, Opera or any app: <b>Share → Cortex</b>. (If Cortex is already installed and isn't in the Share list, remove it from the home screen and add it again.)</p>
     <details class="small clIphone"><summary><b>iPhone and iPad: an Apple Shortcut “Save to Cortex” in the Share list</b></summary>   <!-- W06o (CX-26: 10.1) -->
       <p style="margin:4px 0">Apple doesn't let web apps into the Share list, but a Shortcut can be there. It opens Cortex <b>in Safari</b> with the link. Make it once (about 2 minutes):</p>
@@ -9817,6 +9961,7 @@ function clipHelpDialog(){
     <div class="btns"><button id="clHClose" class="on">Close</button></div>`);
   { const addr = location.origin + location.pathname + '?su='; $('#clIpAddr').textContent = addr; $('#clIpCopy').onclick = () => copyText(addr, 'Address copied: paste it into the Text action.'); }
   $('#clHClose').onclick = closeModal;
+  $('#modalBox').querySelectorAll('.clPic').forEach(s => { s.onclick = () => s.classList.toggle('big'); s.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.classList.toggle('big'); } }; });   /* W07e — tap a picture: larger / smaller */
   $('#clCopy').onclick = async () => { try { await navigator.clipboard.writeText(clipBookmarklet()); toast('Copied. Make a new bookmark and paste it as its address (URL).', 6000); } catch { toast('Copying was blocked. Drag the button instead.'); } };
 }
 /* ⠿ on a Cortex table → Turn into a database: the table's place becomes a link to the new database */
@@ -10443,6 +10588,11 @@ async function aboutDialog(){
         <li>👁 Only ticked (selection bar, W07b): shows only the ticked records; a ticked sub-item shows under its parent (dimmed when the parent is not ticked). Search and filters are set aside while it is on (green). Tap it again, or clear the selection, to see every record. Tip: ☑ a parent → ☑＋ Their sub-items → 👁 Only ticked shows just that family.</li>
         <li>LEVEL filter, two more choices (W07b): All sub-items (every level) and Parents with all their sub-items (every level), after the numbered levels.</li>
         <li>☑ Checkbox fields sort TICKED first on the first sort (▲); tap again (▼) for unticked first (W07b).</li>
+        <li>🎨 Icon tint (W07e): Color (Tint / Recolor / Solid), ✺ Glow and ⬙ 3D now work together. Tick Glow or 3D, tap a layer's color box to pick its color in the swatches (3D needs no color: it uses the icon's own colors, darker). Changes show on the icon at once; ✓ Apply keeps them and the window stays open; Close, Esc or a click outside without Apply puts the icon back. Drag ⠿ to move the window; drag a corner to resize it.</li>
+        <li>✨ Aa background Effects (W07e): the Effects window now opens in front of the Aa Typography panel.</li>
+        <li>🔖 Save to Cortex (W07e): the button's code is about half as long as in W07d (back to the W07c length), so dragging it to the bookmarks bar should work again; the hand-made route is now 5 numbered steps with pictures (tap a picture to enlarge it).</li>
+        <li>Field icons (W07e): Select = a chevron in a circle; Multi-select = an up and a down chevron in an oval (in drop-down lists: ⓥ and ⟠).</li>
+        <li>Page bar (W07e): 🔗 ☆ ⋯ sit in one framed group, with a larger ☆. Every DB Table menu (DB block ⋯, title line ⋯, view ⋯, the ⋯ next to Filter) starts with ☆ Add to Favorites under its search box.</li>
         <li>🔗 Web link fields (W07d): only the web address itself is the link, so “LINKS:” or other words in front never break it; several addresses show as one link each. Open DB Fields and Save once: a Web link field that still holds words or extra addresses is tidied (the first address stays; the rest go to “… · more links”).</li>
         <li>↰ Notion sub-items (W07d): importing a Notion CSV now nests records by its “Parent item” (or “Sub-item”) column; Notion's “(Name%20…csv)” file links after the names are ignored. Already imported flat? Import the same CSV again into that DB Table with “Update records with the same name” ticked.</li>
         <li>🎨 Icon tint (W07d): the window stays open while you try colors (click outside it, Esc or ✕ None closes it). Strength now goes to 1.5 × the old full effect (about 67 % = the old 100 %). New modes: ✺ Glow (colored light around the icon; Brightness and Distance) and ⬙ 3D (the icon stands out; Depth).</li>
