@@ -2785,7 +2785,7 @@ async function openPage(id, seedHtml, o = {}){
     else if (p.tmp && p.seed && !saved) editor.commands.insertContentAt(0, p.seed);   /* W06t (CX-33: 5.3.1) — a block or picture tab looks the same when you come back to it */
     ydoc.on('update', scheduleSave);
     editor.on('update', olSched); olSched();   /* W07g (CX-47: C5.5) */
-    if (p.hostPend) setTimeout(() => placePend(id), 60);   /* W07h */
+    if (p.hostPend) setTimeout(() => placePend(id), 60); else setTimeout(() => dedupeEmbeds(id), 400);   /* W07h */
     { const only = isDb(p) && !p.rowOf && !p.tmp; document.body.classList.toggle('dbOnly', only);
       if (only) { const h = pages.get(p.parentId); $('#dbOnlyBar').innerHTML = `🗃 This DB Table on its own.${live(h) ? ` It lives in the page “${esc(titleOf(h))}”: <button class="plain small" id="dbOnlyGo">↖ Go to its page</button>` : ''}`; const g = $('#dbOnlyGo'); if (g) g.onclick = () => openPage(h.id, null, { goDb: p.id }); } }
     $('#pageTitle').value = p.title || '';
@@ -8380,7 +8380,7 @@ async function dbCheckDialog(){
 async function hostDb(d){
   if (!isDb(d) || d.rowOf || d.tmp || !live(d)) return null;
   const bottom = d.dbPos === 'bottom', ic = { icon: d.icon, icons: d.icons, iconTints: d.iconTints, iconTint: d.iconTint, iconPx: d.iconPx };
-  const n = await ownToInline(d, true); if (!n) return null;
+  const n = await ownToInline(d, true, d.id + 'dbt'); if (!n) return null;
   for (const [k, x] of Object.entries(ic)) if (x != null) n[k] = Array.isArray(x) ? [...x] : x;
   n.inHost = d.id; d.hostPend = { db: n.id, bottom };
   const C = settings.clip; if (C) { if (C.home === d.id) C.home = n.id; if (C.last === d.id) C.last = n.id; if (C.defs && C.defs[d.id]) { C.defs[n.id] = C.defs[d.id]; delete C.defs[d.id]; } saveSettings(); }
@@ -8394,6 +8394,11 @@ async function dbRoute(p, o){   /* the page to open instead of the DB Table p (n
   const host = await dbShownIn(p); if (host) return host;
   if (par && par.rowOf) return null;
   await hostDb(p); return null;   /* p is now the host page itself */
+}
+function dedupeEmbeds(id){   /* W07h — Sync can bring the same DB Table block twice (two devices each placed it): keep the first */
+  if (currentId !== id || !editor || editor.isDestroyed) return; const seen = new Set(), dup = [];
+  editor.state.doc.descendants((n, pos) => { if (n.type.name === 'dbEmbed') { if (n.attrs.db && seen.has(n.attrs.db)) dup.push([pos, n.nodeSize]); else seen.add(n.attrs.db); return false; } return !n.isTextblock; });
+  if (!dup.length) return; let tr = editor.state.tr; for (const [pos, size] of dup.reverse()) tr = tr.delete(pos, pos + size); editor.view.dispatch(tr);
 }
 function placePend(id){   /* a host page puts its DB Table block in, the first time it opens */
   const p = pages.get(id); if (!p || !p.hostPend || currentId !== id || !editor || editor.isDestroyed) return;
@@ -8423,12 +8428,13 @@ async function inlineSweep(){   /* once per start: any DB Table that is still "i
   renderTree(); if (cur && live(pages.get(currentId))) await openPage(currentId, null, { navI: nav.i });
   toast(`🗃 ${n} DB Table${n > 1 ? 's' : ''} moved into ${n > 1 ? 'pages' : 'a page'} of the same name (DB Tables now always live inside a page).`, 7000);
 }
-async function ownToInline(d, quiet){   /* quiet (W06q): no question, no block in the text — used by "Trash this DB Table only" */
+async function ownToInline(d, quiet, fixedId){   /* quiet (W06q): no question, no block in the text — used by "Trash this DB Table only" */
   if (!quiet && await dbShownIn(d)) { toast(`“${titleOf(d)}” is already an Inline DB Table: its block is in “${titleOf(pages.get(d.parentId))}”.`, 5000); return; }   /* W06v (CX-35 add. 2.1) */
   if (!isDb(d) || d.rowOf) return;
   if (!quiet && !confirm(`Make “${d.db.name || titleOf(d)}” an Inline database?\n\nIt moves into the page text (at the ${d.dbPos === 'bottom' ? 'bottom' : 'top'}) and becomes its own page inside “${titleOf(d)}”, with every record, field and view. Its ⋯ then also offers Open as a full page, Take out of the text and Move to Trash.`)) return;
   if (d.id === currentId) await flushSave();
   const n = { ...makePage(d.id, d.db.name || titleOf(d)), icon: '🗃️', db: d.db, style: { width: 'wide' } };
+  if (fixedId && !pages.has(fixedId)) n.id = fixedId;   /* W07h — the same new id on every device, so Sync joins the moves instead of doubling them */
   delete n.db.name;
   const rows = [...pages.values()].filter(r => r.rowOf === d.id);
   rows.forEach(r => { r.rowOf = n.id; if ((r.parentId || null) === d.id) r.parentId = n.id; });
@@ -11272,11 +11278,11 @@ async function start(){
     else if (!(await followHash())) await openPage(sample ? sample.id : tabId ? tabId : live(pages.get(last)) ? last : kids(null)[0].id, null, { tab: !sample && !!tabId });
   } else renderTree();
   document.body.classList.remove('booting');
-  if (!CLIP_WIN) setTimeout(() => inlineSweep().catch(err => console.warn(err)), 900);   /* W07h */
+  if (!CLIP_WIN && !(syncCfg() && syncCfg().auto)) setTimeout(() => inlineSweep().catch(err => console.warn(err)), 900);   /* W07h — with automatic sync: after the first sync (below) */
   { const sp = new URLSearchParams(location.search).get('sp'); if (sp) { history.replaceState(null, '', location.pathname); setTimeout(() => sharedPicsDialog(sp), 300); } else { const bc = clipFromBoot(); if (bc) setTimeout(async () => clipDialog(await clipFill(bc)), 200); } }   /* W06s (CX-30: 1.1) — shared pictures */   /* W06m (CX-24: 2.1a–b) */
   /* W06: sync — the button in the side panel; automatic sync starts when Cortex opens */
   $('#syncBtn').onclick = () => syncNow(); syncMark();
-  if (!CLIP_WIN) { syncAuto(); setInterval(() => { if (!syncBusy) syncMark(); }, 60000); const c = syncCfg(); if (c && c.auto) setTimeout(() => syncNow(true), 1500); }
+  if (!CLIP_WIN) { syncAuto(); setInterval(() => { if (!syncBusy) syncMark(); }, 60000); const c = syncCfg(); if (c && c.auto) setTimeout(async () => { try { await syncNow(true); } catch {} inlineSweep().catch(err => console.warn(err)); }, 1500); }
   /* tidy up: files no page uses any more (and older than 7 days) are removed from this device */
   setTimeout(async () => { try { const used = new Set([...pages.values()].flatMap(p => p.files || [])); for (const f of await db.files()) if (!used.has(f.id) && Date.now() - (f.added || 0) > 7 * 864e5) await db.delFile(f.id); } catch {} }, 20000);
   setSaveState('');
