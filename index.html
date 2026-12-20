@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W07g</title>
+<title>Cortex W07h</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -712,6 +712,7 @@ details.stG.stHid{display:none!important}.stHidNote{color:#f5c400;font-weight:70
 .fxDec button{min-height:0;padding:2px 8px}
 /* W06c (CX-12 add. 1.1): the side panel's ↵ ＋ « at 2×, bold; active = bright green (a plain button kept its clear background before) */
 #sideHead button.plain{font-size:calc(26px*var(--ui-k,1));font-weight:900;min-height:40px;min-width:40px;padding:0 4px;line-height:1}
+#sideHead{overflow:hidden}@media (max-width:820px){#sideHead button.plain{min-width:32px;padding:0 2px}}   /* W07h (CX-48: 2.3.1) — the header never pokes out of a closed side panel */
 #sideHead button.plain.on,#bubble button.on,button.plain.on{background:var(--green)!important;color:#000!important;border-color:var(--green);font-weight:900}
 .trow.cur .tact button{color:#000;font-weight:900;font-size:calc(17px*var(--ui-k,1))}   /* CX-12 add. 1.1.2 */
 .trow.cur .tact button:hover{background:rgba(0,0,0,.18);color:#000}
@@ -752,6 +753,8 @@ input.darkEd,input.ctIn{background:#000!important;color:#fff!important;border:1p
 .olI{display:flex;gap:6px;width:100%;text-align:left;background:transparent!important;border:0!important;padding:3px 6px!important;border-radius:6px;min-height:26px!important;align-items:baseline;color:var(--ink)}.olI:hover{background:var(--hover)!important}
 .olIc{flex:none;width:24px;color:var(--muted);font-size:calc(11px*var(--ui-k,1));font-weight:700;text-align:center}.olT{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.olH .olT{font-weight:700}.olNone{padding:4px 8px}
 #dailyBtn{font-size:calc(13px*var(--ui-k,1));padding:0 4px}
+#dbOnlyBar{display:none}body.dbOnly #dbOnlyBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px;font-size:calc(13px*var(--ui-k,1));color:var(--muted)}
+body.dbOnly #paper>:not(#dbHost):not(#dbOnlyBar){display:none!important}   /* W07h (CX-47: 11.2) — a DB Table's own tab shows the DB Table alone */
 .olFlash{outline:2px solid var(--green)!important;outline-offset:3px;border-radius:4px}
 .palList{max-height:min(55vh,460px);overflow:auto;margin:8px 0 4px;display:flex;flex-direction:column;gap:1px}.palH{font-size:calc(11px*var(--ui-k,1));font-weight:800;color:#ff8c00;padding:6px 8px 2px;letter-spacing:.04em}
 .palI{display:flex;gap:8px;align-items:center;text-align:left;background:transparent!important;border:0!important;padding:5px 8px!important;border-radius:6px;min-height:32px!important;color:var(--ink)}.palI.on,.palI:hover{background:var(--hover)!important;box-shadow:inset 3px 0 0 var(--green)}
@@ -947,6 +950,7 @@ body.dbFull #dbHost .dbWrap{max-height:calc(100dvh - 48px - 44px);border-radius:
 .fsVRow .fsVN{flex:1;overflow-wrap:anywhere}
 .srRows{display:flex;gap:6px;align-items:flex-start;margin:4px 0 8px}
 #propsHost .pVal .imgBox{max-width:260px}
+#propsHost .pVal,#propsHost .pVal .num,#propsHost .pVal .tt{text-align:left!important}#propsHost .pVal .num{display:inline}   /* W07h (CX-48 add. 1.1.1) — open records: always left-aligned (the DB Table keeps each field's alignment) */
 /* ===== W06p ===== */
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}   /* CX-27: 5.1.1.1 — one ✕ per search box (Cortex's own) */
 input[type=search].active{background:var(--green);color:var(--green-ink);font-weight:700;border-color:var(--green)}
@@ -1145,7 +1149,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07g</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07h</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
@@ -1210,6 +1214,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
           <textarea id="pageTitle" rows="1" placeholder="Untitled" aria-label="Page title" spellcheck="true"></textarea>
         </div>
         <div id="propsHost" style="display:none"></div>
+        <div id="dbOnlyBar"></div>
         <div id="dbHost" style="display:none"></div>
         <div id="focusBar"></div>
         <div id="editorHost"><div id="boot">Starting Cortex… (the first start needs internet)</div></div>
@@ -1288,7 +1293,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W07g'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W07h'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -2332,7 +2337,7 @@ async function dbEmbedClick(e, v){
   if (b.dataset.de === 'fold') { const f = !dbFolded(v.id); if (live(d)) { d.folded = f; d.updated = Date.now(); savePages([d], 1); } ls.set('cx-dbFold', ls.get('cx-dbFold', []).filter(x => x !== v.id)); v.host.classList.toggle('deFolded', f); b.textContent = f ? '▸' : '▾'; b.title = f ? 'Unfold: show this DB Table' : 'Fold: show only this title line'; return; }
   const del = () => { const pos = typeof v.getPos === 'function' ? v.getPos() : null; if (pos != null && editor) editor.chain().deleteRange({ from: pos, to: pos + 1 }).run(); };
   richMenu(b, [
-    { t: 'Open as a full page', ic: '↗', fn: () => live(d) && openPage(d.id) },
+    { t: 'Open in a new tab (this DB Table alone)', ic: '↗', k: 'dbTab', fn: () => live(d) && openPage(d.id, null, { newTab: true }) },   /* W07h (CX-47: 11.2) */
     { t: 'Rename', ic: '✏️', fn: () => live(d) && renamePage(d.id) },
     { t: 'Change icon…', ic: '☺', k: 'icon', fn: () => live(d) && openIconPicker(d.id) },   /* W06t (CX-33 add. 1.4.1) */
     { t: 'Duplicate (with its own copy of the records)', ic: '⧉', k: 'dup', fn: async () => { const pos = typeof v.getPos === 'function' ? v.getPos() : null; if (pos == null || !editor) return; const n = editor.state.doc.nodeAt(pos); if (!n) return; const j = n.toJSON(), pg = currentId; const k = await freshEmbedsJson(j, pg); if (currentId !== pg || !editor) return; editor.chain().insertContentAt(pos + n.nodeSize, j).run(); await flushSave(); renderTree(); toast(k ? 'Duplicated below, with its own copy of the DB Table (records too).' : 'Duplicated below.'); } },   /* W06t (CX-33 add. 1.2.1) */
@@ -2345,7 +2350,6 @@ async function dbEmbedClick(e, v){
     { t: 'DB Fields…', ic: '⚙', fn: () => live(d) && fieldsDialog(d) },
     ...(live(d) ? [null, ...dbImportItems(d)] : []),
     null,
-    { t: 'Take out of the text (it stays a page inside this one)', ic: '⤴', fn: () => { if (d) embedKeep.add(d.id); del(); toast('The database is no longer in the text; it is still in the side panel, inside this page.', 6000); } },
     { t: 'Trash (this DB Table and its records; restorable from 🗑 Trash)', ic: '🗑', fn: async () => { if (!live(d) || !confirm(`Trash the DB Table “${titleOf(d)}” and its records? The page around it stays. You can restore it from the 🗑 Trash.`)) return; embedKeep.add(d.id); d.wasEmbed = true; const at = typeof v.getPos === 'function' ? v.getPos() : null, pg = currentId; del(); await trashPage(d.id, () => { if (at != null && editor && currentId === pg) insertBlockAt(at, { type: 'dbEmbed', attrs: { db: d.id } }); }); } }
   ], { title: d ? titleOf(d) : 'Database', cfg: 'dbBlock', cfgTitle: 'DB Title Menu', fav: d && d.id, name: 'dbtitle' });
 }
@@ -2758,6 +2762,8 @@ async function flushSave(){
 function scheduleSave(){ setSaveState('Saving…'); clearTimeout(saveTimer); saveTimer = setTimeout(() => flushSave().catch(e => toast('⚠ Not saved: ' + e.message)), 500); }
 
 async function openPage(id, seedHtml, o = {}){
+  if (opening) return;
+  { const p0 = pages.get(id); if (!seedHtml && live(p0) && isDb(p0) && !p0.rowOf && !p0.tmp) { const h = await dbRoute(p0, o); if (h) return openPage(h.id, null, { ...o, goDb: p0.id }); } }   /* W07h — a DB Table opens in its page */
   if (opening) return; opening = true; hitClear();
   try {
     if (saveTimer) await flushSave();
@@ -2779,6 +2785,9 @@ async function openPage(id, seedHtml, o = {}){
     else if (p.tmp && p.seed && !saved) editor.commands.insertContentAt(0, p.seed);   /* W06t (CX-33: 5.3.1) — a block or picture tab looks the same when you come back to it */
     ydoc.on('update', scheduleSave);
     editor.on('update', olSched); olSched();   /* W07g (CX-47: C5.5) */
+    if (p.hostPend) setTimeout(() => placePend(id), 60);   /* W07h */
+    { const only = isDb(p) && !p.rowOf && !p.tmp; document.body.classList.toggle('dbOnly', only);
+      if (only) { const h = pages.get(p.parentId); $('#dbOnlyBar').innerHTML = `🗃 This DB Table on its own.${live(h) ? ` It lives in the page “${esc(titleOf(h))}”: <button class="plain small" id="dbOnlyGo">↖ Go to its page</button>` : ''}`; const g = $('#dbOnlyGo'); if (g) g.onclick = () => openPage(h.id, null, { goDb: p.id }); } }
     $('#pageTitle').value = p.title || '';
     renderHeadIcon();
     applyPageStyle(p);
@@ -2795,6 +2804,7 @@ async function openPage(id, seedHtml, o = {}){
     if (seedHtml) await flushSave();
     if (isNarrow() && !settings.sidePin) closeSidebar();   /* W06u (CX-34 add. 2.1) — 📌 keeps it open */
     $('#pageView').scrollTop = 0;
+    if (o.goDb) setTimeout(() => goEmbed(o.goDb), 250);
   } finally { opening = false; }
 }
 /* ← Back / → Forward (CX-11 add. 1.1–1.2): the pages you opened, in order, like a web browser's back and forward (not Undo / Redo) */
@@ -3547,8 +3557,8 @@ function renderFoot(){
 })();
 /* ================= views + side panel ================= */
 function showView(id){ document.querySelectorAll('.view').forEach(v => v.classList.toggle('show', v.id === id)); $('#toolbar').style.display = id === 'pageView' ? '' : 'none'; hideBubble(); }
-function openSidebar(){ $('#sidebar').classList.add('open'); $('#backdrop').classList.add('show'); pinSync(); }
-function closeSidebar(){ $('#sidebar').classList.remove('open'); $('#backdrop').classList.remove('show'); }
+function openSidebar(){ $('#sidebar').classList.add('open'); $('#backdrop').classList.toggle('show', !settings.sidePin); pinSync(); }   /* W07h — pinned: no dimmed cover, so the page beside it can be used */
+function closeSidebar(force){ if (settings.sidePin && !force) return; $('#sidebar').classList.remove('open'); $('#backdrop').classList.remove('show'); }   /* W07h (CX-48 add. 2.1.1) — 📌 keeps it open until « / ☰ or unpinning */
 function applySide(){
   document.documentElement.style.setProperty('--side-w', Math.max(150, Math.min(settings.sideW, innerWidth - (isNarrow() ? 44 : 120))) + 'px');
   document.body.classList.toggle('sideHidden', !!settings.sideHidden);
@@ -3556,15 +3566,15 @@ function applySide(){
   setTimeout(fitTitle, 0);
 }
 $('#menuBtn').onclick = () => {
-  if (isNarrow()) { $('#sidebar').classList.contains('open') ? closeSidebar() : openSidebar(); return; }
+  if (isNarrow()) { $('#sidebar').classList.contains('open') ? closeSidebar(true) : openSidebar(); return; }
   settings.sideHidden = false; saveSettings(); applySide();
 };
-$('#sideHide').onclick = () => { if (isNarrow()) { closeSidebar(); return; } settings.sideHidden = true; saveSettings(); applySide(); };
+$('#sideHide').onclick = () => { if (isNarrow()) { closeSidebar(true); return; } settings.sideHidden = true; saveSettings(); applySide(); };
 /* W06u (CX-34 add. 2.1) — 📌 locks the side panel open on narrow screens (MB, TAB, a narrow DT window), where it lies over the page and used to close after each page you opened; tap 📌 again to unlock */
 function pinSync(){ const b = $('#sidePin'); if (!b) return; b.classList.toggle('on', !!settings.sidePin); b.title = settings.sidePin ? '📌 Locked open: tap to unlock (it then closes after you open a page)' : '📌 Lock the side panel open (it stays open after you open a page)'; }
-$('#sidePin').onclick = () => { settings.sidePin = !settings.sidePin; saveSettings(); pinSync(); toast(settings.sidePin ? '📌 The side panel stays open after you open a page.' : 'The side panel closes again after you open a page.'); };
+$('#sidePin').onclick = () => { settings.sidePin = !settings.sidePin; saveSettings(); pinSync(); $('#backdrop').classList.toggle('show', !settings.sidePin && $('#sidebar').classList.contains('open')); toast(settings.sidePin ? '📌 The side panel stays open after you open a page.' : 'The side panel closes again after you open a page.'); };
 pinSync();
-$('#backdrop').onclick = closeSidebar;
+$('#backdrop').onclick = () => closeSidebar();   /* W07h — not forced: 📌 keeps it open */
 $('#newRootBtn').onclick = () => addPage(null);
 $('#treeWrapBtn').onclick = () => { settings.treeWrap = !settings.treeWrap; saveSettings(); renderTree(); };
 $('#verPill').onclick = () => aboutDialog();
@@ -4645,7 +4655,8 @@ async function dbInThisPage(){
   const $l = editor.state.selection.$from, lineTxt = $l.depth > 0 && ['paragraph', 'heading'].includes($l.parent.type.name) ? $l.parent.textContent.trim() : '', lineTop = $l.depth === 1 && !!lineTxt;   /* W06s (CX-30: 3.1) */
   const cfg = await dbStarterDialog(titleOf(p), isDb(p) ? 'inlineOnly' : true, false, lineTxt); if (!cfg || currentId !== p.id) return;
   let at2 = at; if (cfg.row && lineTop) { const $p = editor.state.doc.resolve(Math.min(at, editor.state.doc.content.size)); if ($p.depth === 1) { editor.chain().deleteRange({ from: $p.before(), to: $p.after() }).run(); at2 = $p.before(); } }   /* the line becomes the DB Table (its name and first record) */
-  if (cfg.place === 'inline') { const d = await dbInlineAt(p, cfg, at2); await firstRecord(d, cfg.row); return; }
+  if (cfg.place !== 'inline') at2 = cfg.place === 'bottom' ? editor.state.doc.content.size : 0;   /* W07h — every DB Table is a block in the text (top or bottom = where it goes) */
+  { const d = await dbInlineAt(p, cfg, at2); await firstRecord(d, cfg.row); return; }
   p.db = newDbDef(cfg.fields, cfg.px, cfg.pad); p.dbPos = cfg.place === 'bottom' ? 'bottom' : undefined; p.style = { ...(p.style || {}), width: p.style?.width || 'wide' }; p.updated = Date.now();
   await savePages([p]); await firstRecord(p, cfg.row); await flushSave(); await openPage(p.id, undefined, { navI: nav.i }); renderTree();
   toast(`This page now holds a database, ${p.dbPos === 'bottom' ? 'at the bottom below' : 'at the top above'} its text. ＋ New adds records; ⚙ DB Fields changes the fields.`, 6500);
@@ -6328,9 +6339,29 @@ async function runButton(d, prop, r){
 }
 /* W07g (CX-47: 5.3.1) — 📍 Place: the map shows inside an open record, on a tap (or always, once "Always show maps" is ticked). It comes from Google Maps,
    so nothing is asked of Google until then. DB Table rows keep the 🗺 link: a live map in every row would load a whole map per row. */
-const mapSrc = (a) => `https://www.google.com/maps?q=${encodeURIComponent(String(a || ''))}&output=embed`;
-const placeMapHTML = (a) => `<div class="pMap" data-a="${esc(String(a))}">${settings.mapsOn ? `<iframe src="${esc(mapSrc(a))}" loading="lazy" referrerpolicy="no-referrer" title="Map"></iframe><button class="plain small" data-act="mapAlways" title="Maps show by themselves in open records. Tap to stop (then 🗺 Show the map here asks each time)">✓ Always show maps</button>`
-  : `<button class="plain small" data-act="mapShow" title="Show this place on a map here (from Google Maps)">🗺 Show the map here</button><button class="plain small" data-act="mapAlways" title="Show maps by themselves in every open record (each asks Google Maps)">Always show maps</button>`}</div>`;
+/* W07h (CX-48: 5.2.1) — a Place holds an address, a Google Maps link, or Google Maps' "Embed a map" code (Share → Embed a map → COPY HTML).
+   A link opens exactly as a Web link does; the map in an open record uses the embed code, the link's place and pin, or the address. */
+function placeInfo(v){
+  const s = String(v || '').trim(), dec = (x) => { try { return decodeURIComponent(x.replace(/\+/g, ' ')); } catch { return x; } };
+  const ifr = /<iframe[^>]*\ssrc=["']([^"']+)["']/i.exec(s), emb = ifr ? ifr[1].replace(/&amp;/g, '&') : /^https:\/\/www\.google\.[a-z.]+\/maps\/embed\?/i.test(s) ? s : null;
+  if (emb && /^https:\/\/www\.google\.[a-z.]+\/maps\/embed\?/i.test(emb)) { const nm = /!2s([^!]+)/.exec(emb); return { embed: emb, link: emb, label: nm ? dec(nm[1]) : 'Map' }; }
+  if (/^https?:\/\//i.test(s)) {
+    let u = null; try { u = new URL(s); } catch {}
+    if (!u) return { text: s, query: s };
+    const pl = /\/maps\/place\/([^/@]+)/.exec(u.pathname), at = /@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(s), pin = /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(s);
+    const q = u.searchParams.get('q') || u.searchParams.get('query') || u.searchParams.get('destination');
+    const name = pl ? dec(pl[1]) : q ? dec(q) : null, ll = pin ? `${pin[1]},${pin[2]}` : at ? `${at[1]},${at[2]}` : null;
+    const short = /(^|\.)goo\.gl$|^maps\.app\.goo\.gl$/i.test(u.hostname);
+    return { link: s, query: name || ll, ll, name, short, label: name || (short ? 'Google Maps link' : u.hostname.replace(/^www\./, '')) };
+  }
+  return { text: s, query: s, link: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s)}` };
+}
+const mapSrcOf = (i) => i.embed || (i.name || i.query || i.ll ? `https://www.google.com/maps?q=${encodeURIComponent(i.name || i.query || i.ll)}&output=embed` : null);   /* Google's own "Embed a map" code is the sure way; the rest uses Google's simple (unofficial) map address */
+const mapSrc = (a) => mapSrcOf(placeInfo(a));
+const placeMapHTML = (a) => { const i = placeInfo(a), src = mapSrcOf(i);
+  if (!src) return `<div class="pMap"><span class="small muted">🗺 A short Google Maps link (maps.app.goo.gl) can open, but Google doesn't let other apps show it as a map. For a map here: in Google Maps tap Share → <b>Embed a map</b> → COPY HTML, and paste that into this field (or paste the full link or the address).</span></div>`;
+  return `<div class="pMap" data-a="${esc(String(a))}">${settings.mapsOn ? `<iframe src="${esc(src)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map" allowfullscreen></iframe><button class="plain small" data-act="mapAlways" title="Maps show by themselves in open records. Tap to stop (then 🗺 Show the map here asks each time)">✓ Always show maps</button>`
+  : `<button class="plain small" data-act="mapShow" title="Show this place on a map here (from Google Maps)">🗺 Show the map here</button><button class="plain small" data-act="mapAlways" title="Show maps by themselves in every open record (each asks Google Maps)">Always show maps</button>`}</div>`; };
 function contactDialog(d, prop, cur, set){
   const kind = prop.type, list = ctParse(cur); if (!list.length) list.push({ l: CT_LBL[kind][0], v: '' });
   const labels = () => [...new Set([...CT_LBL[kind], ...(prop.labels || [])])];
@@ -6988,7 +7019,8 @@ function valHTML(prop, v, r){   /* r: the record (W06z — a web link's short na
     case 'text': return linkify(v);   /* W07c (CX-43 add. 1.1.1) */
     case 'email': return ctParse(v).map(e => `<span class="ctE">${e.l ? `<b>${esc(e.l)}</b> ` : ''}${esc(e.v)}</span>`).join('<br>');   /* W07f — no link to a mail app (CX-46: 8.1.1) */
     case 'phone': return ctParse(v).map(e => `<span class="ctE">${e.l ? `<b>${esc(e.l)}</b> ` : ''}<a class="cellLink" href="tel:${esc(e.v.replace(/[^\d+*#]/g, ''))}" title="Call (MB)">${esc(e.v)}</a></span>`).join('<br>');
-    case 'place': return `${esc(v)} <a class="cellLink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(String(v))}" target="_blank" rel="noopener" title="Open this place in a map (a web page)">🗺</a>`;
+    case 'place': { const i = placeInfo(v); return i.text ? `${esc(i.text)} <a class="cellLink" href="${esc(i.link)}" target="_blank" rel="noopener" title="Open this place in Google Maps (a web page)">🗺</a>`   /* W07h (CX-48: 5.2.1) — a link opens as itself */
+      : `<a class="cellLink" href="${esc(i.link)}" target="_blank" rel="noopener" title="${esc(i.embed ? 'Open this embedded map' : i.link)}">📍 ${esc(i.label)}</a>`; }
     default: return esc(v);
   }
 }
@@ -7034,12 +7066,12 @@ function newDbDef(pick, px, pad){
   v.cols.forEach(c => { if (c.id === 'rowid') c.w = 80; else if (c.id === 'created' || c.id === 'edited') c.w = 160; });
   return def;
 }
-async function addDatabase(parentId){
-  const p = { ...makePage(parentId, 'New database'), icon: '🗃️', db: newDbDef(), style: { width: 'wide' } };
-  const ch = [p]; if (parentId) { const par = pages.get(parentId); par.open = true; ch.push(par); }
-  await savePages(ch); await openPage(p.id);
-  $('#pageTitle').focus(); $('#pageTitle').select();
-  toast('New database: name it, then add records with ＋ New. ⚙ DB Fields changes the columns (fields).', 6000);
+async function addDatabase(parentId){   /* W07h (CX-48: C1.2) — a new DB Table gets a new page of the same name (rename either one later) */
+  const nm = prompt('Name of the new DB Table (its new page gets the same name; you can rename either one later):', 'New database'); if (nm === null) return;
+  const name = nm.trim() || 'New database', h = makePage(parentId, name), d = { ...makePage(h.id, name), icon: '🗃️', db: newDbDef(), style: { width: 'wide' }, inHost: h.id };
+  h.hostPend = { db: d.id }; h.open = true; const ch = [h, d]; if (parentId) { const par = pages.get(parentId); par.open = true; ch.push(par); }
+  await savePages(ch); await openPage(h.id, null, { goDb: d.id });
+  toast('New DB Table, inside its new page: add records with ＋ New. ⚙ DB Fields changes the columns (fields).', 6000);
 }
 async function saveDb(d, change = 0){ d.updated = Date.now(); await savePages([d], change); }
 
@@ -7489,7 +7521,7 @@ function wireViewDrag(d){
    It stays on for this database until ✕ (opening a record and coming back keeps it). ================= */
 const fs = { id: null, mode: null };
 function fsEnter(id){ fs.id = id; document.body.classList.add('dbFull'); renderDb(); fsDraw(); }
-function fsExit(){ fs.id = null; fsClose(true); document.body.classList.remove('dbFull'); if (pages.get(currentId)) renderDb(); }
+function fsExit(){ const id = fs.id, back = fs.back; fs.id = null; fs.back = null; fsClose(true); document.body.classList.remove('dbFull'); if (back && back !== currentId && live(pages.get(back))) { openPage(back, null, { goDb: id }); return; } if (pages.get(currentId)) renderDb(); }
 function fsSync(d){ const on = !!(fs.id && d && d.id === fs.id && $('#pageView').classList.contains('show')); document.body.classList.toggle('dbFull', on); if (on) fsDraw(); else if (fs.mode) { fs.mode = null; $('#fsSearch').classList.remove('show'); } }
 function fsDraw(){
   const d = pages.get(fs.id); if (!isDb(d)) return; const v = curView(d);
@@ -7571,7 +7603,7 @@ async function dbClick(e, d, v, cols, out){
     dbSelSync(); if (fold) toast(`☑ ${all.length} records ticked, ${fold} of them sub-items folded away (▸).`, 3500); return;
   }
   const vb = t.closest('[data-view]'); if (vb) { if (vb.dataset.view === v.id) { viewDialog(d, v); return; } d.db.view = vb.dataset.view; dbState.sel.clear(); await saveDb(d); renderDb(); return; }
-  const wb = t.closest('[data-wrap]'); if (wb) { const c = v.cols.find(c => c.id === wb.dataset.wrap); c.wrap = !c.wrap; await saveDb(d); renderDb(); return; }
+  const wb = t.closest('[data-wrap]'); if (wb) { const c = v.cols.find(c => c.id === wb.dataset.wrap); c.wrap = !c.wrap; const ol = c.wrap && v.oneLine; if (ol) delete v.oneLine; await saveDb(d); renderDb(); if (ol) toast('↵ Wrap: One line per row is now off, so this column shows its whole text.', 5000); return; }   /* W07h (CX-48 add. 1.2.1) */
   if (t.closest('[data-unlvl]')) { delete v.lvl; await saveDb(d); renderDb(); return; }
   const uf = t.closest('[data-unfilter]'); if (uf) { delete v.filters[uf.dataset.unfilter]; await saveDb(d); renderDb(); return; }
   const fe = t.closest('[data-fedit]'); if (fe) { filterDialog(d, v, propOf(d, fe.dataset.fedit)); return; }
@@ -7597,7 +7629,7 @@ async function dbClick(e, d, v, cols, out){
     case 'viewMenu': viewMenu(actEl, d, v); return;
     case 'footWrap': if (v.footClip) delete v.footClip; else v.footClip = true; await saveDb(d); renderDb(); return;   /* W06z (CX-39 add. 1.1) — the footer: Wrap / Clip, Sticky / Scrolls */
     case 'footPin': if (v.footFree) delete v.footFree; else v.footFree = true; await saveDb(d); renderDb(); toast(v.footFree ? 'The footer now scrolls with the records (at the end of the DB Table).' : 'The footer stays at the bottom of the screen (sticky).'); return;
-    case 'fsOn': if (dbCtx.host.id === 'dbHost') fsEnter(d.id); else { await openPage(d.id); fsEnter(d.id); } return;
+    case 'fsOn': if (dbCtx.host.id === 'dbHost') fsEnter(d.id); else { const back = currentId; await openPage(d.id, null, { dbOnly: true }); fs.back = back; fsEnter(d.id); } return;   /* W07h — full screen comes back to the page */
     case 'selClear': dbState.sel.clear(); dbSelSync(); return;
     case 'selOnly': { dbState.onlySel = !dbState.onlySel; if (dbState.onlySel) dbState.q = ''; renderDb(); const w = dbEl('.dbWrap'); if (w) w.scrollTop = 0; toast(dbState.onlySel ? `👁 Only the ${dbState.sel.size} ticked record${dbState.sel.size === 1 ? '' : 's'} (search and filters set aside). Tap 👁 again, or clear the selection, to see every record.` : '👁 Every record shows again.', 3500); return; }   /* W07b (CX-41: 4.2.1, CX-42: C2) */
     case 'galMore': dbState.galN = (dbState.galN || 200) + 200; renderDb(); return;   /* W07b (P7) — the gallery shows 200 cards at a time */
@@ -7738,7 +7770,8 @@ function colMenu(anchor, d, v, cols, i){
     { t: 'Search in this field', ic: '🔍', fn: () => { dbState.qf = p.id; renderDb(); dbEl('#dbQ').focus(); } },
     { t: v.group === p.id ? 'Stop grouping' : 'Group by this', ic: '▤', fn: () => { v.group = v.group === p.id ? null : p.id; v.gfold = []; save(); } },
     null,
-    { t: c.wrap ? 'Clip' : 'Wrap', ic: '↵', fn: () => { c.wrap = !c.wrap; save(); } },
+    { t: c.wrap ? 'Clip' : 'Wrap', ic: '↵', fn: () => { c.wrap = !c.wrap; const ol = c.wrap && v.oneLine; if (ol) delete v.oneLine; save();   /* W07h (CX-48 add. 1.2.1) — Wrap wins over One line */
+      if (ol) toast('↵ Wrap: One line per row is now off, so this column shows its whole text.', 5000); else if (c.wrap && v.rowH && Object.keys(v.rowH).length) toast('↵ Wrapped. A row whose height you set keeps it: DB TABLE MENU → ↕ Reset row heights shows every text in full.', 6500); } },
     oneLineEntry(d, v),   /* W07g (CX-47: 8.1.1) */
     { t: v.freeze === c.id ? 'Unfreeze' : 'Freeze up to here', ic: '❄', fn: () => { v.freeze = v.freeze === c.id ? null : c.id; save(); } },
     ...(isT ? [] : [{ t: 'Hide in this view', ic: '👁', fn: () => { c.hide = true; save(); toast(`“${p.name}” hidden in this view. ⚙ DB Fields → View brings it back.`, 5000); } },
@@ -8235,7 +8268,7 @@ function dbMoreMenu(anchor, d, v, cols, out){
     ...(propOf(d, 'rowid') ? [{ t: 'ID # prefix…', ic: '#️⃣', k: 'idPx', fn: () => idPrefixDialog(d) }] : []),
     { t: 'Save a web page as a record…', ic: '🔗', k: 'clip', fn: () => clipDialog({}, d.id) },
     null,
-    { t: 'Wrap all columns', ic: '↵', fn: async () => { v.cols.forEach(c => { c.wrap = true; }); await saveDb(d); renderDb(); } },
+    { t: 'Wrap all columns (whole texts: also ends One line and set row heights)', ic: '↵', fn: async () => { v.cols.forEach(c => { c.wrap = true; }); const was = !!v.oneLine || !!(v.rowH && Object.keys(v.rowH).length); delete v.oneLine; delete v.rowH; await saveDb(d); renderDb(); if (was) toast('↵ Every column wraps: One line per row is off and set row heights are back to automatic, so every text shows in full.', 6000); } },   /* W07h (CX-48 add. 1.2.1) */
     { t: 'Clip all columns', ic: '⇥', fn: async () => { v.cols.forEach(c => { c.wrap = false; }); await saveDb(d); renderDb(); } },
     oneLineEntry(d, v),   /* W07f (CX-46 add. 2.1.1) */
     { t: 'Reset layout (widths, order, wrap, freeze, row heights)', ic: '⟲', fn: async () => { v.cols = []; v.freeze = null; delete v.rowH; ensureCols(v, d); await saveDb(d); renderDb(); } },
@@ -8340,6 +8373,56 @@ async function dbCheckDialog(){
 }
 /* CX-16: 1.1.1 — the page's own database becomes an Inline one: its own page inside this one, shown in the text at the same end
    (then it has every Inline choice: open as a full page, take out of the text, Move to Trash) */
+/* ================= W07h (CX-47: 11.1–11.2, CX-48: C1) — inline-only DB Tables =================
+   Every DB Table is a block in a page. A DB Table that was "its own page" is moved: that page stays (same name, icon, text, links and
+   place in the side panel) and becomes the DB Table's host; the DB Table moves into a new block at the top (or bottom) of its text, with every
+   record, field and view. Opening a DB Table opens its host page, scrolled to it — except in its own tab (↗ Open in a new tab) and in full screen. */
+async function hostDb(d){
+  if (!isDb(d) || d.rowOf || d.tmp || !live(d)) return null;
+  const bottom = d.dbPos === 'bottom', ic = { icon: d.icon, icons: d.icons, iconTints: d.iconTints, iconTint: d.iconTint, iconPx: d.iconPx };
+  const n = await ownToInline(d, true); if (!n) return null;
+  for (const [k, x] of Object.entries(ic)) if (x != null) n[k] = Array.isArray(x) ? [...x] : x;
+  n.inHost = d.id; d.hostPend = { db: n.id, bottom };
+  const C = settings.clip; if (C) { if (C.home === d.id) C.home = n.id; if (C.last === d.id) C.last = n.id; if (C.defs && C.defs[d.id]) { C.defs[n.id] = C.defs[d.id]; delete C.defs[d.id]; } saveSettings(); }
+  await savePages([d, n], 0);
+  return n;
+}
+async function dbRoute(p, o){   /* the page to open instead of the DB Table p (null: show p alone, in its own tab) */
+  if (o.dbOnly || o.newTab || tabs.list.includes(p.id)) return null;
+  const par = pages.get(p.parentId);
+  if (par && par.hostPend && par.hostPend.db === p.id) return par;
+  const host = await dbShownIn(p); if (host) return host;
+  if (par && par.rowOf) return null;
+  await hostDb(p); return null;   /* p is now the host page itself */
+}
+function placePend(id){   /* a host page puts its DB Table block in, the first time it opens */
+  const p = pages.get(id); if (!p || !p.hostPend || currentId !== id || !editor || editor.isDestroyed) return;
+  const hp = p.hostPend; delete p.hostPend; savePages([p], 0);
+  if (!live(pages.get(hp.db)) || embedIdsIn(editor.state.doc).has(hp.db)) return;
+  const doc = editor.state.doc, last = doc.lastChild;
+  insertBlockAt(hp.bottom ? doc.content.size - (last && last.type.name === 'paragraph' && !last.content.size ? last.nodeSize : 0) : 0, { type: 'dbEmbed', attrs: { db: hp.db } });
+  renderTree();
+}
+function goEmbed(id){
+  const el = document.querySelector(`#editorHost .dbEmbedHost[data-db="${id}"]`), b = el && el.closest('.dbEmbed'); if (!b) return;
+  b.scrollIntoView({ block: 'start', behavior: 'smooth' }); b.classList.add('olFlash'); setTimeout(() => b.classList.remove('olFlash'), 1400);
+}
+async function inlineSweep(){   /* once per start: any DB Table that is still "its own page" gets its host page */
+  const list = [...pages.values()].filter(d => live(d) && isDb(d) && !d.rowOf && !d.tmp); let n = 0, cur = false;
+  for (const d of list) {
+    try {
+      const par = pages.get(d.parentId);
+      if (d.inHost && d.inHost === d.parentId) continue;
+      if (par && ((par.hostPend && par.hostPend.db === d.id) || par.rowOf)) continue;
+      const host = await dbShownIn(d); if (host) { d.inHost = host.id; await savePages([d], 0); continue; }
+      if (d.id === currentId) cur = true;
+      if (await hostDb(d)) n++;
+    } catch (err) { console.warn('inline', err); }
+  }
+  if (!n) return;
+  renderTree(); if (cur && live(pages.get(currentId))) await openPage(currentId, null, { navI: nav.i });
+  toast(`🗃 ${n} DB Table${n > 1 ? 's' : ''} moved into ${n > 1 ? 'pages' : 'a page'} of the same name (DB Tables now always live inside a page).`, 7000);
+}
 async function ownToInline(d, quiet){   /* quiet (W06q): no question, no block in the text — used by "Trash this DB Table only" */
   if (!quiet && await dbShownIn(d)) { toast(`“${titleOf(d)}” is already an Inline DB Table: its block is in “${titleOf(pages.get(d.parentId))}”.`, 5000); return; }   /* W06v (CX-35 add. 2.1) */
   if (!isDb(d) || d.rowOf) return;
@@ -10575,8 +10658,9 @@ function cmdPalette(){
 }
 document.addEventListener('keydown', (e) => {
   if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'k') return;
-  if ($('#modal').classList.contains('show') && !$('#palQ')) return;
-  e.preventDefault(); e.stopPropagation(); if ($('#palQ')) { closeModal(); return; } cmdPalette();
+  const shown = $('#modal').classList.contains('show'), pal = shown && $('#palQ');   /* W07h (CX-48: 2.1.1) — a closed window keeps its old contents: only a SHOWN palette counts */
+  if (shown && !pal) return;
+  e.preventDefault(); e.stopPropagation(); if (pal) { closeModal(); return; } cmdPalette();
 }, true);
 /* W07g (CX-47: C5.3) — 📅 Today's daily note: a page named with today's date inside the page "Journal" (made the first time); the newest day is at the top */
 async function dailyNote(){
@@ -10607,6 +10691,7 @@ function olItem(n){
     case 'orderedList': return ['1.', first() + (n.childCount > 1 ? ` (+${n.childCount - 1})` : '')];
     case 'taskList': return ['☐', first() + (n.childCount > 1 ? ` (+${n.childCount - 1})` : '')];
     case 'details': return ['▸', first() || 'Toggle list'];
+    case 'dbEmbed': { const d = pages.get(n.attrs.db); return ['🗃', d ? (d.db && d.db.name) || titleOf(d) : 'DB Table', 'olH']; }   /* W07h (CX-48: 4.1.2) — the DB Table's title */
     case 'linkedBlock': { const d = pages.get(n.attrs.lp); return n.attrs.lb ? ['⧉', 'Linked block' + (d ? ' from ' + titleOf(d) : '')] : ['🗃', d ? (d.db && d.db.name) || titleOf(d) : 'DB Table']; }
     case 'table': { const h = []; if (n.firstChild) n.firstChild.forEach(c => h.push(tx(c.textContent))); return ['▦', 'Table: ' + (h.filter(Boolean).join(' · ') || '(empty)')]; }
     case 'blockquote': return ['❝', tx(n.textContent) || 'Quote'];
@@ -10621,13 +10706,15 @@ function olDraw(){
   sec.classList.toggle('open', open); $('#olHead').textContent = (open ? '▾' : '▸') + ' PAGE OUTLINE';
   if (!open) { box.innerHTML = ''; return; }
   if (!editor || editor.isDestroyed || !live(pages.get(currentId)) || !$('#pageView').classList.contains('show')) { box.innerHTML = '<div class="muted small olNone">Open a page to see its outline.</div>'; return; }
-  const out = []; editor.state.doc.forEach((n, off) => { const it = olItem(n); if (it) out.push(`<button class="olI ${it[2] || ''}" data-pos="${off}" title="${esc(it[1])}"><span class="olIc">${esc(it[0])}</span><span class="olT">${esc(it[1])}</span></button>`); });
+  const out = [], cp = pages.get(currentId);
+  if (isDb(cp) && $('#dbHost').style.display !== 'none') out.push(`<button class="olI olH" data-own="1" title="${esc(cp.db.name || titleOf(cp))}"><span class="olIc">🗃</span><span class="olT">${esc(cp.db.name || titleOf(cp))}</span></button>`);   /* W07h (CX-48: 4.1.1) — a page's own DB Table counts too */
+  editor.state.doc.forEach((n, off) => { const it = olItem(n); if (it) out.push(`<button class="olI ${it[2] || ''}" data-pos="${off}" title="${esc(it[1])}"><span class="olIc">${esc(it[0])}</span><span class="olT">${esc(it[1])}</span></button>`); });
   box.innerHTML = out.join('') || '<div class="muted small olNone">This page has no blocks yet.</div>';
 }
 $('#olHead').onclick = () => olToggle();
 $('#olList').onclick = (e) => {
-  const b = e.target.closest('[data-pos]'); if (!b || !editor || editor.isDestroyed) return; const pos = +b.dataset.pos;
-  let dom = null; try { dom = editor.view.nodeDOM(pos); } catch {} if (!dom || !dom.scrollIntoView) return;
+  const b = e.target.closest('[data-pos],[data-own]'); if (!b || !editor || editor.isDestroyed) return; const pos = +b.dataset.pos;
+  let dom = null; if (b.dataset.own) dom = $('#dbHost'); else try { dom = editor.view.nodeDOM(pos); } catch {} if (!dom || !dom.scrollIntoView) return;
   if (innerWidth < 900) closeSidebar();
   dom.scrollIntoView({ block: 'start', behavior: 'smooth' }); dom.classList.add('olFlash'); setTimeout(() => dom.classList.remove('olFlash'), 1400);
 };
@@ -10934,7 +11021,7 @@ async function aboutDialog(){
         <li>‹ Back to the menu: a window opened from a menu can go back to it, at the same level.</li>
         <li>Enter saves most windows; Shift+Enter makes a new line in a formula. Esc closes a window.</li></ul></details>
       <details class="abG"><summary>🗃️ Databases</summary><ul>
-        <li>A new database is Inline by default: it sits in the page text as a block, like any other block. ↗ Open as a full page shows it on its own.</li>
+        <li>Inline-only DB Tables (W07h): every DB Table is a block inside a page, like a toggle list, and a page can hold several. A new DB Table from the APP MENU gets a new page of the same name (rename either one later: they no longer follow each other). Tapping a DB Table in the side panel opens its page, scrolled to it. DB TITLE MENU → ↗ Open in a new tab shows that DB Table alone in its own tab (it stays in its page). Existing full-page DB Tables were placed inside pages of the same name.</li>
         <li>⠿ → Duplicate on a DB Table block makes a real, separate copy (fields, views and records). Renaming or trashing one never changes the other. Duplicating a page copies its DB Tables the same way.</li>
         <li>Trash a DB Table and its page stays: ⠿ → Trash, its ⋯ → Trash, or delete its block. ↶ Undo or Ctrl+Z brings it back; 🗑 Trash → Restore puts it back in its page's text.</li>
         <li>Make one: side panel ⋯ → 🗃️ Add a database inside, or ⋯ (top right) → New database / Import a CSV / 📋 New database from a table…. ⚙ Settings → Databases → New databases start with… (fields, ⠿ order, ID # prefix).</li>
@@ -10958,6 +11045,9 @@ async function aboutDialog(){
         <li>👁 Only ticked (selection bar, W07b): shows only the ticked records; a ticked sub-item shows under its parent (dimmed when the parent is not ticked). Search and filters are set aside while it is on (green). Tap it again, or clear the selection, to see every record. Tip: ☑ a parent → ☑＋ Their sub-items → 👁 Only ticked shows just that family.</li>
         <li>LEVEL filter, two more choices (W07b): All sub-items (every level) and Parents with all their sub-items (every level), after the numbered levels.</li>
         <li>☑ Checkbox fields sort TICKED first on the first sort (▲); tap again (▼) for unticked first (W07b).</li>
+        <li>📍 Place (W07h): paste an address, a Google Maps link or Google Maps' “Embed a map” code (Share → Embed a map → COPY HTML). A link opens like a Web link; 🗺 Show the map here shows the place. Short links (maps.app.goo.gl) open but can't show as a map: use the embed code or the full link.</li>
+        <li>Open records (W07h): values are always left-aligned there (the DB Table keeps each field's alignment). ↵ Wrap on a column turns One line per row off; Wrap all also puts set row heights back to automatic.</li>
+        <li>📌 (W07h): a pinned side panel stays open when you tap beside it; « or ☰ closes it.</li>
         <li>⌘ Find anything (W07g): Ctrl+K (or APP MENU → Find anything…) — type part of a page's or record's name, or of a command from the APP MENU or PAGE / RECORD MENU; ↑ ↓ and Enter (Ctrl+Enter: a new tab).</li>
         <li>📅 Today's daily note (W07g): 📅 at the top of the side panel (or the APP MENU) opens today's page inside “Journal” (made the first time); the newest day is at the top.</li>
         <li>☰ PAGE OUTLINE (W07g): ▸ PAGE OUTLINE at the foot of the side panel lists every top-level block of the open page (headings, text, lists, toggles, DB Tables…). Tap a line to go there.</li>
@@ -11182,6 +11272,7 @@ async function start(){
     else if (!(await followHash())) await openPage(sample ? sample.id : tabId ? tabId : live(pages.get(last)) ? last : kids(null)[0].id, null, { tab: !sample && !!tabId });
   } else renderTree();
   document.body.classList.remove('booting');
+  if (!CLIP_WIN) setTimeout(() => inlineSweep().catch(err => console.warn(err)), 900);   /* W07h */
   { const sp = new URLSearchParams(location.search).get('sp'); if (sp) { history.replaceState(null, '', location.pathname); setTimeout(() => sharedPicsDialog(sp), 300); } else { const bc = clipFromBoot(); if (bc) setTimeout(async () => clipDialog(await clipFill(bc)), 200); } }   /* W06s (CX-30: 1.1) — shared pictures */   /* W06m (CX-24: 2.1a–b) */
   /* W06: sync — the button in the side panel; automatic sync starts when Cortex opens */
   $('#syncBtn').onclick = () => syncNow(); syncMark();
