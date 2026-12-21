@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W07j</title>
+<title>Cortex W07k</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -543,6 +543,7 @@ body.bhDragging{user-select:none;-webkit-user-select:none}
 /* W07i — Tab Groups, MB tab drag, tab bar position */
 .ptab.dropIn{outline:3px solid var(--green);outline-offset:-3px;background:color-mix(in srgb,var(--green) 25%,var(--bg))}
 .ptab,.dbViews button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* W07j (CX-50: 4.3.1) — holding a tab never selects its text */
+#tabBar .ptab.pgrp .gName,#tabBar.tm-icon .ptab.pgrp .gName{max-width:120px}#tabBar.tbV.tm-icon .ptab.pgrp .gName{display:inline-block}   /* W07k (CX-51: 2.1.1) — a group always shows its name, also with Icons only */
 .ptab.gRow{font-size:calc(12.5px*var(--ui-k,1));opacity:.8;box-shadow:inset 3px 0 0 var(--gc)}.ptab.gRow.gOpen{opacity:1}
 #menuPop .mChk{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:2px solid var(--muted);border-radius:4px;margin-right:6px;font-weight:900;font-size:13px;flex:none;vertical-align:middle}
 #tIcBtn{position:fixed;z-index:80;display:none;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);padding:4px}#tIcBtn.show{display:flex}#tIcBtn button{min-height:30px;padding:0 10px;font-size:calc(14px*var(--ui-k,1))}
@@ -1192,7 +1193,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07j</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07k</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
@@ -1336,7 +1337,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W07j'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W07k'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -2805,10 +2806,11 @@ async function flushSave(){
 }
 function scheduleSave(){ setSaveState('Saving…'); clearTimeout(saveTimer); saveTimer = setTimeout(() => flushSave().catch(e => toast('⚠ Not saved: ' + e.message)), 500); }
 
+let openQ = null;   /* W07k (CX-51: 2.6.1, 3.6.2–3.6.3) — a page asked for while another is still loading waits its turn (it used to be dropped, so a closed tab came back and took over its neighbor) */
 async function openPage(id, seedHtml, o = {}){
-  if (opening) return;
+  if (opening) { openQ = [id, seedHtml, o]; return; }
   { const p0 = pages.get(id); if (!seedHtml && live(p0) && isDb(p0) && !p0.rowOf && !p0.tmp) { const h = await dbRoute(p0, o); if (h) return openPage(h.id, null, { ...o, goDb: p0.id }); } }   /* W07h — a DB Table opens in its page */
-  if (opening) return; opening = true; hitClear();
+  if (opening) { openQ = [id, seedHtml, o]; return; } opening = true; hitClear();
   try {
     if (saveTimer) await flushSave();
     const p = pages.get(id); if (!live(p)) return;
@@ -2849,7 +2851,7 @@ async function openPage(id, seedHtml, o = {}){
     if (isNarrow() && !settings.sidePin) closeSidebar();   /* W06u (CX-34 add. 2.1) — 📌 keeps it open */
     $('#pageView').scrollTop = 0;
     if (o.goDb) setTimeout(() => goEmbed(o.goDb), 250);
-  } finally { opening = false; }
+  } finally { opening = false; if (openQ) { const q = openQ; openQ = null; setTimeout(() => openPage(...q), 0); } }
 }
 /* ← Back / → Forward (CX-11 add. 1.1–1.2): the pages you opened, in order, like a web browser's back and forward (not Undo / Redo) */
 const nav = { list: [], i: -1 };
@@ -3054,6 +3056,7 @@ const gKids = (gid) => (tabs.groups || []).filter(g => g.parent === gid);
 const gTops = () => (tabs.groups || []).filter(g => !g.parent);
 const gPages = (gid) => { const g = gGet(gid); if (!g) return []; return [...(g.ids || []).filter(id => live(pages.get(id))), ...gKids(gid).flatMap(k => gPages(k.id))]; };
 const gOfPage = (id) => (tabs.groups || []).find(g => (g.ids || []).includes(id));
+const gsOfPage = (id) => (tabs.groups || []).filter(g => (g.ids || []).includes(id));   /* W07k (CX-51: 3.8.2) — a page can be in several Tab Groups (Copy) */
 const tbVert = () => $('#tabBar') && $('#tabBar').classList.contains('tbV');
 const gAft = (g) => g.after && tabs.list.includes(g.after) && !(tabs.pin || []).includes(g.after) ? g.after : null;   /* groups never sit among the pinned tabs */
 (() => {   /* W07i kept a group's tabs as hidden tabs (tabs.gOf): they become the group's own page list */
@@ -3071,11 +3074,10 @@ function gClean(){
 function fixAfter(gone){   /* a group sits after a tab: when that tab closes, the group keeps its place */
   const s = new Set(gone); (tabs.groups || []).forEach(g => { if (g.after && s.has(g.after)) { let i = tabs.list.indexOf(g.after) - 1; while (i >= 0 && s.has(tabs.list[i])) i--; g.after = i >= 0 ? tabs.list[i] : null; } });
 }
-function gInsertAt(g){ const t = gTop(g), i = tabs.list.indexOf(t.after); return i >= 0 ? i + 1 : (tabs.pin || []).filter(x => tabs.list.includes(x)).length; }
-function gToBar(ids, g){   /* pages go into the tab bar right beside their group */
-  const curId = tabs.list[tabs.cur]; let at = gInsertAt(g);
-  for (const id of ids) if (!tabs.list.includes(id) && live(pages.get(id))) tabs.list.splice(at++, 0, id);
-  tabs.cur = Math.max(0, tabs.list.indexOf(curId));
+function gToBar(ids, g, at){   /* pages go into the tab bar right beside their own group (CX-51: 2.3.1 — not after the last group), or at a unit position */
+  const add = ids.filter((id, i, a) => a.indexOf(id) === i && !tabs.list.includes(id) && live(pages.get(id))); if (!add.length) return;
+  const u = barUnits(); let k = at != null ? at - 1 : u.indexOf('g:' + gTop(g).id); if (at == null && k < 0) k = u.length - 1;
+  u.splice(k + 1, 0, ...add); unitsSet(u);
 }
 function gOffBar(ids){   /* pages that went into a group leave the tab bar (the tab you are on stays) */
   const curId = tabs.list[tabs.cur], go = ids.filter(id => id !== curId && tabs.list.includes(id)); if (!go.length || go.length >= tabs.list.length) return;
@@ -3098,7 +3100,7 @@ function ungroup(g){
   tabs.groups = tabs.groups.filter(x => x !== g);
   gDone(`Tab Group “${g.name}” ungrouped: its pages are back ${par ? 'in “' + par.name + '”' : 'in the tab bar'}.`);
 }
-function gOpenPage(g, id){ if (!live(pages.get(id))) return; if (!tabs.list.includes(id)) { gToBar([id], g); saveTabs(); } openPage(id, null, { tab: true }); }
+function gOpenPage(g, id){ if (!live(pages.get(id))) return; tabsClosed = tabsClosed.filter(x => x !== id); if (!tabs.list.includes(id)) { gToBar([id], g); saveTabs(); renderTabs(); } openPage(id, null, { tab: true }); }
 function gOpenLast(g){ const m = gPages(g.id), id = m.includes(g.last) ? g.last : m[0]; if (id) gOpenPage(g, id); }
 function groupDialog(g, pre = [], parent = null){   /* CX-48: C4.1.1 — create (with a page picker) or edit a Tab Group: name, color, look, where it sits, its pages */
   const isNew = !g; g = g || { id: 'g' + newId(), name: '', color: '#1e88e5', ids: [] }; if (isNew && parent) g.parent = parent;
@@ -3115,7 +3117,7 @@ function groupDialog(g, pre = [], parent = null){   /* CX-48: C4.1.1 — create 
     <div class="fr"><label>Look</label><label class="tog"><input type="checkbox" id="tgB" ${g.bold !== false ? 'checked' : ''}> Bold</label><label class="tog"><input type="checkbox" id="tgI" ${g.italic ? 'checked' : ''}> Italic</label><label class="tog"><input type="checkbox" id="tgU" ${g.upper ? 'checked' : ''}> CAPS</label><label class="tog"><input type="checkbox" id="tgF" ${g.fill ? 'checked' : ''}> Color fill</label><label class="tog"><input type="checkbox" id="tgG" ${g.glow ? 'checked' : ''}> ✨ Glow</label></div>
     ${parents.length ? `<div class="fr"><label for="tgP">Sits in</label><select id="tgP"><option value="">THE TAB BAR</option>${parents.map(x => `<option value="${x.id}" ${g.parent === x.id ? 'selected' : ''}>${'· '.repeat(gDepth(x.id) - 1)}🗂 ${esc(x.name)}</option>`).join('')}</select></div>` : ''}
     <p class="small muted" style="margin:8px 0 3px">Pages in this group (ticked ones leave the tab bar and wait in the group; the tab you are on stays open):</p>
-    <div id="tgList" class="tgList">${order.map(id => { const og = gOfPage(id); return `<label class="tog"><input type="checkbox" value="${id}" ${ticked.has(id) ? 'checked' : ''}> <span class="tic">${iconHTML(pages.get(id))}</span> ${esc(titleOf(pages.get(id)))}${(tabs.pin || []).includes(id) ? ' 📌' : ''}${og && og !== g ? ` <span class="muted small">(now in 🗂 ${esc(og.name)})</span>` : ''}</label>`; }).join('')}</div>
+    <div id="tgList" class="tgList">${order.map(id => { const og = gOfPage(id); return `<label class="tog"><input type="checkbox" value="${id}" ${ticked.has(id) ? 'checked' : ''}> <span class="tic">${iconHTML(pages.get(id))}</span> ${esc(titleOf(pages.get(id)))}${(tabs.pin || []).includes(id) ? ' 📌' : ''}${og && og !== g ? ` <span class="muted small">(also in 🗂 ${esc(og.name)})</span>` : ''}</label>`; }).join('')}</div>
     <div class="btns"><button id="tgCancel">Cancel</button><button id="tgOk" class="on">${isNew ? 'Create' : 'Save'}</button></div>`);
   let col = g.color || '';
   $('#tgC').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; col = b.dataset.c; $('#tgC').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
@@ -3129,8 +3131,7 @@ function groupDialog(g, pre = [], parent = null){   /* CX-48: C4.1.1 — create 
       const ix = ids.map(id => tabs.list.indexOf(id)).filter(i => i >= 0); let i = ix.length ? Math.min(...ix) - 1 : tabs.list.length - 1;
       while (i >= 0 && ids.includes(tabs.list[i])) i--; g.after = i >= 0 ? tabs.list[i] : null; tabs.groups.push(g);
     }
-    const out = g.ids.filter(id => !ids.includes(id)); g.ids = ids.slice();
-    (tabs.groups || []).forEach(x => { if (x !== g) x.ids = (x.ids || []).filter(y => !ids.includes(y)); });
+    const out = g.ids.filter(id => !ids.includes(id)); g.ids = ids.slice();   /* W07k — a page may stay in other groups too */
     if (out.length) gToBar(out, g); gOffBar(ids);
     if (!ids.includes(g.last)) g.last = ids.includes(cur) ? cur : ids[0];
     closeModal(); gDone(isNew ? `🗂 Tab Group “${g.name}” made: tap it for its last page, ▾ for all its pages.` : `🗂 Tab Group “${g.name}” saved.`);
@@ -3144,6 +3145,7 @@ function gItems(g){   /* ▾ list: ☑ the group's pages (untick = out of the gr
     ...pIn.map(id => ({ t: titleOf(pages.get(id)), icHtml: iconHTML(pages.get(id)), cur: id === cur, chk: { on: true, tip: 'Untick: take this page out of the group (it goes to the tab bar)', fn: (on) => on ? addToGroup(id, g.id, true) : removeFromGroup(id, g, true) }, fn: () => gOpenPage(g, id) })),
     ...gKids(g.id).map(s => ({ t: `${s.name} (${gPages(s.id).length})`, icHtml: `<span class="gDot" style="--gc:${s.color || 'var(--muted)'}"></span>`, sub: () => gItems(s) })),
     null, { h: 'Tab Group' },
+    { t: 'Add pages to this Tab Group…', ic: '＋', fn: () => gAddPages(g) },   /* W07k (CX-51: 2.2.1) */
     { t: 'Edit this Tab Group… (name, color, look, pages)', ic: '✎', fn: () => groupDialog(g) },
     ...(pIn.length ? [{ t: 'Remove a page from this Tab Group', ic: '⊟', sub: () => pIn.map(id => ({ t: titleOf(pages.get(id)), icHtml: iconHTML(pages.get(id)), fn: () => removeFromGroup(id, g) })) }] : []),
     ...(gDepth(g.id) < 3 ? [{ t: 'New Tab Group inside this one…', ic: '🗂', fn: () => groupDialog(null, [], g.id) }] : []),
@@ -3153,6 +3155,48 @@ function gItems(g){   /* ▾ list: ☑ the group's pages (untick = out of the gr
     { t: 'Delete this Tab Group (its pages stay in Cortex)', ic: '🗑', fn: () => { if (!confirm(`Delete the Tab Group “${g.name}”? Its pages stay in Cortex; open tabs stay open.`)) return; gKids(g.id).forEach(k => { if (g.parent) k.parent = g.parent; else { delete k.parent; k.after = g.after; } }); tabs.groups = tabs.groups.filter(x => x !== g); gDone(`Tab Group “${g.name}” deleted.`); } }
   ];
 }
+function gAddPages(g){   /* W07k (CX-51: 2.2.1) — every Cortex page, A → Z, with ticks: ticked = in this group */
+  const recs = () => $('#apRec') && $('#apRec').checked, isRec = (p) => !!p.rowOf;
+  const all = [...pages.values()].filter(p => live(p) && !p.tmp).sort((a, b) => titleOf(a).localeCompare(titleOf(b), undefined, { sensitivity: 'base', numeric: true }));
+  const on = new Set(g.ids);
+  modal(`<h3>＋ Add pages to “${esc(g.name)}”</h3>
+    <div class="fr"><input id="apQ" type="search" placeholder="🔍 Find a page" style="flex:1;min-width:160px"><label class="tog"><input type="checkbox" id="apRec"> Include DB records</label></div>
+    <p class="small muted" style="margin:6px 0 3px">Ticked = in this group (A → Z). Unticking a page takes it out of the group. <span id="apN"></span></p>
+    <div id="apList" class="tgList" style="max-height:min(52vh,420px)"></div>
+    <div class="btns"><button id="apCancel">Cancel</button><button id="apOk" class="on">Save</button></div>`);
+  const draw = () => {
+    const q = $('#apQ').value.trim().toLowerCase(), show = all.filter(p => (recs() || !isRec(p) || on.has(p.id)) && (!q || titleOf(p).toLowerCase().includes(q)));
+    $('#apList').innerHTML = show.map(p => { const par = pages.get(p.parentId); return `<label class="tog"><input type="checkbox" value="${p.id}" ${on.has(p.id) ? 'checked' : ''}> <span class="tic">${iconHTML(p)}</span> ${esc(titleOf(p))}${isDb(p) && !p.rowOf ? ' <span class="muted small">🗃 DB Table</span>' : ''}${live(par) ? ` <span class="muted small">· in ${esc(titleOf(par))}</span>` : ''}</label>`; }).join('') || '<p class="muted small">No page matches.</p>';
+    $('#apN').textContent = `${on.size} ticked.`;
+  };
+  $('#apList').onchange = (e) => { const c = e.target.closest('input'); if (!c) return; if (c.checked) on.add(c.value); else on.delete(c.value); $('#apN').textContent = `${on.size} ticked.`; };
+  $('#apQ').oninput = draw; $('#apRec').onchange = draw; draw(); $('#apQ').focus();
+  $('#apCancel').onclick = closeModal;
+  $('#apOk').onclick = () => {
+    const add = [...on].filter(id => !g.ids.includes(id)), out = g.ids.filter(id => !on.has(id));
+    if (!on.size) { toast('Keep at least one page ticked (or use Ungroup / Delete).'); return; }
+    g.ids = [...g.ids.filter(id => on.has(id)), ...add]; if (out.length) gToBar(out, g); gOffBar(add);
+    closeModal(); gDone(`🗂 “${g.name}”: ${add.length} page${add.length === 1 ? '' : 's'} added${out.length ? `, ${out.length} taken out (now in the tab bar)` : ''}.`);
+  };
+}
+function moveCopyDialog(id){   /* W07k (CX-51: 3.8.2) — Move (leaves its group) or Copy (stays there too) to one or more Tab Groups */
+  const now = gsOfPage(id), cand = (tabs.groups || []).filter(g => !now.includes(g));
+  if (!cand.length) { toast('There is no other Tab Group yet: make one first.'); return; }
+  modal(`<h3>🗂 Move or copy “${esc(titleOf(pages.get(id)))}”</h3>
+    <p class="small muted">Now in: ${now.map(g => '🗂 ' + esc(g.name)).join(', ') || 'no Tab Group'}</p>
+    <div class="fr"><label>Action</label><label class="tog"><input type="radio" name="mcK" value="move" checked> Move (it leaves ${now.length > 1 ? 'its current groups' : '“' + esc((now[0] || {}).name || '') + '”'})</label><label class="tog"><input type="radio" name="mcK" value="copy"> Copy (it stays there too)</label></div>
+    <p class="small muted" style="margin:6px 0 3px">To these Tab Groups:</p>
+    <div id="mcList" class="tgList">${cand.map(g => `<label class="tog"><input type="checkbox" value="${g.id}"> <span class="gDot" style="--gc:${g.color || 'var(--muted)'}"></span> ${'· '.repeat(gDepth(g.id) - 1)}${esc(g.name)}</label>`).join('')}</div>
+    <div class="btns"><button id="mcCancel">Cancel</button><button id="mcOk" class="on">Move</button></div>`);
+  const mode = () => (document.querySelector('input[name="mcK"]:checked') || {}).value || 'move';
+  document.querySelectorAll('input[name="mcK"]').forEach(r => { r.onchange = () => { $('#mcOk').textContent = mode() === 'copy' ? 'Copy' : 'Move'; }; });
+  $('#mcCancel').onclick = closeModal;
+  $('#mcOk').onclick = () => {
+    const to = [...$('#mcList').querySelectorAll('input:checked')].map(x => gGet(x.value)).filter(Boolean); if (!to.length) { toast('Tick at least one Tab Group.'); return; }
+    to.forEach(g => { if (!g.ids.includes(id)) g.ids.push(id); }); const mv = mode() === 'move'; if (mv) now.forEach(g => { g.ids = g.ids.filter(x => x !== id); });
+    closeModal(); gDone(`🗂 “${titleOf(pages.get(id))}” ${mv ? 'moved' : 'copied'} to ${to.map(g => '“' + g.name + '”').join(', ')}.`);
+  };
+}
 function groupFly(anchor, g){ richMenu(anchor, gItems(g), { title: `🗂 ${g.name} · ${gPages(g.id).length} pages`, name: 'tabgroup' }); }
 function barUnits(){   /* the tab bar's order: tabs and groups (each group sits after a tab, or first after the pinned tabs) */
   const pinN = tabs.list.filter(x => (tabs.pin || []).includes(x)).length, out = [];
@@ -3161,19 +3205,29 @@ function barUnits(){   /* the tab bar's order: tabs and groups (each group sits 
   tabs.list.forEach((id, i) => { out.push(id); if (i === pinN - 1) out.push(...chips(null)); out.push(...chips(id)); });
   return out;
 }
-function applyUnits(units){
-  const curId = tabs.list[tabs.cur]; let last = null; const list = [];
-  units.forEach(k => { if (k.startsWith('g:')) { const g = gGet(k.slice(2)); if (g) g.after = last; } else { list.push(k); last = k; } });
-  tabs.list = list; tabs.cur = Math.max(0, tabs.list.indexOf(curId)); gDone();
+function unitsSet(units){
+  const curId = tabs.list[tabs.cur], pin = tabs.pin || []; let last = null; const list = [];
+  units.forEach(k => { if (k.startsWith('g:')) { const g = gGet(k.slice(2)); if (g) g.after = last && !pin.includes(last) ? last : null; } else { list.push(k); last = k; } });
+  tabs.list = list; tabs.cur = Math.max(0, tabs.list.indexOf(curId));
+  const ord = units.filter(k => k.startsWith('g:')).map(k => k.slice(2)), rank = (g) => { const i = ord.indexOf(g.id); return i < 0 ? 1e6 : i; };   /* groups that share a place keep the order you gave them */
+  tabs.groups = [...(tabs.groups || [])].sort((a, b) => rank(a) - rank(b));
 }
+function applyUnits(units){ unitsSet(units); gDone(); }
 function moveUnit(key, dir){   /* CX-49 add. 1.1.1.2 — Move left / Move right (a tab or a group; pinned tabs move among the pinned ones) */
   const u = barUnits(), i = u.indexOf(key), j = i + dir, pin = (k) => (tabs.pin || []).includes(k);
   if (i < 0 || j < 0 || j >= u.length || pin(u[i]) !== pin(u[j])) { toast(dir < 0 ? 'Already first.' : 'Already last.', 1500); return; }
   [u[i], u[j]] = [u[j], u[i]]; applyUnits(u);
 }
 function tabsDrop(fromEl, toEl, where){   /* a drag ended (mouse or touch): before / after / in (= the middle of a tab or a group) */
-  const fromG = fromEl.dataset.g ? gGet(fromEl.dataset.g) : null, fromId = fromG ? null : tabs.list[+fromEl.dataset.i];
   const toG = toEl.dataset.g ? gGet(toEl.dataset.g) : null, toId = toG ? null : tabs.list[+toEl.dataset.i];
+  if (fromEl.dataset.gp) {   /* W07k (CX-51: 3.8.1) — a page row of an open group (side tab bar): onto another group = it moves there; anywhere else = out of its group, into the tab bar there */
+    const id = fromEl.dataset.gp, src = gGet(fromEl.dataset.gid); if (!src) return;
+    if (where === 'in' && toG) { if (toG === src) return; src.ids = src.ids.filter(x => x !== id); if (!toG.ids.includes(id)) toG.ids.push(id); gDone(`🗂 “${titleOf(pages.get(id))}” moved to “${toG.name}”.`); return; }
+    src.ids = src.ids.filter(x => x !== id);
+    if (!tabs.list.includes(id)) { const u = barUnits(), tk = toG ? 'g:' + toG.id : toId; let j = u.indexOf(tk); if (j < 0) j = u.length; else if (where !== 'before') j++; gToBar([id], src, j); }
+    gDone(`“${titleOf(pages.get(id))}” left “${src.name}”: it is in the tab bar.`); return;
+  }
+  const fromG = fromEl.dataset.g ? gGet(fromEl.dataset.g) : null, fromId = fromG ? null : tabs.list[+fromEl.dataset.i];
   if (where === 'in' && fromId) { if (toG) { addToGroup(fromId, toG.id); return; } if (toId) { groupDialog(null, [toId, fromId]); return; } }
   const u = barUnits(), key = fromG ? 'g:' + fromG.id : fromId, tk = toG ? 'g:' + toG.id : toId, i = u.indexOf(key); if (i < 0 || key === tk) return;
   u.splice(i, 1); let j = u.indexOf(tk); if (j < 0) return; if (where === 'after') j++; u.splice(j, 0, key); applyUnits(u);
@@ -3181,7 +3235,7 @@ function tabsDrop(fromEl, toEl, where){   /* a drag ended (mouse or touch): befo
 function barDrag(bar, sel, onMove, opt = {}){   /* W07j (CX-50: 2.4, 3.4, 4.3) — mouse: press and move; touch: hold ¼ s, then slide; hold still ⅔ s = the menu */
   if (bar.dataset.bd) return; bar.dataset.bd = '1'; let st = null;
   const vert = () => bar.classList.contains('tbV');
-  const items = () => [...bar.querySelectorAll(sel)].filter(x => !x.classList.contains('gRow')), clear = () => items().forEach(x => x.classList.remove('dropL', 'dropR', 'dropIn'));
+  const items = () => [...bar.querySelectorAll(sel)].filter(x => !x.classList.contains('gRow')), clear = () => items().forEach(x => x.classList.remove('dropL', 'dropR', 'dropIn'));   /* page rows of an open group can be dragged, not dropped onto */
   const eat = () => { bar.dataset.eat = '1'; setTimeout(() => { delete bar.dataset.eat; }, 450); };
   const over = (x, y) => {
     clear(); st.to = null; const V = vert(), c = V ? y : x;
@@ -3196,7 +3250,7 @@ function barDrag(bar, sel, onMove, opt = {}){   /* W07j (CX-50: 2.4, 3.4, 4.3) �
     else if (s.held) { eat(); s.it.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: s.x, clientY: s.y })); }
   };
   bar.addEventListener('touchstart', (e) => {
-    const it = e.target.closest(sel); if (!it || e.touches.length > 1 || e.target.closest('[data-x],[data-gv]') || it.classList.contains('gRow')) return; const t = e.touches[0];
+    const it = e.target.closest(sel); if (!it || e.touches.length > 1 || e.target.closest('[data-x],[data-gv]')) return; const t = e.touches[0];
     st = { it, x: t.clientX, y: t.clientY, on: false, moved: false, held: false, to: null, touch: true };
     st.tm = setTimeout(() => { if (!st) return; st.on = true; it.classList.add('tDrag'); if (navigator.vibrate) navigator.vibrate(12); }, 250);
     st.tm2 = setTimeout(() => { if (st && !st.moved) st.held = true; }, 650);
@@ -3210,7 +3264,7 @@ function barDrag(bar, sel, onMove, opt = {}){   /* W07j (CX-50: 2.4, 3.4, 4.3) �
   bar.addEventListener('touchcancel', () => { if (st && st.touch) finish(); });
   bar.addEventListener('contextmenu', (e) => { if (st && st.touch) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);   /* the phone's own long-press never cuts in */
   if (!opt.touchOnly) bar.addEventListener('mousedown', (e) => {
-    if (e.button !== 0 || st) return; const it = e.target.closest(sel); if (!it || e.target.closest('[data-x],[data-gv]') || it.classList.contains('gRow')) return;
+    if (e.button !== 0 || st) return; const it = e.target.closest(sel); if (!it || e.target.closest('[data-x],[data-gv]')) return;
     st = { it, x: e.clientX, y: e.clientY, on: false, moved: false, to: null, touch: false };
     const mv = (ev) => { if (!st) return; if (!st.on) { if (Math.hypot(ev.clientX - st.x, ev.clientY - st.y) < 6) return; st.on = true; st.it.classList.add('tDrag'); document.body.classList.add('cxDragging'); } ev.preventDefault(); st.moved = true; over(ev.clientX, ev.clientY); };
     const up = () => { removeEventListener('mousemove', mv, true); removeEventListener('mouseup', up, true); finish(); };
@@ -3255,7 +3309,7 @@ function tabMenu(anchor, i){
   const pinned = (tabs.pin || []).includes(id), free = (x) => !(tabs.pin || []).includes(x);
   const others = tabs.list.filter((x, j) => j !== i && free(x)), left = tabs.list.slice(0, i).filter(free), right = tabs.list.slice(i + 1).filter(free);
   const mode = settings.tabMode || 'clip';
-  const myG = gOfPage(id), others2 = (tabs.groups || []).filter(g => g !== myG);
+  const myGs = gsOfPage(id), myG = myGs[0], others2 = (tabs.groups || []).filter(g => !myGs.includes(g));
   richMenu(anchor, [
     { t: 'Move left', ic: '←', k: 'tabL', fn: () => moveUnit(id, -1) },   /* W07i (CX-49 add. 1.1.1.2) */
     { t: 'Move right', ic: '→', k: 'tabR', fn: () => moveUnit(id, 1) },
@@ -3265,8 +3319,10 @@ function tabMenu(anchor, i){
       null, { h: 'Backing of all tab icons' }, ...TAB_PLATE.map(([k, l]) => ({ t: l, cur: (settings.tabPlate || 'auto') === k, fn: () => { settings.tabPlate = k; saveSettings(); renderTabs(); } }))] },
     null, { h: 'Tab Groups' },   /* W07j (CX-50: 2.1.1–2.1.2) — every tab (pinned too), right above TABS SHOW */
     { t: 'Create a new Tab Group…', ic: '🗂', k: 'tgNew', fn: () => groupDialog(null, [id]) },
-    ...(others2.length ? [{ t: 'Add to an existing Tab Group', ic: '＋', k: 'tgAdd', sub: () => others2.map(g => ({ t: '· '.repeat(gDepth(g.id) - 1) + g.name, icHtml: `<span class="gDot" style="--gc:${g.color || 'var(--muted)'}"></span>`, fn: () => addToGroup(id, g.id) })) }] : []),
-    ...(myG ? [{ t: `Remove from Tab Group “${myG.name}”`, ic: '⊟', k: 'tgOut', fn: () => removeFromGroup(id, myG) }, { t: `All pages in “${myG.name}”…`, ic: '▾', fn: () => groupFly(anchor, myG) }] : []),
+    ...(others2.length && !myG ? [{ t: 'Add to an existing Tab Group', ic: '＋', k: 'tgAdd', sub: () => others2.map(g => ({ t: '· '.repeat(gDepth(g.id) - 1) + g.name, icHtml: `<span class="gDot" style="--gc:${g.color || 'var(--muted)'}"></span>`, fn: () => addToGroup(id, g.id) })) }] : []),
+    ...(myG && others2.length ? [{ t: 'Move/Copy to other Tab Group(s)…', ic: '⇄', k: 'tgMv', fn: () => moveCopyDialog(id) }] : []),   /* W07k (CX-51: 3.8.2) */
+    ...myGs.map(g => ({ t: `Remove from Tab Group “${g.name}”`, ic: '⊟', k: 'tgOut', fn: () => removeFromGroup(id, g) })),
+    ...(myG ? [{ t: `All pages in “${myG.name}”…`, ic: '▾', fn: () => groupFly(anchor, myG) }] : []),
     null, { h: 'Tabs show' },
     ...TAB_MODES.map(([k, l, ic]) => ({ t: l, ic, cur: mode === k, fn: () => { settings.tabMode = k; saveSettings(); renderTabs(); } })),
     { t: 'Tab bar position', ic: '⇕', k: 'tabPos', sub: posItems },   /* W07i (CX-48: C4.5–C4.6) */
@@ -3288,12 +3344,13 @@ function cleanTabs(){
 }
 function tabsOnOpen(id, o = {}){
   cleanTabs();
+  if (o.tab && !tabs.list.includes(id) && (openQ || tabsClosed.includes(id))) { renderTabs(); return; }   /* W07k — its tab was closed while it loaded: it never takes another tab's place */
   if (o.tab && tabs.list.includes(id)) tabs.cur = tabs.list.indexOf(id);
   else if (!tabs.list.length) { tabs.list = [id]; tabs.cur = 0; }
   else if (tabs.list.includes(id)) tabs.cur = tabs.list.indexOf(id);   /* CX-15 add. 1.1 — already open in a tab: go to that tab (it used to replace the current tab, which then vanished) */
   else if (o.newTab || (tabs.pin || []).includes(tabs.list[tabs.cur])) { tabs.cur = Math.min(tabs.cur, tabs.list.length - 1) + 1; tabs.list.splice(tabs.cur, 0, id); }   /* a pinned tab keeps its page: another page opens beside it */
   else { const old = tabs.list[tabs.cur]; tabs.list[tabs.cur] = id; (tabs.groups || []).forEach(g => { if (g.after === old) g.after = id; }); }
-  { const gp = gOfPage(id); if (gp) for (const x of gChain(gp.id)) x.last = id; }   /* W07i (CX-48: C4.3 = 4.3b) — a group's tap opens the page you used last */
+  for (const gp of gsOfPage(id)) for (const x of gChain(gp.id)) x.last = id;   /* W07i (CX-48: C4.3 = 4.3b) — a group's tap opens the page you used last */
   saveTabs(); renderTabs();
 }
 const openInNewTab = (id) => openPage(id, null, { newTab: true });
@@ -3330,7 +3387,8 @@ function renderTabs(){
       if (!t.isConnected || !t.matches(':hover')) return;
       if (!tip) { tip = document.createElement('div'); tip.id = 'tabTip'; document.body.appendChild(tip); }
       { const m = /^(.*) \((right-click: tab menu)\)$/.exec(t.dataset.ttip || ''); tip.innerHTML = m ? `${esc(m[1])}<div class="ttSub">[${m[2]}]</div>` : esc(t.dataset.ttip || ''); } tip.style.display = 'block';   /* W06t (CX-31: 1.4.1) — the hint on its own line, [in brackets], italic */
-      const r = t.getBoundingClientRect(); tip.style.left = Math.max(4, Math.min(r.left, innerWidth - tip.offsetWidth - 8)) + 'px'; tip.style.top = (r.bottom + 3) + 'px';
+      const r = t.getBoundingClientRect(); tip.style.left = Math.max(4, Math.min(r.left, innerWidth - tip.offsetWidth - 8)) + 'px';
+      tip.style.top = (document.body.classList.contains('tbB') || r.bottom + 3 + tip.offsetHeight > innerHeight - 4 ? Math.max(4, r.top - tip.offsetHeight - 3) : r.bottom + 3) + 'px';   /* W07k (CX-51: 3.8.3) — tab bar at the bottom: the tip opens above */
     }, 250);
   });
   bar.addEventListener('mouseout', (e) => { const a = e.target.closest('.ptab'), b = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.ptab') : null; if (a !== b) hide(); });
@@ -3381,7 +3439,7 @@ async function plateTabs(bar){
   bar.addEventListener('contextmenu', (e) => {
     const t = e.target.closest('.ptab'); if (!t) return; e.preventDefault();
     if (t.dataset.g) { const g = gGet(t.dataset.g); if (g) groupFly(t, g); return; }
-    if (t.dataset.gp) { const g = gGet(t.dataset.gid), id = t.dataset.gp; if (g) richMenu(t, [{ t: 'Open', ic: '↗', fn: () => gOpenPage(g, id) }, { t: `Remove from Tab Group “${g.name}”`, ic: '⊟', fn: () => removeFromGroup(id, g) }], { title: titleOf(pages.get(id)) }); return; }
+    if (t.dataset.gp) { const g = gGet(t.dataset.gid), id = t.dataset.gp; if (g) richMenu(t, [{ t: 'Open', ic: '↗', fn: () => gOpenPage(g, id) }, { t: 'Move/Copy to other Tab Group(s)…', ic: '⇄', fn: () => moveCopyDialog(id) }, { t: `Remove from Tab Group “${g.name}”`, ic: '⊟', fn: () => removeFromGroup(id, g) }], { title: titleOf(pages.get(id)) }); return; }
     tabMenu(t, +t.dataset.i);
   });
   bar.addEventListener('auxclick', (e) => { const t = e.target.closest('.ptab'); if (t && e.button === 1 && t.dataset.i != null) { e.preventDefault(); closeTab(+t.dataset.i); } });
@@ -11331,6 +11389,7 @@ async function aboutDialog(){
         <li>‹ Back to the menu: a window opened from a menu can go back to it, at the same level.</li>
         <li>Enter saves most windows; Shift+Enter makes a new line in a formula. Esc closes a window.</li></ul></details>
       <details class="abG"><summary>🗃️ Databases</summary><ul>
+        <li>🗂 Tab Groups (W07k): a page opens right beside its own group. ▾ → ＋ Add pages to this Tab Group… lists every page A → Z with ticks. A tab in a group: its menu → ⇄ Move/Copy to other Tab Group(s)… (Copy = the page is in both). Side tab bar: drag a page row onto another group to move it there, or onto the bar to take it out. A tab you close while its page is still loading stays closed.</li>
         <li>🗂 Tab Groups (W07j): a group is a saved list of pages. Tap it = its last-used page opens as an ordinary tab right beside it; closing that tab leaves the group as it is. ▾ lists its pages with ☑ ticks: untick = that page leaves the group and goes to the tab bar. Ungroup = all its pages go back to the tab bar. Every tab (pinned too) has TAB GROUPS in its menu, right above TABS SHOW. Drag: DT press a tab and move it; MB hold it ¼ s, then slide (hold still ⅔ s = its menu). Onto the middle of a tab = a new group; onto the middle of a group = into it.</li>
         <li>Page titles (W07j): point at (DT) or tap (MB) an icon in a title → ☺ Change this icon, or ✕ to take it out. Open records keep 🔗 ★ ⋯ in view while you scroll.</li>
         <li>🗂 Tab Groups (W07i): right-click or double-click a tab (MB: tap the tab you are on) → Create a new Tab Group… (tick its tabs; name, color, Bold / Italic / CAPS, color fill, ✨ glow), Add to an existing Tab Group, Remove from Tab Group. DT: drag a tab onto the middle of another tab = a new group (onto a group = add it); onto a tab's left or right half = move it. A group shows as one colored tab: click = the tab you used last in it, ▾ (MB: tap) = all its tabs; groups inside groups open to the side (at most 3 levels of groups). The tab you are on shows beside its group.</li>

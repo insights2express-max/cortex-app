@@ -2,7 +2,7 @@
    App files: fresh from the web when online, saved copy when offline.
    Building blocks (editor, fonts): saved on first use, then reused.
    W06s: Android Share → Cortex sends links and pictures here (./share-target); pictures wait in "cortex-share" until Cortex opens. */
-const APP_CACHE = 'cortex-app-W07j';
+const APP_CACHE = 'cortex-app-W07k';
 const LIB_CACHE = 'cortex-libs-1';
 const SHARE_CACHE = 'cortex-share';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/fluent3d.json'];
