@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W07k</title>
+<title>Cortex W07l</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -706,6 +706,23 @@ body.rowDragging,body.rowDragging *{cursor:grabbing!important;user-select:none}
 #pageBar button{min-height:32px;height:32px;padding:0 9px;border:0;background:transparent;font-size:calc(17px*var(--ui-k,1));border-radius:6px}
 #pageBar button:hover{background:var(--hover)}
 #pageBar button.on{background:var(--green);color:#000}
+#menuPop .rmX{position:absolute;top:4px;right:4px;width:28px;height:28px;min-height:0!important;padding:0!important;border-radius:50%;font-size:calc(14px*var(--ui-k,1));line-height:1;z-index:2;background:var(--panel)}#menuPop .mName{padding-right:36px!important}
+#menuPop .rmTitleBig{color:#ff8c00;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:calc(16px*var(--ui-k,1))}
+/* W07l (CX-52: 3.3.1) — radio buttons: the size of a checkbox; chosen = bright green with a black dot */
+input[type=radio]{-webkit-appearance:none;appearance:none;width:18px;height:18px;min-width:18px;min-height:0;border:2px solid var(--muted);border-radius:50%;background:var(--panel);cursor:pointer;margin:0;flex:none;vertical-align:middle;display:inline-block;padding:0}
+input[type=radio]:checked{background:radial-gradient(circle,#000 0 3.5px,var(--green) 4.5px);border-color:#1a7f37}
+input[type=radio]:disabled{opacity:.55;cursor:default}
+/* W07l (CX-52: 2.1.2) — pinned tabs and groups stay in view; ☰ all tabs at the end */
+#tabBar .ptab.stk{position:sticky;z-index:3}
+#rsW .fr label.tog{min-width:0}#rsW .fr>label:first-child:not(.tog){min-width:80px}#rsW [data-bd] label.tog{min-width:260px!important}
+/* W08b in W07l — open-record field names: borders */
+.pList.rsU>.pRow{border-bottom:var(--rsU);padding-bottom:2px}
+.pList.rsX>.pRow{border:var(--rsX);border-radius:9px;padding:2px 6px;margin:4px 0}
+.pList.rsV>.pRow>.pName{border-right:var(--rsV)}
+#tabBar .ptab.gPin{box-shadow:inset 0 -3px 0 var(--accent)}
+#tabBar .tbAll{display:none;position:sticky;right:0;bottom:0;margin-left:auto;flex:none;align-self:center;min-height:26px!important;height:26px;padding:0 8px!important;border-radius:13px;font-weight:800;font-size:calc(12px*var(--ui-k,1));z-index:4;background:var(--panel);border:1px solid var(--line);box-shadow:-6px 0 8px var(--side)}
+#tabBar .tbAll.on{display:inline-flex;align-items:center;gap:3px}
+#tabBar.tbV .tbAll{margin:auto 4px 0;box-shadow:0 -6px 8px var(--side)}
 #menuPop .mName{color:#ff8c00;font-weight:800;letter-spacing:.04em;padding:6px 10px 0;font-size:calc(13px*var(--ui-k,1))}
 #cxTip .tipMn{font-weight:800;letter-spacing:.02em}
 #menuPop .mFav{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:6px 10px;margin:2px 0 4px;font-weight:600;cursor:pointer;color:inherit}#menuPop .mFav:hover{background:var(--hover)}#menuPop .mFavS{font-size:calc(19px*var(--ui-k,1));line-height:1;color:#f5b301}
@@ -1193,7 +1210,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07k</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07l</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
@@ -1337,7 +1354,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W07k'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W07l'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -3084,9 +3101,9 @@ function gOffBar(ids){   /* pages that went into a group leave the tab bar (the 
   fixAfter(go); tabs.list = tabs.list.filter(x => !go.includes(x)); tabs.pin = (tabs.pin || []).filter(x => !go.includes(x)); tabs.cur = Math.max(0, tabs.list.indexOf(curId));
 }
 function gDone(msg){ gClean(); saveTabs(); renderTabs(); if (msg) toast(msg, 3500); }
-function addToGroup(id, gid, quiet){
+function addToGroup(id, gid, quiet, keep){   /* keep: it stays in its other groups too (W07l — Add to an existing Tab Group, a ▾ re-tick) */
   const g = gGet(gid); if (!g || !live(pages.get(id))) return;
-  (tabs.groups || []).forEach(x => { if (x !== g) x.ids = (x.ids || []).filter(y => y !== id); }); if (!g.ids.includes(id)) g.ids.push(id);
+  if (!keep) (tabs.groups || []).forEach(x => { if (x !== g) x.ids = (x.ids || []).filter(y => y !== id); }); if (!g.ids.includes(id)) g.ids.push(id);
   gOffBar([id]); gDone(quiet ? '' : `🗂 “${titleOf(pages.get(id))}” is in the Tab Group “${g.name}”.`);
 }
 function removeFromGroup(id, g, quiet){
@@ -3140,15 +3157,16 @@ function groupDialog(g, pre = [], parent = null){   /* CX-48: C4.1.1 — create 
 const posItems = () => [...TAB_POS.filter(([k]) => !isTouch || k === 'top' || k === 'bottom').map(([k, l]) => ({ t: l, cur: (settings.tabPos || 'top') === k, fn: () => { settings.tabPos = k; saveSettings(); renderTabs(); } })),
   null, { t: 'Show tabs while the side panel is open', ic: '☑', cur: settings.tabsSide !== false, fn: () => { settings.tabsSide = settings.tabsSide === false; saveSettings(); renderTabs(); } }];   /* CX-50: 3.1.2 — DT: all four, in the tab menu and the group menu */
 function gItems(g){   /* ▾ list: ☑ the group's pages (untick = out of the group), inner groups, then the group's own choices */
-  const cur = tabs.list[tabs.cur], pIn = (g.ids || []).filter(id => live(pages.get(id)));
+  const cur = tabs.list[tabs.cur], pIn = (g.ids || []).filter(id => live(pages.get(id))).sort((a, b) => azCmp(titleOf(pages.get(a)), titleOf(pages.get(b))));   /* W07l (CX-52: 3.2.1) — A → Z */
   return [
-    ...pIn.map(id => ({ t: titleOf(pages.get(id)), icHtml: iconHTML(pages.get(id)), cur: id === cur, chk: { on: true, tip: 'Untick: take this page out of the group (it goes to the tab bar)', fn: (on) => on ? addToGroup(id, g.id, true) : removeFromGroup(id, g, true) }, fn: () => gOpenPage(g, id) })),
+    ...pIn.map(id => ({ t: titleOf(pages.get(id)), icHtml: iconHTML(pages.get(id)), cur: id === cur, chk: { on: true, tip: 'Untick: take this page out of the group (it goes to the tab bar)', fn: (on) => on ? addToGroup(id, g.id, true, true) : removeFromGroup(id, g, true) }, fn: () => gOpenPage(g, id) })),
     ...gKids(g.id).map(s => ({ t: `${s.name} (${gPages(s.id).length})`, icHtml: `<span class="gDot" style="--gc:${s.color || 'var(--muted)'}"></span>`, sub: () => gItems(s) })),
     null, { h: 'Tab Group' },
     { t: 'Add pages to this Tab Group…', ic: '＋', fn: () => gAddPages(g) },   /* W07k (CX-51: 2.2.1) */
     { t: 'Edit this Tab Group… (name, color, look, pages)', ic: '✎', fn: () => groupDialog(g) },
     ...(pIn.length ? [{ t: 'Remove a page from this Tab Group', ic: '⊟', sub: () => pIn.map(id => ({ t: titleOf(pages.get(id)), icHtml: iconHTML(pages.get(id)), fn: () => removeFromGroup(id, g) })) }] : []),
-    ...(gDepth(g.id) < 3 ? [{ t: 'New Tab Group inside this one…', ic: '🗂', fn: () => groupDialog(null, [], g.id) }] : []),
+    ...(gDepth(g.id) < 3 ? [{ t: 'New Tab Group inside this one…', ic: '📁', fn: () => groupDialog(null, [], g.id) }] : []),
+    ...(!g.parent ? [{ t: g.pin ? 'Unpin Tab Group' : 'Pin Tab Group (it stays first, in view)', ic: '📌', fn: () => pinGroup(g, !g.pin) }] : []),   /* W07l (CX-52: 2.1.2) */
     ...(!g.parent ? [{ t: 'Move the group left', ic: '←', fn: () => moveUnit('g:' + g.id, -1) }, { t: 'Move the group right', ic: '→', fn: () => moveUnit('g:' + g.id, 1) }] : []),
     { t: 'Tab bar position', ic: '⇕', sub: posItems },
     { t: `Ungroup (its pages go back to ${g.parent ? 'the group around it' : 'the tab bar'})`, ic: '⊞', fn: () => ungroup(g) },
@@ -3157,7 +3175,7 @@ function gItems(g){   /* ▾ list: ☑ the group's pages (untick = out of the gr
 }
 function gAddPages(g){   /* W07k (CX-51: 2.2.1) — every Cortex page, A → Z, with ticks: ticked = in this group */
   const recs = () => $('#apRec') && $('#apRec').checked, isRec = (p) => !!p.rowOf;
-  const all = [...pages.values()].filter(p => live(p) && !p.tmp).sort((a, b) => titleOf(a).localeCompare(titleOf(b), undefined, { sensitivity: 'base', numeric: true }));
+  const all = [...pages.values()].filter(p => live(p) && !p.tmp).sort((a, b) => azCmp(titleOf(a), titleOf(b)));
   const on = new Set(g.ids);
   modal(`<h3>＋ Add pages to “${esc(g.name)}”</h3>
     <div class="fr"><input id="apQ" type="search" placeholder="🔍 Find a page" style="flex:1;min-width:160px"><label class="tog"><input type="checkbox" id="apRec"> Include DB records</label></div>
@@ -3197,12 +3215,17 @@ function moveCopyDialog(id){   /* W07k (CX-51: 3.8.2) — Move (leaves its group
     closeModal(); gDone(`🗂 “${titleOf(pages.get(id))}” ${mv ? 'moved' : 'copied'} to ${to.map(g => '“' + g.name + '”').join(', ')}.`);
   };
 }
-function groupFly(anchor, g){ richMenu(anchor, gItems(g), { title: `🗂 ${g.name} · ${gPages(g.id).length} pages`, name: 'tabgroup' }); }
+function groupFly(anchor, g){ richMenu(anchor, gItems(g), { title: `${g.pin ? '📌 ' : ''}🗂 ${g.name} · ${gPages(g.id).length} pages`, titleBig: true, name: 'tabgroup' }); }
+const azCmp = (a, b) => { const k = (s) => String(s || '').replace(/^[^\p{L}\p{N}]+/u, ''); return k(a).localeCompare(k(b), undefined, { sensitivity: 'base', numeric: true }) || String(a).localeCompare(String(b)); };   /* W07l (CX-52: 3.2.1) — A → Z by the first letter or digit: a leading [ or emoji does not count */
+function pinGroup(g, on){   /* W07l (CX-52: 2.1.2) — a pinned group sits with the pinned tabs, first in the bar, and stays in view while the rest scrolls */
+  if (on) g.pin = true; else delete g.pin;
+  gDone(on ? `📌 Tab Group “${g.name}” pinned: it stays first, in view.` : `Tab Group “${g.name}” unpinned.`);
+}
 function barUnits(){   /* the tab bar's order: tabs and groups (each group sits after a tab, or first after the pinned tabs) */
   const pinN = tabs.list.filter(x => (tabs.pin || []).includes(x)).length, out = [];
-  const chips = (aft) => gTops().filter(g => gAft(g) === aft).map(g => 'g:' + g.id);
-  if (!pinN) out.push(...chips(null));
-  tabs.list.forEach((id, i) => { out.push(id); if (i === pinN - 1) out.push(...chips(null)); out.push(...chips(id)); });
+  const chips = (aft) => gTops().filter(g => !g.pin && gAft(g) === aft).map(g => 'g:' + g.id), pins = gTops().filter(g => g.pin).map(g => 'g:' + g.id);
+  tabs.list.slice(0, pinN).forEach(id => out.push(id)); out.push(...pins, ...chips(null));   /* W07l — pinned tabs, then pinned groups, then the rest */
+  tabs.list.forEach((id, i) => { if (i < pinN) return; out.push(id); out.push(...chips(id)); });
   return out;
 }
 function unitsSet(units){
@@ -3214,7 +3237,7 @@ function unitsSet(units){
 }
 function applyUnits(units){ unitsSet(units); gDone(); }
 function moveUnit(key, dir){   /* CX-49 add. 1.1.1.2 — Move left / Move right (a tab or a group; pinned tabs move among the pinned ones) */
-  const u = barUnits(), i = u.indexOf(key), j = i + dir, pin = (k) => (tabs.pin || []).includes(k);
+  const u = barUnits(), i = u.indexOf(key), j = i + dir, pin = (k) => k.startsWith('g:') ? (gGet(k.slice(2)) || {}).pin ? 2 : 0 : (tabs.pin || []).includes(k) ? 1 : 0;   /* W07l — pinned groups move among pinned groups */
   if (i < 0 || j < 0 || j >= u.length || pin(u[i]) !== pin(u[j])) { toast(dir < 0 ? 'Already first.' : 'Already last.', 1500); return; }
   [u[i], u[j]] = [u[j], u[i]]; applyUnits(u);
 }
@@ -3292,7 +3315,7 @@ function closeTabs(ids, keepId){
   if (!ids.length || tabs.list.every(x => gone.has(x))) return;   /* one tab always stays */
   tabsClosed = [...tabsClosed, ...ids].slice(-25); fixAfter(ids);   /* W07j — a group keeps its place; closing a tab never touches a group */
   tabs.list = tabs.list.filter(x => !gone.has(x)); tabs.pin = (tabs.pin || []).filter(x => !gone.has(x));
-  if (gone.has(curId)) { const k = keepId ? tabs.list.indexOf(keepId) : -1; tabs.cur = k >= 0 ? k : Math.min(i0, tabs.list.length - 1); saveTabs(); openPage(tabs.list[tabs.cur], null, { tab: true }); }
+  if (gone.has(curId)) { const k = keepId ? tabs.list.indexOf(keepId) : -1; tabs.cur = k >= 0 ? k : Math.min(i0, tabs.list.length - 1); saveTabs(); renderTabs(); openPage(tabs.list[tabs.cur], null, { tab: true }); }   /* W07l (CX-52: 2.1.1, 2.2) — the tab goes at once, even while the next page is still loading (it used to stay on screen until then, and a second tap hit the wrong tab) */
   else { tabs.cur = tabs.list.indexOf(curId); saveTabs(); renderTabs(); }
 }
 function reopenTab(){
@@ -3315,11 +3338,12 @@ function tabMenu(anchor, i){
     { t: 'Move right', ic: '→', k: 'tabR', fn: () => moveUnit(id, 1) },
     { t: pinned ? 'Unpin tab' : 'Pin tab', ic: '📌', fn: () => pinTab(id, !pinned) },
     { t: 'Rename… (the page in this tab)', ic: '✎', k: 'renTab', fn: () => renamePage(id) },   /* W06p (CX-27 add. 1) */
+    ...(tabs.list.length > 1 ? [{ t: 'Close tab', ic: '✕', k: 'closeTab', fn: () => closeTabs([id]) }] : []),   /* W07l (CX-52: 2.1.3) — right below Rename */
     { t: 'Icons', ic: '☺', k: 'icoTab', sub: () => [{ t: 'This page\'s icon… (change it, 🎨 tint, several icons, ⇲ size)', ic: '☺', fn: () => openIconPicker(id) }, null, { h: 'Size of all tab icons' }, ...TAB_IC.map(([k, l]) => ({ t: l, cur: (settings.tabIcon || 'm') === k, fn: () => { settings.tabIcon = k; saveSettings(); renderTabs(); } })),
       null, { h: 'Backing of all tab icons' }, ...TAB_PLATE.map(([k, l]) => ({ t: l, cur: (settings.tabPlate || 'auto') === k, fn: () => { settings.tabPlate = k; saveSettings(); renderTabs(); } }))] },
     null, { h: 'Tab Groups' },   /* W07j (CX-50: 2.1.1–2.1.2) — every tab (pinned too), right above TABS SHOW */
-    { t: 'Create a new Tab Group…', ic: '🗂', k: 'tgNew', fn: () => groupDialog(null, [id]) },
-    ...(others2.length && !myG ? [{ t: 'Add to an existing Tab Group', ic: '＋', k: 'tgAdd', sub: () => others2.map(g => ({ t: '· '.repeat(gDepth(g.id) - 1) + g.name, icHtml: `<span class="gDot" style="--gc:${g.color || 'var(--muted)'}"></span>`, fn: () => addToGroup(id, g.id) })) }] : []),
+    { t: 'Create a new Tab Group…', ic: '📁', k: 'tgNew', fn: () => groupDialog(null, [id]) },   /* W07l (CX-52: 3.4.1) — a folder: easy to see */
+    ...(others2.length ? [{ t: 'Add to an existing Tab Group', ic: '＋', k: 'tgAdd', sub: () => others2.map(g => ({ t: '· '.repeat(gDepth(g.id) - 1) + g.name, icHtml: `<span class="gDot" style="--gc:${g.color || 'var(--muted)'}"></span>`, fn: () => addToGroup(id, g.id, false, true) })) }] : []),   /* W07l (CX-52: 3.3.2) — every tab; it stays in its other groups */
     ...(myG && others2.length ? [{ t: 'Move/Copy to other Tab Group(s)…', ic: '⇄', k: 'tgMv', fn: () => moveCopyDialog(id) }] : []),   /* W07k (CX-51: 3.8.2) */
     ...myGs.map(g => ({ t: `Remove from Tab Group “${g.name}”`, ic: '⊟', k: 'tgOut', fn: () => removeFromGroup(id, g) })),
     ...(myG ? [{ t: `All pages in “${myG.name}”…`, ic: '▾', fn: () => groupFly(anchor, myG) }] : []),
@@ -3330,11 +3354,11 @@ function tabMenu(anchor, i){
     { t: 'Copy link', ic: '🔗', fn: () => copyText(appLink(id), `Link to “${titleOf(p)}” copied.`) },
     { t: 'Refresh tab', ic: '⟳', fn: async () => { if (id === currentId) await flushSave(); openPage(id, null, { tab: true }); } },
     ...(tabsClosed.length ? [{ t: 'Reopen last closed tab', ic: '↶', fn: reopenTab }] : []),
-    ...(tabs.list.length > 1 ? [null, { t: 'Close tab', ic: '✕', fn: () => closeTabs([id]) }] : []),
+    ...(others.length || left.length || right.length ? [null] : []),
     ...(others.length ? [{ t: 'Close other tabs (pinned tabs stay)', ic: '⊠', fn: () => closeTabs(others, id) }] : []),
     ...(left.length ? [{ t: 'Close tabs to the left', ic: '⇤', fn: () => closeTabs(left, id) }] : []),
     ...(right.length ? [{ t: 'Close tabs to the right', ic: '⇥', fn: () => closeTabs(right, id) }] : [])
-  ], { title: (pinned ? '📌 ' : '') + titleOf(p) });
+  ], { title: (pinned ? '📌 ' : '') + titleOf(p), name: 'tab' });
 }
 let tabDrag = null;
 function cleanTabs(){
@@ -3362,18 +3386,43 @@ function renderTabs(){
   const list = tabs.list.filter(x => live(pages.get(x)));
   bar.classList.toggle('show', list.length + gTops().length > ((isTouch || isNarrow()) ? 0 : 1));   /* W06q (CX-28 add. 2.2) — MB: the tab bar always shows, even with one tab */
   const vert = bar.classList.contains('tbV'), curId = tabs.list[tabs.cur], pinN = tabs.list.filter(x => (tabs.pin || []).includes(x)).length;
-  const tabH = (id) => { const i = tabs.list.indexOf(id), p = pages.get(id), g = gOfPage(id); return `<div class="ptab${i === tabs.cur ? ' cur' : ''}${(tabs.pin || []).includes(id) ? ' pin' : ''}${g ? ' gMem' : ''}" data-i="${i}" style="${g ? `--gc:${g.color || 'var(--muted)'};` : ''}" title="${(tabs.pin || []).includes(id) ? '📌 ' : ''}${g ? '🗂 ' + esc(g.name) + ' › ' : ''}${esc(titleOf(p))}${isTouch ? '' : ' (right-click: tab menu)'}" role="tab"><span class="tic">${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span><button class="x" data-x="${i}" title="Close this tab (or click it with the mouse wheel)">✕</button></div>`; };
+  const tabH = (id) => { const i = tabs.list.indexOf(id), p = pages.get(id), g = gOfPage(id); return `<div class="ptab${i === tabs.cur ? ' cur' : ''}${(tabs.pin || []).includes(id) ? ' pin' : ''}${g ? ' gMem' : ''}" data-i="${i}" data-id="${id}" style="${g ? `--gc:${g.color || 'var(--muted)'};` : ''}" title="${(tabs.pin || []).includes(id) ? '📌 ' : ''}${g ? '🗂 ' + esc(g.name) + ' › ' : ''}${esc(titleOf(p))}${isTouch ? '' : ' (right-click: tab menu)'}" role="tab"><span class="tic">${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span><button class="x" data-x="${i}" title="Close this tab (or click it with the mouse wheel)">✕</button></div>`; };
   const chipH = (g, lvl) => { const m = gPages(g.id), n = m.length, has = m.includes(curId), op = vert && g.open;
-    return `<div class="ptab pgrp${has ? ' gHas' : ''}${g.fill ? ' gFill' : ''}${g.glow ? ' gGlow' : ''}" data-g="${g.id}" style="--gc:${g.color || 'var(--muted)'};${lvl ? `margin-left:${lvl * 14}px;` : ''}" title="🗂 ${esc(g.name)} · ${n} page${n === 1 ? '' : 's'}${isTouch ? ' (tap: all its pages · hold: move it)' : ' (click: its last page · ▾: all its pages · right-click: group menu)'}" role="tab"><span class="gDot"></span><span class="tt gName" style="${g.bold === false ? 'font-weight:400;' : 'font-weight:800;'}${g.italic ? 'font-style:italic;' : ''}${g.upper ? 'text-transform:uppercase;' : ''}">${esc(g.name)}</span><span class="gN">${n}</span><button class="gV" data-gv="${g.id}" title="${vert ? (op ? 'Fold this group' : 'Show its pages here') : 'All its pages'}">${vert ? (op ? '▾' : '▸') : '▾'}</button></div>`; };
+    return `<div class="ptab pgrp${has ? ' gHas' : ''}${g.fill ? ' gFill' : ''}${g.glow ? ' gGlow' : ''}${g.pin && !lvl ? ' gPin' : ''}" data-g="${g.id}" style="--gc:${g.color || 'var(--muted)'};${lvl ? `margin-left:${lvl * 14}px;` : ''}" title="${g.pin && !lvl ? '📌 ' : ''}🗂 ${esc(g.name)} · ${n} page${n === 1 ? '' : 's'}${isTouch ? ' (tap: all its pages · hold: move it)' : ' (click: its last page · ▾: all its pages · right-click: group menu)'}" role="tab"><span class="gDot"></span><span class="tt gName" style="${g.bold === false ? 'font-weight:400;' : 'font-weight:800;'}${g.italic ? 'font-style:italic;' : ''}${g.upper ? 'text-transform:uppercase;' : ''}">${esc(g.name)}</span><span class="gN">${n}</span><button class="gV" data-gv="${g.id}" title="${vert ? (op ? 'Fold this group' : 'Show its pages here') : 'All its pages'}">${vert ? (op ? '▾' : '▸') : '▾'}</button></div>`; };
   const rowH = (g, id, lvl) => { const p = pages.get(id); return `<div class="ptab gRow${tabs.list.includes(id) ? ' gOpen' : ''}${id === curId ? ' cur' : ''}" data-gp="${id}" data-gid="${g.id}" style="--gc:${g.color || 'var(--muted)'};margin-left:${lvl * 14}px" title="${esc(titleOf(p))} (in 🗂 ${esc(g.name)})"><span class="tic">${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span></div>`; };
   const inner = (g, lvl) => vert && g.open ? [...(g.ids || []).filter(id => live(pages.get(id))).map(id => rowH(g, id, lvl)), ...gKids(g.id).map(s => chipH(s, lvl) + inner(s, lvl + 1))].join('') : '';
-  const chipsAt = (aft) => gTops().filter(g => gAft(g) === aft).map(g => chipH(g, 0) + inner(g, 1)).join('');
-  let html = pinN ? '' : chipsAt(null);
-  tabs.list.forEach((id, i) => { if (!live(pages.get(id))) return; html += tabH(id); if (i === pinN - 1) html += chipsAt(null); html += chipsAt(id); });
+  const chipsAt = (aft) => gTops().filter(g => !g.pin && gAft(g) === aft).map(g => chipH(g, 0) + inner(g, 1)).join('');
+  let html = '';
+  tabs.list.forEach((id, i) => { if (i < pinN && live(pages.get(id))) html += tabH(id); });
+  html += gTops().filter(g => g.pin).map(g => chipH(g, 0) + inner(g, 1)).join('') + chipsAt(null);   /* W07l (CX-52: 2.1.2) — pinned tabs, then pinned groups */
+  tabs.list.forEach((id, i) => { if (i < pinN || !live(pages.get(id))) return; html += tabH(id); html += chipsAt(id); });
+  html += `<button class="tbAll" title="All open tabs and Tab Groups (also the ones scrolled out of view)">☰ <span>${list.length}</span></button>`;   /* W07l (CX-52: 2.1.2.1) */
   bar.innerHTML = html;
+  tabsStick(bar, vert);
   const cur = bar.querySelector('.ptab.cur'); if (cur && bar.classList.contains('show')) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   bar.classList.remove('ti-s', 'ti-m', 'ti-l', 'ti-x'); bar.classList.add('ti-' + (settings.tabIcon || 'm'));
   plateTabs(bar);
+}
+/* W07l (CX-52: 2.1.2.1) — pinned tabs and pinned groups stay in view while the rest of the bar scrolls under them. If they would fill more than
+   60% of the bar, they scroll like the rest, so nothing is crowded out; ☰ at the end of the bar (also always in view) lists every tab and group. */
+function tabsStick(bar, vert){
+  const els = [...bar.querySelectorAll(':scope > .ptab.pin, :scope > .ptab.gPin')]; els.forEach(e => { e.classList.remove('stk'); e.style.left = e.style.top = ''; });
+  const all = bar.querySelector('.tbAll'); if (!bar.classList.contains('show')) return;
+  const room = vert ? bar.clientHeight : bar.clientWidth, over = (vert ? bar.scrollHeight : bar.scrollWidth) > room + 2;
+  if (all) all.classList.toggle('on', over);
+  if (!els.length || !over) return;
+  const size = els.reduce((s, e) => s + (vert ? e.offsetHeight : e.offsetWidth) + 2, 0); if (size > room * 0.6) return;
+  let acc = 0; els.forEach(e => { e.classList.add('stk'); e.style[vert ? 'top' : 'left'] = acc + 'px'; acc += (vert ? e.offsetHeight : e.offsetWidth) + 2; });
+}
+window.addEventListener('resize', () => { const b = $('#tabBar'); if (b) tabsStick(b, b.classList.contains('tbV')); });
+function allTabsMenu(anchor){
+  const pin = tabs.pin || [], ent = (id) => ({ t: titleOf(pages.get(id)), icHtml: iconHTML(pages.get(id)), cur: id === tabs.list[tabs.cur], fn: () => openPage(id, null, { tab: true }) });
+  const pt = tabs.list.filter(id => pin.includes(id) && live(pages.get(id))), ot = tabs.list.filter(id => !pin.includes(id) && live(pages.get(id))), gs = [...gTops().filter(g => g.pin), ...gTops().filter(g => !g.pin)];
+  richMenu(anchor, [
+    ...(pt.length ? [{ h: '📌 Pinned tabs' }, ...pt.map(ent)] : []),
+    ...(gs.length ? [{ h: 'Tab Groups' }, ...gs.map(g => ({ t: `${g.pin ? '📌 ' : ''}${g.name} (${gPages(g.id).length})`, icHtml: `<span class="gDot" style="--gc:${g.color || 'var(--muted)'}"></span>`, sub: () => gItems(g) }))] : []),
+    ...(ot.length ? [{ h: 'Tabs' }, ...ot.map(ent)] : [])
+  ], { title: `☰ All open tabs · ${pt.length + ot.length}`, titleBig: true, name: 'alltabs' });
 }
 /* W06q (CX-28 add. 2.1) — a tab keeps its size on hover, so its ✕ stays put; the full title shows in a card just below the tab */
 (() => {
@@ -3428,21 +3477,23 @@ async function plateTabs(bar){
   const bar = $('#tabBar');
   barDrag(bar, '.ptab', (a, b, where) => tabsDrop(a, b, where), { mid: (a) => !a.dataset.g });   /* W07j (CX-50: 2.4, 3.4) — DT: press and move; MB: hold ¼ s, then slide. Onto a tab's middle = a Tab Group */
   bar.addEventListener('click', (e) => {   /* W07i — Tab Group taps */
+    const ta = e.target.closest('.tbAll'); if (ta) { e.stopPropagation(); allTabsMenu(ta); return; }
     const r = e.target.closest('.gRow'); if (r) { e.stopPropagation(); const g = gGet(r.dataset.gid); if (g) gOpenPage(g, r.dataset.gp); return; }
     const v = e.target.closest('[data-gv]'), c = e.target.closest('.pgrp'); if (!c) return; e.stopPropagation(); const g = gGet(c.dataset.g); if (!g) return;
     if (v && tbVert()) { g.open = !g.open; saveTabs(); renderTabs(); return; }
     if (v || isTouch) { groupFly(c, g); return; }
     gOpenLast(g);
   }, true);
-  bar.addEventListener('dblclick', (e) => { const t = e.target.closest('.ptab'); if (!t || t.dataset.g || t.dataset.gp || e.target.closest('[data-x]')) return; e.preventDefault(); tabMenu(t, +t.dataset.i); });   /* CX-48: C4.1.1.1 — double-click a tab: its menu */
-  bar.onclick = (e) => { const x = e.target.closest('[data-x]'); if (x) { const i = +x.dataset.x; if (isTouch && !confirm(`Close the tab “${titleOf(pages.get(tabs.list[i]))}”?`)) return; closeTab(i); return; }   /* CX-9: 4.2.1 — MB asks first */ const t = e.target.closest('.ptab'); if (t && +t.dataset.i !== tabs.cur) openPage(tabs.list[+t.dataset.i], null, { tab: true }); else if (t && isTouch) tabMenu(t, +t.dataset.i); };   /* CX-17 add. 2.2.1 — MB: tap the current tab for its menu */
+  const ix = (t) => tabs.list.indexOf(t.dataset.id);   /* W07l — a tab is found by its page, never by a number that a close may have shifted */
+  bar.addEventListener('dblclick', (e) => { const t = e.target.closest('.ptab'); if (!t || t.dataset.g || t.dataset.gp || e.target.closest('[data-x]') || ix(t) < 0) return; e.preventDefault(); tabMenu(t, ix(t)); });   /* CX-48: C4.1.1.1 — double-click a tab: its menu */
+  bar.onclick = (e) => { const x = e.target.closest('[data-x]'); if (x) { const id = x.closest('.ptab').dataset.id; if (!tabs.list.includes(id)) { renderTabs(); return; } if (isTouch && !confirm(`Close the tab “${titleOf(pages.get(id))}”?`)) return; if (tabs.list.length > 1) closeTabs([id]); return; }   /* CX-9: 4.2.1 — MB asks first */ const t = e.target.closest('.ptab'); if (!t || !t.dataset.id || ix(t) < 0) return; if (t.dataset.id !== tabs.list[tabs.cur]) openPage(t.dataset.id, null, { tab: true }); else if (isTouch) tabMenu(t, ix(t)); };   /* CX-17 add. 2.2.1 — MB: tap the current tab for its menu */
   bar.addEventListener('contextmenu', (e) => {
     const t = e.target.closest('.ptab'); if (!t) return; e.preventDefault();
     if (t.dataset.g) { const g = gGet(t.dataset.g); if (g) groupFly(t, g); return; }
     if (t.dataset.gp) { const g = gGet(t.dataset.gid), id = t.dataset.gp; if (g) richMenu(t, [{ t: 'Open', ic: '↗', fn: () => gOpenPage(g, id) }, { t: 'Move/Copy to other Tab Group(s)…', ic: '⇄', fn: () => moveCopyDialog(id) }, { t: `Remove from Tab Group “${g.name}”`, ic: '⊟', fn: () => removeFromGroup(id, g) }], { title: titleOf(pages.get(id)) }); return; }
-    tabMenu(t, +t.dataset.i);
+    if (ix(t) >= 0) tabMenu(t, ix(t));
   });
-  bar.addEventListener('auxclick', (e) => { const t = e.target.closest('.ptab'); if (t && e.button === 1 && t.dataset.i != null) { e.preventDefault(); closeTab(+t.dataset.i); } });
+  bar.addEventListener('auxclick', (e) => { const t = e.target.closest('.ptab'); if (t && e.button === 1 && t.dataset.id && ix(t) >= 0) { e.preventDefault(); closeTab(ix(t)); } });
 })();
 function clearDrop(){ document.querySelectorAll('.drop-before,.drop-after,.drop-inside').forEach(el => el.classList.remove('drop-before', 'drop-after', 'drop-inside')); }
 async function toggleOpen(id){ const p = pages.get(id); p.open = !p.open; await savePages([p], 0); renderTree(); }
@@ -4263,7 +4314,10 @@ const MENU_NAMES = {
   view: ['VIEW MENU', 'edit, rename, copy or delete this view'],
   dbtable: ['DB TABLE MENU', 'edit view, sort levels, layout, CSV, merge, imports'],
   column: ['COLUMN MENU', 'this field: sort, filter, wrap, hide, edit'],
-  row: ['ROW MENU', 'this record (its row in the DB Table): open, copy, move, sub-items, trash']
+  row: ['ROW MENU', 'this record (its row in the DB Table): open, copy, move, sub-items, trash'],
+  tab: ['TAB MENU', 'this tab: move, pin, rename, close, icons, Tab Groups, how tabs show, tab bar position'],   /* W07l */
+  tabgroup: ['TAB GROUP MENU', 'this Tab Group: its pages, add pages, edit, pin, move, ungroup, delete'],
+  alltabs: ['ALL TABS', 'every open tab and Tab Group, also the ones scrolled out of view']
 };
 const mTip = (k) => `data-tipk="menu" data-tipn="${esc(MENU_NAMES[k][0])}" data-tip="${esc(MENU_NAMES[k][1])}" data-tiphint="" aria-label="${esc(MENU_NAMES[k][0].toLowerCase())}"`;
 const mNameHTML = (k) => k && MENU_NAMES[k] ? `<div class="mName">${esc(MENU_NAMES[k][0])}</div>` : '';
@@ -4271,9 +4325,10 @@ let menuCapture = null;   /* W07g — while set, menus are collected for the ⌘
 function richMenu(anchor, entries, opt = {}){
   if (menuCapture) { menuCapture.push({ entries, opt }); return; }
   const m = $('#menuPop'); const stack = [];
-  m.innerHTML = mNameHTML(opt.name) + (opt.title ? `<div class="muted" style="padding:4px 10px;font-size:12px;overflow-wrap:anywhere">${esc(opt.title)}</div>` : '') +
+  m.innerHTML = ((opt.name && MENU_NAMES[opt.name]) || opt.title ? `<button class="rmX" title="Close this menu (Esc)">✕</button>` : '') + mNameHTML(opt.name) + (opt.title ? `<div class="${opt.titleBig ? 'rmTitleBig' : 'muted'}" style="padding:4px 34px 4px 10px;${opt.titleBig ? '' : 'font-size:12px;'}overflow-wrap:anywhere">${esc(opt.title)}</div>` : '') +   /* W07l (CX-52: 3.1.1–3.1.2) — ✕ top right; a Tab Group's name bold, large, CAPS, orange */
     `<input type="search" class="rmQ" placeholder="🔍 Search actions…" aria-label="Search actions">` + menuFavHTML(opt.fav) + `<div class="rmBody"></div>` + (opt.foot ? `<div class="rmFoot">${opt.foot}</div>` : '');
   const body = m.querySelector('.rmBody'), q = m.querySelector('.rmQ'), foot = m.querySelector('.rmFoot');
+  { const x = m.querySelector('.rmX'); if (x) { x.onmousedown = (ev) => ev.preventDefault(); x.onclick = (ev) => { ev.stopPropagation(); closePops(); }; } }
   const flat = () => { const out = []; const walk = (list, pre) => { for (const e of list) { if (!e || e.h) continue; if (e.sub) walk(e.sub(), pre + e.t + ' › '); else out.push({ ...e, t: pre + e.t }); } }; walk(entries, ''); return out; };   /* search finds hidden items too */
   let fns = [], res = [];
   const btn = (e) => { fns.push(e); return `<button data-i="${fns.length - 1}" class="${e.cur ? 'cur' : ''}">${e.chk ? `<span class="mChk${e.chk.on ? ' on' : ''}" data-chk title="${esc(e.chk.tip || '')}">${e.chk.on ? '✓' : ''}</span>` : ''}${e.icHtml || (e.ic ? esc(e.ic) : '')} ${res.length ? markRes(e.t, res) : esc(e.t)}${e.sub ? '<span class="sub">›</span>' : ''}${e.kbd ? `<span class="kbd">${esc(e.kbd)}</span>` : ''}</button>`; };
@@ -4373,6 +4428,7 @@ function pageFullMenu(anchor){
     { t: p.rowOf ? 'Add content to its Folio… (files from this device or the cloud, at the cursor)' : 'Add content… (files from this device or the cloud, at the cursor)', ic: '📎', k: 'pgFiles', fn: pickFiles },
     ...(p.rowOf && isDb(pages.get(p.rowOf)) ? (() => { const db = pages.get(p.rowOf); return [
       { t: 'Edit this field… (pick the field)', ic: '✎', k: 'recEdF', sub: () => db.db.props.filter(f => !f.hidden).map(f => ({ t: f.name, ic: '✎', fn: () => fieldsDialog(db, { focus: f.id }) })) },   /* W07i (CX-49 add. 2.1.1) */
+      { t: 'Field-names style & borders… (size, color, bold, highlight, lines)', ic: 'Aa', k: 'recNmSt', cur: !!db.db.rs, fn: () => recStyleDialog(db) },   /* W08b in W07l (CX-51: C3) */
       { t: db.db.nameClip ? 'Field names: wrap (show all of each name)' : 'Field names: clip to one line', ic: db.db.nameClip ? '↵' : '⇥', k: 'recNmClip', fn: async () => { if (db.db.nameClip) delete db.db.nameClip; else db.db.nameClip = true; await saveDb(db); renderProps(); } }]; })() : []),   /* W07i (CX-49: 5.1.1) */
     ...(p.rowOf ? [{ t: 'Add a field… (to this DB Table)', ic: '＋', k: 'recField', fn: () => { const db = pages.get(p.rowOf); if (isDb(db)) fieldsDialog(db, { addNew: true }); } }] : []),   /* W07f (CX-46: 2.4.2) */
     { t: 'Take a photo (camera)…', ic: '📷', k: 'photo', fn: takePhoto },   /* W07f — moved here from the APP MENU */
@@ -9696,6 +9752,66 @@ function pListWire(host, d){
     addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   }, true);
 }
+/* W08b in W07l (CX-50: C4.2–C4.3; CX-51: C3; CX-52) — open records: the field names' own text style and borders, saved per DB Table in d.db.rs.
+   It never changes the DB Table itself. One field's own style beats the style for all fields. */
+const RS_BD = [['u', 'Underline (a line under each field)', '#5a5a5a'], ['x', 'Rounded box (around each field)', '#5a5a5a'], ['v', 'Faint divider (between names and values)', '#3d3d3d']];
+const RS_LINES = [['solid', 'Solid'], ['dashed', 'Dashed'], ['dotted', 'Dotted'], ['double', 'Double']];
+function rsNameCss(d, pid){
+  const rs = d.db.rs || {}, s = { ...(rs.all || {}), ...((rs.f || {})[pid] || {}) }; let c = rs.useDb && d.db.look ? fieldLookCss(d.db) : '';
+  if (s.sz) c += `font-size:${+s.sz}px;`; if (s.al) c += `text-align:${s.al === 'r' ? 'right' : 'left'};`; if (s.c) c += `color:${s.c};`;
+  if (s.b) c += 'font-weight:700;'; if (s.i) c += 'font-style:italic;'; if (s.u) c += 'text-decoration:underline;';
+  if (s.hl) c += `background-color:${s.hl};border-radius:5px;padding-left:5px;`;
+  return c.replace(/"/g, "'");
+}
+function rsListCss(d){
+  const b = (d.db.rs || {}).bd || {}, v = (k) => b[k] && b[k].on ? `${+b[k].w || 1}px ${b[k].t || 'solid'} ${b[k].c || RS_BD.find(x => x[0] === k)[2]}` : '';
+  return [v('u') && `--rsU:${v('u')}`, v('x') && `--rsX:${v('x')}`, v('v') && `--rsV:${v('v')}`].filter(Boolean).join(';');
+}
+const rsCls = (d) => { const b = (d.db.rs || {}).bd || {}; return ['u', 'x', 'v'].filter(k => b[k] && b[k].on).map(k => ' rs' + k.toUpperCase()).join(''); };
+function recStyleDialog(d, pid0){
+  const old = JSON.stringify(d.db.rs || null), rs = d.db.rs = JSON.parse(old) || {}; rs.all = rs.all || {}; rs.f = rs.f || {}; rs.bd = rs.bd || {};
+  const fl = d.db.props.filter(p => !p.hidden); let one = pid0 && fl.some(p => p.id === pid0) ? pid0 : '';
+  const tgt = () => one ? (rs.f[one] = rs.f[one] || {}) : rs.all;
+  const sizes = [11, 12, 13, 14, 15, 16, 18, 20, 24];
+  modal(`<div id="rsW"><h3>Aa Field-names style &amp; borders · ${esc(titleOf(d))}</h3>
+    <p class="small muted" style="margin-top:0">For this DB Table's open records only: the DB Table itself never changes. You see each change at once behind this window.</p>
+    <label class="tog"><input type="checkbox" id="rsDb" ${rs.useDb ? 'checked' : ''}> Field names: use this DB Table's text style${d.db.look ? '' : ' <span class="muted small">(it has none yet: DB TABLE MENU → Aa Text style of this DB Table…)</span>'}</label>
+    <div class="fr" style="margin-top:8px"><label>Apply to</label><label class="tog"><input type="radio" name="rsTo" value="all" ${one ? '' : 'checked'}> All fields</label><label class="tog"><input type="radio" name="rsTo" value="one" ${one ? 'checked' : ''}> This field only:</label><select id="rsF">${fl.map(p => `<option value="${p.id}" ${p.id === (one || pid0) ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
+    <div class="fr"><label for="rsSz">Size</label><select id="rsSz"><option value="">DEFAULT</option>${sizes.map(n => `<option value="${n}">${n} px</option>`).join('')}</select></div>
+    <div class="fr"><label>Column</label><label class="tog"><input type="radio" name="rsAl" value="l"> Left</label><label class="tog"><input type="radio" name="rsAl" value="r"> Right</label></div>
+    <div class="fr"><label>Look</label><label class="tog"><input type="checkbox" id="rsB"> <b>B</b></label><label class="tog"><input type="checkbox" id="rsI"> <i>I</i></label><label class="tog"><input type="checkbox" id="rsU"> <u>U</u></label></div>
+    <div class="fr"><label>Colors</label><label class="tog"><input type="checkbox" id="rsCOn"> Text</label><input type="color" id="rsC" value="#ff8c00"><label class="tog"><input type="checkbox" id="rsHOn"> Highlight</label><input type="color" id="rsH" value="#3a3a00"></div>
+    <div class="fr" id="rsOneRow"><button class="plain small" id="rsClr">Clear this field's own style (it follows All fields)</button></div>
+    <p class="small muted" style="margin:10px 0 3px"><b>Borders</b> (across field names and values):</p>
+    ${RS_BD.map(([k, l, c]) => { const b = rs.bd[k] || {}; return `<div class="fr" data-bd="${k}"><label class="tog" style="min-width:230px"><input type="checkbox" data-o ${b.on ? 'checked' : ''}> ${l}</label><select data-t>${RS_LINES.map(([v, n]) => `<option value="${v}" ${(b.t || 'solid') === v ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-w>${[1, 2, 3, 4].map(n => `<option value="${n}" ${(+b.w || 1) === n ? 'selected' : ''}>${n} px</option>`).join('')}</select><input type="color" data-c value="${b.c || c}"></div>`; }).join('')}
+    <div class="btns"><button id="rsReset" class="plain">Reset all</button><span style="flex:1"></span><button id="rsCancel">Cancel</button><button id="rsOk" class="on">Save</button></div></div>`, true);
+  const fill = () => { const s = one ? { ...rs.all, ...(rs.f[one] || {}) } : rs.all;   /* one field: the window shows what it looks like now */
+    $('#rsSz').value = s.sz || ''; document.querySelectorAll('input[name=rsAl]').forEach(r => { r.checked = (s.al || 'l') === r.value; });
+    $('#rsB').checked = !!s.b; $('#rsI').checked = !!s.i; $('#rsU').checked = !!s.u;
+    $('#rsCOn').checked = !!s.c; if (s.c) $('#rsC').value = s.c; $('#rsHOn').checked = !!s.hl; if (s.hl) $('#rsH').value = s.hl;
+    $('#rsF').disabled = !one; $('#rsOneRow').style.display = one ? '' : 'none'; };
+  const prev = () => { renderProps(); };
+  const read = () => { const s = tgt(), set = (k, v) => { if (one) { if ((v || '') !== (rs.all[k] || '')) s[k] = v || (k === 'al' ? 'l' : false); else delete s[k]; } else if (v) s[k] = v; else delete s[k]; };   /* one field keeps only what differs from All fields */
+    set('sz', $('#rsSz').value ? +$('#rsSz').value : 0); const al = (document.querySelector('input[name=rsAl]:checked') || {}).value; set('al', al === 'r' ? 'r' : '');
+    set('b', $('#rsB').checked); set('i', $('#rsI').checked); set('u', $('#rsU').checked);
+    set('c', $('#rsCOn').checked ? $('#rsC').value : ''); set('hl', $('#rsHOn').checked ? $('#rsH').value : '');
+    if (one && !Object.keys(s).length) delete rs.f[one];
+    rs.useDb = $('#rsDb').checked;
+    document.querySelectorAll('#rsW [data-bd]').forEach(r => { const k = r.dataset.bd; rs.bd[k] = { on: r.querySelector('[data-o]').checked, t: r.querySelector('[data-t]').value, w: +r.querySelector('[data-w]').value, c: r.querySelector('[data-c]').value }; if (!rs.bd[k].on) delete rs.bd[k]; });
+    prev(); };
+  fill();
+  const box = $('#rsW');
+  box.addEventListener('input', (e) => { if (e.target.name === 'rsTo' || e.target.id === 'rsF') return; if (e.target.id === 'rsC') $('#rsCOn').checked = true; if (e.target.id === 'rsH') $('#rsHOn').checked = true; read(); });
+  box.addEventListener('change', (e) => {
+    if (e.target.name === 'rsTo' || e.target.id === 'rsF') { one = (document.querySelector('input[name=rsTo]:checked') || {}).value === 'one' ? $('#rsF').value : ''; if (e.target.id === 'rsF' && !one) { one = $('#rsF').value; document.querySelector('input[name=rsTo][value=one]').checked = true; } fill(); return; }
+    read(); });
+  { const W = $('#rsW'), mo = new MutationObserver(() => { if ($('#modal').classList.contains('show') && W.isConnected) return; mo.disconnect(); if (W.dataset.done) return; if (old === 'null') delete d.db.rs; else d.db.rs = JSON.parse(old); renderProps(); }); mo.observe($('#modal'), { attributes: true, childList: true, subtree: true }); }   /* closed with ✕ or Esc = Cancel */
+  const done = () => { $('#rsW').dataset.done = '1'; };
+  $('#rsClr').onclick = () => { if (one) { delete rs.f[one]; fill(); prev(); } };
+  $('#rsReset').onclick = () => { if (!confirm('Reset every field-name style and border of this DB Table\'s open records?')) return; for (const k of Object.keys(rs)) delete rs[k]; rs.all = {}; rs.f = {}; rs.bd = {}; done(); closeModal(); delete d.db.rs; saveDb(d).then(renderProps); toast('Field-names style and borders reset.'); };
+  $('#rsCancel').onclick = () => { done(); if (old === 'null') delete d.db.rs; else d.db.rs = JSON.parse(old); closeModal(); renderProps(); };
+  $('#rsOk').onclick = async () => { read(); if (!rs.useDb) delete rs.useDb; if (!Object.keys(rs.all).length) delete rs.all; if (!Object.keys(rs.f).length) delete rs.f; if (!Object.keys(rs.bd).length) delete rs.bd; if (!Object.keys(rs).length) delete d.db.rs; done(); closeModal(); await saveDb(d); renderProps(); toast('Field-names style and borders saved (this DB Table\'s open records).'); };
+}
 let pEmpOpen = false;
 function renderProps(){
   const host = $('#propsHost'), r = pages.get(currentId), d = r && r.rowOf ? pages.get(r.rowOf) : null;
@@ -9715,10 +9831,10 @@ function renderProps(){
   fl.sort((a, b) => vI(a.id) - vI(b.id));
   const full = (p) => p.type === 'button' || p.type === 'formula' || (p.type === 'check' ? !!rv(p, r) : !isEmpty(p.sys === 'rowid' ? idText(p, r) : rv(p, r)));
   const showE = !!d.db.showEmpty, act = showE ? fl : fl.filter(full), emp = showE ? [] : fl.filter(p => !full(p));
-  const rowH = (p) => `<div class="pRow dr${p.type === 'place' && rv(p, r) ? ' hasMap' : ''}" data-k="${p.id}"><span class="hd pHd" title="Drag to change the field order (the DB Table's order too)">⠿</span><div class="pName" title="${esc(p.name)}">${picoH(p.type)} ${esc(p.name)}<span class="pnRz" title="Drag: width of the field names · double-click: back to normal"></span></div><div class="pVal cell ${p.type}${p.type === 'url' && !p.lnWrap ? ' lnClip' : ''}" data-p="${p.id}" tabindex="0"${p.look ? ` style="${esc(fieldLookCss(p))}"` : ''}>${(p.sys === 'rowid' ? esc(idText(p, r)) : valHTML(p, rv(p, r), r)) || '<span class="muted">Empty</span>'}</div>${p.type === 'place' && rv(p, r) ? placeMapHTML(rv(p, r)) : ''}${p.type === 'url' && rv(p, r) ? `<span class="lnCtl"><button class="plain" data-lnname="${p.id}" title="Edit this link: its short name (shown instead of the long address) and the web address">✎ Edit</button><button class="plain" data-lnwrap="${p.id}" title="${p.lnWrap ? 'Wrapped: the whole address shows. Tap to Clip it to one line' : 'Clipped: one line. Tap to Wrap (show the whole address)'}">${p.lnWrap ? '⇥' : '↵'}</button></span>` : ''}</div>`;
+  const rowH = (p) => `<div class="pRow dr${p.type === 'place' && rv(p, r) ? ' hasMap' : ''}" data-k="${p.id}"><span class="hd pHd" title="Drag to change the field order (the DB Table's order too)">⠿</span><div class="pName" title="${esc(p.name)}" style="${rsNameCss(d, p.id)}">${picoH(p.type)} ${esc(p.name)}<span class="pnRz" title="Drag: width of the field names · double-click: back to normal"></span></div><div class="pVal cell ${p.type}${p.type === 'url' && !p.lnWrap ? ' lnClip' : ''}" data-p="${p.id}" tabindex="0"${p.look ? ` style="${esc(fieldLookCss(p))}"` : ''}>${(p.sys === 'rowid' ? esc(idText(p, r)) : valHTML(p, rv(p, r), r)) || '<span class="muted">Empty</span>'}</div>${p.type === 'place' && rv(p, r) ? placeMapHTML(rv(p, r)) : ''}${p.type === 'url' && rv(p, r) ? `<span class="lnCtl"><button class="plain" data-lnname="${p.id}" title="Edit this link: its short name (shown instead of the long address) and the web address">✎ Edit</button><button class="plain" data-lnwrap="${p.id}" title="${p.lnWrap ? 'Wrapped: the whole address shows. Tap to Clip it to one line' : 'Clipped: one line. Tap to Wrap (show the whole address)'}">${p.lnWrap ? '⇥' : '↵'}</button></span>` : ''}</div>`;
   const cAt = !covOn ? -1 : !d.db.coverBefore ? 0 : d.db.coverBefore === '__end' ? act.length : Math.max(0, act.findIndex(p => p.id === d.db.coverBefore));
   host.innerHTML = `<div class="pIn">in <a data-open="${d.id}">${iconHTML(d)} ${esc(titleOf(d))}</a></div>
-    <div class="pList${d.db.nameClip ? ' pnClip' : ''}" style="${d.db.thumbW ? `--thW:${d.db.thumbW}px;` : ''}${d.db.nameW ? `--pnW:${d.db.nameW}px` : ''}">${act.map((p, i) => `${i === cAt ? covHTML : ''}${rowH(p)}`).join('')}${cAt === act.length ? covHTML : ''}</div>
+    <div class="pList${d.db.nameClip ? ' pnClip' : ''}${rsCls(d)}" style="${d.db.thumbW ? `--thW:${d.db.thumbW}px;` : ''}${d.db.nameW ? `--pnW:${d.db.nameW}px;` : ''}${rsListCss(d)}">${act.map((p, i) => `${i === cAt ? covHTML : ''}${rowH(p)}`).join('')}${cAt === act.length ? covHTML : ''}</div>
     ${emp.length ? `<div class="pEmpty"><a data-act="empTog" class="pEmpT" title="Show or hide this record's empty fields">${pEmpOpen ? '▾' : '▸'} Empty fields (${emp.length})…</a><button class="plain small" data-act="empAlways" title="Always show the empty fields in this DB Table's open records">Always show empty fields</button></div>${pEmpOpen ? `<div class="pList pEmpL">${emp.map(rowH).join('')}</div>` : ''}` : showE ? `<div class="pEmpty"><button class="plain small" data-act="empAlways" title="Hide the empty fields again (they wait under ▸ Empty fields…)">Always hide empty fields</button></div>` : ''}
     <div class="pSubs"><b>Sub-items (${subs.length}):</b> ${subs.map(s => `<a data-open="${s.id}">${iconHTML(s)} ${esc(titleOf(s))}</a>`).join('')}<a data-act="addSub">＋ Add a sub-item</a></div>
     <div class="pAddF"><a data-act="addField" title="Add a field to this DB Table (like ＋ at the right end of its header row)">＋ Add a field</a></div>
@@ -11389,6 +11505,9 @@ async function aboutDialog(){
         <li>‹ Back to the menu: a window opened from a menu can go back to it, at the same level.</li>
         <li>Enter saves most windows; Shift+Enter makes a new line in a formula. Esc closes a window.</li></ul></details>
       <details class="abG"><summary>🗃️ Databases</summary><ul>
+        <li>✕ Tabs (W07l): a tab you close goes at once, even while the next page is still loading. Tab menu → ✕ Close tab sits right below Rename. Add to an existing Tab Group shows on every tab (the page stays in its other groups too).</li>
+        <li>📌 Pinned Tab Groups (W07l): ▾ group menu → 📌 Pin Tab Group. Pinned tabs and pinned groups sit first and stay in view while the rest of the tab bar scrolls; when the bar is full, ☰ at its end lists every open tab and Tab Group. Menus now have ✕ at the top right.</li>
+        <li>Aa Field-names style &amp; borders (W07l): open a record → ⋯ (RECORD MENU) → Aa Field-names style &amp; borders…: size, Left / Right, color, B I U, highlight for all fields or one field; Underline, Rounded box and Faint divider lines (type, 1–4 px, color). Saved per DB Table; the DB Table itself never changes.</li>
         <li>🗂 Tab Groups (W07k): a page opens right beside its own group. ▾ → ＋ Add pages to this Tab Group… lists every page A → Z with ticks. A tab in a group: its menu → ⇄ Move/Copy to other Tab Group(s)… (Copy = the page is in both). Side tab bar: drag a page row onto another group to move it there, or onto the bar to take it out. A tab you close while its page is still loading stays closed.</li>
         <li>🗂 Tab Groups (W07j): a group is a saved list of pages. Tap it = its last-used page opens as an ordinary tab right beside it; closing that tab leaves the group as it is. ▾ lists its pages with ☑ ticks: untick = that page leaves the group and goes to the tab bar. Ungroup = all its pages go back to the tab bar. Every tab (pinned too) has TAB GROUPS in its menu, right above TABS SHOW. Drag: DT press a tab and move it; MB hold it ¼ s, then slide (hold still ⅔ s = its menu). Onto the middle of a tab = a new group; onto the middle of a group = into it.</li>
         <li>Page titles (W07j): point at (DT) or tap (MB) an icon in a title → ☺ Change this icon, or ✕ to take it out. Open records keep 🔗 ★ ⋯ in view while you scroll.</li>
