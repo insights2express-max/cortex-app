@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W07l</title>
+<title>Cortex W07m</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -714,6 +714,7 @@ input[type=radio]:checked{background:radial-gradient(circle,#000 0 3.5px,var(--g
 input[type=radio]:disabled{opacity:.55;cursor:default}
 /* W07l (CX-52: 2.1.2) — pinned tabs and groups stay in view; ☰ all tabs at the end */
 #tabBar .ptab.stk{position:sticky;z-index:3}
+#noTabView .ntBox{max-width:420px;margin:12vh auto;text-align:center;padding:20px}body.noTab #crumbs{visibility:hidden}body.noTab #tree .trow.cur{background:transparent!important;color:inherit!important;font-weight:inherit!important}
 #rsW .fr label.tog{min-width:0}#rsW .fr>label:first-child:not(.tog){min-width:80px}#rsW [data-bd] label.tog{min-width:260px!important}
 /* W08b in W07l — open-record field names: borders */
 .pList.rsU>.pRow{border-bottom:var(--rsU);padding-bottom:2px}
@@ -722,6 +723,7 @@ input[type=radio]:disabled{opacity:.55;cursor:default}
 #tabBar .ptab.gPin{box-shadow:inset 0 -3px 0 var(--accent)}
 #tabBar .tbAll{display:none;position:sticky;right:0;bottom:0;margin-left:auto;flex:none;align-self:center;min-height:26px!important;height:26px;padding:0 8px!important;border-radius:13px;font-weight:800;font-size:calc(12px*var(--ui-k,1));z-index:4;background:var(--panel);border:1px solid var(--line);box-shadow:-6px 0 8px var(--side)}
 #tabBar .tbAll.on{display:inline-flex;align-items:center;gap:3px}
+#tabBar .tbAll{background:#ff8c00!important;color:#000!important;border:2px solid #000!important;font-size:calc(14px*var(--ui-k,1))!important;height:28px;min-height:28px!important;box-shadow:-6px 0 8px var(--side),0 0 0 1px #ff8c00}   /* W07m (CX-53: 3.2.1) — easy to see */
 #tabBar.tbV .tbAll{margin:auto 4px 0;box-shadow:0 -6px 8px var(--side)}
 #menuPop .mName{color:#ff8c00;font-weight:800;letter-spacing:.04em;padding:6px 10px 0;font-size:calc(13px*var(--ui-k,1))}
 #cxTip .tipMn{font-weight:800;letter-spacing:.02em}
@@ -1210,7 +1212,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07l</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07m</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
@@ -1285,6 +1287,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
         </div>
       </div>
     </section>
+    <section id="noTabView" class="view"><div class="ntBox"><div style="font-size:40px">🗂</div><p><b>No tab is open.</b></p><p class="muted">Tap a Tab Group in the tab bar, or a page in the side panel.</p><p><button id="ntReopen">↶ Reopen the last closed tab</button> <button id="ntSide">☰ Pages</button></p></div></section>
     <section id="searchView" class="view"><div class="list" id="searchList"></div></section>
     <section id="trashView" class="view"><div class="list" id="trashList"></div></section>
   </div>
@@ -1354,7 +1357,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W07l'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W07m'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -3312,12 +3315,22 @@ function orderTabs(){
 }
 function closeTabs(ids, keepId){
   const curId = tabs.list[tabs.cur], gone = new Set(ids), i0 = tabs.cur;
-  if (!ids.length || tabs.list.every(x => gone.has(x))) return;   /* one tab always stays */
+  if (!ids.length) return;
+  if (tabs.list.every(x => gone.has(x))) {   /* W07m (CX-53: 2.1–2.3) — the last tab closes too (it used to refuse: "one tab always stays", so a lone record tab beside Tab Groups never closed) */
+    tabsClosed = [...tabsClosed, ...ids].slice(-25); fixAfter(ids); tabs.list = []; tabs.pin = []; tabs.cur = 0; saveTabs(); noTabShow(); return;
+  }
   tabsClosed = [...tabsClosed, ...ids].slice(-25); fixAfter(ids);   /* W07j — a group keeps its place; closing a tab never touches a group */
   tabs.list = tabs.list.filter(x => !gone.has(x)); tabs.pin = (tabs.pin || []).filter(x => !gone.has(x));
   if (gone.has(curId)) { const k = keepId ? tabs.list.indexOf(keepId) : -1; tabs.cur = k >= 0 ? k : Math.min(i0, tabs.list.length - 1); saveTabs(); renderTabs(); openPage(tabs.list[tabs.cur], null, { tab: true }); }   /* W07l (CX-52: 2.1.1, 2.2) — the tab goes at once, even while the next page is still loading (it used to stay on screen until then, and a second tap hit the wrong tab) */
   else { tabs.cur = tabs.list.indexOf(curId); saveTabs(); renderTabs(); }
 }
+function noTabShow(){   /* no tab open: the page is put away; a Tab Group, the side panel or ↶ opens one again */
+  if (saveTimer) flushSave().catch(() => {});
+  document.body.classList.add('noTab'); showView('noTabView'); renderTabs();
+  $('#ntReopen').style.display = tabsClosed.length ? '' : 'none';
+}
+$('#ntReopen').onclick = () => reopenTab();
+$('#ntSide').onclick = () => { if (isNarrow() || document.body.classList.contains('sideHidden')) $('#menuBtn').click(); else openSidebar(); };
 function reopenTab(){
   while (tabsClosed.length) { const id = tabsClosed.pop(); if (live(pages.get(id))) { openPage(id, null, { newTab: true }); return; } }
   toast('No closed tab to reopen.');
@@ -3338,7 +3351,7 @@ function tabMenu(anchor, i){
     { t: 'Move right', ic: '→', k: 'tabR', fn: () => moveUnit(id, 1) },
     { t: pinned ? 'Unpin tab' : 'Pin tab', ic: '📌', fn: () => pinTab(id, !pinned) },
     { t: 'Rename… (the page in this tab)', ic: '✎', k: 'renTab', fn: () => renamePage(id) },   /* W06p (CX-27 add. 1) */
-    ...(tabs.list.length > 1 ? [{ t: 'Close tab', ic: '✕', k: 'closeTab', fn: () => closeTabs([id]) }] : []),   /* W07l (CX-52: 2.1.3) — right below Rename */
+    { t: 'Close tab', ic: '✕', k: 'closeTab', fn: () => closeTabs([id]) },   /* W07l (CX-52: 2.1.3) — right below Rename; W07m (CX-53: 2.3) — on every tab, the last one too */
     { t: 'Icons', ic: '☺', k: 'icoTab', sub: () => [{ t: 'This page\'s icon… (change it, 🎨 tint, several icons, ⇲ size)', ic: '☺', fn: () => openIconPicker(id) }, null, { h: 'Size of all tab icons' }, ...TAB_IC.map(([k, l]) => ({ t: l, cur: (settings.tabIcon || 'm') === k, fn: () => { settings.tabIcon = k; saveSettings(); renderTabs(); } })),
       null, { h: 'Backing of all tab icons' }, ...TAB_PLATE.map(([k, l]) => ({ t: l, cur: (settings.tabPlate || 'auto') === k, fn: () => { settings.tabPlate = k; saveSettings(); renderTabs(); } }))] },
     null, { h: 'Tab Groups' },   /* W07j (CX-50: 2.1.1–2.1.2) — every tab (pinned too), right above TABS SHOW */
@@ -3367,24 +3380,24 @@ function cleanTabs(){
   const i = tabs.list.indexOf(cur); tabs.cur = i >= 0 ? i : Math.min(Math.max(0, tabs.cur), Math.max(0, tabs.list.length - 1));
 }
 function tabsOnOpen(id, o = {}){
-  cleanTabs();
+  cleanTabs(); document.body.classList.remove('noTab');
   if (o.tab && !tabs.list.includes(id) && (openQ || tabsClosed.includes(id))) { renderTabs(); return; }   /* W07k — its tab was closed while it loaded: it never takes another tab's place */
   if (o.tab && tabs.list.includes(id)) tabs.cur = tabs.list.indexOf(id);
   else if (!tabs.list.length) { tabs.list = [id]; tabs.cur = 0; }
   else if (tabs.list.includes(id)) tabs.cur = tabs.list.indexOf(id);   /* CX-15 add. 1.1 — already open in a tab: go to that tab (it used to replace the current tab, which then vanished) */
-  else if (o.newTab || (tabs.pin || []).includes(tabs.list[tabs.cur])) { tabs.cur = Math.min(tabs.cur, tabs.list.length - 1) + 1; tabs.list.splice(tabs.cur, 0, id); }   /* a pinned tab keeps its page: another page opens beside it */
+  else if (o.newTab || (tabs.pin || []).includes(tabs.list[tabs.cur]) || (o.navI == null && pages.get(id)?.rowOf && settings.recNewTab !== false)) {   /* W07m (CX-53: C2 = 2c) — ⚙ Settings: a DB record opens in a new tab (default) */ tabs.cur = Math.min(tabs.cur, tabs.list.length - 1) + 1; tabs.list.splice(tabs.cur, 0, id); }   /* a pinned tab keeps its page: another page opens beside it */
   else { const old = tabs.list[tabs.cur]; tabs.list[tabs.cur] = id; (tabs.groups || []).forEach(g => { if (g.after === old) g.after = id; }); }
   for (const gp of gsOfPage(id)) for (const x of gChain(gp.id)) x.last = id;   /* W07i (CX-48: C4.3 = 4.3b) — a group's tap opens the page you used last */
   saveTabs(); renderTabs();
 }
 const openInNewTab = (id) => openPage(id, null, { newTab: true });
-function closeTab(i){ if (tabs.list.length > 1) closeTabs([tabs.list[i]]); }
+function closeTab(i){ if (tabs.list[i]) closeTabs([tabs.list[i]]); }
 function renderTabs(){
   const bar = $('#tabBar'); if (!bar) return;
   orderTabs(); gClean(); saveTabs(); applyTabPos();
   bar.classList.remove('tm-icon', 'tm-clip', 'tm-full'); bar.classList.add('tm-' + (settings.tabMode || 'clip'));
   const list = tabs.list.filter(x => live(pages.get(x)));
-  bar.classList.toggle('show', list.length + gTops().length > ((isTouch || isNarrow()) ? 0 : 1));   /* W06q (CX-28 add. 2.2) — MB: the tab bar always shows, even with one tab */
+  bar.classList.toggle('show', list.length + gTops().length > ((isTouch || isNarrow() || !list.length) ? 0 : 1));   /* W06q (CX-28 add. 2.2) — MB: the tab bar always shows, even with one tab */
   const vert = bar.classList.contains('tbV'), curId = tabs.list[tabs.cur], pinN = tabs.list.filter(x => (tabs.pin || []).includes(x)).length;
   const tabH = (id) => { const i = tabs.list.indexOf(id), p = pages.get(id), g = gOfPage(id); return `<div class="ptab${i === tabs.cur ? ' cur' : ''}${(tabs.pin || []).includes(id) ? ' pin' : ''}${g ? ' gMem' : ''}" data-i="${i}" data-id="${id}" style="${g ? `--gc:${g.color || 'var(--muted)'};` : ''}" title="${(tabs.pin || []).includes(id) ? '📌 ' : ''}${g ? '🗂 ' + esc(g.name) + ' › ' : ''}${esc(titleOf(p))}${isTouch ? '' : ' (right-click: tab menu)'}" role="tab"><span class="tic">${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span><button class="x" data-x="${i}" title="Close this tab (or click it with the mouse wheel)">✕</button></div>`; };
   const chipH = (g, lvl) => { const m = gPages(g.id), n = m.length, has = m.includes(curId), op = vert && g.open;
@@ -3486,7 +3499,7 @@ async function plateTabs(bar){
   }, true);
   const ix = (t) => tabs.list.indexOf(t.dataset.id);   /* W07l — a tab is found by its page, never by a number that a close may have shifted */
   bar.addEventListener('dblclick', (e) => { const t = e.target.closest('.ptab'); if (!t || t.dataset.g || t.dataset.gp || e.target.closest('[data-x]') || ix(t) < 0) return; e.preventDefault(); tabMenu(t, ix(t)); });   /* CX-48: C4.1.1.1 — double-click a tab: its menu */
-  bar.onclick = (e) => { const x = e.target.closest('[data-x]'); if (x) { const id = x.closest('.ptab').dataset.id; if (!tabs.list.includes(id)) { renderTabs(); return; } if (isTouch && !confirm(`Close the tab “${titleOf(pages.get(id))}”?`)) return; if (tabs.list.length > 1) closeTabs([id]); return; }   /* CX-9: 4.2.1 — MB asks first */ const t = e.target.closest('.ptab'); if (!t || !t.dataset.id || ix(t) < 0) return; if (t.dataset.id !== tabs.list[tabs.cur]) openPage(t.dataset.id, null, { tab: true }); else if (isTouch) tabMenu(t, ix(t)); };   /* CX-17 add. 2.2.1 — MB: tap the current tab for its menu */
+  bar.onclick = (e) => { const x = e.target.closest('[data-x]'); if (x) { const id = x.closest('.ptab').dataset.id; if (!tabs.list.includes(id)) { renderTabs(); return; } if (isTouch && !confirm(`Close the tab “${titleOf(pages.get(id))}”?`)) return; closeTabs([id]); return; }   /* CX-9: 4.2.1 — MB asks first */ const t = e.target.closest('.ptab'); if (!t || !t.dataset.id || ix(t) < 0) return; if (t.dataset.id !== tabs.list[tabs.cur]) openPage(t.dataset.id, null, { tab: true }); else if (isTouch) tabMenu(t, ix(t)); };   /* CX-17 add. 2.2.1 — MB: tap the current tab for its menu */
   bar.addEventListener('contextmenu', (e) => {
     const t = e.target.closest('.ptab'); if (!t) return; e.preventDefault();
     if (t.dataset.g) { const g = gGet(t.dataset.g); if (g) groupFly(t, g); return; }
@@ -11306,6 +11319,7 @@ async function settingsDialog(section){
     <div class="fr"><label>Page titles</label><select id="stTitle">${opt('wrap', 'Wrap onto more lines', s.titleWrap ? 'wrap' : 'clip')}${opt('clip', 'Clip to one line', s.titleWrap ? 'wrap' : 'clip')}</select></div>
     <div class="fr"><label>Page names in the side panel</label><select id="stTree">${opt('wrap', 'Wrap', s.treeWrap ? 'wrap' : 'clip')}${opt('clip', 'Clip to one line', s.treeWrap ? 'wrap' : 'clip')}</select></div>
     <div class="fr"><label>A page tapped in the side panel opens</label><select id="stSideTab" title="CX-16: 9.1">${opt('same', 'In the tab you are in (default)', s.sideNewTab ? 'new' : 'same')}${opt('new', 'In a new tab', s.sideNewTab ? 'new' : 'same')}</select></div>
+    <div class="fr"><label>A DB record opens</label><select id="stRecTab" title="CX-53: C2 = 2c">${opt('new', 'In a new tab (default)', s.recNewTab === false ? 'same' : 'new')}${opt('same', 'In the tab you are in (like a web browser)', s.recNewTab === false ? 'same' : 'new')}</select></div>
     <div class="fr"><label>Tabs show</label><select id="stTabMode" title="CX-17 add. 2 — also: right-click a tab (DT), or tap the current tab (MB)">${TAB_MODES.map(([k, l]) => opt(k, l, s.tabMode || 'clip')).join('')}</select></div>
     <div class="fr"><label>Tab bar position</label><select id="stTabPos" title="W07i (CX-48: C4.5) — MB: Top or Bottom">${TAB_POS.map(([k, l]) => opt(k, l, s.tabPos || 'top')).join('')}</select></div>
     <div class="fr"><label>Show tabs while the side panel is open</label><select id="stTabSide" title="W07i (CX-48: C4.6)">${opt('on', 'Yes (default)', s.tabsSide === false ? 'off' : 'on')}${opt('off', 'No: the tabs hide while it is open', s.tabsSide === false ? 'off' : 'on')}</select></div>
@@ -11375,7 +11389,7 @@ async function settingsDialog(section){
   $('#stFSize').onchange = stFontNow;
   const stDefs = settingsGroups(); addModalSearch('🔍 Search Settings… (? * "quotes")', 'head');   /* W06q (CX-28 add. 3.1–3.2) */   /* W06o (CX-26 add. 2.1) */
   const read = () => ({
-    titleWrap: $('#stTitle').value === 'wrap', treeWrap: $('#stTree').value === 'wrap', sideNewTab: $('#stSideTab').value === 'new', tabMode: $('#stTabMode').value, tabPos: $('#stTabPos').value, tabsSide: $('#stTabSide').value !== 'off', tabIcon: $('#stTabIc').value, tabPlate: $('#stTabPl').value, pathPos: $('#stPath').value, linkClick: $('#stLink').value,
+    titleWrap: $('#stTitle').value === 'wrap', treeWrap: $('#stTree').value === 'wrap', sideNewTab: $('#stSideTab').value === 'new', recNewTab: $('#stRecTab').value !== 'same', tabMode: $('#stTabMode').value, tabPos: $('#stTabPos').value, tabsSide: $('#stTabSide').value !== 'off', tabIcon: $('#stTabIc').value, tabPlate: $('#stTabPl').value, pathPos: $('#stPath').value, linkClick: $('#stLink').value,
     numDefault: $('#stNum').value, bulletDefault: $('#stBul').value,
     bk: { ...b, auto: $('#stAuto').value, threshold: $('#stThr') ? Math.max(100, +$('#stThr').value || 2000) : b.threshold, keep: $('#stKeep') ? Math.max(1, +$('#stKeep').value || 20) : b.keep,
       prefix: $('#stPre').value.trim() || 'Cortex backup', dateFmt: $('#stDate').value, timeFmt: $('#stTime').value, tz: $('#stTz').value }
@@ -11505,6 +11519,7 @@ async function aboutDialog(){
         <li>‹ Back to the menu: a window opened from a menu can go back to it, at the same level.</li>
         <li>Enter saves most windows; Shift+Enter makes a new line in a formula. Esc closes a window.</li></ul></details>
       <details class="abG"><summary>🗃️ Databases</summary><ul>
+        <li>✕ Tabs (W07m): the last tab closes too (it used to stay, so a lone record tab beside your Tab Groups would not close); with no tab open, a Tab Group, the side panel or ↶ Reopen brings one back. ⚙ Settings → A DB record opens: In a new tab (default) or In the tab you are in. ☰ at the end of a full tab bar is now orange.</li>
         <li>✕ Tabs (W07l): a tab you close goes at once, even while the next page is still loading. Tab menu → ✕ Close tab sits right below Rename. Add to an existing Tab Group shows on every tab (the page stays in its other groups too).</li>
         <li>📌 Pinned Tab Groups (W07l): ▾ group menu → 📌 Pin Tab Group. Pinned tabs and pinned groups sit first and stay in view while the rest of the tab bar scrolls; when the bar is full, ☰ at its end lists every open tab and Tab Group. Menus now have ✕ at the top right.</li>
         <li>Aa Field-names style &amp; borders (W07l): open a record → ⋯ (RECORD MENU) → Aa Field-names style &amp; borders…: size, Left / Right, color, B I U, highlight for all fields or one field; Underline, Rounded box and Faint divider lines (type, 1–4 px, color). Saved per DB Table; the DB Table itself never changes.</li>
