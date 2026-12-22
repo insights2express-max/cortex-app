@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W08</title>
+<title>Cortex W08a</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -601,6 +601,16 @@ body.tbR #tabBar.tbV .ptab{border:1px solid var(--line);border-left:0;border-rad
 .ffRow .ffN{flex:1;min-width:0;overflow-wrap:anywhere}.ffRow button{padding:2px 8px;min-height:30px}.ffRow.dragging{opacity:.5}.ffRow.dropAt{box-shadow:0 -3px 0 var(--green)}.ffRow .hd{cursor:grab;touch-action:none}
 .ffDrop{border:2px dashed var(--line);border-radius:10px;padding:12px;text-align:center;color:var(--muted)}.ffDrop.on{border-color:var(--green);background:rgba(57,211,83,.12)}
 #graphView{padding:0;overflow:hidden}#graphView.show{display:flex;flex-direction:column}#grBar{position:static;padding:8px 12px 6px}
+#grBar .trTop{display:flex;align-items:center;gap:8px;justify-content:space-between}#grBar .grTopB{display:flex;gap:4px}#grBar .grTopB button.on{background:var(--green);color:#000;font-weight:700;border-color:var(--green)}
+#grOptT{margin:0 0 4px}.grOptOn{color:var(--green)}
+.grZoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:2}.grZoom button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;font-size:18px;font-weight:700;background:var(--panel);box-shadow:var(--shadow)}
+#grPinGrip{display:none}
+body.grPin #app>#graphView{display:flex!important;flex-direction:column;flex:none;width:var(--grW,38vw);min-width:260px;border-left:2px solid var(--green);padding:0;overflow:hidden;position:relative;background:var(--bg)}
+body.grPin #grPinGrip{display:block;position:absolute;left:0;top:0;bottom:0;width:7px;cursor:col-resize;z-index:5}body.grPin #grPinGrip:hover{background:var(--green)}
+body.grFull #graphView{position:fixed!important;inset:0;z-index:85;background:var(--bg);display:flex!important;flex-direction:column;width:auto!important;height:auto!important;border:0!important}
+@media (max-width:820px){ body.grPin #app>#graphView{position:fixed;left:0;right:0;bottom:0;width:auto;height:46vh;z-index:45;border-left:0;border-top:2px solid var(--green)} body.grPin #main{padding-bottom:46vh} body.grPin #grPinGrip{display:none!important} }
+#grFab{position:fixed;right:14px;bottom:64px;z-index:60;display:none;align-items:stretch;box-shadow:var(--shadow);border-radius:999px;overflow:hidden}#grFab.show{display:flex}
+#grFab button{border:0;min-height:38px;font-weight:700;background:#ff8c00;color:#000}#grFab .grFabGo{padding:0 12px 0 14px}#grFab .grFabX{padding:0 12px;border-left:1px solid rgba(0,0,0,.35)}
 #grWrap{flex:1;min-height:240px;position:relative;touch-action:none}#grCv{position:absolute;inset:0;display:block;cursor:grab;touch-action:none}
 .grKey{display:inline-block;width:16px;height:3px;vertical-align:middle;border-radius:2px}.grDot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-left:6px}.grLeg{margin:0}
 .cntPill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:calc(11.5px*var(--ui-k,1));font-weight:700;color:var(--ink);background:var(--hover);text-transform:none;letter-spacing:0;line-height:20px;white-space:nowrap}
@@ -739,7 +749,7 @@ input[type=radio]:disabled{opacity:.55;cursor:default}
 /* W08b in W07l — open-record field names: borders */
 .pList.rsU>.pRow{border-bottom:var(--rsU);padding-bottom:2px}
 .pList.rsX>.pRow{border:var(--rsX);border-radius:9px;padding:2px 6px;margin:4px 0}
-.pList.rsV>.pRow>.pName{border-right:var(--rsV)}
+.pList.rsV>.pRow>.pName{border-right:var(--rsV);align-self:stretch}   /* W08a (CX-57: 5.1.1) — the Fields divider runs the full height of each field, however tall */
 #tabBar .ptab.gPin{box-shadow:inset 0 -3px 0 var(--accent)}
 #tabBar .tbAll{display:none;position:sticky;right:0;bottom:0;margin-left:auto;flex:none;align-self:center;min-height:26px!important;height:26px;padding:0 8px!important;border-radius:13px;font-weight:800;font-size:calc(12px*var(--ui-k,1));z-index:4;background:var(--panel);border:1px solid var(--line);box-shadow:-6px 0 8px var(--side)}
 #tabBar .tbAll.on{display:inline-flex;align-items:center;gap:3px}
@@ -1232,7 +1242,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W08</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W08a</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
@@ -1312,7 +1322,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
     <section id="searchView" class="view"><div class="list" id="searchList"></div></section>
     <section id="trashView" class="view"><div class="list" id="trashList"></div></section>
     <section id="filesView" class="view"><div class="list" id="filesList"></div></section>
-    <section id="graphView" class="view"><div id="grBar" class="trHead"></div><div id="grWrap"><canvas id="grCv"></canvas></div></section>
+    <section id="graphView" class="view"><div id="grBar" class="trHead"></div><div id="grWrap"><canvas id="grCv"></canvas><div class="grZoom"><button data-z="in" title="Zoom in">＋</button><button data-z="out" title="Zoom out">−</button><button data-z="fit" title="Fit the whole map">⊙</button></div></div><div id="grPinGrip" title="Drag to change the Graph's width"></div></section>
   </div>
 </div>
 <div id="bubble">
@@ -1380,7 +1390,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W08'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W08a'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -2864,7 +2874,7 @@ async function openPage(id, seedHtml, o = {}){
     lastFocus = 'editor';
     currentId = id;
     if (o.navI != null) nav.i = o.navI; else navPush(id);
-    navBtns();
+    navBtns(); grOnPage();   /* W08a — a pinned Graph follows the page you are on */
     ydoc = new Y.Doc();
     const saved = await db.doc(id);
     if (saved) Y.applyUpdate(ydoc, saved);
@@ -2904,14 +2914,15 @@ function navPush(id){
   if (nav.list.length > 200) nav.list.shift();
   nav.i = nav.list.length - 1;
 }
-const navStep = (step) => { let j = nav.i + step; while (j >= 0 && j < nav.list.length && (!live(pages.get(nav.list[j])) || nav.list[j] === currentId)) j += step; return j >= 0 && j < nav.list.length ? j : -1; };
+const navBad = (x) => { const onG = $('#graphView').classList.contains('show') && !document.body.classList.contains('grPin'); return x === '__graph' ? (onG && nav.list[nav.i] === '__graph') || document.body.classList.contains('grPin') : !live(pages.get(x)) || (x === currentId && !onG); };   /* W08a (CX-57: 4.3.1) — the 🕸 Graph is a step in Back / Forward */
+const navStep = (step) => { let j = nav.i + step; while (j >= 0 && j < nav.list.length && navBad(nav.list[j])) j += step; return j >= 0 && j < nav.list.length ? j : -1; };
 function navBtns(){
-  const b = navStep(-1), f = navStep(1), t = (j) => titleOf(pages.get(nav.list[j]));
+  const b = navStep(-1), f = navStep(1), t = (j) => nav.list[j] === '__graph' ? '🕸 Graph' : titleOf(pages.get(nav.list[j]));
   $('#navBack').disabled = b < 0; $('#navFwd').disabled = f < 0;
   $('#navBack').title = b < 0 ? 'Back (no earlier page yet)' : `← Back to “${t(b)}” (not Undo)`;
   $('#navFwd').title = f < 0 ? 'Forward (nothing to go forward to)' : `→ Forward to “${t(f)}” (not Redo)`;
 }
-function navGo(step){ const j = navStep(step); if (j >= 0) openPage(nav.list[j], null, { navI: j }); }
+function navGo(step){ const j = navStep(step); if (j < 0) return; if (nav.list[j] === '__graph') { nav.i = j; openGraphView(null, null, true, true); return; } openPage(nav.list[j], null, { navI: j }); }
 $('#navBack').onclick = () => navGo(-1);
 $('#navFwd').onclick = () => navGo(1);
 document.addEventListener('keydown', (e) => { if (e.altKey && !e.ctrlKey && !e.shiftKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && $('#pageView').classList.contains('show')) { e.preventDefault(); navGo(e.key === 'ArrowLeft' ? -1 : 1); } });
@@ -3872,7 +3883,7 @@ function fileUses(){   /* file id → where it is used: [{ p, how: 'page' | 'fie
   for (const p of pages.values()) {
     if (p.tmp) continue;
     for (const fid of (p.files || [])) add(fid, { p, how: 'page' });
-    if (p.rowOf && p.props) { const d = pages.get(p.rowOf); if (isDb(d)) for (const pr of d.db.props) if (pr.type === 'files' && Array.isArray(p.props[pr.id])) for (const f of p.props[pr.id]) if (f && f.fid) add(f.fid, { p, how: 'field', f: pr.name }); }
+    if (p.rowOf && p.props) { const d = pages.get(p.rowOf); if (isDb(d)) for (const pr of d.db.props) if (pr.type === 'files' && Array.isArray(p.props[pr.id])) for (const f of p.props[pr.id]) if (f && f.fid) add(f.fid, { p, how: 'field', f: pr.name, pid: pr.id }); }
   }
   return m;
 }
@@ -3915,7 +3926,7 @@ function flDraw(){
   const L = flShown(), U = flSt.uses, tot = L.reduce((n, f) => n + f.size, 0);
   const unused = flSt.list.filter(f => !(U.get(f.id) || []).some(o => live(o.p)));
   $('#flCnt').textContent = `${L.length === flSt.list.length ? '' : L.length + ' of '}${flSt.list.length} file${flSt.list.length === 1 ? '' : 's'} · ${fmtSize(tot)}`;
-  $('#flDelAll').innerHTML = flSt.u === 'none' && unused.length > 1 ? `<p><button data-a="delAll">🗑 Delete the ${unused.length} unused files for good…</button></p>` : '';
+  $('#flDelAll').innerHTML = flSt.u === 'none' && unused.length > 1 ? `<p><button data-a="delAll">🗑 Delete the ${unused.length} unused files permanently…</button></p>` : '';
   const kl = (m) => (FL_KIND.find(k => k[0] === fKind(m)) || [])[1] || '';
   $('#flItems').innerHTML = L.length ? L.map(f => {
     const u = U.get(f.id) || [], ul = u.filter(o => live(o.p)), pic = /^image\//.test(f.mime);
@@ -3923,7 +3934,7 @@ function flDraw(){
     return `<div class="flRow" data-id="${f.id}"><span class="flTh" data-a="open">${pic ? `<img data-fmimg="${f.id}" alt="">` : fileEmoji(f)}</span>
       <div class="flMain"><a class="flName" data-a="open" title="Open ${esc(f.name)}">${esc(f.name)}</a><div class="small muted">${kl(f.mime)} · ${fmtSize(f.size)}${f.added ? ' · added ' + esc(new Date(f.added).toLocaleDateString()) : ''}</div>
       <div class="flUse small">${ul.length ? 'Used in: ' : '<b class="flNone">⚠ Not used anywhere</b> '}${useH}</div></div>
-      <div class="flBtns"><button data-a="open" title="Open the file">↗ Open</button><button data-a="save" title="Save a copy on this device">⤓ Save</button>${ul.length ? '' : '<button data-a="del" title="Delete this file for good">🗑 Delete…</button>'}</div></div>`;
+      <div class="flBtns"><button data-a="open" title="Open the file">↗ Open</button><button data-a="save" title="Save a copy on this device">⤓ Save</button><button data-a="del" title="Delete this file permanently (you are asked first)">🗑 Delete…</button></div></div>`;   /* W08a (CX-57: 3.2.1) — on every file */
   }).join('') : `<p class="muted">${flSt.list.length ? 'No file matches the search or filters.' : 'No files yet. Paste, drop or 📎 attach a file in a page, or use a 📎 Files &amp; media field.'}</p>`;
 }
 async function flClick(e){
@@ -3939,8 +3950,11 @@ async function flClick(e){
   if (b.dataset.a === 'open') { fileOpen(f.id, f.name, f.mime); return; }
   if (b.dataset.a === 'save') { saveFileAs(f.id, f.name, f.mime); return; }
   if (b.dataset.a === 'del') {
-    if (!confirm(`Delete “${f.name}” for good?\n\nIt is not used in any page, Folio or field. This cannot be undone.`)) return;
-    await db.delFile(f.id); fileUrls.delete(f.id); flSt.list = flSt.list.filter(x => x !== f); flDraw(); toast(`“${f.name}” deleted.`);
+    const u = flSt.uses.get(f.id) || [], ul = u.filter(o2 => live(o2.p));
+    if (!confirm(ul.length ? `Delete “${f.name}” permanently?\n\nIt is used in:\n${ul.slice(0, 12).map(o2 => '• ' + titleOf(o2.p) + (o2.how === 'field' ? ` (📎 ${o2.f})` : '')).join('\n')}${ul.length > 12 ? `\n…and ${ul.length - 12} more` : ''}\n\n📎 fields lose it; in pages it then shows "not on this device". This cannot be undone.`
+      : `Delete “${f.name}” permanently?\n\nIt is not used in any page, Folio or field. This cannot be undone.`)) return;
+    for (const o2 of u) if (o2.how === 'field' && Array.isArray((o2.p.props || {})[o2.pid])) { const L = o2.p.props[o2.pid].filter(x => !x || x.fid !== f.id); o2.p.props = { ...o2.p.props }; if (L.length) o2.p.props[o2.pid] = L; else delete o2.p.props[o2.pid]; o2.p.updated = Date.now(); await savePages([o2.p]); }
+    await db.delFile(f.id); fileUrls.delete(f.id); flSt.list = flSt.list.filter(x => x !== f); flSt.uses = fileUses(); flDraw(); toast(`“${f.name}” deleted.`);
   }
 }
 /* small pictures of stored files (📎 Files, 📎 Files & media fields): <img data-fmimg="file id"> gets its picture once it is on screen */
@@ -3985,26 +3999,62 @@ function filesFieldDialog(d, prop, r, cur, set){
 
 /* 🕸 Graph — a map of how pages link: a dot per page (DB Tables orange; records gray when shown), lines for sub-pages, page links and relations.
    Drag a dot to move it, drag the background to pan, wheel or pinch to zoom; a tap opens the page. "Around this page" shows only its neighbors. */
-const gr = { nodes: [], edges: [], by: new Map(), pos: new Map(), k: 1, ox: 0, oy: 0, raf: 0, heat: 0, hover: null, q: '', focus: null, ptr: new Map(), opt: { rec: false, sub: true, lnk: true, rel: true, near: 0, ...ls.get('cx-graph', {}) } };
-function openGraphView(focusId, near){
-  clearSearch(false); showView('graphView'); renderCrumbs('🕸 Graph'); if (isNarrow()) closeSidebar();
-  gr.focus = focusId || currentId || null; if (near != null) { gr.opt.near = near; ls.set('cx-graph', gr.opt); }
-  grWire(); grUi(); grBuild(true);
+const gr = { nodes: [], edges: [], by: new Map(), pos: new Map(), k: 1, ox: 0, oy: 0, raf: 0, heat: 0, hover: null, q: '', focus: null, ptr: new Map(), cols: null, opt: { rec: false, sub: true, lnk: true, rel: true, near: 0, arr: 'free', size: 'links', ...ls.get('cx-graph', {}) } };
+/* W08a (CX-57: 4.4.2) — Arrange, after the graph views of Obsidian (free forces, local depth), TheBrain (a tree) and Kumu (fixed and by-a-value layouts) */
+const GR_ARR = [['free', 'ARRANGE: FREE (LINKS PULL)'], ['az', 'A → Z (grid)'], ['created', 'By Created date (oldest at the left)'], ['edited', 'By Edited date (oldest at the left)'], ['links', 'Most linked in the middle'], ['size', 'Longest text in the middle'], ['rings', 'Rings around this page (by steps)'], ['tree', 'Tree (pages under their parent page)'], ['za', 'Z → A (grid)']];
+const GR_SIZE = [['links', 'DOT SIZE: BY LINKS'], ['same', 'All the same'], ['text', 'By text length']];
+const GR_NAV = '__graph';   /* W08a (CX-57: 4.3.1) — the Graph's place in ← Back / → Forward */
+const grPinned = () => document.body.classList.contains('grPin');
+const grShown = () => grPinned() || $('#graphView').classList.contains('show');
+function openGraphView(focusId, near, keep, fromNav){
+  clearSearch(false);
+  if (!grPinned()) { showView('graphView'); renderCrumbs('🕸 Graph'); if (isNarrow()) closeSidebar(); if (!fromNav) navPush(GR_NAV); navBtns(); }
+  if (!keep || !gr.focus) gr.focus = focusId || currentId || null; if (near != null) { gr.opt.near = near; ls.set('cx-graph', gr.opt); }
+  grFab(false); if (keep && gr.wasFull) document.body.classList.add('grFull'); gr.wasFull = false;
+  grWire(); grUi(); grBuild(!keep || !gr.nodes.length);
 }
+/* W08a (CX-57: 4.3.2) — after a dot opens a page: a floating "🕸 Back to the Graph" button that stays (from page to page) until ✕ */
+function grFab(on){
+  let b = $('#grFab');
+  if (!b) { b = document.createElement('div'); b.id = 'grFab'; b.innerHTML = '<button class="grFabGo" title="Back to the Graph, as you left it">🕸 Back to the Graph</button><button class="grFabX" title="Hide this button">✕</button>'; document.body.appendChild(b);
+    b.querySelector('.grFabGo').onclick = () => openGraphView(null, null, true); b.querySelector('.grFabX').onclick = () => grFab(false); }
+  b.classList.toggle('show', !!on);
+}
+/* W08a (CX-57: 4.2.2) — ⛶ full screen · (4.3.3) 📌 pin: the Graph stays beside your pages (MB: in the lower part of the screen); a tap on a dot opens the page next to it */
+function grFullT(on){ const b = document.body; on = on == null ? !b.classList.contains('grFull') : on; if (on && grPinned()) grPinT(false, true); b.classList.toggle('grFull', on); grUi(); setTimeout(() => { grSize(); if (!gr.user) grFit(); else grDraw(); }, 30); }
+function grPinT(on, quiet){
+  const b = document.body, v = $('#graphView'); on = on == null ? !grPinned() : on;
+  if (on) { b.classList.remove('grFull'); b.classList.add('grPin'); $('#app').appendChild(v); const p = pages.get(currentId); if (live(p)) openPage(p.id); else showView('noTabView'); grFab(false); }
+  else { b.classList.remove('grPin'); $('#main').insertBefore(v, $('#filesView').nextSibling); if (!quiet) v.classList.remove('show'); else showView('graphView'); }
+  grUi(); setTimeout(() => { grSize(); gr.user = false; grFit(); grRun(); }, 40);
+}
+function grOnPage(){ if (!grPinned()) return; setTimeout(() => { if (gr.opt.near || gr.opt.arr === 'rings') { gr.focus = currentId; grUi(); grBuild(true); } else grDraw(); }, 0); }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('grFull') && !$('#modal').classList.contains('show') && !popOpen) grFullT(false); });
 function grUi(){
   const o = gr.opt, tg = (k, l, t) => `<label class="tog" title="${t}"><input type="checkbox" data-o="${k}" ${o[k] ? 'checked' : ''}> ${l}</label>`;
   const f = pages.get(gr.focus);
-  $('#grBar').innerHTML = `<div class="trTop"><h2>🕸 Graph <span class="cntPill" id="grCnt"></span></h2><button id="grClose" title="Close the Graph and go back to your page">✕ Close</button></div>
+  const full = document.body.classList.contains('grFull'), pin = grPinned(), fN = f ? '“' + esc(titleOf(f).slice(0, 30)) + '”' : 'this page';
+  const sel2 = (id, list, v, t) => `<span class="flF"><select id="${id}" class="${v !== list[0][0] ? 'on' : ''}" title="${t}">${list.map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="flFX" data-x="${id}" title="Back to ${esc(list[0][1])}">✕</button></span>`;
+  if (gr.optOpen == null) gr.optOpen = !pin && !isNarrow();
+  $('#grBar').innerHTML = `<div class="trTop"><h2>🕸 Graph <span class="cntPill" id="grCnt"></span></h2><span class="grTopB"><button id="grFullB" class="${full ? 'on' : ''}" title="${full ? 'Leave full screen (Esc)' : 'Full screen: only the Graph, with its search'}">⛶</button><button id="grPinB" class="${pin ? 'on' : ''}" title="${pin ? 'Unpin: the Graph closes' : 'Pin the Graph beside your pages: it stays while you open them'}">📌</button><button id="grClose" title="${full ? 'Leave full screen (Esc)' : pin ? 'Unpin and close the Graph' : 'Close the Graph and go back to your page'}">✕ ${full ? 'Full screen' : 'Close'}</button></span></div>
     <div class="mSrch"><input type="search" id="grQ" placeholder="🔍 Find a page on the map… (? * &quot;quotes&quot;)" value="${esc(gr.q)}"><button class="mSrchX" id="grQX" title="Clear">✕</button></div>
-    <div class="grOpts"><span class="flF"><select id="grNear" class="${o.near ? 'on' : ''}" title="The whole Cortex, or only the pages close to one page"><option value="0" ${o.near ? '' : 'selected'}>WHOLE CORTEX</option><option value="1" ${o.near === 1 ? 'selected' : ''}>Around ${f ? '“' + esc(titleOf(f).slice(0, 30)) + '”' : 'this page'}: 1 step</option><option value="2" ${o.near === 2 ? 'selected' : ''}>Around ${f ? '“' + esc(titleOf(f).slice(0, 30)) + '”' : 'this page'}: 2 steps</option></select><button class="flFX" id="grNearX" title="Back to the whole Cortex">✕</button></span>
+    <button id="grOptT" class="plain small" title="Show or hide the Graph's options">${gr.optOpen ? '▾' : '▸'} Options${o.near || o.arr !== 'free' || o.size !== 'links' || o.rec ? ' <b class="grOptOn">●</b>' : ''}</button>
+    <div id="grOptBox" style="${gr.optOpen ? '' : 'display:none'}"><div class="grOpts"><span class="flF"><select id="grNear" class="${o.near ? 'on' : ''}" title="The whole Cortex, or only the pages close to one page"><option value="0" ${o.near ? '' : 'selected'}>WHOLE CORTEX</option>${[1, 2, 3, 4].map(s => `<option value="${s}" ${o.near === s ? 'selected' : ''}>Around ${fN}: ${s} step${s > 1 ? 's' : ''}</option>`).join('')}</select><button class="flFX" id="grNearX" title="Back to the whole Cortex">✕</button></span>
+      ${sel2('grArr', GR_ARR, o.arr, 'How the dots are laid out')}${sel2('grSz', GR_SIZE, o.size, 'What sets the size of each dot')}</div><div class="grOpts">
       ${tg('rec', 'DB records', 'Show every record of every DB Table as a dot (gray)')}${tg('sub', '<i class="grKey" style="background:#8a9099"></i> Sub-pages', 'Lines from a page to the pages inside it')}${tg('lnk', '<i class="grKey" style="background:#39d353"></i> Links', 'Lines for links from one page to another')}${tg('rel', '<i class="grKey" style="background:#c58af9"></i> Relations', 'Lines for ⇄ Relation fields between records')}
-      <button id="grFit" title="Fit the whole map on the screen">⊙ Fit</button><button id="grRe" title="Lay the map out again">⟲ Re-arrange</button></div>
-    <div class="small muted grLeg"><i class="grDot" style="background:#5b9cf5"></i> Page <i class="grDot" style="background:#ff8c00"></i> DB Table <i class="grDot" style="background:#9aa0a6"></i> Record <i class="grDot" style="background:var(--green)"></i> This page · a tap opens it · drag a dot to move it · ${isTouch ? 'pinch' : 'wheel'} to zoom</div>`;
+      <button id="grFit" title="Fit the whole map on the screen">⊙ Fit</button><button id="grRe" title="Lay the map out again from the start (after you dragged dots, or when it looks tangled)">⟲ Re-arrange</button></div>
+    <div class="small muted grLeg"><i class="grDot" style="background:#5b9cf5"></i> Page <i class="grDot" style="background:#ff8c00"></i> DB Table <i class="grDot" style="background:#9aa0a6"></i> Record <i class="grDot" style="background:var(--green)"></i> This page · a tap opens it · drag a dot to move it · ${isTouch ? 'pinch' : 'wheel'} to zoom</div></div>`;
+  if (gr.cnt) $('#grCnt').textContent = gr.cnt;
   const q = $('#grQ'), act = () => q.classList.toggle('active', !!q.value.trim()); act();
   q.oninput = () => { gr.q = q.value; act(); grDraw(); };
   q.onkeydown = (e) => { if (e.key === 'Enter') { const n = gr.nodes.find(grHit); if (n) { const c = $('#grCv'); gr.user = true; gr.ox = c.clientWidth / 2 - n.x * gr.k; gr.oy = c.clientHeight / 2 - n.y * gr.k; grDraw(); } } if (e.key === 'Escape' && q.value) { e.stopPropagation(); q.value = gr.q = ''; act(); grDraw(); } };
   $('#grQX').onclick = () => { q.value = gr.q = ''; act(); grDraw(); };
-  $('#grClose').onclick = () => { const p = pages.get(currentId); if (live(p)) openPage(p.id); else { const f2 = kids(null)[0]; if (f2) openPage(f2.id); } };
+  $('#grClose').onclick = () => { if (document.body.classList.contains('grFull')) { grFullT(false); return; } if (grPinned()) { grPinT(false); return; } const p = pages.get(currentId); if (live(p)) openPage(p.id); else { const f2 = kids(null)[0]; if (f2) openPage(f2.id); } };
+  $('#grFullB').onclick = () => grFullT(); $('#grPinB').onclick = () => grPinT();
+  $('#grOptT').onclick = () => { gr.optOpen = !gr.optOpen; grUi(); setTimeout(() => { grSize(); grDraw(); }, 0); };
+  $('#grArr').onchange = (e) => { o.arr = e.target.value; ls.set('cx-graph', o); grUi(); grBuild(true); };
+  $('#grSz').onchange = (e) => { o.size = e.target.value; ls.set('cx-graph', o); grUi(); grBuild(false); };
+  $('#grBar').querySelectorAll('.flFX[data-x]').forEach(b => { b.onclick = () => { if (b.dataset.x === 'grArr') o.arr = 'free'; else o.size = 'links'; ls.set('cx-graph', o); grUi(); grBuild(true); }; });
   $('#grBar').querySelectorAll('[data-o]').forEach(c => { c.onchange = () => { o[c.dataset.o] = c.checked; ls.set('cx-graph', o); grBuild(true); }; });
   $('#grNear').onchange = (e) => { o.near = +e.target.value; ls.set('cx-graph', o); grUi(); grBuild(true); };
   $('#grNearX').onclick = () => { o.near = 0; ls.set('cx-graph', o); grUi(); grBuild(true); };
@@ -4029,13 +4079,41 @@ function grBuild(fit){
   gr.by = new Map();
   gr.nodes = ps.map((p, i) => { const old = gr.pos.get(p.id), par = gr.pos.get(p.parentId), a = i * 2.4, rr = 30 + 9 * Math.sqrt(i);
     const n = { id: p.id, p, x: old ? old.x : par ? par.x + (Math.random() - .5) * 60 : Math.cos(a) * rr, y: old ? old.y : par ? par.y + (Math.random() - .5) * 60 : Math.sin(a) * rr, vx: 0, vy: 0, deg: deg.get(p.id) || 0, kind: isDb(p) ? 'db' : p.rowOf ? 'rec' : 'page' };
-    n.r = Math.min(16, 4 + Math.sqrt(n.deg) * 2.2) + (n.kind === 'db' ? 2 : 0); gr.by.set(p.id, n); return n; });
+    n.r = (o.size === 'same' ? 6 : o.size === 'text' ? Math.min(16, 3 + Math.sqrt((p.text || '').length) / 5) : Math.min(16, 4 + Math.sqrt(n.deg) * 2.2)) + (n.kind === 'db' ? 2 : 0); gr.by.set(p.id, n); return n; });
   gr.edges = E.map(e => ({ ...e, A: gr.by.get(e.a), B: gr.by.get(e.b) }));
-  $('#grCnt').textContent = `${gr.nodes.length} dot${gr.nodes.length === 1 ? '' : 's'} · ${gr.edges.length} line${gr.edges.length === 1 ? '' : 's'}`;
+  $('#grCnt').textContent = gr.cnt = `${gr.nodes.length} dot${gr.nodes.length === 1 ? '' : 's'} · ${gr.edges.length} line${gr.edges.length === 1 ? '' : 's'}`;
   grSize(); gr.heat = 1;
-  { const pre = gr.nodes.some(n => !gr.pos.has(n.id)) ? Math.min(160, Math.round(40000 / Math.max(1, gr.nodes.length))) : 0; for (let i = 0; i < pre; i++) grTick(); }   /* lay most of the map out before the first picture */
-  gr.nodes.forEach(n => gr.pos.set(n.id, { x: n.x, y: n.y }));
-  if (fit) { gr.user = false; grFit(); } else grDraw(); gr.fitNext = false; grRun();
+  gr.cols = null;
+  if (o.arr === 'free') { const pre = gr.nodes.some(n => !gr.pos.has(n.id)) ? Math.min(160, Math.round(40000 / Math.max(1, gr.nodes.length))) : 0; for (let i = 0; i < pre; i++) grTick();   /* lay most of the map out before the first picture */
+    gr.nodes.forEach(n => gr.pos.set(n.id, { x: n.x, y: n.y })); }
+  else grArrange();
+  if (fit) { gr.user = false; grFit(); } else grDraw(); gr.fitNext = false; if (o.arr === 'free') grRun();
+}
+function grArrange(){   /* W08a (CX-57: 4.4.2) — the fixed layouts (a dragged dot stays where you put it) */
+  const a = gr.opt.arr, N = [...gr.nodes], S = 64; if (!N.length) return;
+  const T = (n) => titleOf(n.p).toLowerCase(), cmpT = (x, y) => T(x).localeCompare(T(y), undefined, { numeric: true });
+  const grid = (L) => { const C = Math.max(1, Math.round(Math.sqrt(L.length * 1.4))); L.forEach((n, i) => { n.x = (i % C) * 160; n.y = Math.floor(i / C) * S; }); };
+  const sun = (L) => L.forEach((n, i) => { const r = 48 * Math.sqrt(i), t = i * 2.39996; n.x = Math.cos(t) * r; n.y = Math.sin(t) * r; });
+  const time = (k) => { const L = N.sort((x, y) => (+x.p[k] || 0) - (+y.p[k] || 0) || cmpT(x, y)), R = Math.max(1, Math.round(Math.sqrt(L.length / 2.5))); gr.cols = [];
+    L.forEach((n, i) => { const c = Math.floor(i / R); n.x = c * 180; n.y = (i % R) * S; if (i % R === 0) gr.cols.push({ x: n.x, y: -34, t: n.p[k] ? new Date(+n.p[k]).toLocaleDateString() : '—' }); }); };
+  if (a === 'az') grid(N.sort(cmpT)); else if (a === 'za') grid(N.sort((x, y) => cmpT(y, x)));
+  else if (a === 'created') time('created'); else if (a === 'edited') time('updated');
+  else if (a === 'links') sun(N.sort((x, y) => y.deg - x.deg || cmpT(x, y)));
+  else if (a === 'size') sun(N.sort((x, y) => (y.p.text || '').length - (x.p.text || '').length || cmpT(x, y)));
+  else if (a === 'tree') {
+    const ids = new Set(N.map(n => n.id)), kids2 = new Map(), done = new Set();
+    N.forEach(n => { const p = ids.has(n.p.parentId) ? n.p.parentId : ''; if (!kids2.has(p)) kids2.set(p, []); kids2.get(p).push(n); });
+    kids2.forEach(L => L.sort((x, y) => (x.p.order ?? 0) - (y.p.order ?? 0) || cmpT(x, y)));
+    let slot = 0; const put = (n, d) => { done.add(n.id); const K = (kids2.get(n.id) || []).filter(k => !done.has(k.id)); n.y = d * 120; if (!K.length) { n.x = slot++ * 160; return; } K.forEach(k => put(k, d + 1)); n.x = (K[0].x + K[K.length - 1].x) / 2; };
+    (kids2.get('') || []).forEach(n => put(n, 0)); N.filter(n => !done.has(n.id)).forEach(n => put(n, 0));
+  }
+  else if (a === 'rings') {
+    const c = gr.by.get(gr.focus) || N.slice().sort((x, y) => y.deg - x.deg)[0], dist = new Map([[c.id, 0]]); let ring = new Set([c.id]);
+    while (ring.size) { const nx = new Set(); for (const e of gr.edges) for (const [x, y] of [[e.a, e.b], [e.b, e.a]]) if (ring.has(x) && !dist.has(y)) { dist.set(y, dist.get(x) + 1); nx.add(y); } ring = nx; }
+    const mx = Math.max(0, ...dist.values()) + 1, by = new Map(); N.forEach(n => { const d = dist.has(n.id) ? dist.get(n.id) : mx; if (!by.has(d)) by.set(d, []); by.get(d).push(n); });
+    by.forEach((L, d) => { L.sort(cmpT); const R = d ? Math.max(d * 140, L.length * 44 / (2 * Math.PI)) : 0; L.forEach((n, i) => { const t = i / L.length * 2 * Math.PI - Math.PI / 2; n.x = Math.cos(t) * R; n.y = Math.sin(t) * R; }); });
+  }
+  N.forEach(n => { n.vx = n.vy = 0; });
 }
 function grSize(){
   const c = $('#grCv'), w = $('#grWrap'), dpr = devicePixelRatio || 1, W = w.clientWidth, H = w.clientHeight;
@@ -4061,7 +4139,7 @@ function grTick(){
 }
 function grRun(){
   if (gr.raf) return;
-  const step = () => { gr.raf = 0; if (!$('#graphView').classList.contains('show')) return;
+  const step = () => { gr.raf = 0; if (!grShown()) return; if (gr.opt.arr !== 'free') { grDraw(); return; }
     const n = gr.nodes.length > 600 ? 1 : gr.nodes.length > 200 ? 2 : 4; let mv = 0; for (let i = 0; i < n; i++) mv = grTick();
     if (!gr.user) grFit(); else grDraw();   /* the map stays fitted while it settles, until you pan, zoom or drag */ gr.nodes.forEach(x => gr.pos.set(x.id, { x: x.x, y: x.y }));
     if (gr.heat > 0 && (mv > 0.05 || gr.drag)) gr.raf = requestAnimationFrame(step); else if (gr.fitNext) { gr.fitNext = false; grFit(); } };
@@ -4076,6 +4154,7 @@ function grDraw(){
   const EC = { s: 'rgba(138,144,153,', l: 'rgba(57,211,83,', r: 'rgba(197,138,249,' };
   for (const e of gr.edges) { const on = !near || near.has(e.a) && near.has(e.b) && (e.A === hv || e.B === hv); x.strokeStyle = EC[e.t] + (on ? (near ? .95 : .55) : .12) + ')'; x.lineWidth = (e.t === 's' ? 1 : 1.4) * (near && on ? 1.8 : 1); x.setLineDash(e.t === 'r' ? [5, 4] : []); x.beginPath(); x.moveTo(X(e.A.x), Y(e.A.y)); x.lineTo(X(e.B.x), Y(e.B.y)); x.stroke(); }
   x.setLineDash([]);
+  if (gr.cols) { x.fillStyle = cs.getPropertyValue('--muted').trim() || '#9aa2ab'; x.font = '700 11px system-ui,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'bottom'; gr.cols.forEach(c2 => x.fillText(c2.t, X(c2.x) - 10, Y(c2.y))); }   /* the date of each column */
   const CC = { page: '#5b9cf5', db: '#ff8c00', rec: '#9aa0a6' }, few = gr.nodes.length <= 60;
   for (const n of gr.nodes) {
     const dim = (hits && !hits.has(n.id)) || (near && !near.has(n.id)), r = Math.max(2.5, n.r * Math.min(1.4, Math.max(.6, K)));
@@ -4108,12 +4187,23 @@ function grWire(){
     else { gr.ox = D.ox + e.clientX - D.x0; gr.oy = D.oy + e.clientY - D.y0; grDraw(); } });
   const up = (e) => { gr.ptr.delete(e.pointerId); if (gr.pinch) { if (gr.ptr.size < 2) gr.pinch = null; gr.drag = null; return; }
     const D = gr.drag; gr.drag = null; if (!D) return; if (D.n) D.n.fix = false;
-    if (D.n && !D.moved && e.type === 'pointerup') openPage(D.n.id); };
+    if (D.n && !D.moved && e.type === 'pointerup') { const pin = grPinned(); if (document.body.classList.contains('grFull') && !pin) { gr.wasFull = true; document.body.classList.remove('grFull'); } openPage(D.n.id); if (!pin) grFab(true); } };
   c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
   c.addEventListener('pointerleave', () => { if (gr.hover && !gr.drag) { gr.hover = null; grDraw(); } });
   c.addEventListener('wheel', (e) => { e.preventDefault(); const b = c.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top, k = Math.max(0.05, Math.min(4, gr.k * Math.exp(-e.deltaY * 0.0015)));
     gr.user = true; gr.ox = px - (px - gr.ox) * k / gr.k; gr.oy = py - (py - gr.oy) * k / gr.k; gr.k = k; grDraw(); }, { passive: false });
   c.addEventListener('dblclick', (e) => { if (!grAt(e).n) { gr.user = false; grFit(); } });
+  /* W08a (CX-57: 4.2.1) — ＋ − ⊙ on the map */
+  $('#graphView .grZoom').onclick = (e) => { const b = e.target.closest('[data-z]'); if (!b) return; const z = b.dataset.z;
+    if (z === 'fit') { gr.user = false; grFit(); return; }
+    const W = c.clientWidth / 2, H = c.clientHeight / 2, k = Math.max(0.05, Math.min(4, gr.k * (z === 'in' ? 1.3 : 1 / 1.3)));
+    gr.user = true; gr.ox = W - (W - gr.ox) * k / gr.k; gr.oy = H - (H - gr.oy) * k / gr.k; gr.k = k; grDraw(); };
+  /* pinned (DT): drag the Graph's left edge to change its width */
+  $('#grPinGrip').addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); const x0 = e.clientX, w0 = $('#graphView').getBoundingClientRect().width; let W = w0;
+    const mv = (ev) => { W = Math.max(260, Math.min(innerWidth - 360, w0 - (ev.clientX - x0))); document.body.style.setProperty('--grW', W + 'px'); };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); ls.set('cx-graph-w', W); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); });
+  { const w = ls.get('cx-graph-w', 0); if (w) document.body.style.setProperty('--grW', w + 'px'); }
 }
 
 function renderCrumbs(label){
@@ -11836,6 +11926,8 @@ async function aboutDialog(){
         <li>‹ Back to the menu: a window opened from a menu can go back to it, at the same level.</li>
         <li>Enter saves most windows; Shift+Enter makes a new line in a formula. Esc closes a window.</li></ul></details>
       <details class="abG"><summary>🗃️ Databases</summary><ul>
+        <li>🕸 Graph (W08a): ▸ Options holds Around this page (1–4 steps), Arrange (Free, A → Z, Z → A, by Created or Edited date, Most linked or Longest text in the middle, Rings around this page, Tree) and Dot size. ＋ − ⊙ on the map zoom and fit. ⛶ = full screen (Esc leaves it). 📌 = pin: the Graph stays beside your pages (MB: the lower part of the screen; DT: drag its left edge for its width) and follows the page you are on. After a dot opens a page, ← Back returns to the Graph, and so does the orange "🕸 Back to the Graph" button (✕ hides it). ⟲ Re-arrange lays the map out again from the start.</li>
+        <li>📎 Files (W08a): 🗑 Delete… on every file (a used file: you see where it is used first; 📎 fields lose it). "Delete the N unused files permanently…". Fields divider: the full height of each field.</li>
         <li>📎 Files (W08): side panel → 📎 Files (or the App Menu): every file and picture kept in Cortex, in one list. Search (? * "quotes"), Kind and Use filters (green while on; ✕ puts them back), sort by Name, Kind, Size, Added or Uses. "Used in" shows each page, Folio or field that has it (tap to open). ↗ Open, ⤓ Save; a file used nowhere (⚠) can be deleted for good.</li>
         <li>🕸 Graph (W08): side panel → 🕸 Graph, or PAGE MENU → Show in the Graph. A dot per page (blue), DB Table (orange) and, if ticked, record (gray); the page you are on is green. Lines: gray = sub-pages, green = links, purple dashed = ⇄ relations. Drag a dot to move it, drag the background to pan, wheel or pinch to zoom, double-click the background (or ⊙ Fit) to see it all; a tap on a dot opens its page. "Around this page: 1 or 2 steps" shows only its neighbors.</li>
         <li>📎 Files &amp; media field (W08): DB Fields → a field's type → 📎 Files &amp; media. Tap the field: ＋ Add files… (DT: or drop them), 📷 on MB, ⠿ to reorder, ↗ ⤓ ✕ per file. In the DB Table and the record, a tap on a file opens it. Thumbnails and picture fields show 🖼️ again (CX-55: C2).</li>
