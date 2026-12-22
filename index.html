@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W07m</title>
+<title>Cortex W07n</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -312,6 +312,8 @@ td.cell[style*="text-align"] .tcell .tt, td.cell[style*="text-align"] .num{text-
 #fontList .fi{padding:5px 8px;border-radius:5px;cursor:pointer;font-size:calc(16px*var(--ui-k,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fontList .fi:hover,#fontList .fi.cur{background:var(--hover)}
 #fontList .note{font-size:calc(12px*var(--ui-k,1));color:var(--muted);padding:4px 8px}
+#colorPop .cpX{position:absolute;top:4px;right:4px;border:0;background:transparent;padding:0 6px;min-height:0;font-size:15px;cursor:pointer;color:inherit;z-index:3}#colorPop .cpX:hover{background:var(--green);color:#000;border-radius:4px}
+#colorPop>.cpX+h4,#colorPop>.cpX+.cpFx>summary{padding-right:26px}   /* W07n (CX-54: 5.4.2) */
 #colorPop{width:262px;z-index:96}   /* W07e (CX-45: 5.1.1) — above the Aa Typography panel (90) and the font list (92) */
 #colorPop[data-for="tint"]{width:min(310px,calc(100vw - 16px));max-height:calc(100vh - 16px);box-sizing:border-box;padding:0}#colorPop[data-for="tint"].show{display:flex;flex-direction:column}
 #colorPop .teBody{flex:1;min-height:0;overflow:auto;padding:8px}
@@ -1212,7 +1214,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07m</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W07n</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
@@ -1287,7 +1289,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
         </div>
       </div>
     </section>
-    <section id="noTabView" class="view"><div class="ntBox"><div style="font-size:40px">🗂</div><p><b>No tab is open.</b></p><p class="muted">Tap a Tab Group in the tab bar, or a page in the side panel.</p><p><button id="ntReopen">↶ Reopen the last closed tab</button> <button id="ntSide">☰ Pages</button></p></div></section>
+    <section id="noTabView" class="view"><div class="ntBox"><div style="font-size:40px">📂</div><p><b>No tab is open.</b></p><p class="muted">Tap a Tab Group in the tab bar, or a page in the side panel.</p><p><button id="ntReopen">↶ Reopen the last closed tab</button> <button id="ntSide">☰ Pages</button></p></div></section>
     <section id="searchView" class="view"><div class="list" id="searchList"></div></section>
     <section id="trashView" class="view"><div class="list" id="trashList"></div></section>
   </div>
@@ -1357,7 +1359,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W07m'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W07n'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -2701,7 +2703,7 @@ async function addFiles(files, pos){
   if (!nodes.length) return;
   const at = pos ?? editor.state.selection.to;
   editor.chain().focus().insertContentAt(at, [...nodes, { type: 'paragraph' }]).run();
-  { const cp = pages.get(currentId), d = cp && cp.rowOf && pages.get(cp.rowOf); if (isDb(d) && d.db.props.some(p => p.type === 'image')) thumbInto(d, cp, files[0], false); }   /* W06t (CX-33: 1.1.1) — a record's empty 🖼 Thumbnail gets a small picture of its first file */
+  { const cp = pages.get(currentId), d = cp && cp.rowOf && pages.get(cp.rowOf); if (isDb(d) && d.db.props.some(p => p.type === 'image')) thumbInto(d, cp, files[0], false); }   /* W06t (CX-33: 1.1.1) — a record's empty 👍 Thumbnail gets a small picture of its first file */
   toast(`${nodes.length} file${nodes.length > 1 ? 's' : ''} added to this page.`);
 }
 /* W06s — stores files (pictures shrunk as set in ⚙ Settings → Photos and pictures) and returns their blocks; used by addFiles and shared pictures */
@@ -3107,7 +3109,7 @@ function gDone(msg){ gClean(); saveTabs(); renderTabs(); if (msg) toast(msg, 350
 function addToGroup(id, gid, quiet, keep){   /* keep: it stays in its other groups too (W07l — Add to an existing Tab Group, a ▾ re-tick) */
   const g = gGet(gid); if (!g || !live(pages.get(id))) return;
   if (!keep) (tabs.groups || []).forEach(x => { if (x !== g) x.ids = (x.ids || []).filter(y => y !== id); }); if (!g.ids.includes(id)) g.ids.push(id);
-  gOffBar([id]); gDone(quiet ? '' : `🗂 “${titleOf(pages.get(id))}” is in the Tab Group “${g.name}”.`);
+  gOffBar([id]); gDone(quiet ? '' : `📂 “${titleOf(pages.get(id))}” is in the Tab Group “${g.name}”.`);
 }
 function removeFromGroup(id, g, quiet){
   g = g || gOfPage(id); if (!g) return; g.ids = g.ids.filter(x => x !== id); gToBar([id], g);
@@ -3131,13 +3133,13 @@ function groupDialog(g, pre = [], parent = null){   /* CX-48: C4.1.1 — create 
   const under = (x) => gChain(x.id).some(y => y.id === g.id);
   const parents = (tabs.groups || []).filter(x => x.id !== g.id && !under(x) && gDepth(x.id) < 3);
   const sw = [['None', ''], ...TAG_COLORS];
-  modal(`<h3>🗂 ${isNew ? 'New Tab Group' : 'Edit Tab Group · ' + esc(g.name)}</h3>
+  modal(`<h3>📂 ${isNew ? 'New Tab Group' : 'Edit Tab Group · ' + esc(g.name)}</h3>
     <div class="fr"><label for="tgN">Name</label><input id="tgN" value="${esc(g.name)}" placeholder="e.g. Shopping" style="flex:1;min-width:160px"></div>
     <div class="fr"><label>Color</label><span id="tgC" class="tgSw">${sw.map(([n, c]) => `<button data-c="${c}" title="${n}" class="${(g.color || '') === c ? 'on' : ''}" style="--sw:${c || 'transparent'}">${c ? '' : '∅'}</button>`).join('')}</span></div>
     <div class="fr"><label>Look</label><label class="tog"><input type="checkbox" id="tgB" ${g.bold !== false ? 'checked' : ''}> Bold</label><label class="tog"><input type="checkbox" id="tgI" ${g.italic ? 'checked' : ''}> Italic</label><label class="tog"><input type="checkbox" id="tgU" ${g.upper ? 'checked' : ''}> CAPS</label><label class="tog"><input type="checkbox" id="tgF" ${g.fill ? 'checked' : ''}> Color fill</label><label class="tog"><input type="checkbox" id="tgG" ${g.glow ? 'checked' : ''}> ✨ Glow</label></div>
-    ${parents.length ? `<div class="fr"><label for="tgP">Sits in</label><select id="tgP"><option value="">THE TAB BAR</option>${parents.map(x => `<option value="${x.id}" ${g.parent === x.id ? 'selected' : ''}>${'· '.repeat(gDepth(x.id) - 1)}🗂 ${esc(x.name)}</option>`).join('')}</select></div>` : ''}
+    ${parents.length ? `<div class="fr"><label for="tgP">Sits in</label><select id="tgP"><option value="">THE TAB BAR</option>${parents.map(x => `<option value="${x.id}" ${g.parent === x.id ? 'selected' : ''}>${'· '.repeat(gDepth(x.id) - 1)}📂 ${esc(x.name)}</option>`).join('')}</select></div>` : ''}
     <p class="small muted" style="margin:8px 0 3px">Pages in this group (ticked ones leave the tab bar and wait in the group; the tab you are on stays open):</p>
-    <div id="tgList" class="tgList">${order.map(id => { const og = gOfPage(id); return `<label class="tog"><input type="checkbox" value="${id}" ${ticked.has(id) ? 'checked' : ''}> <span class="tic">${iconHTML(pages.get(id))}</span> ${esc(titleOf(pages.get(id)))}${(tabs.pin || []).includes(id) ? ' 📌' : ''}${og && og !== g ? ` <span class="muted small">(also in 🗂 ${esc(og.name)})</span>` : ''}</label>`; }).join('')}</div>
+    <div id="tgList" class="tgList">${order.map(id => { const og = gOfPage(id); return `<label class="tog"><input type="checkbox" value="${id}" ${ticked.has(id) ? 'checked' : ''}> <span class="tic">${iconHTML(pages.get(id))}</span> ${esc(titleOf(pages.get(id)))}${(tabs.pin || []).includes(id) ? ' 📌' : ''}${og && og !== g ? ` <span class="muted small">(also in 📂 ${esc(og.name)})</span>` : ''}</label>`; }).join('')}</div>
     <div class="btns"><button id="tgCancel">Cancel</button><button id="tgOk" class="on">${isNew ? 'Create' : 'Save'}</button></div>`);
   let col = g.color || '';
   $('#tgC').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; col = b.dataset.c; $('#tgC').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
@@ -3154,7 +3156,7 @@ function groupDialog(g, pre = [], parent = null){   /* CX-48: C4.1.1 — create 
     const out = g.ids.filter(id => !ids.includes(id)); g.ids = ids.slice();   /* W07k — a page may stay in other groups too */
     if (out.length) gToBar(out, g); gOffBar(ids);
     if (!ids.includes(g.last)) g.last = ids.includes(cur) ? cur : ids[0];
-    closeModal(); gDone(isNew ? `🗂 Tab Group “${g.name}” made: tap it for its last page, ▾ for all its pages.` : `🗂 Tab Group “${g.name}” saved.`);
+    closeModal(); gDone(isNew ? `📂 Tab Group “${g.name}” made: tap it for its last page, ▾ for all its pages.` : `📂 Tab Group “${g.name}” saved.`);
   };
 }
 const posItems = () => [...TAB_POS.filter(([k]) => !isTouch || k === 'top' || k === 'bottom').map(([k, l]) => ({ t: l, cur: (settings.tabPos || 'top') === k, fn: () => { settings.tabPos = k; saveSettings(); renderTabs(); } })),
@@ -3197,14 +3199,14 @@ function gAddPages(g){   /* W07k (CX-51: 2.2.1) — every Cortex page, A → Z, 
     const add = [...on].filter(id => !g.ids.includes(id)), out = g.ids.filter(id => !on.has(id));
     if (!on.size) { toast('Keep at least one page ticked (or use Ungroup / Delete).'); return; }
     g.ids = [...g.ids.filter(id => on.has(id)), ...add]; if (out.length) gToBar(out, g); gOffBar(add);
-    closeModal(); gDone(`🗂 “${g.name}”: ${add.length} page${add.length === 1 ? '' : 's'} added${out.length ? `, ${out.length} taken out (now in the tab bar)` : ''}.`);
+    closeModal(); gDone(`📂 “${g.name}”: ${add.length} page${add.length === 1 ? '' : 's'} added${out.length ? `, ${out.length} taken out (now in the tab bar)` : ''}.`);
   };
 }
 function moveCopyDialog(id){   /* W07k (CX-51: 3.8.2) — Move (leaves its group) or Copy (stays there too) to one or more Tab Groups */
   const now = gsOfPage(id), cand = (tabs.groups || []).filter(g => !now.includes(g));
   if (!cand.length) { toast('There is no other Tab Group yet: make one first.'); return; }
-  modal(`<h3>🗂 Move or copy “${esc(titleOf(pages.get(id)))}”</h3>
-    <p class="small muted">Now in: ${now.map(g => '🗂 ' + esc(g.name)).join(', ') || 'no Tab Group'}</p>
+  modal(`<h3>📂 Move or copy “${esc(titleOf(pages.get(id)))}”</h3>
+    <p class="small muted">Now in: ${now.map(g => '📂 ' + esc(g.name)).join(', ') || 'no Tab Group'}</p>
     <div class="fr"><label>Action</label><label class="tog"><input type="radio" name="mcK" value="move" checked> Move (it leaves ${now.length > 1 ? 'its current groups' : '“' + esc((now[0] || {}).name || '') + '”'})</label><label class="tog"><input type="radio" name="mcK" value="copy"> Copy (it stays there too)</label></div>
     <p class="small muted" style="margin:6px 0 3px">To these Tab Groups:</p>
     <div id="mcList" class="tgList">${cand.map(g => `<label class="tog"><input type="checkbox" value="${g.id}"> <span class="gDot" style="--gc:${g.color || 'var(--muted)'}"></span> ${'· '.repeat(gDepth(g.id) - 1)}${esc(g.name)}</label>`).join('')}</div>
@@ -3215,10 +3217,10 @@ function moveCopyDialog(id){   /* W07k (CX-51: 3.8.2) — Move (leaves its group
   $('#mcOk').onclick = () => {
     const to = [...$('#mcList').querySelectorAll('input:checked')].map(x => gGet(x.value)).filter(Boolean); if (!to.length) { toast('Tick at least one Tab Group.'); return; }
     to.forEach(g => { if (!g.ids.includes(id)) g.ids.push(id); }); const mv = mode() === 'move'; if (mv) now.forEach(g => { g.ids = g.ids.filter(x => x !== id); });
-    closeModal(); gDone(`🗂 “${titleOf(pages.get(id))}” ${mv ? 'moved' : 'copied'} to ${to.map(g => '“' + g.name + '”').join(', ')}.`);
+    closeModal(); gDone(`📂 “${titleOf(pages.get(id))}” ${mv ? 'moved' : 'copied'} to ${to.map(g => '“' + g.name + '”').join(', ')}.`);
   };
 }
-function groupFly(anchor, g){ richMenu(anchor, gItems(g), { title: `${g.pin ? '📌 ' : ''}🗂 ${g.name} · ${gPages(g.id).length} pages`, titleBig: true, name: 'tabgroup' }); }
+function groupFly(anchor, g){ richMenu(anchor, gItems(g), { title: `${g.pin ? '📌 ' : ''}📂 ${g.name} · ${gPages(g.id).length} pages`, titleBig: true, name: 'tabgroup' }); }
 const azCmp = (a, b) => { const k = (s) => String(s || '').replace(/^[^\p{L}\p{N}]+/u, ''); return k(a).localeCompare(k(b), undefined, { sensitivity: 'base', numeric: true }) || String(a).localeCompare(String(b)); };   /* W07l (CX-52: 3.2.1) — A → Z by the first letter or digit: a leading [ or emoji does not count */
 function pinGroup(g, on){   /* W07l (CX-52: 2.1.2) — a pinned group sits with the pinned tabs, first in the bar, and stays in view while the rest scrolls */
   if (on) g.pin = true; else delete g.pin;
@@ -3248,7 +3250,7 @@ function tabsDrop(fromEl, toEl, where){   /* a drag ended (mouse or touch): befo
   const toG = toEl.dataset.g ? gGet(toEl.dataset.g) : null, toId = toG ? null : tabs.list[+toEl.dataset.i];
   if (fromEl.dataset.gp) {   /* W07k (CX-51: 3.8.1) — a page row of an open group (side tab bar): onto another group = it moves there; anywhere else = out of its group, into the tab bar there */
     const id = fromEl.dataset.gp, src = gGet(fromEl.dataset.gid); if (!src) return;
-    if (where === 'in' && toG) { if (toG === src) return; src.ids = src.ids.filter(x => x !== id); if (!toG.ids.includes(id)) toG.ids.push(id); gDone(`🗂 “${titleOf(pages.get(id))}” moved to “${toG.name}”.`); return; }
+    if (where === 'in' && toG) { if (toG === src) return; src.ids = src.ids.filter(x => x !== id); if (!toG.ids.includes(id)) toG.ids.push(id); gDone(`📂 “${titleOf(pages.get(id))}” moved to “${toG.name}”.`); return; }
     src.ids = src.ids.filter(x => x !== id);
     if (!tabs.list.includes(id)) { const u = barUnits(), tk = toG ? 'g:' + toG.id : toId; let j = u.indexOf(tk); if (j < 0) j = u.length; else if (where !== 'before') j++; gToBar([id], src, j); }
     gDone(`“${titleOf(pages.get(id))}” left “${src.name}”: it is in the tab bar.`); return;
@@ -3399,10 +3401,10 @@ function renderTabs(){
   const list = tabs.list.filter(x => live(pages.get(x)));
   bar.classList.toggle('show', list.length + gTops().length > ((isTouch || isNarrow() || !list.length) ? 0 : 1));   /* W06q (CX-28 add. 2.2) — MB: the tab bar always shows, even with one tab */
   const vert = bar.classList.contains('tbV'), curId = tabs.list[tabs.cur], pinN = tabs.list.filter(x => (tabs.pin || []).includes(x)).length;
-  const tabH = (id) => { const i = tabs.list.indexOf(id), p = pages.get(id), g = gOfPage(id); return `<div class="ptab${i === tabs.cur ? ' cur' : ''}${(tabs.pin || []).includes(id) ? ' pin' : ''}${g ? ' gMem' : ''}" data-i="${i}" data-id="${id}" style="${g ? `--gc:${g.color || 'var(--muted)'};` : ''}" title="${(tabs.pin || []).includes(id) ? '📌 ' : ''}${g ? '🗂 ' + esc(g.name) + ' › ' : ''}${esc(titleOf(p))}${isTouch ? '' : ' (right-click: tab menu)'}" role="tab"><span class="tic">${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span><button class="x" data-x="${i}" title="Close this tab (or click it with the mouse wheel)">✕</button></div>`; };
+  const tabH = (id) => { const i = tabs.list.indexOf(id), p = pages.get(id), g = gOfPage(id); return `<div class="ptab${i === tabs.cur ? ' cur' : ''}${(tabs.pin || []).includes(id) ? ' pin' : ''}${g ? ' gMem' : ''}" data-i="${i}" data-id="${id}" style="${g ? `--gc:${g.color || 'var(--muted)'};` : ''}" title="${(tabs.pin || []).includes(id) ? '📌 ' : ''}${g ? '📂 ' + esc(g.name) + ' › ' : ''}${esc(titleOf(p))}${isTouch ? '' : ' (right-click: tab menu)'}" role="tab"><span class="tic">${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span><button class="x" data-x="${i}" title="Close this tab (or click it with the mouse wheel)">✕</button></div>`; };
   const chipH = (g, lvl) => { const m = gPages(g.id), n = m.length, has = m.includes(curId), op = vert && g.open;
-    return `<div class="ptab pgrp${has ? ' gHas' : ''}${g.fill ? ' gFill' : ''}${g.glow ? ' gGlow' : ''}${g.pin && !lvl ? ' gPin' : ''}" data-g="${g.id}" style="--gc:${g.color || 'var(--muted)'};${lvl ? `margin-left:${lvl * 14}px;` : ''}" title="${g.pin && !lvl ? '📌 ' : ''}🗂 ${esc(g.name)} · ${n} page${n === 1 ? '' : 's'}${isTouch ? ' (tap: all its pages · hold: move it)' : ' (click: its last page · ▾: all its pages · right-click: group menu)'}" role="tab"><span class="gDot"></span><span class="tt gName" style="${g.bold === false ? 'font-weight:400;' : 'font-weight:800;'}${g.italic ? 'font-style:italic;' : ''}${g.upper ? 'text-transform:uppercase;' : ''}">${esc(g.name)}</span><span class="gN">${n}</span><button class="gV" data-gv="${g.id}" title="${vert ? (op ? 'Fold this group' : 'Show its pages here') : 'All its pages'}">${vert ? (op ? '▾' : '▸') : '▾'}</button></div>`; };
-  const rowH = (g, id, lvl) => { const p = pages.get(id); return `<div class="ptab gRow${tabs.list.includes(id) ? ' gOpen' : ''}${id === curId ? ' cur' : ''}" data-gp="${id}" data-gid="${g.id}" style="--gc:${g.color || 'var(--muted)'};margin-left:${lvl * 14}px" title="${esc(titleOf(p))} (in 🗂 ${esc(g.name)})"><span class="tic">${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span></div>`; };
+    return `<div class="ptab pgrp${has ? ' gHas' : ''}${g.fill ? ' gFill' : ''}${g.glow ? ' gGlow' : ''}${g.pin && !lvl ? ' gPin' : ''}" data-g="${g.id}" style="--gc:${g.color || 'var(--muted)'};${lvl ? `margin-left:${lvl * 14}px;` : ''}" title="${g.pin && !lvl ? '📌 ' : ''}📂 ${esc(g.name)} · ${n} page${n === 1 ? '' : 's'}${isTouch ? ' (tap: all its pages · hold: move it)' : ' (click: its last page · ▾: all its pages · right-click: group menu)'}" role="tab"><span class="gDot"></span><span class="tt gName" style="${g.bold === false ? 'font-weight:400;' : 'font-weight:800;'}${g.italic ? 'font-style:italic;' : ''}${g.upper ? 'text-transform:uppercase;' : ''}">${esc(g.name)}</span><span class="gN">${n}</span><button class="gV" data-gv="${g.id}" title="${vert ? (op ? 'Fold this group' : 'Show its pages here') : 'All its pages'}">${vert ? (op ? '▾' : '▸') : '▾'}</button></div>`; };
+  const rowH = (g, id, lvl) => { const p = pages.get(id); return `<div class="ptab gRow${tabs.list.includes(id) ? ' gOpen' : ''}${id === curId ? ' cur' : ''}" data-gp="${id}" data-gid="${g.id}" style="--gc:${g.color || 'var(--muted)'};margin-left:${lvl * 14}px" title="${esc(titleOf(p))} (in 📂 ${esc(g.name)})"><span class="tic">${iconHTML(p)}</span><span class="tt">${esc(titleOf(p))}</span></div>`; };
   const inner = (g, lvl) => vert && g.open ? [...(g.ids || []).filter(id => live(pages.get(id))).map(id => rowH(g, id, lvl)), ...gKids(g.id).map(s => chipH(s, lvl) + inner(s, lvl + 1))].join('') : '';
   const chipsAt = (aft) => gTops().filter(g => !g.pin && gAft(g) === aft).map(g => chipH(g, 0) + inner(g, 1)).join('');
   let html = '';
@@ -4849,7 +4851,7 @@ document.addEventListener('keydown', (e) => {
   e.preventDefault(); b.click();
 });
 function closeModal(){ $('#modal').classList.remove('show'); modalBack = null; }
-$('#modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal') closeModal(); });
+$('#modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal' && !$('#modalBox [data-stay]')) closeModal(); });   /* W07n (CX-54: 5.4.1) — a window marked data-stay closes only with its own Close, ✕ or Esc */
 
 $('#moreBtn').onclick = (e) => {
   const p = pages.get(currentId);
@@ -5110,7 +5112,7 @@ function pickPageFor(head, done){
   if (!isTouch) setTimeout(() => $('#ppQ').focus(), 0);
 }
 /* the starter for a new database: its name and which fields it begins with (more any time in ⚙ DB Fields) */
-const DB_STARTER = [['status', '▾ Status (Not started / In progress / Done)', 1], ['tags', '☰ Tags', 1], ['date', '📅 Date', 1], ['notes', '≡ Notes', 1], ['number', '# Number', 0], ['check', '☑ Done (tick box)', 0], ['url', '🔗 Web link', 0], ['priority', '▾ Priority (High / Normal / Low)', 0], ['thumb', '🖼 Thumbnail (a picture from the web)', 0], ['desc', '≡ Description', 0]];
+const DB_STARTER = [['status', '▾ Status (Not started / In progress / Done)', 1], ['tags', '☰ Tags', 1], ['date', '📅 Date', 1], ['notes', '≡ Notes', 1], ['number', '# Number', 0], ['check', '☑ Done (tick box)', 0], ['url', '🔗 Web link', 0], ['priority', '▾ Priority (High / Normal / Low)', 0], ['thumb', '👍 Thumbnail (a picture from the web)', 0], ['desc', '≡ Description', 0]];
 /* W06m (CX-24: 4.1) — the starter list in your order (⠿), with your ticks, if you saved them as the default */
 const starterList = () => { const nd = settings.newDb; if (!nd || !nd.order) return DB_STARTER.map(([k, l, on]) => ({ k, l, on: !!on })); const L = new Map(DB_STARTER.map(x => [x[0], x[1]])), on = new Set(nd.keys || []); return [...nd.order.filter(k => L.has(k)), ...DB_STARTER.map(x => x[0]).filter(k => !nd.order.includes(k))].map(k => ({ k, l: L.get(k), on: on.has(k) })); };
 /* where a database goes in the open page (CX-13: 2.2.1): the page's own (top or bottom; one per page) or inside the text (any number) */
@@ -5451,7 +5453,7 @@ function blockMenu(){
   entries.push(null,
     { t: blkSelSpans().some(([a]) => a === P()) ? 'Untick this block' : 'Tick this block (to move several at once; DT: Ctrl+click ⠿)', ic: blkSelSpans().some(([a]) => a === P()) ? '☐' : '☑', k: 'tickBlk', fn: () => toggleBlkSel(P()) },   /* W06q (CX-28 add. 1.8.2) */
     { t: 'Copy link to block', ic: '🔗', fn: () => copyText(appLink(currentId, ensureBid(P())), 'Link copied. Paste it into any page to make a 🔁 linked block (a live copy).') },
-    ...(pages.get(currentId) && !pages.get(currentId).tmp ? [{ t: 'Open in a new Cortex tab (live: changes go into this page)', ic: '🗂', k: 'blkTab', fn: () => { hideHandle(); openBlockTab(P()); } }] : []),   /* W06s (CX-30: 5.2) */
+    ...(pages.get(currentId) && !pages.get(currentId).tmp ? [{ t: 'Open in a new Cortex tab (live: changes go into this page)', ic: '🗂️', k: 'blkTab', fn: () => { hideHandle(); openBlockTab(P()); } }] : []),   /* W06s (CX-30: 5.2) */
     { t: 'Duplicate', ic: '⧉', fn: async () => { const p = P(), n = N(), j = n.toJSON(), pg = currentId; const k = await freshEmbedsJson(j, pg); if (currentId !== pg || !editor) return; editor.chain().insertContentAt(p + n.nodeSize, j).run(); if (k) { await flushSave(); renderTree(); toast(`Duplicated, with its own copy of ${k > 1 ? k + ' DB Tables' : 'the DB Table'} (records too). Renaming or trashing one never changes the other.`, 6000); } } },   /* W06q (CX-28 add. 1.1) */
     { t: 'Move to page…', ic: '↪', fn: () => moveBlockDialog(P()) },
     { t: 'Comment', ic: '💬', fn: () => commentDialog(ensureBid(P())) },
@@ -5554,7 +5556,7 @@ function fileMenu(dom, a, x, y){
   const img = /^image\//.test(a.mime), inPage = pos != null && editor && dom.closest('#editorHost');
   openMenu(anchor, [
     ...(img ? [['🔍 View it large in Cortex (zoom, pinch, drag)', async () => { const u = await fileUrl(a.fid); if (u) picView(u); }]] : []),
-    ...(img ? [[`🗂 Open in a new Cortex tab (it stays where it is)`, () => openPicTab(a)]] : []),
+    ...(img ? [[`🗂️ Open in a new Cortex tab (it stays where it is)`, () => openPicTab(a)]] : []),
     ['↗ Open in a new browser tab', () => click('open')],
     ...(inPage ? [['🏷 Caption… (shown under it; found by 🔍 search)', () => capEdit(dom)]] : []),
     null,
@@ -5840,7 +5842,7 @@ function colorPick(anchor, cur, onPick, title = 'A · Text color', mode = 'fg'){
   const recent = ls.get('cx-recent-' + mode, []); cur = cur || '';
   const isCur = (c) => !!cur && c.toLowerCase() === String(cur).toLowerCase();
   const sw = (list) => list.map(c => `<button style="background:${c}" data-c="${c}" title="${c}${isCur(c) ? ' (in use)' : ''}"${isCur(c) ? ' class="cur"' : ''}></button>`).join('');
-  pop.innerHTML = `<h4>${esc(title)}</h4>
+  pop.innerHTML = `<button class="cpX" title="Close (Esc)">✕</button><h4>${esc(title)}</h4>
     <div class="cpCur">${cur ? `In use: <i style="background:${esc(cur)}"></i> ${esc(cur)}` : 'In use: none (the default)'}</div>
     ${T ? `<div class="row tnRow tnModes"><span>Mode</span>${[['t', 'Tint', 'The color\u2019s hue; the icon keeps its own light and dark'], ['r', 'Recolor', 'Light parts take the color; lines stay dark'], ['s', 'Solid', 'The whole shape in the color'], ['g', '✺ Glow', 'Colored light around the icon\u2019s edge; the icon itself stays as it is'], ['d', '⬙ 3D', 'The icon stands out toward you, with side walls in the color']].map(([k, l, h]) => `<button data-tm="${k}" class="${T.m === k ? 'on' : ''}" title="${h}">${l}</button>`).join('')}</div>
     <div class="row tnRow"><label id="tnSl" title="How strongly the color covers the icon (Glow: how bright · 3D: how deep)">${T.m === 'd' ? 'Depth' : T.m === 'g' ? 'Brightness' : 'Strength'} <input type="range" id="tnS" min="0" max="100" step="5" value="${T.s}"></label><b id="tnSv">${T.s} %</b></div>
@@ -5862,6 +5864,18 @@ function colorPick(anchor, cur, onPick, title = 'A · Text color', mode = 'fg'){
   $('#cpCustom').onchange = (e) => { if (T) { apply(e.target.value); mark(e.target.value); return; } closePops(); apply(e.target.value); };
   placePop(pop, anchor);
 }
+/* W07n (CX-54: 5.3.3) — every color box in Cortex's windows (Field-names style, Aa look, page style …) opens Cortex's own swatch picker
+   (the swatches, Recent and Custom of 🎨 Icon tint) instead of the system's color window. ✕ None unticks its Text / Highlight box, if it has one. */
+document.addEventListener('click', (e) => {
+  const x = e.target.closest && e.target.closest('#colorPop .cpX'); if (x) { e.preventDefault(); closePops(); return; }   /* W07n (CX-54: 5.4.2) — ✕ closes the color and ▸ Effects window */
+  const inp = e.target.closest && e.target.closest('input[type=color]'); if (!inp || inp.closest('#colorPop') || inp.disabled) return;
+  e.preventDefault(); e.stopPropagation();
+  const pv = inp.previousElementSibling && inp.previousElementSibling.textContent.trim(), lab = (inp.title && !/^custom color$/i.test(inp.title) ? inp.title : pv) || 'Color';
+  colorPick(inp, inp.value, (c) => {
+    if (!c) { const off = inp.dataset.off && $(inp.dataset.off); if (off && off.checked) { off.checked = false; off.dispatchEvent(new Event('change', { bubbles: true })); off.dispatchEvent(new Event('input', { bubbles: true })); } return; }
+    inp.value = c; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
+  }, '🎨 ' + lab.slice(0, 40), 'pick');
+}, true);
 function openColorPop(anchor, mode){
   const pop = $('#colorPop'); pop.dataset.for = mode + (anchor.closest('#bubble,#toolbar')?.id || '');
   const recent = ls.get('cx-recent-' + mode, []);
@@ -6720,7 +6734,7 @@ ${LIST_CSS}
 /* ================= databases (P2 · W03) =================
    A database is a page with p.db = { props, views, view }. Its records are pages too (p.rowOf = database id), so every record
    can be opened as a full page. Sub-items: a record's parentId is another row (any depth). Records stay out of the side panel. */
-const PTYPES = [['text', '≡ Text'], ['number', '# Number'], ['select', 'ⓥ Select'], ['multi', '⟠ Multi-select'], ['date', '📅 Date'], ['check', '☑ Checkbox'], ['url', '🔗 Web link'], ['image', '🖼 Picture (from a web address)'], ['relation', '⇄ Relation (to a database)'], ['formula', 'ƒ Formula (worked out from other fields)'],
+const PTYPES = [['text', '≡ Text'], ['number', '# Number'], ['select', 'ⓥ Select'], ['multi', '⟠ Multi-select'], ['date', '📅 Date'], ['check', '☑ Checkbox'], ['url', '🔗 Web link'], ['image', '👍 Picture (from a web address)'], ['relation', '⇄ Relation (to a database)'], ['formula', 'ƒ Formula (worked out from other fields)'],
   /* W07f (CX-46: 8.1, 8.2, 8.4, 8.7–8.9) — Email and Phone hold several entries, each with its own label; Place = an address (🗺 opens a map on tap); Button = one tap does one action.
      Created / Last edited / ID are Cortex's built-in fields: picking one shows that field (it is never a copy) */
   ['email', '✉ Email (several, each labeled)'], ['phone', '☎ Phone (several, each labeled)'], ['place', '📍 Place (an address)'], ['button', '▶ Button (one tap does one action)'],
@@ -6808,7 +6822,7 @@ const PICO_SVG = {
   multi: '<svg class="pico" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="8" rx="6.9" ry="7.4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M4.5 6.5 8 3.6l3.5 2.9M4.5 9.5 8 12.4l3.5-2.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'   /* W07f (CX-46: 5.1.1) — wider and thinner outline, longer chevrons farther apart */
 };
 const picoH = (t) => PICO_SVG[t] || esc(PICON[t] || '');
-const PICON = { email: '✉', phone: '☎', place: '📍', button: '▶', title: 'Aa', text: '≡', number: '#', select: 'ⓥ', multi: '⟠', date: '📅', check: '☑', url: '🔗', image: '🖼', relation: '⇄', formula: 'ƒ' };
+const PICON = { email: '✉', phone: '☎', place: '📍', button: '▶', title: 'Aa', text: '≡', number: '#', select: 'ⓥ', multi: '⟠', date: '📅', check: '☑', url: '🔗', image: '👍', relation: '⇄', formula: 'ƒ' };
 const OPT_COLORS = ['#e3e2e0', '#eedfd8', '#fadec9', '#fdecc8', '#dbeddb', '#d3e5ef', '#e8deee', '#f5e0e9', '#ffe2dd', '#c9e7f5'];
 const isDb = (p) => !!(p && p.db && Array.isArray(p.db.props));
 const rowKids = (pid) => [...pages.values()].filter(p => live(p) && p.rowOf && p.parentId === pid).sort((a, b) => a.order - b.order);
@@ -9234,7 +9248,7 @@ function pickOptColor(anchor, cur, done, fxo){   /* fxo (W07c P3 lite): { fx, on
   const recent = ls.get('cx-recent-opt', []);
   const sw = (list) => list.map(c => `<button style="background:${c}" data-c="${c}" title="${c}"${c === cur ? ' class="cur"' : ''}></button>`).join('');
   const fx = fxo ? { k: 'hatch', a: 45, t: 2, s: 6, n: 2, dir: 'tb', ...(fxo.fx || {}) } : null, cols = fxo ? [cur || '#39d353', (fxo.fx && fxo.fx.c2) || '#ffffff', (fxo.fx && fxo.fx.c3) || ''] : null; let slot = 1;
-  pop.innerHTML = `${fxo ? `<details class="cpFx"${fxo.fx ? ' open' : ''}><summary><b>▸ Effects</b> <span class="small muted">hatch · grid · split · gradient (backgrounds)</span></summary>
+  pop.innerHTML = `<button class="cpX" title="Close (Esc)">✕</button>${fxo ? `<details class="cpFx"${fxo.fx ? ' open' : ''}><summary><b>▸ Effects</b> <span class="small muted">hatch · grid · split · gradient (backgrounds)</span></summary>
       <div class="row"><span>Colors</span>${[0, 1, 2].map(i => `<button class="fxSlot${i === 1 ? ' on' : ''}" data-slot="${i}" title="${i === 2 ? 'Third color (gradient only; ✕ 3 = none)' : 'Tap, then pick a color in the color bands below'}">${i + 1}</button>`).join('')}<button data-fxc="" title="No third color" class="small">✕ 3</button><span style="flex:1"></span><button id="fxUn" class="small" title="Undo (one step back)">↶</button><button id="fxRe" class="small" title="Redo (one step forward)">↷</button></div>
       <p class="small muted fxHint" style="margin:2px 0 0">While ▸ Effects is open, every color band below (High contrast, Soft, Recent, All colors, Custom) fills the chosen slot 1, 2 or 3. Fold ▸ Effects to pick a plain color.</p>
       <div class="row"><select id="fxK"><option value="hatch">▤ Hatch</option><option value="grid">▦ Grid</option><option value="split">◩ Split</option><option value="grad">◐ Gradient</option></select><span id="fxP" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></span></div>
@@ -9767,13 +9781,20 @@ function pListWire(host, d){
 }
 /* W08b in W07l (CX-50: C4.2–C4.3; CX-51: C3; CX-52) — open records: the field names' own text style and borders, saved per DB Table in d.db.rs.
    It never changes the DB Table itself. One field's own style beats the style for all fields. */
-const RS_BD = [['u', 'Underline (a line under each field)', '#5a5a5a'], ['x', 'Rounded box (around each field)', '#5a5a5a'], ['v', 'Faint divider (between names and values)', '#3d3d3d']];
+const RS_BD = [['u', 'Underline (a line under each field)', '#5a5a5a'], ['x', 'Rounded box (around each field)', '#5a5a5a'], ['v', 'Fields divider (between names and values)', '#3d3d3d']];
 const RS_LINES = [['solid', 'Solid'], ['dashed', 'Dashed'], ['dotted', 'Dotted'], ['double', 'Double']];
 function rsNameCss(d, pid){
-  const rs = d.db.rs || {}, s = { ...(rs.all || {}), ...((rs.f || {})[pid] || {}) }; let c = rs.useDb && d.db.look ? fieldLookCss(d.db) : '';
-  if (s.sz) c += `font-size:${+s.sz}px;`; if (s.al) c += `text-align:${s.al === 'r' ? 'right' : 'left'};`; if (s.c) c += `color:${s.c};`;
-  if (s.b) c += 'font-weight:700;'; if (s.i) c += 'font-style:italic;'; if (s.u) c += 'text-decoration:underline;';
-  if (s.hl) c += `background-color:${s.hl};border-radius:5px;padding-left:5px;`;
+  /* W07n (CX-54: 5.4.3) — a field's own Aa look (its values' font, size, colors, B I U) now shows on its name too, as in the DB Table's header.
+     Order: the DB Table's text style → All fields → the field's own Aa look → the ticked field's own style in this window (it wins) */
+  const rs = d.db.rs || {}, f = (rs.f || {})[pid] || {}, p = propOf(d, pid); let c = rs.useDb && d.db.look ? fieldLookCss(d.db) : '';
+  const css = (s, off) => { let x = ''; if (s.sz) x += `font-size:${+s.sz}px;`; if (s.al) x += `text-align:${s.al === 'r' ? 'right' : 'left'};`; if (s.c) x += `color:${s.c};`;
+    if (s.b) x += 'font-weight:700;'; else if (off && s.b === false) x += 'font-weight:400;'; if (s.i) x += 'font-style:italic;'; else if (off && s.i === false) x += 'font-style:normal;';
+    if (s.u) x += 'text-decoration:underline;'; else if (off && s.u === false) x += 'text-decoration:none;';
+    if (s.hl) x += `background-color:${s.hl};border-radius:5px;padding-left:5px;`; else if (off && s.hl === false) x += 'background:none;padding-left:0;';
+    return x; };
+  c += css(rs.all || {});
+  if (p && p.look) c += fieldLookCss(p) + (p.look.bg ? 'border-radius:5px;padding-left:5px;' : '');
+  c += css(f, true);
   return c.replace(/"/g, "'");
 }
 function rsListCss(d){
@@ -9782,48 +9803,59 @@ function rsListCss(d){
 }
 const rsCls = (d) => { const b = (d.db.rs || {}).bd || {}; return ['u', 'x', 'v'].filter(k => b[k] && b[k].on).map(k => ' rs' + k.toUpperCase()).join(''); };
 function recStyleDialog(d, pid0){
-  const old = JSON.stringify(d.db.rs || null), rs = d.db.rs = JSON.parse(old) || {}; rs.all = rs.all || {}; rs.f = rs.f || {}; rs.bd = rs.bd || {};
-  const fl = d.db.props.filter(p => !p.hidden); let one = pid0 && fl.some(p => p.id === pid0) ? pid0 : '';
-  const tgt = () => one ? (rs.f[one] = rs.f[one] || {}) : rs.all;
+  /* W07n (CX-54: 5.2.1, 5.4.1) — "Select fields:" ticks any number of fields (the Tab Groups tick list); ✓ Apply saves and the window stays open
+     until you close it (Close, ✕ or Esc put back what was not applied; a click outside it no longer closes it) */
+  let old = JSON.stringify(d.db.rs || null); const rs = d.db.rs = JSON.parse(old) || {}; rs.all = rs.all || {}; rs.f = rs.f || {}; rs.bd = rs.bd || {};
+  const fl = d.db.props.filter(p => !p.hidden); let sel = pid0 && fl.some(p => p.id === pid0) ? [pid0] : [], mode = sel.length ? 'sel' : 'all';
   const sizes = [11, 12, 13, 14, 15, 16, 18, 20, 24];
-  modal(`<div id="rsW"><h3>Aa Field-names style &amp; borders · ${esc(titleOf(d))}</h3>
-    <p class="small muted" style="margin-top:0">For this DB Table's open records only: the DB Table itself never changes. You see each change at once behind this window.</p>
+  modal(`<div id="rsW" data-stay><h3>Aa Field-names style &amp; borders · ${esc(titleOf(d))}</h3>
+    <p class="small muted" style="margin-top:0">For this DB Table's open records only: the DB Table itself never changes. You see each change at once behind this window; ✓ Apply keeps it, and the window stays open.</p>
     <label class="tog"><input type="checkbox" id="rsDb" ${rs.useDb ? 'checked' : ''}> Field names: use this DB Table's text style${d.db.look ? '' : ' <span class="muted small">(it has none yet: DB TABLE MENU → Aa Text style of this DB Table…)</span>'}</label>
-    <div class="fr" style="margin-top:8px"><label>Apply to</label><label class="tog"><input type="radio" name="rsTo" value="all" ${one ? '' : 'checked'}> All fields</label><label class="tog"><input type="radio" name="rsTo" value="one" ${one ? 'checked' : ''}> This field only:</label><select id="rsF">${fl.map(p => `<option value="${p.id}" ${p.id === (one || pid0) ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
+    <div class="fr" style="margin-top:8px"><label>Apply to</label><label class="tog"><input type="radio" name="rsTo" value="all" ${mode === 'all' ? 'checked' : ''}> All fields</label><label class="tog"><input type="radio" name="rsTo" value="sel" ${mode === 'sel' ? 'checked' : ''}> Select fields:</label><button id="rsFB" class="plain" title="Tick the fields this style is for">▾ <span id="rsFN"></span></button></div>
+    <div id="rsFL" class="tgList" style="display:none;margin:0 0 6px"><div class="row" style="display:flex;gap:6px"><button class="plain small" data-fall="1">☑ All</button><button class="plain small" data-fall="0">☐ None</button></div>${fl.map(p => `<label class="tog"><input type="checkbox" value="${p.id}"> ${picoH(p.type)} ${esc(p.name)}</label>`).join('')}</div>
     <div class="fr"><label for="rsSz">Size</label><select id="rsSz"><option value="">DEFAULT</option>${sizes.map(n => `<option value="${n}">${n} px</option>`).join('')}</select></div>
     <div class="fr"><label>Column</label><label class="tog"><input type="radio" name="rsAl" value="l"> Left</label><label class="tog"><input type="radio" name="rsAl" value="r"> Right</label></div>
     <div class="fr"><label>Look</label><label class="tog"><input type="checkbox" id="rsB"> <b>B</b></label><label class="tog"><input type="checkbox" id="rsI"> <i>I</i></label><label class="tog"><input type="checkbox" id="rsU"> <u>U</u></label></div>
-    <div class="fr"><label>Colors</label><label class="tog"><input type="checkbox" id="rsCOn"> Text</label><input type="color" id="rsC" value="#ff8c00"><label class="tog"><input type="checkbox" id="rsHOn"> Highlight</label><input type="color" id="rsH" value="#3a3a00"></div>
-    <div class="fr" id="rsOneRow"><button class="plain small" id="rsClr">Clear this field's own style (it follows All fields)</button></div>
+    <div class="fr"><label>Colors</label><label class="tog"><input type="checkbox" id="rsCOn"> Text</label><input type="color" id="rsC" value="#ff8c00" data-off="#rsCOn" title="Field-name text color"><label class="tog"><input type="checkbox" id="rsHOn"> Highlight</label><input type="color" id="rsH" value="#3a3a00" data-off="#rsHOn" title="Field-name highlight"></div>
+    <div class="fr" id="rsOneRow"><button class="plain small" id="rsClr">Clear the ticked fields' own style (they follow All fields)</button></div>
     <p class="small muted" style="margin:10px 0 3px"><b>Borders</b> (across field names and values):</p>
-    ${RS_BD.map(([k, l, c]) => { const b = rs.bd[k] || {}; return `<div class="fr" data-bd="${k}"><label class="tog" style="min-width:230px"><input type="checkbox" data-o ${b.on ? 'checked' : ''}> ${l}</label><select data-t>${RS_LINES.map(([v, n]) => `<option value="${v}" ${(b.t || 'solid') === v ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-w>${[1, 2, 3, 4].map(n => `<option value="${n}" ${(+b.w || 1) === n ? 'selected' : ''}>${n} px</option>`).join('')}</select><input type="color" data-c value="${b.c || c}"></div>`; }).join('')}
-    <div class="btns"><button id="rsReset" class="plain">Reset all</button><span style="flex:1"></span><button id="rsCancel">Cancel</button><button id="rsOk" class="on">Save</button></div></div>`, true);
-  const fill = () => { const s = one ? { ...rs.all, ...(rs.f[one] || {}) } : rs.all;   /* one field: the window shows what it looks like now */
+    ${RS_BD.map(([k, l, c]) => { const b = rs.bd[k] || {}; return `<div class="fr" data-bd="${k}"><label class="tog" style="min-width:230px"><input type="checkbox" data-o ${b.on ? 'checked' : ''}> ${l}</label><select data-t>${RS_LINES.map(([v, n]) => `<option value="${v}" ${(b.t || 'solid') === v ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-w>${[1, 2, 3, 4].map(n => `<option value="${n}" ${(+b.w || 1) === n ? 'selected' : ''}>${n} px</option>`).join('')}</select><input type="color" data-c value="${b.c || c}" title="${esc(l.replace(/ \(.*/, ''))} color"></div>`; }).join('')}
+    <div class="btns"><button id="rsReset" class="plain">Reset all</button><span id="rsDirty" class="small muted"></span><span style="flex:1"></span><button id="rsCancel">Close</button><button id="rsOk" class="on" title="Keep these settings (the window stays open)">✓ Apply</button></div></div>`, true);
+  const fN = () => { const n = sel.map(id => (fl.find(p => p.id === id) || {}).name).filter(Boolean); $('#rsFN').textContent = !n.length ? 'Tick fields…' : n.length <= 3 ? n.join(', ') : `${n.slice(0, 2).join(', ')} + ${n.length - 2} more`; };
+  const fill = () => { const s = mode === 'sel' && sel.length ? { ...rs.all, ...(rs.f[sel[0]] || {}) } : rs.all;   /* ticked fields: the window shows what the first one looks like now */
     $('#rsSz').value = s.sz || ''; document.querySelectorAll('input[name=rsAl]').forEach(r => { r.checked = (s.al || 'l') === r.value; });
     $('#rsB').checked = !!s.b; $('#rsI').checked = !!s.i; $('#rsU').checked = !!s.u;
     $('#rsCOn').checked = !!s.c; if (s.c) $('#rsC').value = s.c; $('#rsHOn').checked = !!s.hl; if (s.hl) $('#rsH').value = s.hl;
-    $('#rsF').disabled = !one; $('#rsOneRow').style.display = one ? '' : 'none'; };
-  const prev = () => { renderProps(); };
-  const read = () => { const s = tgt(), set = (k, v) => { if (one) { if ((v || '') !== (rs.all[k] || '')) s[k] = v || (k === 'al' ? 'l' : false); else delete s[k]; } else if (v) s[k] = v; else delete s[k]; };   /* one field keeps only what differs from All fields */
-    set('sz', $('#rsSz').value ? +$('#rsSz').value : 0); const al = (document.querySelector('input[name=rsAl]:checked') || {}).value; set('al', al === 'r' ? 'r' : '');
-    set('b', $('#rsB').checked); set('i', $('#rsI').checked); set('u', $('#rsU').checked);
-    set('c', $('#rsCOn').checked ? $('#rsC').value : ''); set('hl', $('#rsHOn').checked ? $('#rsH').value : '');
-    if (one && !Object.keys(s).length) delete rs.f[one];
+    $('#rsFL').querySelectorAll('input').forEach(x => { x.checked = sel.includes(x.value); }); fN();
+    $('#rsFB').disabled = mode !== 'sel'; $('#rsOneRow').style.display = mode === 'sel' && sel.length ? '' : 'none'; if (mode !== 'sel') $('#rsFL').style.display = 'none'; dirty(); };
+  const dirty = () => { const on = JSON.stringify(rs) !== JSON.stringify(JSON.parse(old) || { all: {}, f: {}, bd: {} }); $('#rsDirty').textContent = on ? '· not applied yet' : ''; };
+  const prev = () => { renderProps(); dirty(); };
+  const read = () => {
+    const one = (s) => { const set = (k, v) => { if (mode === 'sel') { if ((v || '') !== (rs.all[k] || '')) s[k] = v || (k === 'al' ? 'l' : false); else delete s[k]; } else if (v) s[k] = v; else delete s[k]; };   /* a ticked field keeps only what differs from All fields */
+      set('sz', $('#rsSz').value ? +$('#rsSz').value : 0); const al = (document.querySelector('input[name=rsAl]:checked') || {}).value; set('al', al === 'r' ? 'r' : '');
+      set('b', $('#rsB').checked); set('i', $('#rsI').checked); set('u', $('#rsU').checked);
+      set('c', $('#rsCOn').checked ? $('#rsC').value : ''); set('hl', $('#rsHOn').checked ? $('#rsH').value : ''); };
+    if (mode === 'sel') sel.forEach(id => { one(rs.f[id] = rs.f[id] || {}); if (!Object.keys(rs.f[id]).length) delete rs.f[id]; }); else one(rs.all);
     rs.useDb = $('#rsDb').checked;
     document.querySelectorAll('#rsW [data-bd]').forEach(r => { const k = r.dataset.bd; rs.bd[k] = { on: r.querySelector('[data-o]').checked, t: r.querySelector('[data-t]').value, w: +r.querySelector('[data-w]').value, c: r.querySelector('[data-c]').value }; if (!rs.bd[k].on) delete rs.bd[k]; });
+    if (!rs.useDb) delete rs.useDb;
     prev(); };
   fill();
-  const box = $('#rsW');
-  box.addEventListener('input', (e) => { if (e.target.name === 'rsTo' || e.target.id === 'rsF') return; if (e.target.id === 'rsC') $('#rsCOn').checked = true; if (e.target.id === 'rsH') $('#rsHOn').checked = true; read(); });
+  const box = $('#rsW'), skip = (t) => t.name === 'rsTo' || !!t.closest('#rsFL');
+  box.addEventListener('input', (e) => { if (skip(e.target)) return; if (e.target.id === 'rsC') $('#rsCOn').checked = true; if (e.target.id === 'rsH') $('#rsHOn').checked = true; read(); });
   box.addEventListener('change', (e) => {
-    if (e.target.name === 'rsTo' || e.target.id === 'rsF') { one = (document.querySelector('input[name=rsTo]:checked') || {}).value === 'one' ? $('#rsF').value : ''; if (e.target.id === 'rsF' && !one) { one = $('#rsF').value; document.querySelector('input[name=rsTo][value=one]').checked = true; } fill(); return; }
+    if (e.target.name === 'rsTo') { mode = e.target.value; if (mode === 'sel' && !sel.length) $('#rsFL').style.display = ''; fill(); return; }
+    if (e.target.closest('#rsFL')) { sel = [...$('#rsFL').querySelectorAll('input:checked')].map(x => x.value); fill(); return; }
     read(); });
-  { const W = $('#rsW'), mo = new MutationObserver(() => { if ($('#modal').classList.contains('show') && W.isConnected) return; mo.disconnect(); if (W.dataset.done) return; if (old === 'null') delete d.db.rs; else d.db.rs = JSON.parse(old); renderProps(); }); mo.observe($('#modal'), { attributes: true, childList: true, subtree: true }); }   /* closed with ✕ or Esc = Cancel */
-  const done = () => { $('#rsW').dataset.done = '1'; };
-  $('#rsClr').onclick = () => { if (one) { delete rs.f[one]; fill(); prev(); } };
-  $('#rsReset').onclick = () => { if (!confirm('Reset every field-name style and border of this DB Table\'s open records?')) return; for (const k of Object.keys(rs)) delete rs[k]; rs.all = {}; rs.f = {}; rs.bd = {}; done(); closeModal(); delete d.db.rs; saveDb(d).then(renderProps); toast('Field-names style and borders reset.'); };
-  $('#rsCancel').onclick = () => { done(); if (old === 'null') delete d.db.rs; else d.db.rs = JSON.parse(old); closeModal(); renderProps(); };
-  $('#rsOk').onclick = async () => { read(); if (!rs.useDb) delete rs.useDb; if (!Object.keys(rs.all).length) delete rs.all; if (!Object.keys(rs.f).length) delete rs.f; if (!Object.keys(rs.bd).length) delete rs.bd; if (!Object.keys(rs).length) delete d.db.rs; done(); closeModal(); await saveDb(d); renderProps(); toast('Field-names style and borders saved (this DB Table\'s open records).'); };
+  $('#rsFB').onclick = () => { const L = $('#rsFL'); L.style.display = L.style.display === 'none' ? '' : 'none'; };
+  $('#rsFL').querySelectorAll('[data-fall]').forEach(b => { b.onclick = () => { sel = b.dataset.fall === '1' ? fl.map(p => p.id) : []; fill(); }; });
+  { const W = $('#rsW'), mo = new MutationObserver(() => { if ($('#modal').classList.contains('show') && W.isConnected) return; mo.disconnect(); if (old === 'null') delete d.db.rs; else d.db.rs = JSON.parse(old); renderProps(); }); mo.observe($('#modal'), { attributes: true, childList: true, subtree: true }); }   /* closed (Close, ✕, Esc): back to what was last applied */
+  $('#rsClr').onclick = () => { sel.forEach(id => delete rs.f[id]); fill(); prev(); };
+  const keep = async (msg) => { const c = JSON.parse(JSON.stringify(rs)); if (!Object.keys(c.all || {}).length) delete c.all; if (!Object.keys(c.f || {}).length) delete c.f; if (!Object.keys(c.bd || {}).length) delete c.bd;
+    old = Object.keys(c).length ? JSON.stringify(c) : 'null'; await saveDb(d); renderProps(); dirty(); toast(msg); };
+  $('#rsReset').onclick = async () => { if (!confirm('Reset every field-name style and border of this DB Table\'s open records?')) return; for (const k of Object.keys(rs)) delete rs[k]; rs.all = {}; rs.f = {}; rs.bd = {}; $('#rsDb').checked = false; document.querySelectorAll('#rsW [data-o]').forEach(x => { x.checked = false; }); fill(); await keep('Field-names style and borders reset.'); };
+  $('#rsCancel').onclick = () => closeModal();
+  $('#rsOk').onclick = async () => { read(); await keep('Field-names style and borders applied (this DB Table\'s open records). The window stays open: Close when you are done.'); };
 }
 let pEmpOpen = false;
 function renderProps(){
@@ -9848,20 +9880,20 @@ function renderProps(){
   const cAt = !covOn ? -1 : !d.db.coverBefore ? 0 : d.db.coverBefore === '__end' ? act.length : Math.max(0, act.findIndex(p => p.id === d.db.coverBefore));
   host.innerHTML = `<div class="pIn">in <a data-open="${d.id}">${iconHTML(d)} ${esc(titleOf(d))}</a></div>
     <div class="pList${d.db.nameClip ? ' pnClip' : ''}${rsCls(d)}" style="${d.db.thumbW ? `--thW:${d.db.thumbW}px;` : ''}${d.db.nameW ? `--pnW:${d.db.nameW}px;` : ''}${rsListCss(d)}">${act.map((p, i) => `${i === cAt ? covHTML : ''}${rowH(p)}`).join('')}${cAt === act.length ? covHTML : ''}</div>
-    ${emp.length ? `<div class="pEmpty"><a data-act="empTog" class="pEmpT" title="Show or hide this record's empty fields">${pEmpOpen ? '▾' : '▸'} Empty fields (${emp.length})…</a><button class="plain small" data-act="empAlways" title="Always show the empty fields in this DB Table's open records">Always show empty fields</button></div>${pEmpOpen ? `<div class="pList pEmpL">${emp.map(rowH).join('')}</div>` : ''}` : showE ? `<div class="pEmpty"><button class="plain small" data-act="empAlways" title="Hide the empty fields again (they wait under ▸ Empty fields…)">Always hide empty fields</button></div>` : ''}
+    ${emp.length ? `<div class="pEmpty"><a data-act="empTog" class="pEmpT" title="Show or hide this record's empty fields">${pEmpOpen ? '▾' : '▸'} Empty fields (${emp.length})…</a><button class="plain small" data-act="empAlways" title="Always show the empty fields in this DB Table's open records">Always show empty fields</button></div>${pEmpOpen ? `<div class="pList pEmpL${d.db.nameClip ? ' pnClip' : ''}${rsCls(d)}" style="${d.db.thumbW ? `--thW:${d.db.thumbW}px;` : ''}${d.db.nameW ? `--pnW:${d.db.nameW}px;` : ''}${rsListCss(d)}">${emp.map(rowH).join('')}</div>` : ''}` : showE ? `<div class="pEmpty"><button class="plain small" data-act="empAlways" title="Hide the empty fields again (they wait under ▸ Empty fields…)">Always hide empty fields</button></div>` : ''}
     <div class="pSubs"><b>Sub-items (${subs.length}):</b> ${subs.map(s => `<a data-open="${s.id}">${iconHTML(s)} ${esc(titleOf(s))}</a>`).join('')}<a data-act="addSub">＋ Add a sub-item</a></div>
     <div class="pAddF"><a data-act="addField" title="Add a field to this DB Table (like ＋ at the right end of its header row)">＋ Add a field</a></div>
     ${from.length ? `<div class="pSubs"><b>Linked from:</b> ${from.map(x => `<a data-open="${x.id}">${iconHTML(x)} ${esc(titleOf(x))}</a>`).join('')}</div>` : ''}`;
   pListWire(host, d);
-  { const pl = host.querySelector('.pList');   /* W07i (CX-49: 5.1.1) — drag the right edge of the field names: as wide as you like (each DB Table keeps it) */
-    if (pl) { pl.addEventListener('pointerdown', (e) => {
+  host.querySelectorAll('.pList').forEach((pl) => {   /* W07i (CX-49: 5.1.1) — drag the right edge of the field names: as wide as you like (each DB Table keeps it) · W07n (CX-54: 5.3.1) — in ▸ Empty fields too; both lists move together */
+    { pl.addEventListener('pointerdown', (e) => {
       const g = e.target.closest('.pnRz'); if (!g || e.button) return; e.preventDefault(); e.stopPropagation();
       const x0 = e.clientX, w0 = g.parentNode.getBoundingClientRect().width; let W = w0;
-      const mv = (ev) => { W = Math.round(Math.max(60, Math.min(pl.clientWidth - 70, w0 + ev.clientX - x0))); pl.style.setProperty('--pnW', W + 'px'); };
+      const mv = (ev) => { W = Math.round(Math.max(60, Math.min(pl.clientWidth - 70, w0 + ev.clientX - x0))); host.querySelectorAll('.pList').forEach(x => x.style.setProperty('--pnW', W + 'px')); };
       const up = async () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); pRzEat = true; setTimeout(() => { pRzEat = false; }, 0); if (W !== w0) { d.db.nameW = W; await saveDb(d); } };
       addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
     }, true);
-    pl.addEventListener('dblclick', async (e) => { if (!e.target.closest('.pnRz')) return; e.preventDefault(); delete d.db.nameW; await saveDb(d); renderProps(); }); } }
+    pl.addEventListener('dblclick', async (e) => { if (!e.target.closest('.pnRz')) return; e.preventDefault(); delete d.db.nameW; await saveDb(d); renderProps(); }); } });
   host.onclick = async (e) => {
     const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); openPage(o.dataset.open); return; }
     if (pRzEat) { e.preventDefault(); e.stopPropagation(); return; }
@@ -10226,7 +10258,7 @@ function mapGridDialog(grid, d, done, place){
           <option value="inline" ${canInline ? '' : 'disabled'}>↔ Inline: ${place.fromTable ? 'in the text, where the table is' : grid.csv && !curEd ? `in the text of “${esc(titleOf(pg))}”, at its end` : 'in the text, at the cursor'} · default</option>
           <option value="top" ${canHere ? '' : 'disabled'}>⬆ This page, at the top (above the text)</option>
           <option value="bottom" ${canHere ? '' : 'disabled'}>⬇ This page, at the bottom (below the text)</option>
-          <option value="newpg">📄 A new page inside “${esc(titleOf(pg))}” (the DB Table fills that page)</option>${grid.csv ? '<option value="toplvl">🗂 A new page at the top level (side panel)</option>' : ''}</select></label>
+          <option value="newpg">📄 A new page inside “${esc(titleOf(pg))}” (the DB Table fills that page)</option>${grid.csv ? '<option value="toplvl">🗂️ A new page at the top level (side panel)</option>' : ''}</select></label>
         <div class="small muted">${st.where === 'toplvl' ? 'A new page at the top level of the side panel.' : st.where === 'newpg' ? (place.fromTable ? 'The table’s place becomes a link to the new page.' : 'A new page inside this one.') : st.where === 'inline' ? `The database shows inside the text${place.fromTable ? ' in place of the table' : ''}; it is also a page inside this one (side panel). A page can hold any number of these.` : `The page itself holds the database (one per page)${place.fromTable ? '; the table is taken out' : ''}.`}${!canHere ? ' Top and Bottom: this page already holds a database.' : ''}</div></div>` : ''}
       ${d || (pg && (st.where === 'top' || st.where === 'bottom')) ? '' : `<label class="small">Database name<br><input id="mgName" value="${esc(st.name)}" style="width:100%"></label>`}
       <label class="tog small" style="margin:8px 0"><input type="checkbox" id="mgHead" ${st.head ? 'checked' : ''}> The first record is headings (field names)</label>
@@ -10422,7 +10454,7 @@ async function pdfThumb(f){
     return first ? first.toDataURL('image/jpeg', 0.72) : '';
   } finally { doc.destroy(); }
 }
-/* W06t (CX-33: 1.1.1, 1.1.2.1) — a small picture (JPEG data) for a DB Table's 🖼 Thumbnail field: pictures and video frames are shrunk,
+/* W06t (CX-33: 1.1.1, 1.1.2.1) — a small picture (JPEG data) for a DB Table's 👍 Thumbnail field: pictures and video frames are shrunk,
    text files show their first lines, any other file gets a colored card with its type (PDF, DOCX…) and name */
 const TXT_EXT = /\.(txt|md|markdown|csv|tsv|json|xml|html?|css|js|ts|py|log|ini|ya?ml|srt|vtt|rtf)$/i;
 async function makeThumb(f){
@@ -10457,7 +10489,7 @@ async function makeThumb(f){
   x.font = 'bold 44px sans-serif'; x.fillText(ext || 'FILE', W / 2, H / 2 + 8); x.font = '12px sans-serif'; x.fillText((f.name || '').slice(0, 34), W / 2, H - 14);
   return out();
 }
-/* the record's 🖼 Thumbnail field (made if the DB Table has none) gets the picture, when it is still empty */
+/* the record's 👍 Thumbnail field (made if the DB Table has none) gets the picture, when it is still empty */
 async function thumbInto(d, r, f, force){
   if (!isDb(d) || !r || !f) return;
   let P = d.db.props.find(p => p.type === 'image');
@@ -10485,7 +10517,7 @@ async function sharedPicsDialog(sp){
   const thumbs = await Promise.all(files.map(f => makeThumb(f).catch(() => '')));
   modal(`<h3>📥 Save ${what} in Cortex</h3>
     <div class="spPics">${thumbs.map((u, i) => u ? `<img src="${u}" alt="" title="${esc(files[i].name)}">` : '').join('')}</div>
-    <div class="fr"><label for="spTo">Save into</label><select id="spTo" style="flex:1;min-width:160px"><optgroup label="A DB Table (a new record: the files in its Folio, a 🖼 Thumbnail)">${all.filter(isDb).map(p => opt('d:' + p.id, '🗃️ ' + titleOf(p))).join('')}</optgroup><optgroup label="A page (at the end of its text)">${all.map(p => opt('p:' + p.id, iconText(p) + ' ' + titleOf(p))).join('')}</optgroup></select></div>
+    <div class="fr"><label for="spTo">Save into</label><select id="spTo" style="flex:1;min-width:160px"><optgroup label="A DB Table (a new record: the files in its Folio, a 👍 Thumbnail)">${all.filter(isDb).map(p => opt('d:' + p.id, '🗃️ ' + titleOf(p))).join('')}</optgroup><optgroup label="A page (at the end of its text)">${all.map(p => opt('p:' + p.id, iconText(p) + ' ' + titleOf(p))).join('')}</optgroup></select></div>
     <div class="fr"><label for="spName">Name</label><input id="spName" value="${esc(base0)}" placeholder="the file's own name" style="flex:1;min-width:160px" title="Renames the ${files.length > 1 ? 'files (Name, Name (2)…)' : 'file'}; for a DB Table it is also the record's name"></div>
     <div class="fr"><label for="spDesc">Description</label><textarea id="spDesc" rows="2" placeholder="optional · DB Table: its Description field · page: a line under the ${files.length > 1 ? 'files' : 'file'} (🔍 search finds it)" style="flex:1;min-width:160px"></textarea></div>
     <p class="small muted" style="margin:2px 0 0">🖼 Saved into a DB Table, the record's Thumbnail field gets a small picture of the first file (the field is added if the DB Table has none).</p>
@@ -10567,7 +10599,7 @@ async function clipDialog(c0, dbId){
   const HD = '<span class="hd" title="Drag to change the order of these DB Fields (every DB Table)">⠿</span>';
   const notesHTML = (d) => {
     if (!isDb(d)) return '<p class="small muted">A new database “🔗 Online Resources” is made, with the fields NAME, STATUS, PRIO, LINK, THUMBNAIL, DESCRIPTION, TAGS and F/U.</p>';
-    const T = clipTargets(d), add = [!T.link && '🔗 Link', !T.pic && '🖼 Thumbnail'].filter(Boolean);
+    const T = clipTargets(d), add = [!T.link && '🔗 Link', !T.pic && '👍 Thumbnail'].filter(Boolean);
     return `${add.length ? `<p class="small muted" style="margin:4px 0">This database gets new field${add.length > 1 ? 's' : ''}: ${add.join(', ')}.</p>` : ''}${fieldsOf(d).length ? `<label class="tog small" style="margin:6px 0"><input type="checkbox" id="clRem"> Remember these field values as the defaults for “${esc(titleOf(d))}”</label>` : ''}`;
   };
   /* W06z (CX-39: 5.1.1) — Link, Name, Description, Thumbnail and Save into drag too (⠿); one order for every DB Table. Save into starts at the top, in bold */
@@ -11478,7 +11510,7 @@ async function aboutDialog(){
         <li>Favorites: ⋯ → Add to Favorites, or drag a page onto ⭐ Favorites.</li>
         <li>Title: put the cursor in the page title and the toolbar styles the whole title.</li>
         <li>← Back / → Forward (left end of the top bar; DT: Alt+← / Alt+→): the pages you opened, in order, like a web browser. Not Undo.</li></ul></details>
-      <details class="abG"><summary>🗂 Tabs</summary><ul>
+      <details class="abG"><summary>🗂️ Tabs</summary><ul>
         <li>A tab keeps its size when you point at it, so its ✕ stays put; the full title shows in a small card just below the tab. On phones and tablets the tab bar always shows, even with one tab.</li>
         <li>A plain click opens a page in the current tab; Ctrl+click (DT) or a page's ⋯ → Open in new tab opens a new one. Opening a page that is already in a tab goes to that tab. ⚙ Settings → "A page tapped in the side panel opens: In a new tab" makes every side-panel tap open a new tab.</li>
         <li>Drag tabs to reorder them. The open tab has a thick green border.</li>
@@ -11486,7 +11518,7 @@ async function aboutDialog(){
       <details class="abG"><summary>✍ Writing and blocks</summary><ul>
         <li>Move several blocks at once: tick each one (⠿ → ☑ Tick this block; DT: Ctrl+click or Shift+click ⠿). Ticked blocks get a bright green frame and a bar at the bottom (✕ N selected · ↪ Move to page… · 🗑 Delete). Drag any ticked block's ⠿ and they all move, in order. Esc clears the ticks.</li>
         <li>Toggles: click or tap the line down the left of an open toggle's contents (it turns green) to fold or unfold every toggle inside it. DT: Alt+click a toggle's ▸ folds or unfolds it and all inside it.</li>
-        <li>⠿ → 🗂 Open in a new Cortex tab: the block alone in its own tab, as a 🔁 live copy (changes go into its page; the tab is never saved).</li>
+        <li>⠿ → 🗂️ Open in a new Cortex tab: the block alone in its own tab, as a 🔁 live copy (changes go into its page; the tab is never saved).</li>
         <li>Drop a block (or files from your computer) on any toggle's title line, open or folded, at any depth: it goes to the TOP of the toggle, and the toggle gets a bright green frame while you hover.</li>
         <li>Select text for the quick bar (MB: it sits at the bottom of the screen). DT: Ctrl+click a web link to open it in a background tab.</li>
         <li>Blocks: point at a line (DT) or tap in it (MB) for ⠿. DT: click ⠿ for its menu, press and drag ⠿ to move the block. MB: tap ⠿ for its menu; touch and hold ⠿ for ½ second, then slide to move. ＋ adds a line below (Alt+click: above).</li>
@@ -11499,7 +11531,7 @@ async function aboutDialog(){
         <li>🔗 Web links in text: click (or tap) a link for its bubble: ↗ Open, ✎ Edit (its text, web address and a note), Copy, Remove the link. A link's note shows when you point at it.</li></ul></details>
       <details class="abG"><summary>🖼 Pictures, files and photos</summary><ul>
         <li>🏷 Caption: double-click (or right-click) a picture → 🏷 Caption…, or ⠿ → Caption…. It shows under the picture, and 🔍 search finds it.</li>
-        <li>Double-click a picture → 🗂 Open in a new Cortex tab: the picture shows in its own tab and stays where it is. 📄 Turn into a page does move it into a new page.</li>
+        <li>Double-click a picture → 🗂️ Open in a new Cortex tab: the picture shows in its own tab and stays where it is. 📄 Turn into a page does move it into a new page.</li>
         <li>Drag a picture by its frame: it can drop into toggles too, like ⠿.</li>
         <li>Paste or drop any file or picture into a page, or use Text ▾ → 📎 File or image…. ⋯ and ＋ menus: 📷 Take a photo, 🖼 Pictures from this device. Several pictures dropped at once all go in, in order.</li>
         <li>Each picture has a bar: ▸ fold (pictures start folded; this device remembers), ↗ Open, ⤓ Save, 📁 Save in folder…, ✎ Rename, ↔ width (full, ¾, ½, ⅓, ¼), 🗑 Delete (asks first; ↶ Undo brings it back).</li>
@@ -11519,14 +11551,17 @@ async function aboutDialog(){
         <li>‹ Back to the menu: a window opened from a menu can go back to it, at the same level.</li>
         <li>Enter saves most windows; Shift+Enter makes a new line in a formula. Esc closes a window.</li></ul></details>
       <details class="abG"><summary>🗃️ Databases</summary><ul>
+        <li>Aa Field-names style &amp; borders (W07n): "Select fields:" ticks any number of fields at once (☑ All / ☐ None). ✓ Apply keeps your changes and the window stays open; Close, ✕ or Esc put back what you did not apply (a click outside no longer closes it). "Faint divider" is now "Fields divider". A field's own Aa look (DB Table: field header → Aa) now shows on its name in the open record too, as in the DB Table's header. ▸ Empty fields: drag the names' right edge there too.</li>
+        <li>🎨 Color boxes (W07n): every color box in Cortex's windows opens Cortex's own swatch picker (the one in 🎨 Icon tint: swatches, Recent, Custom). The color and ▸ Effects window has a ✕ at its top right.</li>
+        <li>Icons (W07n): 📂 marks a Tab Group (the old flat 🗂 sign was hard to see); 👍 marks a Thumbnail or picture field.</li>
         <li>✕ Tabs (W07m): the last tab closes too (it used to stay, so a lone record tab beside your Tab Groups would not close); with no tab open, a Tab Group, the side panel or ↶ Reopen brings one back. ⚙ Settings → A DB record opens: In a new tab (default) or In the tab you are in. ☰ at the end of a full tab bar is now orange.</li>
         <li>✕ Tabs (W07l): a tab you close goes at once, even while the next page is still loading. Tab menu → ✕ Close tab sits right below Rename. Add to an existing Tab Group shows on every tab (the page stays in its other groups too).</li>
         <li>📌 Pinned Tab Groups (W07l): ▾ group menu → 📌 Pin Tab Group. Pinned tabs and pinned groups sit first and stay in view while the rest of the tab bar scrolls; when the bar is full, ☰ at its end lists every open tab and Tab Group. Menus now have ✕ at the top right.</li>
-        <li>Aa Field-names style &amp; borders (W07l): open a record → ⋯ (RECORD MENU) → Aa Field-names style &amp; borders…: size, Left / Right, color, B I U, highlight for all fields or one field; Underline, Rounded box and Faint divider lines (type, 1–4 px, color). Saved per DB Table; the DB Table itself never changes.</li>
-        <li>🗂 Tab Groups (W07k): a page opens right beside its own group. ▾ → ＋ Add pages to this Tab Group… lists every page A → Z with ticks. A tab in a group: its menu → ⇄ Move/Copy to other Tab Group(s)… (Copy = the page is in both). Side tab bar: drag a page row onto another group to move it there, or onto the bar to take it out. A tab you close while its page is still loading stays closed.</li>
-        <li>🗂 Tab Groups (W07j): a group is a saved list of pages. Tap it = its last-used page opens as an ordinary tab right beside it; closing that tab leaves the group as it is. ▾ lists its pages with ☑ ticks: untick = that page leaves the group and goes to the tab bar. Ungroup = all its pages go back to the tab bar. Every tab (pinned too) has TAB GROUPS in its menu, right above TABS SHOW. Drag: DT press a tab and move it; MB hold it ¼ s, then slide (hold still ⅔ s = its menu). Onto the middle of a tab = a new group; onto the middle of a group = into it.</li>
+        <li>Aa Field-names style &amp; borders (W07l): open a record → ⋯ (RECORD MENU) → Aa Field-names style &amp; borders…: size, Left / Right, color, B I U, highlight for all fields or one field; Underline, Rounded box and Fields divider lines (type, 1–4 px, color). Saved per DB Table; the DB Table itself never changes.</li>
+        <li>📂 Tab Groups (W07k): a page opens right beside its own group. ▾ → ＋ Add pages to this Tab Group… lists every page A → Z with ticks. A tab in a group: its menu → ⇄ Move/Copy to other Tab Group(s)… (Copy = the page is in both). Side tab bar: drag a page row onto another group to move it there, or onto the bar to take it out. A tab you close while its page is still loading stays closed.</li>
+        <li>📂 Tab Groups (W07j): a group is a saved list of pages. Tap it = its last-used page opens as an ordinary tab right beside it; closing that tab leaves the group as it is. ▾ lists its pages with ☑ ticks: untick = that page leaves the group and goes to the tab bar. Ungroup = all its pages go back to the tab bar. Every tab (pinned too) has TAB GROUPS in its menu, right above TABS SHOW. Drag: DT press a tab and move it; MB hold it ¼ s, then slide (hold still ⅔ s = its menu). Onto the middle of a tab = a new group; onto the middle of a group = into it.</li>
         <li>Page titles (W07j): point at (DT) or tap (MB) an icon in a title → ☺ Change this icon, or ✕ to take it out. Open records keep 🔗 ★ ⋯ in view while you scroll.</li>
-        <li>🗂 Tab Groups (W07i): right-click or double-click a tab (MB: tap the tab you are on) → Create a new Tab Group… (tick its tabs; name, color, Bold / Italic / CAPS, color fill, ✨ glow), Add to an existing Tab Group, Remove from Tab Group. DT: drag a tab onto the middle of another tab = a new group (onto a group = add it); onto a tab's left or right half = move it. A group shows as one colored tab: click = the tab you used last in it, ▾ (MB: tap) = all its tabs; groups inside groups open to the side (at most 3 levels of groups). The tab you are on shows beside its group.</li>
+        <li>📂 Tab Groups (W07i): right-click or double-click a tab (MB: tap the tab you are on) → Create a new Tab Group… (tick its tabs; name, color, Bold / Italic / CAPS, color fill, ✨ glow), Add to an existing Tab Group, Remove from Tab Group. DT: drag a tab onto the middle of another tab = a new group (onto a group = add it); onto a tab's left or right half = move it. A group shows as one colored tab: click = the tab you used last in it, ▾ (MB: tap) = all its tabs; groups inside groups open to the side (at most 3 levels of groups). The tab you are on shows beside its group.</li>
         <li>Tab bar position (W07i): tab menu → ⇕ Tab bar position, or ⚙ Settings: Top, Bottom, Left or Right (DT; on phones Left / Right show at the top). Left / Right list groups with their tabs indented (▸ / ▾ folds them). “Show tabs while the side panel is open” can hide them while it is open. Move left / Move right in the tab menu; MB: hold a tab, then slide it (onto the middle of another tab = a group).</li>
         <li>DB Tables (W07i): one name per DB Table (renaming in its own tab or in its page block is the same name); the PAGE OUTLINE follows renames at once. Open records: drag the right edge of the field names to widen them (double-click: back to normal); RECORD MENU → Field names: clip to one line / wrap, and ✎ Edit this field…. Page ⋯ → Add a DB Table to this page…. MB: dragging columns, ⠿ fields and view tabs (hold, then slide) works inside pages.</li>
         <li>Inline-only DB Tables (W07h): every DB Table is a block inside a page, like a toggle list, and a page can hold several. A new DB Table from the APP MENU gets a new page of the same name (rename either one later: they no longer follow each other). Tapping a DB Table in the side panel opens its page, scrolled to it. DB TITLE MENU → ↗ Open in a new tab shows that DB Table alone in its own tab (it stays in its page). Existing full-page DB Tables were placed inside pages of the same name.</li>
@@ -11630,7 +11665,7 @@ async function aboutDialog(){
         <li>Views: ＋ View asks ▦ DB Table or ⊞ Gallery; a view's ⋯ switches it. A view still called "Gallery" or "DB Table" is renamed with it; your own names stay.</li>
         <li>🏁 A checkered corner flag on a record's name: its Folio has content (tap it to open the record).</li>
         <li>🎨 Tint (in every icon window): lays your color over the icon; ✕ None takes it off. An inline DB Table: tap its icon, or ⋯ → Change icon…; its ⋯ also has Duplicate and Move to….</li>
-        <li>Share → Cortex (Android): pictures and any other file. Name renames it, Description goes into the record (or under it on a page), and a DB Table's 🖼 Thumbnail gets a small picture of it.</li>
+        <li>Share → Cortex (Android): pictures and any other file. Name renames it, Description goes into the record (or under it on a page), and a DB Table's 👍 Thumbnail gets a small picture of it.</li>
         <li>✏️ Bulk edit → 📝 Add to each record's Folio. A file's ⋯ holds Save, Save in folder, Rename, Width, Caption and Delete.</li>
         <li>Android: Share → Cortex for pictures and screenshots: pick a page or a DB Table (a new record) and an optional 🏷 caption.</li>
         <li>The table's search box: choose a field or ALL FIELDS. Ticks: choose a tick field and type T or F, or type the field's name, a colon and T or F (e.g. on list:t). The Filters button has a ✕ that clears every filter.</li>
