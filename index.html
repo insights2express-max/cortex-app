@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W09a</title>
+<title>Cortex W10</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1119,6 +1119,26 @@ details.stG[open]{padding-bottom:8px}
 .gF{font-size:calc(12.5px*var(--ui-k,1));padding:1px 10px;overflow-wrap:anywhere}
 .gF:last-child{padding-bottom:8px}
 .gK{color:var(--muted);margin-right:4px}
+/* W10 — audio notes, diagrams, canvas */
+.fbAud{padding:8px 10px 4px}.fbAudT{font-size:calc(13px*var(--ui-k,1));margin-bottom:4px}.fbAud audio{width:100%;height:40px;display:block}
+#recBtn.on{background:var(--green);border-radius:6px}#sideHead{gap:1px}#sideHead button.plain{min-width:34px;padding:0 2px}
+#recBar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:88;display:none;align-items:center;gap:10px;background:var(--panel);color:var(--ink);border:2px solid #d93025;border-radius:999px;padding:6px 14px;box-shadow:var(--shadow);width:max-content;max-width:calc(100vw - 16px);white-space:nowrap}#recBar.show{display:flex}#recBar button{min-height:34px}#recS{background:var(--green);color:#000;font-weight:700}
+#recT{min-width:44px;font-variant-numeric:tabular-nums}.recDot{width:12px;height:12px;border-radius:50%;background:#d93025;animation:recB 1.2s infinite}#recBar.paused .recDot{animation:none;opacity:.3}@keyframes recB{50%{opacity:.25}}.recLv{width:54px;height:8px;border-radius:4px;background:var(--hover);overflow:hidden}.recLv i{display:block;height:100%;width:0;background:var(--green)}
+body:has(#recBar.show) #toast{bottom:84px}
+.dgBlock,.cvEm{border:1px solid var(--line);border-radius:8px;margin:.5em 0;background:var(--panel);overflow:hidden}.dgBlock.ProseMirror-selectednode,.cvEm.ProseMirror-selectednode{outline:2px solid var(--accent)}
+.dgBar{display:flex;align-items:center;gap:6px;padding:4px 8px;border-bottom:1px solid var(--line);font-size:calc(13px*var(--ui-k,1));user-select:none}.dgK{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dgBar button{min-height:28px;padding:2px 8px}
+.dgPic{padding:10px;overflow:auto;text-align:center}.dgPic svg{max-width:100%;height:auto;max-height:70vh}.dgPic pre{text-align:left;white-space:pre-wrap}.dgBig{overflow:auto;max-height:74vh;text-align:center}.dgBig svg{width:100%!important;max-width:none!important;height:auto;max-height:72vh}
+.dgTop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.dgEd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.dgEd textarea{width:100%;font-family:Consolas,monospace;font-size:15px;white-space:pre;overflow:auto}.dgEd .dgPic{border:1px solid var(--line);border-radius:8px;min-height:160px;max-height:52vh}.dgTx{display:flex;gap:6px;margin-bottom:6px}@media (max-width:700px){.dgEd{grid-template-columns:minmax(0,1fr)}.dgEd textarea{height:30vh}}
+.cvEm canvas{display:block;width:100%;height:240px;cursor:pointer}
+#cvHost{outline:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);margin:8px 0 14px;display:flex;flex-direction:column}
+#cbP{display:block;margin-top:8px}
+.cvTb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);flex:none}.cvTb button{min-width:34px;min-height:34px;padding:2px 7px}.cvTb button.on{background:var(--green);color:#000;font-weight:700}.cvTb .sep{width:1px;height:22px;background:var(--line);margin:0 3px}.cvOp{min-height:46px;box-sizing:border-box}.cvTb button:disabled{opacity:.35;cursor:default}
+#cbG{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 12px}#cbG .cbSn{align-self:center}#cbG .f select{width:100%}
+.cvSw{display:inline-flex;align-items:center;gap:6px}.cvSw i{width:20px;height:20px;border-radius:5px;border:1px solid var(--muted);display:inline-block}.cvSw i.none{background:linear-gradient(135deg,transparent 46%,#d93025 46% 54%,transparent 54%)!important}.cvRg{display:inline-flex;align-items:center;gap:6px;font-size:calc(13px*var(--ui-k,1))}.cvRg input{width:110px}.cvRg b{min-width:22px}
+.cvStage{position:relative;height:68vh;min-height:320px;overflow:hidden;background:#fff}.cvStage canvas{position:absolute;inset:0;touch-action:none;display:block}.cvTa{position:absolute;box-sizing:border-box;border:2px dashed #1a9e3f;border-radius:4px;resize:none;overflow:hidden;outline:none;margin:0;min-height:0;white-space:pre-wrap;overflow-wrap:break-word}
+@media (max-width:820px){.cvTb{gap:3px;padding:4px 5px}.cvTb .sep{display:none}.cvTb button{min-width:33px;padding:2px 5px}.cvStage{height:60vh}#cvHost{margin:8px -16px 14px -26px}.cvRg input{width:90px}}
+body.cvFull #cvHost{position:fixed;inset:0;z-index:65;margin:0;border:0;border-radius:0;height:100dvh}body.cvFull .cvStage{flex:1;height:auto;min-height:0}
+.cbK{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.cbK label{flex:1 1 180px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}.cbK label:has(:checked){background:var(--green);color:#000}.cbK label:has(:checked) .muted{color:#000}.cbK span{display:block}.cbR{display:flex;gap:6px}.cbSn{display:block;margin:6px 0}
 /* W09 — ▥ Board, 📅 Calendar, [[ list */
 .cvTop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 2px 4px}.cvTop label{font-size:calc(12px*var(--ui-k,1));font-weight:700;display:flex;align-items:center;gap:6px}.cvTop button.on{background:var(--green);color:#000;font-weight:700}.cvTop button.dropOn{outline:3px solid var(--green)}
 .cvNav{display:inline-flex;gap:4px}.cvNav [data-calpick]{font-weight:700;min-width:150px}.cvNone{padding:18px 6px;text-align:center}
@@ -1267,9 +1287,10 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W09a</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W10</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
+      <button id="recBtn" class="plain" title="🎙 Record an audio note (it goes into today's daily note)">🎙</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
       <button id="sidePin" class="plain" title="📌 Lock the side panel open (it stays open after you open a page)">📌</button>
       <button id="sideHide" class="plain" title="Hide the side panel">«</button>
@@ -1335,6 +1356,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
         <div id="propsHost" style="display:none"></div>
         <div id="dbOnlyBar"></div>
         <div id="dbHost" style="display:none"></div>
+        <div id="cvHost" style="display:none"></div>
         <div id="focusBar"></div>
         <div id="editorHost"><div id="boot">Starting Cortex… (the first start needs internet)</div></div>
         <div class="pageFoot">
@@ -1416,7 +1438,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W09a'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W10'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -2265,14 +2287,16 @@ async function fillFileBlock(dom, a, getPos, ed){
   const bar = `<div class="fbBar">${img ? `<button data-a="fold" class="fbFold${shut ? '' : ' open'}" title="${shut ? 'Show the picture' : 'Fold the picture away'}">${shut ? '▸' : '▾'}</button>` : ''}<span class="fbIc">${fileEmoji(a)}</span><span class="fbName">${esc(a.name)} <small>· ${fmtSize(a.size || 0)}</small></span>`
     + `<button data-a="open" title="Open in a new tab">↗ Open</button><button data-a="more" class="fbMoreB" title="More: save, save in a folder, rename, width, caption, delete…">⋯</button><span class="fbMore"><button data-a="save" title="Save a copy to this device (Downloads)">⤓ Save</button><button data-a="saveAs" title="Save in a folder you choose">📁 Save in folder…</button><button data-a="ren" title="Rename">✎ Rename</button>${img ? `<button data-a="size" title="Picture width">↔ ${esc((IMG_W.find(x => x[0] === w) || IMG_W[0])[1])}</button>` : ''}<button data-a="del" class="fbDel" title="Delete from this page">🗑 Delete</button></span></div>`;   /* W06t (CX-33 add. 1.6.1) — one record: ▸, the name, ↗ Open and ⋯ (the other buttons are in ⋯) */
   const capH = a.cap ? `<div class="fbCap" title="Caption (double-click the picture → 🏷 Caption… to change it)">${esc(a.cap)}</div>` : '';
-  dom.innerHTML = (img ? bar + `<img alt="${esc(a.cap || a.name)}" class="fbImg" draggable="false"${w ? ` style="width:${w}%"` : ''}>` : bar) + capH;
+  const aud = /^audio\//.test(a.mime) ? `<div class="fbAud">${a.at || a.dur ? `<div class="fbAudT">🎙 ${a.at ? esc(stampOf(a.at)) : ''}${a.dur ? `${a.at ? ' · ' : ''}<b>${durTxt(a.dur)}</b>` : ''}</div>` : ''}<audio controls preload="metadata"></audio></div>` : '';   /* W10 — audio plays right in the page */
+  dom.innerHTML = aud ? aud + bar + capH : (img ? bar + `<img alt="${esc(a.cap || a.name)}" class="fbImg" draggable="false"${w ? ` style="width:${w}%"` : ''}>` : bar) + capH;
   const url = await fileUrl(a.fid);
   if (!url) dom.querySelector('.fbName').insertAdjacentHTML('beforeend', ' <b style="color:var(--warn)">· not on this device (open a backup that has it)</b>');
   else if (img) dom.querySelector('img').src = url;
+  else if (aud) audSrc(dom.querySelector('audio'), url);
   const E = () => ed || editor, P = () => { const p = typeof getPos === 'function' ? getPos() : null; return typeof p === 'number' ? p : null; };
   const setA = (k, v) => { const e = E(), p = P(); if (!e || p == null) return; const n = e.state.doc.nodeAt(p); if (!n) return; e.view.dispatch(e.state.tr.setNodeMarkup(p, undefined, { ...n.attrs, [k]: v })); };
   dom.onclick = async (e) => {
-    const b = e.target.closest('button');
+    const b = e.target.closest('button'); if (e.target.closest('audio')) return;
     if (!b) { if (isTouch && !document.body.classList.contains('pageLocked') && E() === editor) { bhEl = dom; showHandle(dom); } return; }   /* MB: a tap shows ⠿ (block menu, move) */
     e.preventDefault(); e.stopPropagation();
     const k = b.dataset.a, locked = () => { if (document.body.classList.contains('pageLocked')) { toast('🔒 This page is locked. Tap 🔒 at the top right to unlock it.'); return true; } return false; };
@@ -2292,7 +2316,7 @@ async function fillFileBlock(dom, a, getPos, ed){
     if (k === 'size') { openMenu(b, IMG_W.map(([v, l]) => [l, () => setA('w', v || null), v === w]), 'Picture width'); return; }
     if (k === 'del') { if (!confirm(`Delete “${a.name}” from this page?\n\n↶ Undo (Ctrl+Z) brings it back.`)) return; const e2 = E(), p = P(), n = p != null && e2.state.doc.nodeAt(p); if (n) { e2.chain().deleteRange({ from: p, to: p + n.nodeSize }).run(); hideHandle(); toast('Deleted. ↶ Undo brings it back.'); } }
   };
-  dom.ondblclick = (e) => { if (e.target.closest('button')) return; e.preventDefault(); fileMenu(dom, a, e.clientX, e.clientY); };   /* W06p (CX-27: 6.2.1) */
+  dom.ondblclick = (e) => { if (e.target.closest('button,audio')) return; e.preventDefault(); fileMenu(dom, a, e.clientX, e.clientY); };   /* W06p (CX-27: 6.2.1) */
   if (!dom.dataset.ctxOn) { dom.dataset.ctxOn = '1';
     dom.addEventListener('contextmenu', (e) => {
       if (e.target.closest('button')) return;
@@ -2323,12 +2347,12 @@ const FileBlock = TNode.create({
   name: 'fileBlock', group: 'block', atom: true, selectable: true, draggable: true,
   addAttributes(){
     const at = (k, def, num) => ({ default: def, parseHTML: el => { const v = el.getAttribute('data-' + k); return num ? +v || 0 : v; }, renderHTML: a => ({ ['data-' + k]: a[k] }) });
-    return { fid: at('fid', null), name: at('name', 'file'), size: at('size', 0, true), mime: at('mime', ''), w: at('w', null, true), cap: at('cap', null) };   /* w = picture width in % (W06o) · cap = caption (W06q, CX-28: 13.2) */
+    return { at: at('at', null, true), dur: at('dur', null, true), fid: at('fid', null), name: at('name', 'file'),   /* W10: at, dur = when an audio note was recorded and its length (s) */ size: at('size', 0, true), mime: at('mime', ''), w: at('w', null, true), cap: at('cap', null) };   /* w = picture width in % (W06o) · cap = caption (W06q, CX-28: 13.2) */
   },
   parseHTML(){ return [{ tag: 'div[data-type="file"]' }]; },
   renderHTML({ HTMLAttributes }){ return ['div', { 'data-type': 'file', ...HTMLAttributes }]; },
   renderText({ node }){ return '📎 ' + node.attrs.name; },
-  addNodeView(){ return ({ node, getPos, editor: ed }) => { const dom = document.createElement('div'); dom.className = 'fileBlock'; dom.contentEditable = 'false'; fillFileBlock(dom, node.attrs, getPos, ed); return { dom, ignoreMutation: () => true, stopEvent: (e) => !!(e.target && e.target.closest && e.target.closest('button')) }; }; }
+  addNodeView(){ return ({ node, getPos, editor: ed }) => { const dom = document.createElement('div'); dom.className = 'fileBlock'; dom.contentEditable = 'false'; fillFileBlock(dom, node.attrs, getPos, ed); return { dom, ignoreMutation: () => true, stopEvent: (e) => !!(e.target && e.target.closest && e.target.closest('button,audio')) }; }; }
 });
 /* ---------- linked blocks (CX-10: 2.1.1): paste a "Copy link to block" link → a live copy of that block.
    It edits like any block; each change goes back to the source block, so every copy and the source stay the same.
@@ -2350,7 +2374,7 @@ async function withPageDoc(pid, fn, write){
       const html = ed.getHTML();
       p.links = [...new Set([...html.matchAll(/href="#page:([a-z0-9]+)"/g), ...html.matchAll(/data-lp="([a-z0-9]+)"/g)].map(m => m[1]))];
       p.files = [...new Set([...html.matchAll(/data-fid="([a-z0-9]+)"/g)].map(m => m[1]))]; p.ltext = linkText(html);
-      p.text = ed.getText({ blockSeparator: '\n' }).slice(0, 50000); p.updated = Date.now(); p.eby = me();
+      p.text = ed.getText({ blockSeparator: '\n' }).slice(0, 50000); p.updated = Date.now(); p.eby = me(); cvMeta(p, yd);
       await db.putDoc(pid, Y.encodeStateAsUpdate(yd)); await savePages([p], 1);
     }
     return out;
@@ -2689,7 +2713,7 @@ function refreshLinkedHere(){ clearTimeout(lnkT); lnkT = setTimeout(() => { for 
 /* ---------- block times (CX-8: 5.4): every block keeps an id, when it was made and last edited, and by whom ----------
    bid = id · bc = created (0 = before W04) · bcb = created by · bu = last edited · be = edited by. Blocks from before W04
    get an id the first time they are edited. Edit times are refreshed at most once a minute per block. */
-const META_TYPES = ['paragraph', 'heading', 'listItem', 'taskItem', 'blockquote', 'codeBlock', 'details', 'table', 'fileBlock', 'linkedBlock', 'dbEmbed', 'breadcrumb', 'horizontalRule'];
+const META_TYPES = ['paragraph', 'heading', 'listItem', 'taskItem', 'blockquote', 'codeBlock', 'details', 'table', 'fileBlock', 'diagram', 'cvEmbed', 'linkedBlock', 'dbEmbed', 'breadcrumb', 'horizontalRule'];
 const metaKey = new PluginKey('cxBlockMeta');
 const numAttr = (k) => ({ default: null, keepOnSplit: false, parseHTML: el => el.hasAttribute('data-' + k) ? +el.getAttribute('data-' + k) || 0 : null, renderHTML: a => a[k] != null ? { ['data-' + k]: a[k] } : {} });
 const strAttr = (k) => ({ default: null, keepOnSplit: false, parseHTML: el => el.getAttribute('data-' + k), renderHTML: a => a[k] ? { ['data-' + k]: a[k] } : {} });
@@ -2818,7 +2842,7 @@ function cxExtensions(mini){
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
     Subscript, Superscript,
     Placeholder.configure({ placeholder: mini ? '' : () => ((pages.get(currentId) || {}).rowOf ? 'Add Folio content here…' : 'Add content here…') }),   /* W06u (CX-34: C1) — a record's Folio says so */
-    RepeatBlock, BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, LinkNote, FileBlock, LinkedBlock, DbEmbed, CxIcon, LinkEnd, EmbedWatch, BlkSel, BlockMeta
+    RepeatBlock, BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, LinkNote, FileBlock, LinkedBlock, DbEmbed, Diagram, CvEmbed, CxIcon, LinkEnd, EmbedWatch, BlkSel, BlockMeta
   ];
 }
 function makeEditor(el, ydoc){
@@ -2879,7 +2903,7 @@ async function flushSave(){
   const html = editor.getHTML();
   p.links = [...new Set([...html.matchAll(/href="#page:([a-z0-9]+)"/g), ...html.matchAll(/data-lp="([a-z0-9]+)"/g)].map(m => m[1]))];
   p.files = [...new Set([...html.matchAll(/data-fid="([a-z0-9]+)"/g)].map(m => m[1]))]; p.ltext = linkText(html);
-  p.text = editor.getText({ blockSeparator: '\n' }).slice(0, 50000);
+  p.text = editor.getText({ blockSeparator: '\n' }).slice(0, 50000); cvMeta(p, ydoc);   /* W10 — a canvas counts its board's texts, pictures and page cards */
   p.updated = Date.now(); p.eby = me();
   histNote([p]);   /* W06t — a new page name is one ↶ step (typing merges) */
   await db.putDoc(p.id, Y.encodeStateAsUpdate(ydoc));
@@ -2894,6 +2918,7 @@ async function openPage(id, seedHtml, o = {}){
   { const p0 = pages.get(id); if (!seedHtml && live(p0) && isDb(p0) && !p0.rowOf && !p0.tmp) { const h = await dbRoute(p0, o); if (h) return openPage(h.id, null, { ...o, goDb: p0.id }); } }   /* W07h — a DB Table opens in its page */
   if (opening) { openQ = [id, seedHtml, o]; return; } opening = true; hitClear();
   try {
+    cvLeave();   /* W10 — a text being typed on a canvas is kept */
     if (saveTimer) await flushSave();
     const p = pages.get(id); if (!live(p)) return;
     if (editor) { editor.destroy(); editor = null; }
@@ -2925,7 +2950,7 @@ async function openPage(id, seedHtml, o = {}){
     showView('pageView');
     tabsOnOpen(id, o);
     renderTree(); renderCrumbs(); renderFoot(); syncToolbar();
-    renderProps(); renderAllDbs(); renderPageBar(); applyLock();
+    renderProps(); renderAllDbs(); renderPageBar(); applyLock(); cvOpen(p);
     setTimeout(renderCommentMarks, 120);
     fitTitle();
     db.putMeta('lastPage', id);
@@ -3642,6 +3667,7 @@ async function duplicatePage(id, empty, o = {}){   /* empty = without content (C
   if (src.rowOf) { const c = await dupRow(pages.get(src.rowOf), src, empty); if (id === currentId && c) await openPage(c.id, null, { newTab: true }); return; }
   const into = o.into !== undefined, par = into ? (o.into || null) : src.parentId;
   const copy = { ...makePage(par, titleOf(src) + ' (copy)'), icon: src.icon, icons: src.icons ? [...src.icons] : null, style: { ...(src.style || {}) }, text: empty ? '' : src.text, links: empty ? [] : [...(src.links || [])], files: empty ? [] : src.files };
+  if (src.canvas) copy.canvas = 1;
   if (src.db) copy.db = JSON.parse(JSON.stringify(src.db));   /* a copied database keeps its fields and views; with content, its records too (CX-16: 1.4.1.1) */
   const sib = kids(par).filter(s => s.id !== copy.id);
   const at = into ? sib.length - 1 : sib.findIndex(s => s.id === id);
@@ -5040,6 +5066,7 @@ function applyLock(){
   if (editor && !editor.isDestroyed) editor.setEditable(!on && !document.body.classList.contains('present') && !(p && p.blk));
   $('#pageTitle').readOnly = on || !!(p && p.tmp); $('#pageTitle').title = p && p.tmp ? 'This tab shows one block or picture: its name cannot be changed here' : ''; document.body.classList.toggle('pageLocked', on); if (on) hideHandle();
   for (const v of linkedViews) if (v.ed && !v.ed.isDestroyed) v.ed.setEditable(!on);
+  if (cv) { cvEditEnd(); if (on) cv.sel.clear(); cvBar(); cvDraw(); }   /* W10 — a locked canvas: look only */
 }
 async function toggleLock(id){
   const p = pages.get(id); if (!p) return; p.locked = !p.locked; if (!p.locked) delete p.locked;
@@ -5173,7 +5200,7 @@ async function appendToPage(pid, content){
     const html = ed.getHTML();
     p.links = [...new Set([...html.matchAll(/href="#page:([a-z0-9]+)"/g)].map(m => m[1]))];
     p.files = [...new Set([...html.matchAll(/data-fid="([a-z0-9]+)"/g)].map(m => m[1]))]; p.ltext = linkText(html);
-    p.text = ed.getText({ blockSeparator: '\n' }).slice(0, 50000); p.updated = Date.now(); p.eby = me();
+    p.text = ed.getText({ blockSeparator: '\n' }).slice(0, 50000); p.updated = Date.now(); p.eby = me(); cvMeta(p, yd);
     await db.putDoc(pid, Y.encodeStateAsUpdate(yd)); await savePages([p], 20);
     return true;
   } finally { ed.destroy(); yd.destroy(); host.remove(); }
@@ -5323,6 +5350,9 @@ $('#moreBtn').onclick = (e) => {
     { t: settings.olOpen ? 'Page outline: shown (tap to hide)' : 'Page outline (in the side panel)', ic: '☰', k: 'outline', cur: !!settings.olOpen, fn: () => olToggle() },   /* W07g (CX-47: C5.5) */
     { h: 'New' },   /* CX-12: 4.4.1 — moved up: it was below the fold */
     { t: 'New database from a table (paste)…', ic: '📋', fn: () => { const c = pages.get(currentId), par = c && live(c) && !c.rowOf ? c.id : null; pasteGridDialog('🗃️ New database from a table', (g) => mapGridDialog(g, null, (res) => newDbFromGrid(res, par), par ? { id: par } : null)); } },
+    { t: 'New Canvas… (white board or grid board)', ic: '🎨', k: 'canvas', fn: () => canvasDialog(null) },   /* W10 */
+    { t: 'Record an audio note (into today\'s daily note)', ic: '🎙', k: 'rec', fn: () => recStart() },
+    { t: 'Add audio recordings from this device… (each into its day\'s note)', ic: '🎵', k: 'recIn', fn: () => recImport() },
     { t: 'New database (top level)', ic: '🗃️', fn: () => addDatabase(null) },
     { t: 'Import a Notion export… (folder: the database + its pages)', ic: '⤒', k: 'nxNew', fn: () => { const c = pages.get(currentId); notionFolderImport(c && live(c) && !c.rowOf ? c.id : null); } },   /* W06z (CX-39: 2.1.1.1) */
     { t: 'Import a CSV as a database… (choose its fields)', ic: '⤒', k: 'Import a CSV as a database…', fn: () => { const c = pages.get(currentId); csvParent = c && live(c) && !c.rowOf ? c.id : null; csvInto = null; $('#csvFile').click(); } },
@@ -5510,6 +5540,7 @@ const PAGE_TYPES = [['page', '📄 Page (inside this page)', () => turnIntoPage(
 /* every Turn into item, in the order chosen in ⚙ Settings → Turn into menu (CX-12 add. 2.1); hidden ones left out */
 const TURN_ALL = () => [...TYPES.map(([k, l]) => ({ k, l, g: 'text', fn: () => setBlock(k) })), ...PAGE_TYPES.map(([k, l, fn]) => ({ k, l, g: 'page', fn })),
   { k: 'table', l: '▦ Table', g: 'other', fn: insertTableHere },   /* CX-12 add. 2.3 */
+  { k: 'diagram', l: '📊 Diagram… (flowchart, mind map, org chart…)', g: 'other', fn: () => diagramHere() }, { k: 'canvas', l: '🎨 Canvas… (white board or grid board)', g: 'other', fn: () => canvasHere() }, { k: 'audio', l: '🎙 Audio note (into today\'s daily note)', g: 'other', fn: () => recStart() },   /* W10 */
   { k: 'crumb', l: '⤷ Breadcrumb (page path)', g: 'other', fn: () => setBlock('crumb') }, { k: 'file', l: '📎 File or image…', g: 'other', fn: pickFiles }, { k: 'icon', l: '☺ Icon at the cursor… (several, 🎨 tints, ⇲ size)', g: 'other', fn: () => blockIcons(null, false, true) },   /* W06w (CX-36: P2) */ { k: 'photo', l: '📷 Take a photo', g: 'other', fn: () => takePhoto() }, { k: 'pics', l: '🖼 Pictures from this device…', g: 'other', fn: () => pickPics() }];
 /* an empty line becomes the table; a line with text keeps it and gets the table below */
 function insertTableHere(){
@@ -5879,7 +5910,7 @@ function moveBlock(dir){
   editor.view.dispatch(tr); caretInto(to + 1);
 }
 /* ---------- the block menu (CX-8: 5.2): search box, Turn into ›, Color ›, page actions, links, comments, "Last edited" ---------- */
-const BLOCK_KIND = { listItem: 'List item', taskItem: 'To-do item', paragraph: 'Text', heading: 'Heading', details: 'Toggle', table: 'Table', fileBlock: 'File', breadcrumb: 'Breadcrumb', blockquote: 'Quote', codeBlock: 'Code', horizontalRule: 'Line' };
+const BLOCK_KIND = { diagram: 'Diagram', cvEmbed: 'Canvas', listItem: 'List item', taskItem: 'To-do item', paragraph: 'Text', heading: 'Heading', details: 'Toggle', table: 'Table', fileBlock: 'File', breadcrumb: 'Breadcrumb', blockquote: 'Quote', codeBlock: 'Code', horizontalRule: 'Line' };
 const BLOCK_COLORS = [['Gray', '#787774'], ['Brown', '#9f6b53'], ['Orange', '#d9730d'], ['Yellow', '#cb912f'], ['Green', '#448361'], ['Blue', '#337ea9'], ['Purple', '#9065b0'], ['Pink', '#c14c8a'], ['Red', '#d44c47']];
 const BLOCK_BGS = [['Gray', '#f1f1ef'], ['Brown', '#f4eeee'], ['Orange', '#fbecdd'], ['Yellow', '#fbf3db'], ['Green', '#edf3ec'], ['Blue', '#e7f3f8'], ['Purple', '#f6f3f9'], ['Pink', '#faf1f5'], ['Red', '#fdebec']];
 const words = (t) => (String(t || '').match(/\S+/g) || []).length;
@@ -7218,11 +7249,17 @@ async function restoreBackup(mode, list, docs, data, t01){
   if (target) await openPage(target); else await addFirstPage();
   toast(msg, 6000);
 }
+/* W10 — after Sync joined two versions of a page, its files and links are read from the joined page: a picture, recording or page card added on the other device keeps counting as used */
+async function docFiles(pid){
+  const p = pages.get(pid), u = p && await db.doc(pid); if (!u) return; const d = new Y.Doc(); Y.applyUpdate(d, u); const s = d.getXmlFragment('default').toString(), k0 = JSON.stringify([p.files, p.links]);
+  p.files = [...new Set([...(p.files || []), ...[...s.matchAll(/\sfid="([a-z0-9]+)"/g)].map(m => m[1])])]; p.links = [...new Set([...(p.links || []), ...[...s.matchAll(/href="#page:([a-z0-9]+)"/g)].map(m => m[1])])]; p.ltext = linkText(s); cvMeta(p, d); d.destroy();
+  if (k0 !== JSON.stringify([p.files, p.links])) await db.putPage(p);
+}
 async function fillTextFromDoc(p){
   const u = await db.doc(p.id); if (!u) return;
   const d = new Y.Doc(); Y.applyUpdate(d, u);
   p.text = d.getXmlFragment('default').toString().replace(/<\/(paragraph|heading|listItem|taskItem|blockquote|codeBlock|tableCell|tableHeader|detailsSummary)>/g, '\n').replace(/<[^>]+>/g, '').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim().slice(0, 50000);
-  p.ltext = linkText(d.getXmlFragment('default').toString()); d.destroy(); await db.putPage(p);
+  p.ltext = linkText(d.getXmlFragment('default').toString()); cvMeta(p, d); d.destroy(); await db.putPage(p);
 }
 async function renderBackupAge(){
   const t = await db.meta('lastBackup'), el = $('#backupAge');
@@ -7272,6 +7309,10 @@ async function exportPage(){
     const { out } = dbList(p, v);
     box.insertAdjacentHTML('afterbegin', `<p class="fileNote">View: ${esc(v.name)} · ${out.filter(o => !o.dim).length} records</p><table><thead><tr>${cols.map(c => `<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>${out.map(o => `<tr>${cols.map(c => c.type === 'title' ? `<td style="padding-left:${8 + o.depth * 18}px"><b>${esc(iconText(o.r) + ' ' + titleOf(o.r))}</b></td>` : `<td>${esc(valText(c, (o.r.props || {})[c.id]))}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
   }
+  /* W10 — diagrams and canvases go in as pictures */
+  for (const el of [...box.querySelectorAll('div[data-type="diagram"]')]) { const s = await dgSvg({ kind: el.dataset.kind, dir: el.dataset.dir, src: el.dataset.src }, true).catch(() => ''); el.innerHTML = s || `<pre>${esc(el.dataset.src || '')}</pre>`; }
+  for (const el of [...box.querySelectorAll('div[data-type="cvEmbed"]')]) { const s = await cvPng(el.dataset.cv); el.innerHTML = `<p class="fileNote">🎨 ${esc(titleOf(pages.get(el.dataset.cv)))}</p>${s ? `<img src="${s}" alt="Canvas" style="max-width:100%">` : ''}`; }
+  if (p.canvas) { const s = await cvPng(p.id); if (s) box.insertAdjacentHTML('afterbegin', `<p><img src="${s}" alt="Canvas" style="max-width:100%"></p>`); }
   box.querySelectorAll('div[data-type="breadcrumb"]').forEach(d => { d.className = 'crumbBlock'; d.innerHTML = '⤷ ' + [...ancestors(p.id), p].map(a => esc(iconText(a) + ' ' + titleOf(a))).join(' › '); });
   const startMode = isDarkNow() ? 'dark' : 'light';
   const html = `<!DOCTYPE html><html lang="en" data-theme="${startMode}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(titleOf(p))}</title>
@@ -11745,6 +11786,7 @@ async function syncOnce(cfg){
     }
   }
   if (gotPages.length) { await idb('pages', 'readwrite', s => { gotPages.forEach(p => s.put(p)); }); gotPages.forEach(p => pages.set(p.id, p)); }
+  for (const path of merge) if (path.startsWith('cx/d/')) await docFiles(path.slice(5, -5)).catch(err => console.warn(err));
   if (openTextChanged.v) await flushSave();
   if (goneFiles.length) { const used = usedFiles(); for (const [path, id] of goneFiles) if (used.has(id)) up.push(path); else await db.delFile(id); }   /* W08b — a file still in use here is never deleted by another device (one still on W08–W08a drops the files of 📎 fields): it goes back up */
   /* 4 · send this device's changes (one commit) */
@@ -11886,19 +11928,553 @@ document.addEventListener('keydown', (e) => {
 }, true);
 /* W07g (CX-47: C5.3) — 📅 Today's daily note: a page named with today's date inside the page "Journal" (made the first time); the newest day is at the top */
 async function dailyNote(){
-  const iso = todayIso(), t = `${iso} · ${new Date().toLocaleDateString('en-US', { weekday: 'long' })}`;
+  const [p, made, j] = await dayPage(new Date());
+  await openPage(p.id); closeSidebar();
+  if (made) toast(`📅 Today's note is ready (in “${titleOf(j)}”).`, 3000);
+}
+/* W10 — the Journal page of any day (made when missing, in its place by date) → [page, just made?, Journal] */
+async function dayPage(d0){
+  const iso = isoDate(d0), t = `${iso} · ${d0.toLocaleDateString('en-US', { weekday: 'long' })}`;
   let j = pages.get(settings.journalId), ch = [];
   if (!live(j) || j.rowOf || isDb(j)) {
     j = kids(null).find(p => !isDb(p) && (p.title || '').trim() === 'Journal');
-    if (!j) { j = makePage(null, 'Journal'); j.icon = '📅'; ch.push(j); }
+    if (!j && live(pages.get('cxjournal'))) j = pages.get('cxjournal');
+    if (!j) { j = makePage(null, 'Journal'); j.icon = '📅'; if (!pages.has('cxjournal')) j.id = 'cxjournal'; ch.push(j); }   /* W10 — the same address on every device, so two devices make one Journal and one note per day, and Sync joins what each wrote */
     settings.journalId = j.id; saveSettings();
   }
   const sib = kids(j.id); let p = sib.find(x => (x.title || '').startsWith(iso));
-  if (!p) { p = makePage(j.id, t); p.icon = '🗓️'; p.order = sib.length ? sib[0].order - 1 : 0; ch.push(p); if (!j.open) { j.open = true; ch.push(j); } }
-  if (ch.length) await savePages(ch);
-  await openPage(p.id); closeSidebar();
-  if (ch.includes(p)) toast(`📅 Today's note is ready (in “${titleOf(j)}”).`, 3000);
+  if (!p) {
+    p = makePage(j.id, t); { const k = 'cxday' + iso.replace(/-/g, ''); if (!pages.has(k)) p.id = k; } p.icon = '🗓️'; p.order = sib.length ? sib[0].order - 1 : 0; ch.push(p); if (!j.open) { j.open = true; ch.push(j); }
+    const at = sib.findIndex(x => /^\d{4}-\d\d-\d\d/.test(x.title || '') && x.title.slice(0, 10) < iso), k = at < 0 ? sib.length : at;   /* an older day goes in its place; the newest stays at the top */
+    if (sib.length && !(k === 0)) { const L = sib.slice(); L.splice(k, 0, p); L.forEach((x, i) => { if (x.order !== i) { x.order = i; if (!ch.includes(x)) ch.push(x); } }); }
+  }
+  const made = ch.includes(p); if (ch.length) { await savePages(ch); renderTree(); }
+  return [p, made, j];
 }
+/* ================= W10 (C5.11, C5.10, audio notes) ================= */
+/* ---------- 🎙 Audio notes (CX-61: AP 2.1.3): one tap records; ⏹ files the recording into the daily note of the day it was made, under
+   "🎙 Audio notes", sorted by time, with its date, time and length. Add audio recordings… does the same for files you already have ---------- */
+const durTxt = (s) => { s = Math.max(0, Math.round(+s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, z = (n) => String(n).padStart(2, '0'); return h ? `${h}:${z(m)}:${z(s % 60)}` : `${m}:${z(s % 60)}`; };
+const durName = (s) => { s = Math.max(1, Math.round(+s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return [h ? h + 'h' : '', m ? m + 'm' : '', s % 60 || (!h && !m) ? (s % 60) + 's' : ''].filter(Boolean).join(' '); };
+/* browser recordings often lack their length: jumping to the end once makes the player find it */
+function audSrc(el, url){
+  if (!el) return; el.src = url;
+  el.addEventListener('loadedmetadata', () => { if (el.duration !== Infinity) return; const back = () => { el.removeEventListener('timeupdate', back); el.currentTime = 0; }; el.addEventListener('timeupdate', back); el.currentTime = 1e7; }, { once: true });
+}
+let rec = null;
+const REC_MIME = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+async function recStart(){
+  if (rec) { toast('🎙 Already recording. ⏹ Save ends it.'); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { toast('This browser can’t record audio here.', 6000); return; }
+  rec = { wait: true }; let st;
+  try { st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch (e) { rec = null; toast(e && e.name === 'NotFoundError' ? '🎙 No microphone was found on this device.' : '🎙 The browser blocked the microphone. Tap the 🔒 or ⓘ left of the web address → Permissions → Microphone → Allow, then try again.', 10000); return; }
+  const mt = REC_MIME.find(m => MediaRecorder.isTypeSupported(m)) || '';
+  const R = rec = { st, at: Date.now(), ms: 0, t0: Date.now(), chunks: [], drop: false, mime: (mt || 'audio/webm').split(';')[0] };
+  try { R.mr = new MediaRecorder(st, { ...(mt ? { mimeType: mt } : {}), audioBitsPerSecond: 64000 }); } catch (e) { st.getTracks().forEach(t => t.stop()); rec = null; toast('⚠ Could not record: ' + e.message, 6000); return; }
+  R.mr.ondataavailable = (e) => { if (e.data && e.data.size) R.chunks.push(e.data); };
+  R.mr.onstop = () => recDone(R).catch(err => toast('⚠ The recording was not saved: ' + err.message, 8000));
+  st.getAudioTracks()[0].addEventListener('ended', () => { if (rec === R && R.mr.state !== 'inactive') R.mr.stop(); });   /* the microphone was taken away: keep what there is */
+  R.mr.start(1000);
+  try { R.lock = await navigator.wakeLock.request('screen'); } catch {}   /* the screen stays on while recording */
+  try { R.ac = new AudioContext(); R.an = R.ac.createAnalyser(); R.an.fftSize = 256; R.ac.createMediaStreamSource(st).connect(R.an); } catch {}
+  let b = $('#recBar'); if (!b) { b = document.createElement('div'); b.id = 'recBar'; b.setAttribute('role', 'toolbar'); b.setAttribute('aria-label', 'Audio recording'); document.body.appendChild(b); }
+  b.innerHTML = '<span class="recDot"></span><b id="recT">0:00</b><span class="recLv"><i id="recL"></i></span><button id="recP" title="Pause">⏸</button><button id="recS" title="Stop and save into the daily note">⏹ Save</button><button id="recX" title="Throw this recording away">✕</button>';
+  b.classList.add('show'); $('#recBtn').classList.add('on');
+  $('#recP').onclick = () => { if (R.mr.state === 'recording') { R.mr.pause(); R.ms += Date.now() - R.t0; R.t0 = 0; } else { R.mr.resume(); R.t0 = Date.now(); } const p = !R.t0; b.classList.toggle('paused', p); $('#recP').textContent = p ? '⏺' : '⏸'; $('#recP').title = p ? 'Go on recording' : 'Pause'; };
+  $('#recS').onclick = () => { if (R.mr.state !== 'inactive') R.mr.stop(); };
+  $('#recX').onclick = () => { if (!confirm(`Throw away this recording (${durTxt(recMs(R) / 1000)})?`)) return; R.drop = true; if (R.mr.state !== 'inactive') R.mr.stop(); };
+  let n = 0; const buf = R.an && new Uint8Array(R.an.fftSize);
+  R.iv = setInterval(() => {
+    $('#recT').textContent = durTxt(recMs(R) / 1000);
+    if (buf) { R.an.getByteTimeDomainData(buf); let mx = 0; for (const v of buf) mx = Math.max(mx, Math.abs(v - 128)); $('#recL').style.width = (R.t0 ? Math.min(100, mx * 1.6) : 0) + '%'; }
+    if (++n % 50 === 0 && R.chunks.length) db.putMeta('rec', { blob: new Blob(R.chunks, { type: R.mime }), at: R.at, dur: recMs(R) / 1000, mime: R.mime }).catch(() => {});   /* every 10 s: safe if the browser closes */
+  }, 200);
+}
+const recMs = (R) => R.ms + (R.t0 ? Date.now() - R.t0 : 0);
+async function recDone(R){
+  clearInterval(R.iv); const dur = recMs(R) / 1000; if (rec === R) rec = null;
+  R.st.getTracks().forEach(t => t.stop()); try { R.lock && R.lock.release(); } catch {} try { R.ac && R.ac.close(); } catch {}
+  $('#recBar').classList.remove('show', 'paused'); $('#recBtn').classList.remove('on');
+  if (R.drop) { await db.delMeta('rec'); toast('Recording thrown away.'); return; }
+  const blob = new Blob(R.chunks, { type: R.mime }); if (!blob.size) { toast('Nothing was recorded.'); return; }
+  await db.putMeta('rec', { blob, at: R.at, dur, mime: R.mime }).catch(() => {});   /* kept until it is safely in its page */
+  const p = await audioSave({ blob, mime: R.mime, at: R.at, dur }); await db.delMeta('rec'); recToast(`🎙 ${durTxt(dur)} saved in “${titleOf(p)}”.`, p.id);
+}
+function recToast(m, id){ toast(m, 8000); if (currentId === id && $('#pageView').classList.contains('show')) return; const b = document.createElement('button'); b.className = 'tUndo'; b.textContent = '↗ Open'; b.onclick = () => { $('#toast').classList.remove('show'); openPage(id); }; $('#toast').append(' ', b); }
+/* stores one recording and puts its block in its day's note */
+async function audioSave({ blob, mime, at, dur, name }){
+  const d = new Date(at), z = (n) => String(n).padStart(2, '0'), ext = /mp4|m4a|aac/.test(mime) ? 'm4a' : /ogg/.test(mime) ? 'ogg' : /mpeg|mp3/.test(mime) ? 'mp3' : /wav/.test(mime) ? 'wav' : 'webm';
+  const nm = name || `Audio ${isoDate(d)} ${z(d.getHours())}-${z(d.getMinutes())}-${z(d.getSeconds())} (${durName(dur)}).${ext}`, fid = newId();
+  await db.putFile({ id: fid, name: nm, mime, size: blob.size, added: Date.now(), blob });
+  const [p] = await dayPage(d), node = { type: 'fileBlock', attrs: { fid, name: nm, size: blob.size, mime, at, dur: dur ? Math.max(1, Math.round(dur)) : null } };
+  const put = (ed) => {
+    const doc = ed.state.doc; let pos = null, on = false, off = 0;
+    for (let i = 0; i < doc.childCount; i++) {
+      const n = doc.child(i), end = off + n.nodeSize;
+      if (!on) { if (n.type.name === 'heading' && /Audio notes/i.test(n.textContent)) { on = true; pos = end; } }
+      else if (n.type.name === 'fileBlock' && /^audio\//.test(n.attrs.mime || '')) { if ((+n.attrs.at || 0) <= at) pos = end; else break; }
+      else if (!(n.type.name === 'paragraph' && !n.content.size)) break;
+      off = end;
+    }
+    if (pos != null) ed.commands.insertContentAt(pos, node);
+    else { const last = doc.lastChild, e = last && last.type.name === 'paragraph' && !last.content.size ? doc.content.size - last.nodeSize : doc.content.size; ed.commands.insertContentAt(e, [{ type: 'heading', attrs: { level: 3 }, content: [{ type: 'text', text: '🎙 Audio notes' }] }, node]); }
+    return true;
+  };
+  await editPage(p.id, put); if (p.id === currentId) await flushSave();
+  return p;
+}
+const audioLen = (blob) => new Promise(res => { const a = new Audio(), u = URL.createObjectURL(blob), done = (v) => { URL.revokeObjectURL(u); res(isFinite(v) && v > 0 && v < 1e6 ? v : null); }; a.preload = 'metadata'; a.onerror = () => done(0); a.onloadedmetadata = () => { if (a.duration !== Infinity) { done(a.duration); return; } a.ontimeupdate = () => { a.ontimeupdate = null; done(a.duration); }; a.currentTime = 1e7; }; setTimeout(() => done(0), 8000); a.src = u; });
+/* a recorder's file name often holds its date and time (e.g. 20261223_140510); else the file's own date is used */
+function audioWhen(f){
+  const m = /(20\d\d)[-_. ]?(0[1-9]|1[0-2])[-_. ]?(0[1-9]|[12]\d|3[01])(?:\D{1,4}([01]\d|2[0-3])[-_.:h ]?([0-5]\d)(?:[-_.:m ]?([0-5]\d))?)?/.exec(f.name || ''), lm = f.lastModified || Date.now();
+  if (!m) return lm; const d = new Date(lm), same = isoDate(d) === `${m[1]}-${m[2]}-${m[3]}`;
+  return m[4] ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)).getTime() : same ? lm : new Date(+m[1], m[2] - 1, +m[3], 12).getTime();
+}
+function recImport(){
+  pickFilesFor(async (files) => {
+    const L = files.filter(f => /^audio\//.test(f.type) || /\.(m4a|mp3|wav|ogg|opus|webm|aac|amr|3gp|flac)$/i.test(f.name)); if (!L.length) { toast('No audio files were picked.'); return; }
+    const days = new Set(); let last = null;
+    for (const f of L) { const mime = /^audio\//.test(f.type) ? f.type : 'audio/' + ({ m4a: 'mp4', mp3: 'mpeg' }[(/\.(\w+)$/.exec(f.name) || [])[1]?.toLowerCase()] || (/\.(\w+)$/.exec(f.name) || [])[1]?.toLowerCase()); last = await audioSave({ blob: f, mime, at: audioWhen(f), dur: await audioLen(f), name: f.name }); days.add(last.id); }
+    recToast(`🎵 ${L.length} recording${L.length > 1 ? 's' : ''} filed into ${days.size > 1 ? days.size + ' daily notes' : `“${titleOf(last)}”`}.`, days.size > 1 ? settings.journalId : last.id);
+  });
+}
+/* a recording that was running when Cortex closed */
+async function recRescue(){ try { const r = await db.meta('rec'); if (!r || !r.blob || !r.blob.size) return; const p = await audioSave(r); await db.delMeta('rec'); recToast(`🎙 A recording that was cut off (${durTxt(r.dur)}) was saved in “${titleOf(p)}”.`, p.id); } catch (e) { console.warn(e); } }
+$('#recBtn').onclick = () => recStart();
+addEventListener('beforeunload', (e) => { if (rec && rec.mr) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- 📊 Diagram blocks (CX-61: AP 2.1.1): plain lines become a diagram (Mermaid 11, MIT). Saved as text in the page; the drawing is made on each device ---------- */
+const DG_K = [
+  ['flow', 'FLOWCHART', 'One step per line, in order. A line that ends with ? is a decision: put its answers under it, indented, as “Yes: next step”. Indent more lines under an answer to go on from there.', 'Wake up\nIs it raining?\n  Yes: Take an umbrella\n  No: Wear sunglasses\nLeave the house'],
+  ['mind', 'Mind map', 'The first line is the middle. Indent lines to make branches.', 'Trip to Japan\n  Food\n    Ramen\n    Sushi\n  Places\n    Kyoto\n    Tokyo\n  Budget'],
+  ['org', 'Org chart / tree', 'The top line first; indent the people or parts below it.', 'Director\n  Sales\n    North\n    South\n  Production\n  Finance'],
+  ['time', 'Timeline', 'One date per line, then a colon and what happened. Separate several with commas.', '2024: Idea\n2025: First version, First users\n2026: Cortex W10'],
+  ['pie', 'Pie chart', 'One slice per line: name, colon, number.', 'Food: 45\nTransport: 20\nFun: 15\nSavings: 20'],
+  ['seq', 'Who does what (sequence)', 'One message per line: From > To: message', 'Me > Shop: Order\nShop > Me: Receipt\nShop > Courier: Parcel\nCourier > Me: Delivery'],
+  ['code', 'Mermaid code (advanced)', 'For people who know Mermaid, or for code that an AI wrote for you.', 'gantt\n  title Garden project\n  dateFormat YYYY-MM-DD\n  Plan :a, 2026-01-05, 5d\n  Dig :b, after a, 4d\n  Plant :after b, 3d']
+];
+const dgKind = (k) => DG_K.find(x => x[0] === k) || DG_K[0];
+let mmP = null, dgN = 0; const dgCache = new Map();
+function mermaidLib(){
+  return mmP || (mmP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js'; s.crossOrigin = 'anonymous'; s.onload = () => res(window.mermaid); s.onerror = () => { mmP = null; s.remove(); rej(new Error('The diagram drawer needs the internet the first time. After that it works offline.')); }; document.head.appendChild(s); }));
+}
+function dgCode({ kind, dir, src }){
+  if (kind === 'code') return String(src || '');
+  const q = (s) => '"' + String(s).replace(/#/g, '#35;').replace(/"/g, '#quot;').replace(/</g, '#lt;').replace(/>/g, '#gt;').replace(/`/g, '#96;') + '"';
+  const root = { kids: [], d: -1 }, st = [root];
+  for (const ln of String(src || '').split('\n')) { if (!ln.trim()) continue; const d = ln.replace(/\t/g, '  ').search(/\S/), n = { t: ln.trim().replace(/^[-•*]\s+/, ''), kids: [], d }; while (st.length > 1 && st[st.length - 1].d >= d) st.pop(); st[st.length - 1].kids.push(n); st.push(n); }
+  if (!root.kids.length) return ''; let i = 0; const out = [], split = (t) => { const m = /^([^:]*):\s*(.*)$/.exec(t); return m ? [m[1].trim(), m[2].trim()] : [t, '']; };
+  if (kind === 'flow') {
+    const node = (t) => { const id = 'n' + i++, ask = /\?$/.test(t); out.push(`  ${id}${ask ? '{' : '['}${q(t)}${ask ? '}' : ']'}`); return id; };
+    const run = (list, ends) => {
+      for (const n of list) {
+        const id = node(n.t); ends.forEach(([e, lb]) => out.push(`  ${e} -->${lb ? `|${q(lb)}|` : ''} ${id}`));
+        if (!/\?$/.test(n.t)) { ends = run(n.kids, [[id, '']]); continue; }
+        ends = []; for (const k of n.kids) { const [lb, tx] = split(k.t); if (tx) { const c = node(tx); out.push(`  ${id} -->|${q(lb)}| ${c}`); ends.push(...run(k.kids, [[c, '']])); } else ends.push(...(k.kids.length ? run(k.kids, [[id, lb]]) : [[id, lb]])); }
+        if (n.kids.length < 2) ends.push([id, n.kids.length ? 'No' : '']);
+      }
+      return ends;
+    };
+    const open = run(root.kids, []).filter(e => e[1]); if (open.length) { const id = 'n' + i++; out.push(`  ${id}(["End"])`); open.forEach(([e, lb]) => out.push(`  ${e} -->|${q(lb)}| ${id}`)); }   /* an answer that leads nowhere goes to End */
+    return `flowchart ${dir === 'LR' ? 'LR' : 'TD'}\n` + out.join('\n');
+  }
+  if (kind === 'org') { const walk = (n, par) => { const id = 'n' + i++; out.push(`  ${id}(${q(n.t)})`); if (par) out.push(`  ${par} --> ${id}`); n.kids.forEach(k => walk(k, id)); }; root.kids.forEach(n => walk(n)); return `flowchart ${dir === 'LR' ? 'LR' : 'TD'}\n` + out.join('\n'); }
+  if (kind === 'mind') { const top = root.kids.length === 1 ? root.kids[0] : { t: root.kids[0].t, kids: [...root.kids[0].kids, ...root.kids.slice(1)] }; const walk = (n, l) => { out.push('  '.repeat(l) + 'n' + i++ + (l === 1 ? `((${q(n.t)}))` : `[${q(n.t)}]`)); n.kids.forEach(k => walk(k, l + 1)); }; walk(top, 1); return 'mindmap\n' + out.join('\n'); }
+  const flat = String(src || '').split('\n').map(s => s.trim()).filter(Boolean), nc = (s) => s.replace(/:/g, '∶').replace(/[;#]/g, ' ');
+  if (kind === 'time') return 'timeline\n' + flat.map(s => { const m = /^(.*?):\s(.*)$/.exec(s) || /^([^:]*):(.*)$/.exec(s); return m ? `  ${nc(m[1])} : ${m[2].split(',').map(x => nc(x.trim())).filter(Boolean).join(' : ')}` : '  ' + nc(s); }).join('\n');
+  if (kind === 'pie') return 'pie showData\n' + flat.map(s => { const m = /^(.*):\s*([^:]*)$/.exec(s), n = m ? parseFloat(m[2].replace(/[^\d.]/g, '')) : NaN; return m && n > 0 ? `  "${m[1].trim().replace(/"/g, "'")}" : ${n}` : ''; }).filter(Boolean).join('\n');
+  if (kind === 'seq') { const who = new Map(), w = (t) => { if (!who.has(t)) who.set(t, 'p' + who.size); return who.get(t); }, L = flat.map(s => { const m = /^(.*?)\s*(?:->|>|→)\s*([^:]*?)(?::\s*(.*))?$/.exec(s); return m && m[1] && m[2] ? `  ${w(m[1])}->>${w(m[2])}: ${nc(m[3] || ' ') || ' '}` : ''; }).filter(Boolean); return L.length ? 'sequenceDiagram\n' + [...who].map(([t, k]) => `  participant ${k} as ${nc(t)}`).join('\n') + '\n' + L.join('\n') : ''; }
+  return '';
+}
+const DG_DARK = { git0: '#3f4654', gitBranchLabel0: '#ffffff', ...Object.fromEntries(['#2f6f4f', '#2b5c8a', '#8a4b2b', '#6a4a8c', '#7a6420', '#24707a', '#8a2f55', '#4a5a2a', '#4a4f8c', '#7a3a3a', '#2f6a6a', '#5a5a5a'].flatMap((c, i) => [['cScale' + i, c], ['cScaleLabel' + i, '#ffffff'], ['cScaleInv' + i, '#9aa4b2']])) };
+async function dgSvg(a, light){   /* light: for files and paper */
+  const code = dgCode(a); if (!code.trim()) return ''; const dark = !light && isDarkNow(), key = (dark ? 'd' : 'l') + code; if (dgCache.has(key)) return dgCache.get(key);
+  const mm = await mermaidLib(); mm.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'default', themeVariables: dark ? DG_DARK : {}, suppressErrorRendering: true });
+  const { svg } = await mm.render('cxdg' + (++dgN) + 'x' + newId(), code); if (dgCache.size > 80) dgCache.clear(); dgCache.set(key, svg); return svg;
+}
+const dgErr = (e) => String((e && e.message) || e).split('\n')[0].slice(0, 160);
+async function fillDiagram(dom, a, getPos, ed){
+  dom.innerHTML = `<div class="dgBar"><span class="dgK">📊 ${esc(dgKind(a.kind)[1])}</span><button data-g="edit" title="Change this diagram">✎ Edit</button><button data-g="big" title="See it large">⛶</button><button data-g="save" title="Save as a picture (SVG)">⤓</button></div><div class="dgPic"><span class="muted small">Drawing…</span></div>${a.cap ? `<div class="fbCap">${esc(a.cap)}</div>` : ''}`;
+  const pic = dom.querySelector('.dgPic'); let svg = '';
+  try { svg = await dgSvg(a); pic.innerHTML = svg || '<span class="muted small">This diagram is empty. ✎ Edit fills it.</span>'; } catch (e) { pic.innerHTML = `<div class="small" style="color:var(--warn)">⚠ ${esc(dgErr(e))}</div><pre>${esc(a.src || '')}</pre>`; }
+  dom.onclick = (e) => { const b = e.target.closest('[data-g]'); if (!b) return; e.preventDefault(); const k = b.dataset.g;
+    if (k === 'edit') { if (lockedNow()) return; diagramDialog(a, (n) => { const E = ed || editor, p = typeof getPos === 'function' ? getPos() : null, x = p != null && E.state.doc.nodeAt(p); if (x && x.type.name === 'diagram') E.view.dispatch(E.state.tr.setNodeMarkup(p, undefined, { ...x.attrs, ...n })); }); }
+    if (k === 'big' && svg) modal(`<h3>📊 ${esc(dgKind(a.kind)[1])}</h3><div class="dgBig">${svg}</div><div class="btns"><button id="dgC">Close</button></div>`, true), $('#dgC').onclick = closeModal;
+    if (k === 'save' && svg) dgSvg(a, true).then(s => { const u = URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' })), l = document.createElement('a'); l.href = u; l.download = 'Diagram.svg'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('⤓ The diagram was saved as a picture (Downloads).'); }); };
+}
+const Diagram = TNode.create({
+  name: 'diagram', group: 'block', atom: true, selectable: true, draggable: true,
+  addAttributes(){ const at = (k, d) => ({ default: d, parseHTML: el => el.getAttribute('data-' + k), renderHTML: a => ({ ['data-' + k]: a[k] }) }); return { kind: at('kind', 'flow'), dir: at('dir', 'TD'), src: at('src', ''), cap: at('cap', null) }; },
+  parseHTML(){ return [{ tag: 'div[data-type="diagram"]' }]; },
+  renderHTML({ HTMLAttributes }){ return ['div', { 'data-type': 'diagram', ...HTMLAttributes }]; },
+  renderText({ node }){ return '📊 ' + (node.attrs.src || ''); },
+  addNodeView(){ return ({ node, getPos, editor: ed }) => { const dom = document.createElement('div'); dom.className = 'dgBlock'; dom.contentEditable = 'false'; if (!ed.options.element?.dataset?.headless) fillDiagram(dom, node.attrs, getPos, ed); return { dom, ignoreMutation: () => true, stopEvent: (e) => !!(e.target && e.target.closest && e.target.closest('button')) }; }; }
+});
+function diagramHere(){ if (!ready() || lockedNow()) return; const at = editor.state.selection.from, pid = currentId; diagramDialog(null, (a) => { if (currentId === pid && editor) insertBlockAt(Math.min(at, editor.state.doc.content.size), { type: 'diagram', attrs: a }); }); }
+function diagramDialog(a, save){
+  const S = { kind: 'flow', dir: 'TD', src: dgKind('flow')[3], ...(a ? { kind: a.kind, dir: a.dir || 'TD', src: a.src || '' } : {}) }; let own = !!a;
+  modal(`<h3>📊 Diagram</h3><div class="dgTop" data-stay><label>KIND <select id="dgKind">${DG_K.map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select></label><label id="dgDirL">DIRECTION <select id="dgDir"><option value="TD">TOP → BOTTOM</option><option value="LR">Left → right</option></select></label><button id="dgEx" title="Fill the box with an example of this kind">Example</button></div>
+    <p class="small muted" id="dgHint" style="margin:6px 0"></p>
+    <div class="dgEd"><div><div class="dgTx"><button id="dgIn" title="Indent the line (Tab)">⇥ Indent</button><button id="dgOut" title="Outdent the line (Shift+Tab)">⇤ Outdent</button></div><textarea id="dgSrc" rows="11" spellcheck="false"></textarea></div><div class="dgPic" id="dgPv"></div></div>
+    <div class="btns"><button id="dgNo">Cancel</button><button id="dgOk" class="primary">${a ? 'Save' : 'Insert'}</button></div>`, true);
+  const ta = $('#dgSrc'), pv = $('#dgPv'); $('#dgKind').value = S.kind; $('#dgDir').value = S.dir; ta.value = S.src; let t = 0, n = 0;
+  const draw = async () => { const me = ++n; S.src = ta.value; try { const s = await dgSvg(S); if (me === n && pv.isConnected) pv.innerHTML = s || '<span class="muted small">Type some lines to see the diagram.</span>'; } catch (e) { if (me === n && pv.isConnected) pv.innerHTML = `<div class="small" style="color:var(--warn)">⚠ ${esc(dgErr(e))}</div>`; } };
+  const hint = () => { $('#dgHint').textContent = dgKind(S.kind)[2]; $('#dgDirL').style.display = S.kind === 'flow' || S.kind === 'org' ? '' : 'none'; };
+  const shift = (out) => { const v = ta.value, a0 = v.lastIndexOf('\n', ta.selectionStart - 1) + 1; let z = v.indexOf('\n', ta.selectionEnd); if (z < 0) z = v.length; const nw = v.slice(a0, z).split('\n').map(l => out ? l.replace(/^ {1,2}/, '') : '  ' + l).join('\n'); const c = ta.selectionStart; ta.setRangeText(nw, a0, z, 'end'); if (!v.slice(a0, z).includes('\n')) ta.selectionStart = ta.selectionEnd = Math.max(a0, c + (nw.length - (z - a0))); ta.focus(); own = true; clearTimeout(t); t = setTimeout(draw, 250); };
+  ta.oninput = () => { own = true; clearTimeout(t); t = setTimeout(draw, 350); };
+  ta.onkeydown = (e) => { if (e.key === 'Tab') { e.preventDefault(); shift(e.shiftKey); } else if (e.key === 'Enter' && !e.isComposing) { const v = ta.value, s = v.lastIndexOf('\n', ta.selectionStart - 1) + 1, ind = /^ */.exec(v.slice(s))[0]; if (ind) { e.preventDefault(); ta.setRangeText('\n' + ind, ta.selectionStart, ta.selectionEnd, 'end'); ta.oninput(); } } };
+  $('#dgIn').onclick = () => shift(false); $('#dgOut').onclick = () => shift(true);
+  $('#dgKind').onchange = (e) => { S.kind = e.target.value; if (!own || !ta.value.trim()) ta.value = dgKind(S.kind)[3]; hint(); draw(); };   /* your own lines stay when you try another kind */
+  $('#dgDir').onchange = (e) => { S.dir = e.target.value; draw(); };
+  $('#dgEx').onclick = () => { if (own && ta.value.trim() && !confirm('Replace your lines with the example?')) return; ta.value = dgKind(S.kind)[3]; own = false; draw(); };
+  $('#dgNo').onclick = closeModal; $('#dgOk').onclick = () => { closeModal(); save({ kind: S.kind, dir: S.dir, src: ta.value.replace(/\s+$/, '') }); };
+  hint(); draw();
+}
+$('#themeBtn').addEventListener('click', () => setTimeout(() => { document.querySelectorAll('#editorHost .dgBlock').forEach(d => { const p = editor && blockPosOf(d), n = p != null && editor.state.doc.nodeAt(p); if (n && n.type.name === 'diagram') fillDiagram(d, n.attrs, () => blockPosOf(d), editor); }); }, 60));
+
+/* ---------- 🎨 Canvas (CX-61: AP 2.1.2): a page with an endless board on top (a: white board · b: grid board) and its normal text below.
+   Each thing on the board is one entry of the page's own document (map "cxcv"; the board's settings: map "cxcvs"), so Sync merges boards thing by thing.
+   In another page a canvas shows as a picture block (cvEmbed). ---------- */
+const CV_T = [['sel', '⬚', 'Select, move, resize (V)'], ['pan', '✋', 'Move the board (H, or hold Space)'], ['pen', '✏️', 'Pen (P)'], ['mark', '🖊️', 'Marker: thick (M)'], ['hl', '🖍️', 'Highlighter: see-through (K)'], ['er', '🧽', 'Eraser (E)'],
+  ['line', '╱', 'Line (L)'], ['arrow', '➜', 'Arrow (A): start or end it on a shape, note or card and it stays attached'], ['rect', '▭', 'Rectangle (R)'], ['oval', '◯', 'Oval (O)'], ['dia', '◇', 'Diamond (D)'], ['text', 'T', 'Text (T)'], ['note', '🗒️', 'Sticky note (N)'], ['img', '🖼️', 'Picture'], ['page', '📄', 'Page card: a link to a Cortex page']];
+const CV_KEY = { v: 'sel', h: 'pan', p: 'pen', m: 'mark', k: 'hl', e: 'er', l: 'line', a: 'arrow', r: 'rect', o: 'oval', d: 'dia', t: 'text', n: 'note' };
+const CV_OPT = { pen: { c: '#111111', s: 3 }, mark: { c: '#cc0000', s: 12 }, hl: { c: '#ffff00', s: 24 }, er: { s: 24, part: 1 }, line: { c: '#111111', s: 3, d: 0 }, arrow: { c: '#111111', s: 3, d: 0 }, rect: { c: '#111111', f: '', s: 3, d: 0 }, oval: { c: '#111111', f: '', s: 3, d: 0 }, dia: { c: '#111111', f: '', s: 3, d: 0 }, text: { c: '#111111', f: '', fs: 22 }, note: { c: '#111111', f: '#fff2cc', fs: 18 } };
+const CV_SET = { bt: 'white', bg: '#ffffff', gs: 25, gw: 1, gc: '#cfd8e3', gd: 'lines', gm: 0, snap: 0 };
+const cvInk = (t) => t === 'pen' || t === 'mark' || t === 'hl', cvLn = (t) => t === 'line' || t === 'arrow', cvBox = (t) => !cvInk(t) && !cvLn(t), cvShape = (t) => t === 'rect' || t === 'oval' || t === 'dia';
+const cvLight = (c) => { const m = /^#(..)(..)(..)/.exec(c || '#ffffff'); return !m || (parseInt(m[1], 16) * 3 + parseInt(m[2], 16) * 6 + parseInt(m[3], 16)) / 10 > 128; };
+const cvSort = (a, b) => (a.z || 0) - (b.z || 0) || (a.id < b.id ? -1 : 1);
+const cvRead = (yd) => ({ list: [...yd.getMap('cxcv').values()].filter(x => x && x.id && x.t).sort(cvSort), set: { ...CV_SET, ...Object.fromEntries(yd.getMap('cxcvs').entries()) } });
+/* what search, the Graph and the file list need to know about a board */
+function cvMeta(p, yd){
+  if (!p.canvas) return; const { list } = cvRead(yd), tx = list.map(x => x.tx).filter(Boolean).join('\n');
+  p.files = [...new Set([...(p.files || []), ...list.map(x => x.fid).filter(Boolean)])]; p.links = [...new Set([...(p.links || []), ...list.map(x => x.pid).filter(Boolean)])];
+  if (tx) p.ltext = ((p.ltext ? p.ltext + '\n' : '') + '🎨 ' + tx).slice(0, 20000);
+}
+/* --- geometry --- */
+function cvEdge(r, tx, ty){   /* where a line from the middle of r toward (tx, ty) leaves r */
+  const cx = r.x + r.w / 2, cy = r.y + r.h / 2, dx = tx - cx, dy = ty - cy, a = r.w / 2 || 1, b = r.h / 2 || 1; if (!dx && !dy) return [cx, cy];
+  const k = r.t === 'oval' ? 1 / Math.hypot(dx / a, dy / b) : r.t === 'dia' ? 1 / (Math.abs(dx) / a + Math.abs(dy) / b) : Math.min(a / (Math.abs(dx) || 1e-9), b / (Math.abs(dy) || 1e-9)); return k >= 1 ? [tx, ty] : [cx + dx * k, cy + dy * k];
+}
+function cvEnds(it, get){
+  let [x1, y1, x2, y2] = it.p; const A = it.a && get(it.a), B = it.b && get(it.b), mid = (r) => [r.x + r.w / 2, r.y + r.h / 2];
+  const ta = B ? mid(B) : [x2, y2], tb = A ? mid(A) : [x1, y1]; if (A) [x1, y1] = cvEdge(A, ta[0], ta[1]); if (B) [x2, y2] = cvEdge(B, tb[0], tb[1]); return [x1, y1, x2, y2];
+}
+function cvBB(it, get){
+  if (cvBox(it.t)) return [it.x, it.y, it.x + it.w, it.y + it.h];
+  const p = cvLn(it.t) ? cvEnds(it, get) : it.p; let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (let i = 0; i < p.length; i += 2) { a = Math.min(a, p[i]); b = Math.min(b, p[i + 1]); c = Math.max(c, p[i]); d = Math.max(d, p[i + 1]); } const h = (it.s || 2) / 2 + (it.t === 'arrow' ? 6 : 0); return [a - h, b - h, c + h, d + h];
+}
+const cvUnion = (L) => L.reduce((u, r) => [Math.min(u[0], r[0]), Math.min(u[1], r[1]), Math.max(u[2], r[2]), Math.max(u[3], r[3])], [1e9, 1e9, -1e9, -1e9]);
+const cvSeg = (px, py, a, b, c, d) => { const L = (c - a) ** 2 + (d - b) ** 2, t = L ? Math.max(0, Math.min(1, ((px - a) * (c - a) + (py - b) * (d - b)) / L)) : 0; return Math.hypot(px - a - t * (c - a), py - b - t * (d - b)); };
+function cvHit(it, px, py, tol, get){
+  if (!cvBox(it.t)) { const p = cvLn(it.t) ? cvEnds(it, get) : it.p, r = (it.s || 2) / 2 + tol; if (p.length === 2) return Math.hypot(px - p[0], py - p[1]) <= r; for (let i = 0; i + 3 < p.length; i += 2) if (cvSeg(px, py, p[i], p[i + 1], p[i + 2], p[i + 3]) <= r) return true; return false; }
+  if (px < it.x - tol || py < it.y - tol || px > it.x + it.w + tol || py > it.y + it.h + tol) return false; if (!cvShape(it.t) || it.f || it.tx) return true;
+  const cx = it.x + it.w / 2, cy = it.y + it.h / 2, m = tol + (it.s || 2), nx = Math.abs(px - cx), ny = Math.abs(py - cy), a = it.w / 2, b = it.h / 2;   /* an empty shape is picked at its edge, so things inside it stay reachable */
+  if (it.t === 'rect') return nx > a - m || ny > b - m; const v = it.t === 'oval' ? Math.hypot(nx / a, ny / b) : nx / a + ny / b; return v > 1 - m / Math.min(a, b) && v < 1 + m / Math.min(a, b);
+}
+/* --- drawing (the same for the board, the picture block and ⤓ Picture) --- */
+const cvPaths = new WeakMap(), cvLines = new WeakMap(), cvPics = new Map(), CV_FONT = '"Segoe UI", system-ui, sans-serif', CV_LH = 1.3, CV_PAD = 10;
+function cvPath(it){
+  let P = cvPaths.get(it); if (P) return P; P = new Path2D(); const p = it.p; P.moveTo(p[0], p[1]);
+  if (p.length < 4) P.lineTo(p[0] + .01, p[1]); else { for (let i = 2; i + 3 < p.length; i += 2) P.quadraticCurveTo(p[i], p[i + 1], (p[i] + p[i + 2]) / 2, (p[i + 1] + p[i + 3]) / 2); P.lineTo(p[p.length - 2], p[p.length - 1]); }
+  cvPaths.set(it, P); return P;
+}
+function cvWrap(x, it, w){
+  const hit = cvLines.get(it); if (hit) return hit; x.font = `${it.fs || 18}px ${CV_FONT}`; const out = [];
+  for (const para of String(it.tx || '').split('\n')) { let line = ''; for (const wd of para.split(/(?<=\s)/)) { if (line && x.measureText((line + wd).trimEnd()).width > w) { out.push(line.trimEnd()); line = ''; } line += wd; while (x.measureText(line.trimEnd()).width > w && line.length > 1) { let n = line.length - 1; while (n > 1 && x.measureText(line.slice(0, n)).width > w) n--; out.push(line.slice(0, n)); line = line.slice(n); } } out.push(line.trimEnd()); }
+  cvLines.set(it, out); return out;
+}
+const cvMeas = document.createElement('canvas').getContext('2d');
+const cvTextH = (it) => cvWrap(cvMeas, it, Math.max(10, it.w - CV_PAD * 2)).length * (it.fs || 18) * CV_LH + CV_PAD * 2;
+function cvPic(fid){ let o = cvPics.get(fid); if (!o) { o = { im: null }; cvPics.set(fid, o); o.ready = fileUrl(fid).then(u => new Promise(res => { if (!u) { o.miss = true; res(); return; } const im = new Image(); im.onload = () => { o.im = im; res(); if (cv) cvDraw(); }; im.onerror = () => { o.miss = true; res(); }; im.src = u; })).catch(() => { o.miss = true; }); } return o; }
+const cvCol = (c, on) => !c || (/^#(0|1){6}$/.test(c) && !cvLight(on)) ? (cvLight(on) ? '#111111' : '#f3f4f6') : c;   /* black shows as white on a dark board */
+function cvItem(x, it, get, S){
+  x.lineCap = x.lineJoin = 'round'; x.setLineDash([]); x.globalAlpha = 1;
+  if (cvInk(it.t)) {
+    x.strokeStyle = cvCol(it.c, S.bg); x.lineWidth = it.s;
+    if (it.t === 'hl') { x.save(); if (cvLight(S.bg)) x.globalCompositeOperation = 'multiply'; x.globalAlpha = cvLight(S.bg) ? .6 : .4; x.stroke(cvPath(it)); x.restore(); return; }
+    if (it.q && it.q.length > 1) { for (let i = 0; i + 3 < it.p.length; i += 2) { x.lineWidth = it.s * (.35 + (it.q[i / 2 + 1] || 50) / 100 * 1.1); x.beginPath(); x.moveTo(it.p[i], it.p[i + 1]); x.lineTo(it.p[i + 2], it.p[i + 3]); x.stroke(); } return; }
+    x.stroke(cvPath(it)); return;
+  }
+  if (cvLn(it.t)) {
+    const [a, b, c, d] = cvEnds(it, get), an = Math.atan2(d - b, c - a), h = it.t === 'arrow' ? 8 + it.s * 2.6 : 0, len = Math.hypot(c - a, d - b), sh = Math.min(len, h * .7);
+    x.strokeStyle = x.fillStyle = cvCol(it.c, S.bg); x.lineWidth = it.s; if (it.d) x.setLineDash([it.s * 3 + 4, it.s * 2 + 4]); x.beginPath(); x.moveTo(a, b); x.lineTo(c - Math.cos(an) * sh, d - Math.sin(an) * sh); x.stroke(); x.setLineDash([]);
+    if (h) { x.beginPath(); x.moveTo(c, d); x.lineTo(c - h * Math.cos(an - .45), d - h * Math.sin(an - .45)); x.lineTo(c - h * Math.cos(an + .45), d - h * Math.sin(an + .45)); x.closePath(); x.fill(); } return;
+  }
+  const { x: l, y: t, w, h } = it, text = (mid, pad) => { if (!it.tx) return; const L = cvWrap(x, it, Math.max(10, w - pad * 2)), fs = it.fs || 18, lh = fs * CV_LH; x.font = `${fs}px ${CV_FONT}`; x.fillStyle = cvCol(it.c, it.f || S.bg); x.textBaseline = 'middle'; x.textAlign = mid ? 'center' : 'left'; const y0 = mid ? t + h / 2 - (L.length - 1) * lh / 2 : t + pad + lh / 2; L.forEach((s, i) => x.fillText(s, mid ? l + w / 2 : l + pad, y0 + i * lh)); };
+  if (cvShape(it.t)) {
+    x.beginPath(); if (it.t === 'rect') x.roundRect(l, t, w, h, Math.min(6, w / 4, h / 4)); else if (it.t === 'oval') x.ellipse(l + w / 2, t + h / 2, w / 2, h / 2, 0, 0, 7); else { x.moveTo(l + w / 2, t); x.lineTo(l + w, t + h / 2); x.lineTo(l + w / 2, t + h); x.lineTo(l, t + h / 2); x.closePath(); }
+    if (it.f) { x.fillStyle = it.f; x.fill(); } if (it.d) x.setLineDash([it.s * 3 + 4, it.s * 2 + 4]); x.strokeStyle = cvCol(it.c, S.bg); x.lineWidth = it.s; x.stroke(); x.setLineDash([]); text(true, it.t === 'dia' ? w * .2 : CV_PAD);
+  } else if (it.t === 'text') { if (it.f) { x.fillStyle = it.f; x.beginPath(); x.roundRect(l, t, w, h, 4); x.fill(); } text(false, CV_PAD); }
+  else if (it.t === 'note') { x.save(); x.shadowColor = 'rgba(0,0,0,.28)'; x.shadowBlur = 8; x.shadowOffsetY = 2; x.fillStyle = it.f || '#fff2cc'; x.beginPath(); x.roundRect(l, t, w, h, 4); x.fill(); x.restore(); text(false, CV_PAD); }
+  else if (it.t === 'img') { const o = cvPic(it.fid); if (o.im) x.drawImage(o.im, l, t, w, h); else { x.fillStyle = '#e5e7eb'; x.fillRect(l, t, w, h); x.fillStyle = '#555555'; x.font = `14px ${CV_FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(o.miss ? '🖼 not on this device' : '…', l + w / 2, t + h / 2); } }
+  else if (it.t === 'page') { const p = pages.get(it.pid), ok = live(p); x.fillStyle = '#ffffff'; x.strokeStyle = ok ? '#3b6fd9' : '#999999'; x.lineWidth = 2; x.beginPath(); x.roundRect(l, t, w, h, 8); x.fill(); x.stroke(); x.font = `600 16px ${CV_FONT}`; x.fillStyle = ok ? '#111111' : '#777777'; x.textAlign = 'left'; x.textBaseline = 'middle'; let s = ok ? `${iconText(p) || '📄'} ${titleOf(p)}` : '📄 (page trashed)'; if (x.measureText(s).width > w - 24) { const a = [...s]; while (a.length > 3 && x.measureText(a.join('') + '…').width > w - 24) a.pop(); s = a.join('') + '…'; } x.fillText(s, l + 12, t + h / 2); }
+}
+function cvPaint(x, list, get, S, V, W, H, dpr, o = {}){   /* V: screen = board × k + (x, y) */
+  x.setTransform(dpr, 0, 0, dpr, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = S.bg || '#ffffff'; x.fillRect(0, 0, W, H);
+  x.setTransform(dpr * V.k, 0, 0, dpr * V.k, dpr * V.x, dpr * V.y); const L = -V.x / V.k, T = -V.y / V.k, R = L + W / V.k, B = T + H / V.k;
+  if (S.bt === 'grid') {
+    const gs = Math.max(4, +S.gs || 25); let st = gs, m = +S.gm || 0; while (st * V.k < 6) { st *= 2; m = 0; } const w = Math.max(+S.gw || 1, .35 / V.k); x.strokeStyle = x.fillStyle = S.gc || '#cfd8e3'; x.setLineDash([]); x.lineCap = 'butt';
+    const i0 = Math.floor(L / st), i1 = Math.ceil(R / st), j0 = Math.floor(T / st), j1 = Math.ceil(B / st);
+    if (S.gd === 'dots') { const r = w * 1.2; x.beginPath(); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const q = m && i % m === 0 && j % m === 0 ? r * 1.8 : r; x.moveTo(i * st + q, j * st); x.arc(i * st, j * st, q, 0, 7); } x.fill(); }
+    else for (const big of m ? [0, 1] : [0]) { x.lineWidth = big ? w * 2.2 : w; x.beginPath(); for (let i = i0; i <= i1; i++) if (!m || (i % m === 0) === !!big) { x.moveTo(i * st, T); x.lineTo(i * st, B); } for (let j = j0; j <= j1; j++) if (!m || (j % m === 0) === !!big) { x.moveTo(L, j * st); x.lineTo(R, j * st); } x.stroke(); }
+  }
+  for (const it of list) { if (o.skip === it.id) continue; const b = cvBB(it, get); if (b[2] < L || b[3] < T || b[0] > R || b[1] > B) continue; cvItem(x, it, get, S); }
+}
+const cvFitV = (list, get, W, H, max = 1.5) => { if (!list.length) return { x: W / 2, y: H / 2, k: 1 }; const [a, b, c, d] = cvUnion(list.map(i => cvBB(i, get))), k = Math.min(max, (W - 40) / Math.max(20, c - a), (H - 40) / Math.max(20, d - b)); return { k: Math.max(.03, k), x: W / 2 - (a + c) / 2 * k, y: H / 2 - (b + d) / 2 * k }; };
+async function cvLoad(pid){ if (cv && cv.pid === pid) return cvRead(ydoc); const u = await db.doc(pid), yd = new Y.Doc(); if (u) Y.applyUpdate(yd, u); const r = cvRead(yd); yd.destroy(); return r; }
+async function cvPicture(pid, scale = 2){   /* the whole board as a <canvas> */
+  const { list, set } = await cvLoad(pid); if (!list.length) return null; const M = new Map(list.map(i => [i.id, i])), get = (i) => M.get(i); await Promise.all(list.filter(i => i.fid).map(i => cvPic(i.fid).ready));
+  const [a, b, c, d] = cvUnion(list.map(i => cvBB(i, get))), W = c - a + 60, H = d - b + 60, k = Math.min(scale, 7000 / Math.max(W, H)), cn = document.createElement('canvas'); cn.width = Math.ceil(W * k); cn.height = Math.ceil(H * k);
+  cvPaint(cn.getContext('2d'), list, get, set, { k, x: (30 - a) * k, y: (30 - b) * k }, W * k, H * k, 1); return cn;
+}
+async function cvPng(pid){ try { const c = await cvPicture(pid, 1.5); return c ? c.toDataURL('image/png') : ''; } catch { return ''; } }
+
+/* --- the board --- */
+let cv = null; const cvViews = ls.get('cx-cv-view', {});
+const cvGet = (id) => cv.over.get(id) || cv.byId.get(id), cvLock = () => document.body.classList.contains('pageLocked');
+const cvW = (e) => { const r = cv.cn.getBoundingClientRect(); return [(e.clientX - r.left - cv.V.x) / cv.V.k, (e.clientY - r.top - cv.V.y) / cv.V.k]; };
+const cvR = (v) => Math.round(v * 10) / 10, cvSn = (v) => cv.S.bt === 'grid' && cv.S.snap ? Math.round(v / cv.S.gs) * cv.S.gs : cvR(v);
+function cvOpen(p){
+  cvLeave(); const h = $('#cvHost'); if (!p.canvas) { h.style.display = 'none'; h.innerHTML = ''; return; }
+  h.style.display = ''; h.innerHTML = '<div class="cvTb" id="cvTb" role="toolbar" aria-label="Canvas tools"></div><div class="cvTb cvOp" id="cvOp"></div><div class="cvStage" id="cvStage"><canvas id="cvCn"></canvas></div>'; h.tabIndex = -1;
+  const map = ydoc.getMap('cxcv'), sm = ydoc.getMap('cxcvs');
+  cv = { pid: p.id, map, sm, cn: $('#cvCn'), tool: 'pen', opt: Object.assign(JSON.parse(JSON.stringify(CV_OPT)), ls.get('cx-cv-opt', {})), V: cvViews[p.id] || null, sel: new Set(), over: new Map(), ptr: new Map(), g: null, um: new Y.UndoManager(map, { trackedOrigins: new Set(['cv']), captureTimeout: 1e9 }) };
+  const read = () => { const r = cvRead(ydoc); cv.list = r.list; cv.S = r.set; cv.byId = new Map(r.list.map(i => [i.id, i])); for (const id of [...cv.sel]) if (!cv.byId.has(id)) cv.sel.delete(id); };
+  read(); if (cv.list.length || cvLock()) cv.tool = 'sel'; const me = cv;
+  cv.obs = () => { if (cv !== me) return; read(); cvBar(); cvDraw(); }; map.observe(cv.obs); sm.observe(cv.obs);
+  cv.ro = new ResizeObserver(() => { if (cv === me) { cvSize(); } }); cv.ro.observe($('#cvStage'));
+  cvSize(); if (!cv.V) cv.V = cvFitV(cv.list, cvGet, cv.W, cv.H); cvBar(); cvDraw(); cvWire();
+}
+function cvLeave(){
+  document.body.classList.remove('cvFull'); if (!cv) return; cvEditEnd(); const c = cv; cv = null; clearTimeout(c.dt); c.ro.disconnect(); try { c.map.unobserve(c.obs); c.sm.unobserve(c.obs); c.um.destroy(); } catch {}
+  cvViews[c.pid] = c.V; const ks = Object.keys(cvViews); if (ks.length > 200) delete cvViews[ks[0]]; ls.set('cx-cv-view', cvViews);
+}
+function cvSize(){ const s = $('#cvStage'); if (!s || !cv) return; const W = s.clientWidth, H = s.clientHeight, d = Math.min(3, devicePixelRatio || 1); if (!W || !H) return; if (cv.W && cv.V && (cv.W !== W || cv.H !== H)) { cv.V.x += (W - cv.W) / 2; cv.V.y += (H - cv.H) / 2; } cv.W = W; cv.H = H; cv.dpr = d; cv.cn.width = W * d; cv.cn.height = H * d; cv.cn.style.width = W + 'px'; cv.cn.style.height = H + 'px'; if (cv.V) cvPaintNow(); }
+function cvDraw(){ if (!cv || cv.dt) return; const me = cv, go = () => { if (!me.dt) return; clearTimeout(me.dt); me.dt = 0; if (cv === me) cvPaintNow(); }; me.dt = setTimeout(go, 50); requestAnimationFrame(go); }
+function cvSelBox(){ const L = [...cv.sel].map(cvGet).filter(Boolean); return L.length ? cvUnion(L.map(i => cvBB(i, cvGet))) : null; }
+function cvPaintNow(){
+  if (!cv || !cv.W || !cv.V) return; const x = cv.cn.getContext('2d'), { V, S } = cv, L = cv.list.map(i => cv.over.get(i.id) || i).filter(i => !i.gone); if (cv.cur) L.push(cv.cur);
+  cvPaint(x, L, cvGet, S, V, cv.W, cv.H, cv.dpr, { skip: cv.ed && cv.ed.id }); x.setTransform(cv.dpr, 0, 0, cv.dpr, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  const b = cv.sel.size && !cv.ed ? cvSelBox() : null;
+  if (b) { const r = [b[0] * V.k + V.x - 5, b[1] * V.k + V.y - 5, (b[2] - b[0]) * V.k + 10, (b[3] - b[1]) * V.k + 10]; x.strokeStyle = '#1a9e3f'; x.lineWidth = 2; x.setLineDash([6, 4]); x.strokeRect(...r); x.setLineDash([]); if (cvCanSize() && !cvLock()) for (const [hx, hy] of [[r[0], r[1]], [r[0] + r[2], r[1]], [r[0], r[1] + r[3]], [r[0] + r[2], r[1] + r[3]]]) { x.fillStyle = '#ffffff'; x.beginPath(); x.arc(hx, hy, isTouch ? 8 : 6, 0, 7); x.fill(); x.stroke(); } }
+  if (cv.g && cv.g.k === 'box') { const { a, b: c } = cv.g; x.fillStyle = 'rgba(26,158,63,.12)'; x.strokeStyle = '#1a9e3f'; x.lineWidth = 1; const r = [Math.min(a[0], c[0]) * V.k + V.x, Math.min(a[1], c[1]) * V.k + V.y, Math.abs(a[0] - c[0]) * V.k, Math.abs(a[1] - c[1]) * V.k]; x.fillRect(...r); x.strokeRect(...r); }
+  if (cv.g && cv.g.k === 'er' && cv.g.at) { x.strokeStyle = '#777777'; x.lineWidth = 1.5; x.beginPath(); x.arc(cv.g.at[0] * V.k + V.x, cv.g.at[1] * V.k + V.y, cv.opt.er.s / 2 * V.k, 0, 7); x.stroke(); }
+  const z = $('#cvZm'); if (z) z.textContent = Math.round(V.k * 100) + '%';
+}
+const cvCanSize = () => [...cv.sel].some(i => { const t = (cvGet(i) || {}).t; return t && t !== 'page'; });
+function cvDo(fn, same){ if (!cv) return; if (!same) cv.um.stopCapturing(); ydoc.transact(fn, 'cv'); noteChange(3); }
+const cvPut = (L, same) => cvDo(() => L.forEach(i => cv.map.set(i.id, i)), same);
+function cvDel(ids){ const s = new Set(ids); if (!s.size) return; cvDo(() => { for (const i of cv.list) if (!s.has(i.id) && cvLn(i.t) && (s.has(i.a) || s.has(i.b))) { const n = { ...i, p: cvEnds(i, cvGet).map(cvR) }; if (s.has(n.a)) delete n.a; if (s.has(n.b)) delete n.b; cv.map.set(n.id, n); } s.forEach(i => cv.map.delete(i)); }); }
+const cvTop = () => cv.list.reduce((m, i) => Math.max(m, i.z || 0), 0) + 1;
+function cvZoom(f, cx, cy){ const V = cv.V, k = Math.max(.04, Math.min(8, V.k * f)); cx ??= cv.W / 2; cy ??= cv.H / 2; V.x = cx - (cx - V.x) * k / V.k; V.y = cy - (cy - V.y) * k / V.k; V.k = k; cvEditPlace(); cvDraw(); }
+function cvFit(){ cv.V = cvFitV(cv.list, cvGet, cv.W, cv.H); cvEditPlace(); cvDraw(); }
+function cvTool(t){ cvEditEnd(); if (t === 'img') { cvAddPics(); return; } if (t === 'page') { cvPickPage(); return; } cv.tool = t; if (t !== 'sel') cv.sel.clear(); cvBar(); cvDraw(); }
+function cvUndo(r){ cvEditEnd(); cv.sel.clear(); r ? cv.um.redo() : cv.um.undo(); cvBar(); }
+/* --- toolbars --- */
+function cvBar(){
+  if (!cv) return; const lock = cvLock(), full = document.body.classList.contains('cvFull'), tb = $('#cvTb'), sl = tb.scrollLeft;
+  tb.innerHTML = (lock ? '<span class="small muted">🔒 Locked: look around only.</span>' : CV_T.map(([k, i, t]) => `<button data-ct="${k}" class="${cv.tool === k ? 'on' : ''}" title="${esc(t)}">${i}</button>`).join('') + `<span class="sep"></span><button data-ca="undo" title="Undo on this board (Ctrl+Z)" ${cv.um.undoStack.length ? '' : 'disabled'}>↶</button><button data-ca="redo" title="Redo (Ctrl+Y)" ${cv.um.redoStack.length ? '' : 'disabled'}>↷</button>`)
+    + `<span class="sep"></span><button data-ca="out" title="Zoom out">−</button><button data-ca="one" id="cvZm" title="Zoom to 100%"></button><button data-ca="in" title="Zoom in">＋</button><button data-ca="fit" title="Show everything">⊙</button><span class="sep"></span>${lock ? '' : '<button data-ca="set" title="White board or grid board; grid size, thickness, color; background">▦ Board</button>'}<button data-ca="png" title="Save the whole board as a picture (PNG)">⤓</button><button data-ca="full" class="${full ? 'on' : ''}" title="${full ? 'Leave full screen (Esc)' : 'Full screen'}">⛶</button>`;
+  tb.scrollLeft = sl; const z = $('#cvZm'); if (cv.V) z.textContent = Math.round(cv.V.k * 100) + '%';
+  const L = [...cv.sel].map(cvGet).filter(Boolean), one = L.length === 1 ? L[0] : null, T = L.length ? L : cv.opt[cv.tool] ? [{ t: cv.tool, ...cv.opt[cv.tool] }] : [], has = (f) => T.some(i => f(i.t)), v = (k) => (T.find(i => i[k] != null) || {})[k];
+  const sw = (k, l, t) => `<button class="cvSw" data-co="${k}" title="${t}">${l}<i style="background:${esc(v(k) || 'transparent')}" class="${v(k) ? '' : 'none'}"></i></button>`, out = [];
+  if (!lock && T.length) {
+    if (has(t => t !== 'er' && t !== 'img' && t !== 'page')) out.push(sw('c', has(t => t === 'text' || t === 'note') && !has(t => !['text', 'note'].includes(t)) ? 'Text' : 'Color', 'Color: swatches, recent colors and any custom color'));
+    if (has(t => cvShape(t) || t === 'text' || t === 'note')) out.push(sw('f', has(t => t === 'text') && !has(cvShape) ? 'Highlight' : 'Fill', 'Background color (✕ None = see-through)'));
+    if (has(t => cvInk(t) || cvLn(t) || cvShape(t) || t === 'er')) out.push(`<label class="cvRg" title="Thickness">Thickness <input type="range" data-cr="s" min="1" max="${has(t => t === 'er' || t === 'hl' || t === 'mark') ? 80 : 40}" value="${v('s') || 3}"><b>${v('s') || 3}</b></label>`);
+    if (has(t => ['text', 'note'].includes(t) || (L.length && cvShape(t)))) out.push(`<label class="cvRg" title="Text size">Text size <input type="range" data-cr="fs" min="8" max="120" value="${v('fs') || 18}"><b>${v('fs') || 18}</b></label>`);
+    if (has(t => cvLn(t) || cvShape(t))) out.push(`<button data-ca="dash" class="${v('d') ? 'on' : ''}" title="Dashed line">┅ Dashed</button>`);
+    if (cv.tool === 'er' && !L.length) out.push(`<button data-ca="part" class="${cv.opt.er.part ? 'on' : ''}" title="On: rubs out only what you touch. Off: takes away the whole line">Part of a line</button>`);
+  }
+  if (!lock && L.length) out.push(`${out.length ? '<span class="sep"></span>' : ''}${one && (cvShape(one.t) || one.t === 'text' || one.t === 'note') ? '<button data-ca="edit" title="Write or change its text (double-click)">✎ Text</button>' : ''}${one && one.t === 'page' ? '<button data-ca="go" title="Open this page">↗ Open</button>' : ''}<button data-ca="dup" title="Duplicate (Ctrl+D)">⧉</button><button data-ca="front" title="Bring to the front">⤒ Front</button><button data-ca="back" title="Send to the back">⤓ Back</button><button data-ca="del" title="Delete (Del key; ↶ brings it back)">🗑</button>`);
+  if (!L.length) out.push(`<span class="small muted">${esc(lock ? '' : cv.tool === 'sel' ? (isTouch ? 'Tap a thing to pick it, or slide over an empty spot to pick several. Two fingers: move and zoom.' : 'Click a thing, or drag over an empty spot to pick several. Double-click: write.') : cv.tool === 'pan' ? 'Drag to move the board.' : '')}</span>`);
+  $('#cvOp').innerHTML = out.join('');
+}
+function cvApply(k, val, live1){
+  const T = [...cv.sel].map(cvGet).filter(Boolean), ok = (i) => k === 'c' ? i.t !== 'img' && i.t !== 'page' : k === 'f' ? cvShape(i.t) || i.t === 'text' || i.t === 'note' : k === 'fs' ? cvShape(i.t) || i.t === 'text' || i.t === 'note' : k === 'd' ? cvLn(i.t) || cvShape(i.t) : !cvBox(i.t) || cvShape(i.t);
+  if (T.length) { const L = T.filter(ok).map(i => { const n = { ...i, [k]: val }; if (k === 'fs' && (n.t === 'text' || n.t === 'note')) n.h = n.t === 'text' ? cvTextH(n) : Math.max(n.h, cvTextH(n)); return n; }); if (live1) { L.forEach(i => cv.over.set(i.id, i)); cvDraw(); } else { cv.over.clear(); cvPut(L); } }
+  else if (cv.opt[cv.tool]) { cv.opt[cv.tool][k] = val; ls.set('cx-cv-opt', cv.opt); if (!live1) cvBar(); }
+}
+$('#cvHost').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || !cv) return; if (b.dataset.ct) { cvTool(b.dataset.ct); return; }
+  if (b.dataset.co) { const k = b.dataset.co, T = [...cv.sel].map(cvGet).filter(Boolean), cur = (T.length ? T.find(i => i[k]) || {} : cv.opt[cv.tool] || {})[k] || ''; colorPick(b, cur, (c) => { if (cv) cvApply(k, c || (k === 'c' ? '#111111' : '')); }, k === 'c' ? '🎨 Color' : '🎨 Fill / highlight', 'cv' + k); return; }
+  const L = [...cv.sel].map(cvGet).filter(Boolean);
+  switch (b.dataset.ca) {
+    case 'undo': cvUndo(); break; case 'redo': cvUndo(1); break; case 'in': cvZoom(1.25); break; case 'out': cvZoom(.8); break; case 'one': cvZoom(1 / cv.V.k); break; case 'fit': cvFit(); break;
+    case 'set': { const m = Object.fromEntries(cv.sm.entries()); canvasDialog({ ...CV_SET, ...m }); break; }
+    case 'full': cvFullT(); break; case 'dash': cvApply('d', b.classList.contains('on') ? 0 : 1); break; case 'part': cv.opt.er.part = cv.opt.er.part ? 0 : 1; ls.set('cx-cv-opt', cv.opt); cvBar(); break;
+    case 'png': cvPicture(cv.pid).then(c => { if (!c) { toast('This board is empty.'); return; } c.toBlob(bl => { const u = URL.createObjectURL(bl), l = document.createElement('a'); l.href = u; l.download = titleOf(pages.get(currentId)).replace(/[\\/:*?"<>|]+/g, '-') + '.png'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('⤓ The board was saved as a picture (Downloads).'); }); }); break;
+    case 'edit': cvEdit(L[0]); break; case 'go': openPage(L[0].pid); break; case 'dup': cvDup(); break;
+    case 'front': { let z = cvTop(); cvPut(L.sort(cvSort).map(i => ({ ...i, z: z++ }))); break; } case 'back': { let z = cv.list.reduce((m, i) => Math.min(m, i.z || 0), 0) - L.length; cvPut(L.sort(cvSort).map(i => ({ ...i, z: z++ }))); break; }
+    case 'del': cvDel(cv.sel); break;
+  }
+});
+$('#cvHost').addEventListener('input', (e) => { const r = e.target.closest('[data-cr]'); if (!r || !cv) return; r.nextElementSibling.textContent = r.value; cvApply(r.dataset.cr, +r.value, true); });
+$('#cvHost').addEventListener('change', (e) => { const r = e.target.closest('[data-cr]'); if (r && cv) cvApply(r.dataset.cr, +r.value); });
+function cvFullT(on){ on = on ?? !document.body.classList.contains('cvFull'); document.body.classList.toggle('cvFull', on); cvBar(); cvSize(); }
+function cvDup(){ const m = new Map(), L = [...cv.sel].map(cvGet).filter(Boolean).sort(cvSort); let z = cvTop(); L.forEach(i => m.set(i.id, newId())); const N = L.map(i => { const n = cvShift(i, 24, 24); n.id = m.get(i.id); n.z = z++; if (n.a) { if (m.has(n.a)) n.a = m.get(n.a); else delete n.a; } if (n.b) { if (m.has(n.b)) n.b = m.get(n.b); else delete n.b; } return n; }); cvPut(N); cv.sel = new Set(N.map(i => i.id)); cvBar(); cvDraw(); }
+const cvShift = (i, dx, dy) => cvBox(i.t) ? { ...i, x: cvR(i.x + dx), y: cvR(i.y + dy) } : { ...i, p: i.p.map((v, k) => cvR(v + (k % 2 ? dy : dx))) };
+/* --- writing text on the board --- */
+function cvEdit(it, fresh){
+  cvEditEnd(); if (!it || cvLock()) return; const ta = document.createElement('textarea'); ta.className = 'cvTa'; ta.value = it.tx || ''; ta.setAttribute('aria-label', 'Text on the board'); $('#cvStage').appendChild(ta); cv.ed = { id: it.id, it, ta, fresh }; cv.sel = new Set([it.id]);
+  ta.oninput = cvEditPlace; ta.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); cvEditEnd(); $('#cvHost').focus({ preventScroll: true }); } }; ta.onblur = () => setTimeout(() => { if (cv && cv.ed && cv.ed.ta === ta && document.activeElement !== ta) cvEditEnd(); }, 0);
+  cvEditPlace(); ta.focus({ preventScroll: true }); ta.setSelectionRange(ta.value.length, ta.value.length); cvBar(); cvDraw();
+}
+function cvEditPlace(){ if (!cv || !cv.ed) return; const { it, ta } = cv.ed, { V } = cv, mid = cvShape(it.t); ta.style.cssText = `left:${it.x * V.k + V.x}px;top:${it.y * V.k + V.y}px;width:${it.w * V.k}px;font-size:${(it.fs || 18) * V.k}px;line-height:${CV_LH};padding:${CV_PAD * V.k}px;color:${cvCol(it.c, it.f || cv.S.bg)};background:${it.f || (mid ? cv.S.bg : 'transparent')};text-align:${mid ? 'center' : 'left'};font-family:${CV_FONT.replace(/"/g, "'")}`; ta.style.height = '0'; ta.style.height = Math.max(it.t === 'text' ? 0 : it.h * V.k, ta.scrollHeight) + 'px'; }
+function cvEditEnd(){
+  if (!cv || !cv.ed) return; const { id, it, ta, fresh } = cv.ed; cv.ed = null; const tx = ta.value.replace(/\s+$/, ''); ta.remove(); const cur = cv.byId.get(id) || (fresh ? it : null); if (!cur) return;
+  if (!tx && cur.t === 'text') { if (cv.byId.has(id)) cvDel([id]); cv.sel.delete(id); cvBar(); cvDraw(); return; }
+  if (tx !== (cur.tx || '') || fresh) { const n = { ...cur, tx }; const h = cvTextH(n); n.h = cvR(n.t === 'text' ? h : Math.max(n.h, h)); cvPut([n]); } cvBar(); cvDraw();
+}
+/* --- fingers, mouse and pen --- */
+function cvWire(){
+  const c = cv.cn; c.addEventListener('contextmenu', e => e.preventDefault());
+  c.addEventListener('pointerdown', cvDown); c.addEventListener('pointermove', cvMove); c.addEventListener('pointerup', cvUp); c.addEventListener('pointercancel', (e) => { cv && cv.ptr.delete(e.pointerId); cvDropG(); });
+  c.addEventListener('wheel', (e) => { if (!cv) return; const act = document.body.classList.contains('cvFull') || $('#cvHost').contains(document.activeElement); if (!act && !e.ctrlKey) return; e.preventDefault(); const r = c.getBoundingClientRect(); cvZoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .004), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+}
+function cvDropG(){ if (!cv) return; cv.g = null; cv.cur = null; cv.over.clear(); cvDraw(); }
+const cvPick = (x, y, only) => { const tol = (isTouch ? 10 : 5) / cv.V.k; for (let i = cv.list.length - 1; i >= 0; i--) { const it = cv.list[i]; if (only && !only(it)) continue; if (only && cvBox(it.t) ? x >= it.x - tol && y >= it.y - tol && x <= it.x + it.w + tol && y <= it.y + it.h + tol : cvHit(it, x, y, tol, cvGet)) return it; } return null; };   /* attaching, writing: anywhere inside counts */
+function cvDown(e){
+  if (!cv) return; e.preventDefault(); if (cv.ed) { cvEditEnd(); $('#cvHost').focus({ preventScroll: true }); if (cv.tool !== 'text') return; } $('#cvHost').focus({ preventScroll: true }); closePops();
+  try { cv.cn.setPointerCapture(e.pointerId); } catch {} cv.ptr.set(e.pointerId, [e.clientX, e.clientY]); if (e.pointerType === 'pen') cv.pen = true;
+  if (cv.ptr.size === 2) { cvDropG(); const [a, b] = [...cv.ptr.values()]; cv.g = { k: 'pinch', d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return; } if (cv.ptr.size > 2) return;
+  const [x, y] = cvW(e), t = cv.tool, O = cv.opt[t], tol = 1 / cv.V.k;
+  if (t === 'pan' || cv.space || e.button === 1 || e.button === 2 || (cvLock()) || (e.pointerType === 'touch' && cv.pen && t !== 'sel')) { cv.g = { k: 'pan', s: [e.clientX, e.clientY], v: { ...cv.V }, tap: cvLock() || t === 'pan' ? cvPick(x, y, i => i.t === 'page') : null }; return; }   /* once a pen was used, fingers only move the board */
+  if (cvInk(t)) { cv.cur = { id: newId(), t, p: [cvR(x), cvR(y)], c: O.c, s: O.s, z: t === 'hl' ? 0 : cvTop() }; if (e.pointerType === 'pen' && t === 'pen' && e.pressure > 0) cv.cur.q = [Math.round(e.pressure * 100)]; cv.g = { k: 'ink' }; cvDraw(); return; }
+  if (t === 'er') { cv.g = { k: 'er', at: [x, y], first: true }; cvRub(x, y); return; }
+  if (cvLn(t)) { const A = cvPick(x, y, i => cvBox(i.t)); cv.cur = { id: newId(), t, p: [cvSn(x), cvSn(y), cvSn(x), cvSn(y)], c: O.c, s: O.s, d: O.d || 0, z: cvTop(), ...(A ? { a: A.id } : {}) }; cv.g = { k: 'line' }; return; }
+  if (cvShape(t)) { cv.g = { k: 'shape', a: [cvSn(x), cvSn(y)] }; return; }
+  if (t === 'text' || t === 'note') { const on = cvPick(x, y, i => i.t === 'text' || i.t === 'note' || (t === 'text' && cvShape(i.t))); cv.g = { k: 'put', on, a: [cvSn(x), cvSn(y)] }; return; }
+  /* select */
+  const bx = cv.sel.size && cvCanSize() ? cvSelBox() : null;
+  if (bx) { const r = (isTouch ? 20 : 10) / cv.V.k, pd = 5 / cv.V.k, C = [[bx[0] - pd, bx[1] - pd, 2, 3], [bx[2] + pd, bx[1] - pd, 0, 3], [bx[0] - pd, bx[3] + pd, 2, 1], [bx[2] + pd, bx[3] + pd, 0, 1]].find(h => Math.hypot(x - h[0], y - h[1]) <= r); if (C) { const o0 = [bx[C[2]], bx[C[3]]]; cv.g = { k: 'size', bx, o: o0, h: [C[2] === 2 ? bx[0] : bx[2], C[3] === 3 ? bx[1] : bx[3]], a: [x, y] }; return; } }
+  const it = cvPick(x, y), inside = bx && cv.sel.size > 1 && x > bx[0] && x < bx[2] && y > bx[1] && y < bx[3];
+  if (!it && !inside) { if (!e.shiftKey) cv.sel.clear(); cv.g = { k: 'box', a: [x, y], b: [x, y], keep: new Set(cv.sel) }; cvBar(); cvDraw(); return; }
+  const was = it && cv.sel.has(it.id); if (it && e.shiftKey) { was ? cv.sel.delete(it.id) : cv.sel.add(it.id); } else if (it && !was) cv.sel = new Set([it.id]);
+  cv.g = { k: 'move', a: [x, y], it }; cvBar(); cvDraw();
+}
+function cvMove(e){
+  if (!cv) return; if (cv.ptr.has(e.pointerId)) cv.ptr.set(e.pointerId, [e.clientX, e.clientY]); const g = cv.g; if (!g) return;
+  if (g.k === 'pinch') { if (cv.ptr.size < 2) return; const [a, b] = [...cv.ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], r = cv.cn.getBoundingClientRect(); cv.V.x += m[0] - g.m[0]; cv.V.y += m[1] - g.m[1]; cvZoom(d / g.d, m[0] - r.left, m[1] - r.top); g.d = d; g.m = m; return; }
+  if (g.k === 'pan') { cv.V.x = g.v.x + e.clientX - g.s[0]; cv.V.y = g.v.y + e.clientY - g.s[1]; if (Math.hypot(e.clientX - g.s[0], e.clientY - g.s[1]) > 5) g.tap = null; cvDraw(); return; }
+  const [x, y] = cvW(e);
+  if (g.k === 'ink') { const cs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const ev of cs.length ? cs : [e]) { const [a, b] = cvW(ev), p = cv.cur.p; if (Math.hypot(a - p[p.length - 2], b - p[p.length - 1]) * cv.V.k < 1.4) continue; p.push(cvR(a), cvR(b)); if (cv.cur.q) cv.cur.q.push(Math.round((ev.pressure || .5) * 100)); } if (e.shiftKey && cv.cur.p.length > 4) { cv.cur.p = [cv.cur.p[0], cv.cur.p[1], cvR(x), cvR(y)]; delete cv.cur.q; } cvPaths.delete(cv.cur); cvDraw(); }   /* Shift = a straight stroke */
+  else if (g.k === 'er') { const [a, b] = g.at, n = Math.max(1, Math.ceil(Math.hypot(x - a, y - b) / (cv.opt.er.s / 3))); for (let i = 1; i <= n; i++) cvRub(a + (x - a) * i / n, b + (y - b) * i / n); g.at = [x, y]; cvDraw(); }
+  else if (g.k === 'line') { let X = cvSn(x), Y1 = cvSn(y); if (e.shiftKey) { const dx = x - cv.cur.p[0], dy = y - cv.cur.p[1], an = Math.round(Math.atan2(dy, dx) / (Math.PI / 12)) * Math.PI / 12, l = Math.hypot(dx, dy); X = cvR(cv.cur.p[0] + l * Math.cos(an)); Y1 = cvR(cv.cur.p[1] + l * Math.sin(an)); } const B = cvPick(x, y, i => cvBox(i.t) && i.id !== cv.cur.a); cv.cur = { ...cv.cur, p: [cv.cur.p[0], cv.cur.p[1], X, Y1], b: B ? B.id : undefined }; g.on = true; cvDraw(); }
+  else if (g.k === 'shape') { let w = cvSn(x) - g.a[0], h = cvSn(y) - g.a[1]; if (e.shiftKey) { const m = Math.max(Math.abs(w), Math.abs(h)); w = m * (Math.sign(w) || 1); h = m * (Math.sign(h) || 1); } if (Math.max(Math.abs(w), Math.abs(h)) * cv.V.k < 6) { cv.cur = null; return; } const O = cv.opt[cv.tool]; cv.cur = { id: cv.cur ? cv.cur.id : newId(), t: cv.tool, x: Math.min(g.a[0], g.a[0] + w), y: Math.min(g.a[1], g.a[1] + h), w: Math.max(4, Math.abs(w)), h: Math.max(4, Math.abs(h)), c: O.c, f: O.f || '', s: O.s, d: O.d || 0, fs: 18, z: cvTop() }; cvDraw(); }
+  else if (g.k === 'box') { g.b = [x, y]; const r = [Math.min(g.a[0], x), Math.min(g.a[1], y), Math.max(g.a[0], x), Math.max(g.a[1], y)]; cv.sel = new Set([...g.keep, ...cv.list.filter(i => { const b = cvBB(i, cvGet); return b[0] >= r[0] && b[1] >= r[1] && b[2] <= r[2] && b[3] <= r[3]; }).map(i => i.id)]); cvDraw(); }
+  else if (g.k === 'move') { let dx = x - g.a[0], dy = y - g.a[1]; if (!g.on && Math.hypot(dx, dy) * cv.V.k < 5) return; g.on = true; const L = [...cv.sel].map(i => cv.byId.get(i)).filter(Boolean); if (cv.S.bt === 'grid' && cv.S.snap && L.length) { const b = cvUnion(L.map(i => cvBB(i, i2 => cv.byId.get(i2)))); dx = cvSn(b[0] + dx) - b[0]; dy = cvSn(b[1] + dy) - b[1]; } cv.over.clear(); L.forEach(i => cv.over.set(i.id, cvShift(i, dx, dy))); cvDraw(); }
+  else if (g.k === 'size') { g.on = true; const L = [...cv.sel].map(i => cv.byId.get(i)).filter(Boolean), [ox, oy] = g.o, w0 = g.h[0] - ox || 1, h0 = g.h[1] - oy || 1; let fx = (cvSn(g.h[0] + x - g.a[0]) - ox) / w0, fy = (cvSn(g.h[1] + y - g.a[1]) - oy) / h0; fx = Math.max(.05, fx); fy = Math.max(.05, fy); if (e.shiftKey || L.length > 1 || L[0].t === 'img') fx = fy = Math.max(fx, fy); cv.over.clear(); L.forEach(i => cv.over.set(i.id, cvScale(i, ox, oy, fx, fy, L.length > 1))); cvDraw(); }
+}
+function cvScale(i, ox, oy, fx, fy, many){
+  if (!cvBox(i.t)) return { ...i, p: i.p.map((v, k) => cvR(k % 2 ? oy + (v - oy) * fy : ox + (v - ox) * fx)) };
+  const n = { ...i, x: cvR(ox + (i.x - ox) * fx), y: cvR(oy + (i.y - oy) * fy) }; if (i.t === 'page') return n; n.w = cvR(Math.max(20, i.w * fx)); n.h = cvR(Math.max(20, i.h * fy)); if (many && i.fs) n.fs = Math.max(6, Math.round(i.fs * fx)); if (i.t === 'text') n.h = cvTextH(n); else if (i.t === 'note') n.h = Math.max(n.h, cvTextH(n)); return n;
+}
+function cvUp(e){
+  if (!cv) return; cv.ptr.delete(e.pointerId); const g = cv.g; if (!g) return;
+  if (g.k === 'pinch') { if (!cv.ptr.size) cv.g = null; return; }
+  const c = cv.cur, [x, y] = cvW(e); cv.g = null; cv.cur = null;
+  if (g.k === 'pan') { if (g.tap) openPage(g.tap.pid); return; }
+  if (g.k === 'ink') { cvPut([c]); return; } if (g.k === 'er') { if (g.over) { const ov = g.over; cv.over.clear(); cvDo(() => { for (const [id, parts] of ov) { cv.map.delete(id); parts.forEach(p => cv.map.set(p.id, p)); } }); } cvDraw(); return; }
+  if (g.k === 'line') { if (g.on && Math.hypot(c.p[2] - c.p[0], c.p[3] - c.p[1]) * cv.V.k > 6) { if (!c.b) delete c.b; cvPut([c]); } cvDraw(); return; }
+  if (g.k === 'shape') { const O = cv.opt[cv.tool], n = c || { id: newId(), t: cv.tool, x: g.a[0], y: g.a[1], w: 150, h: 100, c: O.c, f: O.f || '', s: O.s, d: O.d || 0, fs: 18, z: cvTop() }; cvPut([n]); cv.tool = 'sel'; cv.sel = new Set([n.id]); cvBar(); cvDraw(); return; }
+  if (g.k === 'put') { if (g.on) { cvEdit(g.on); cv.tool = 'sel'; cvBar(); return; } const t = cv.tool, O = cv.opt[t], u = Math.max(1, .9 / cv.V.k), fs = Math.round(O.fs * u), n = { id: newId(), t, x: g.a[0], y: g.a[1], w: cvR(t === 'note' ? 180 * u : Math.max(140, Math.min(320 * u, (cv.W - 40) / cv.V.k))), h: cvR(t === 'note' ? 130 * u : fs * CV_LH + CV_PAD * 2), c: O.c, f: O.f || '', fs,   /* zoomed out: big enough to read and write in */ tx: '', z: cvTop() }; cv.tool = 'sel'; cvEdit(n, true); return; }
+  if (g.k === 'box') { const tap = Math.hypot(x - g.a[0], y - g.a[1]) * cv.V.k < 5; cvTap(tap ? null : false, x, y); cvBar(); cvDraw(); return; }
+  if (g.k === 'move' || g.k === 'size') { if (g.on) { const L = [...cv.over.values()]; cv.over.clear(); cvPut(L); cv.tapAt = 0; } else cvTap(g.it, x, y); cvBar(); cvDraw(); }
+}
+function cvTap(it, x, y){   /* a second tap within ½ s: write in it, open a page card, or start a text on an empty spot */
+  const now = Date.now(), id = it ? it.id : it === null ? '*' : ''; if (id && cv.tapId === id && now - cv.tapAt < 450) { cv.tapAt = 0; if (it && it.t === 'page') { openPage(it.pid); return; } if (it && (cvShape(it.t) || it.t === 'text' || it.t === 'note')) { cvEdit(it); return; } if (!it) { const sh = cvPick(x, y, i => cvShape(i.t)); if (sh) { cvEdit(sh); return; } const O = cv.opt.text, u = Math.max(1, .9 / cv.V.k), fs = Math.round(O.fs * u); cvEdit({ id: newId(), t: 'text', x: cvSn(x), y: cvSn(y - fs), w: cvR(240 * u), h: cvR(fs * CV_LH + CV_PAD * 2), c: O.c, f: O.f || '', fs, tx: '', z: cvTop() }, true); return; } }
+  cv.tapId = id; cv.tapAt = now;
+}
+/* the eraser works on ink, lines and shapes; texts, notes, pictures and cards go with 🗑. Shown at once, saved when you lift */
+function cvRub(x, y){
+  const g = cv.g, r = cv.opt.er.s / 2, parts = (g.over = g.over || new Map());
+  const cut = (it) => {   /* what is left of an ink stroke */
+    const P = [], q = it.q && []; for (let i = 0; i < it.p.length; i += 2) { if (i) { const [a, b, c, d] = [it.p[i - 2], it.p[i - 1], it.p[i], it.p[i + 1]], n = Math.ceil(Math.hypot(c - a, d - b) / Math.max(2, r / 2)); for (let k = 1; k < n; k++) { P.push([cvR(a + (c - a) * k / n), cvR(b + (d - b) * k / n)]); if (q) q.push(it.q[i / 2] || 50); } } P.push([it.p[i], it.p[i + 1]]); if (q) q.push(it.q[i / 2] || 50); }
+    const out = []; let run = null; P.forEach((p, i) => { if (Math.hypot(p[0] - x, p[1] - y) <= r + it.s / 2) { run = null; return; } if (!run) { run = { ...it, id: newId(), p: [] }; if (q) run.q = []; out.push(run); } run.p.push(p[0], p[1]); if (q) run.q.push(q[i]); }); return out.filter(o => o.p.length >= 4);
+  };
+  for (const it of cv.list) {
+    if (['text', 'note', 'img', 'page'].includes(it.t)) continue; const have = parts.get(it.id) || [it], hit = have.filter(o => cvHit(o, x, y, r, cvGet)); if (!hit.length) continue;
+    const left = have.filter(o => !hit.includes(o)); if (cvInk(it.t) && cv.opt.er.part) hit.forEach(o => left.push(...cut(o))); parts.set(it.id, left); cv.over.set(it.id, { ...it, gone: true });
+  }
+  cv.list = cv.list.filter(i => !i.tmpRub); for (const L of parts.values()) L.forEach(o => { if (!cv.byId.has(o.id)) cv.list.push({ ...o, tmpRub: true, id: o.id }); }); cvDraw();
+}
+/* --- pictures and page cards --- */
+const cvMid = (w, h) => [cvR((cv.W / 2 - cv.V.x) / cv.V.k - w / 2), cvR((cv.H / 2 - cv.V.y) / cv.V.k - h / 2)];
+function cvAddPics(files, at){
+  const add = async (fl) => {
+    fl = fl.filter(f => /^image\//.test(f.type)); if (!fl.length) { toast('Pick pictures (JPG, PNG…).'); return; } const pid = currentId, nodes = await storeFiles(fl); if (!cv || cv.pid !== pid) return; const N = []; let z = cvTop(), dx = 0;
+    for (const { attrs: a } of nodes) { const o = cvPic(a.fid); await o.ready; const iw = o.im ? o.im.naturalWidth : 300, ih = o.im ? o.im.naturalHeight : 200, k = Math.min(1, 360 / iw, 360 / ih), w = Math.round(iw * k), h = Math.round(ih * k), [mx, my] = at || cvMid(w, h); N.push({ id: newId(), t: 'img', fid: a.fid, x: cvR(mx + dx), y: cvR(my + dx), w, h, z: z++ }); dx += 24; }
+    if (!cv || cv.pid !== pid) return; cvPut(N); cv.tool = 'sel'; cv.sel = new Set(N.map(i => i.id)); cvBar(); cvDraw();
+  }; files ? add(files) : pickFilesFor(add);
+}
+function cvPickPage(){
+  modal(`<h3>📄 Page card</h3><input type="search" id="cvPq" placeholder="🔍 Page, DB Table or record" autocomplete="off" style="width:100%"><div class="pickList" id="cvPl" style="max-height:46vh;margin-top:8px"></div><div class="btns"><button id="cvPn">Cancel</button></div>`);
+  const draw = () => { $('#cvPl').innerHTML = wlFind($('#cvPq').value).map(p => `<div data-id="${p.id}" title="${esc(pathOf(p))}">${iconHTML(p)} ${esc(titleOf(p))}</div>`).join('') || '<div class="muted small">Nothing matches.</div>'; };
+  $('#cvPq').oninput = draw; $('#cvPn').onclick = closeModal; draw(); if (!isTouch) $('#cvPq').focus();
+  $('#cvPl').onclick = (e) => { const d = e.target.closest('[data-id]'); if (!d || !cv) return; closeModal(); const [x, y] = cvMid(220, 52), n = { id: newId(), t: 'page', pid: d.dataset.id, x, y, w: 220, h: 52, z: cvTop() }; cvPut([n]); cv.tool = 'sel'; cv.sel = new Set([n.id]); cvBar(); cvDraw(); };
+}
+$('#cvHost').addEventListener('paste', (e) => { if (!cv || cv.ed || cvLock()) return; const fl = [...(e.clipboardData || {}).files || []]; if (fl.length) { e.preventDefault(); e.stopPropagation(); cvAddPics(fl); return; } const t = ((e.clipboardData && e.clipboardData.getData('text/plain')) || '').trim(); if (t) { e.preventDefault(); const O = cv.opt.text, [x, y] = cvMid(300, 60), n = { id: newId(), t: 'text', x, y, w: 300, h: 60, c: O.c, f: O.f || '', fs: O.fs, tx: t.slice(0, 5000), z: cvTop() }; n.h = cvTextH(n); cvPut([n]); cv.tool = 'sel'; cv.sel = new Set([n.id]); cvBar(); cvDraw(); } });
+$('#cvHost').addEventListener('dragover', (e) => { if (cv && e.dataTransfer && [...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
+$('#cvHost').addEventListener('drop', (e) => { if (!cv || cvLock() || !e.dataTransfer.files.length) return; e.preventDefault(); e.stopPropagation(); cvAddPics([...e.dataTransfer.files], cvW(e).map(cvR)); });
+/* --- keys (while the board is in use) --- */
+document.addEventListener('keydown', (e) => {
+  if (!cv || $('#modal').classList.contains('show')) return; const full = document.body.classList.contains('cvFull');
+  if (e.key === 'Escape' && full && !cv.ed && !popOpen) { e.preventDefault(); e.stopPropagation(); if (cv.sel.size) { cv.sel.clear(); cvBar(); cvDraw(); } else cvFullT(false); return; }
+  if (!$('#cvHost').contains(document.activeElement) && !(full && document.activeElement === document.body)) return; const a = document.activeElement; if (a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && a.type !== 'range'))) return;
+  const k = e.key.toLowerCase(), cm = e.ctrlKey || e.metaKey, lock = cvLock(), done = () => { e.preventDefault(); e.stopPropagation(); };
+  if (cm && !lock) { if (k === 'z') { done(); cvUndo(e.shiftKey); } else if (k === 'y') { done(); cvUndo(1); } else if (k === 'd') { done(); if (cv.sel.size) cvDup(); } else if (k === 'a') { done(); cv.tool = 'sel'; cv.sel = new Set(cv.list.map(i => i.id)); cvBar(); cvDraw(); } return; }
+  if (cm || e.altKey) return; if (e.key === ' ') { done(); cv.space = true; return; } if (lock) return;
+  if ((e.key === 'Delete' || e.key === 'Backspace') && cv.sel.size) { done(); cvDel(cv.sel); return; } if (e.key === 'Escape') { done(); cv.sel.clear(); cvBar(); cvDraw(); return; }
+  const ar = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (ar && cv.sel.size && a.type !== 'range') { done(); const st = cv.S.bt === 'grid' && cv.S.snap ? cv.S.gs : e.shiftKey ? 10 : 1; cvPut([...cv.sel].map(cvGet).filter(Boolean).map(i => cvShift(i, ar[0] * st, ar[1] * st)), e.repeat); return; }
+  if (CV_KEY[k]) { done(); cvTool(CV_KEY[k]); }
+}, true);
+document.addEventListener('keyup', (e) => { if (cv && e.key === ' ') cv.space = false; });
+/* --- new canvas, and ▦ Board settings of the open one --- */
+function canvasDialog(cur, into){
+  const S = { ...CV_SET, ...(cur || { ...ls.get('cx-cv-set', {}), snap: ls.get('cx-cv-set', {}).snap || 0 }) }, GS = [10, 15, 20, 25, 30, 40, 50, 75, 100], GW = [.5, 1, 1.5, 2, 3, 4, 5], own = !GS.includes(+S.gs);
+  const opt = (L, v, f) => L.map(x => `<option value="${x}" ${+x === +v ? 'selected' : ''}>${f(x)}</option>`).join('');
+  modal(`<h3>${cur ? '▦ Board' : '🎨 New Canvas'}</h3>${cur ? '' : '<div class="f"><label>Name</label><input type="text" id="cbN" placeholder="Canvas" autocomplete="off"></div>'}
+    <div class="cbK"><label><input type="radio" name="cbT" value="white" ${S.bt !== 'grid' ? 'checked' : ''}> <b>White board</b><span class="small muted">Endless and plain</span></label><label><input type="radio" name="cbT" value="grid" ${S.bt === 'grid' ? 'checked' : ''}> <b>Grid board</b><span class="small muted">Endless, with a grid you choose</span></label></div>
+    <div id="cbG"><div class="f"><label>Grid size</label><div class="cbR"><select id="cbS">${opt(GS, own ? 0 : S.gs, x => x + ' px' + (x === 25 ? ' (default)' : ''))}<option value="0" ${own ? 'selected' : ''}>Other…</option></select><input type="number" id="cbSo" min="4" max="500" value="${+S.gs}" style="width:90px;${own ? '' : 'display:none'}"></div></div>
+      <div class="f"><label>Gridline thickness</label><select id="cbW">${opt(GW, S.gw, x => x + ' px' + (x === 1 ? ' (default)' : ''))}</select></div>
+      <div class="f"><label>Gridline color</label><input type="color" id="cbC" value="${esc(S.gc)}" title="Gridline color"></div>
+      <div class="f"><label>Grid style</label><select id="cbD"><option value="lines">Lines</option><option value="dots" ${S.gd === 'dots' ? 'selected' : ''}>Dots</option></select></div>
+      <div class="f"><label>Heavier line</label><select id="cbM">${opt([0, 2, 4, 5, 10], S.gm, x => x ? `Every ${x} squares` : 'None')}</select></div>
+      <label class="cbSn"><input type="checkbox" id="cbSnap" ${+S.snap ? 'checked' : ''}> Snap shapes, lines, notes and cards to the grid</label></div>
+    <div class="f"><label>Board color</label><input type="color" id="cbB" value="${esc(S.bg)}" title="Board color"></div>
+    <canvas id="cbP" width="640" height="150" style="width:100%;height:150px;border:1px solid var(--line);border-radius:8px"></canvas>
+    <div class="btns"><button id="cbX">Cancel</button><button id="cbO" class="primary">${cur ? 'Save' : 'Create'}</button></div>`);
+  const read = () => ({ bt: $('[name=cbT]:checked').value, bg: $('#cbB').value, gs: Math.max(4, Math.min(500, +$('#cbS').value || +$('#cbSo').value || 25)), gw: +$('#cbW').value, gc: $('#cbC').value, gd: $('#cbD').value, gm: +$('#cbM').value, snap: $('#cbSnap').checked ? 1 : 0 });
+  const show = () => { const r = read(); $('#cbG').style.display = r.bt === 'grid' ? '' : 'none'; $('#cbSo').style.display = +$('#cbS').value ? 'none' : ''; const c = $('#cbP'), d = devicePixelRatio || 1; c.width = Math.round((c.clientWidth || 420) * d); c.height = Math.round(150 * d); cvPaint(c.getContext('2d'), [{ id: 'a', t: 'pen', p: [40, 100, 70, 50, 100, 95, 130, 55, 160, 90], c: '#3c78d8', s: 4 }, { id: 'b', t: 'hl', p: [200, 75, 330, 75], c: '#ffff00', s: 26 }, { id: 'c', t: 'text', x: 195, y: 52, w: 200, h: 46, c: '#111111', fs: 20, tx: 'Your notes' }, { id: 'd', t: 'arrow', p: [350, 75, 450, 75], c: '#cc0000', s: 4 }], () => null, r, { x: 0, y: 0, k: 1 }, c.width / d, 150, d); };
+  $('#modalBox').oninput = $('#modalBox').onchange = () => { if ($('#cbP')) show(); }; show(); enterSaves('#cbO'); $('#cbX').onclick = closeModal;
+  $('#cbO').onclick = async () => {
+    const r = read(); if (cur) { closeModal(); if (cv) { ydoc.transact(() => Object.entries(r).forEach(([k, v]) => { if (cv.sm.get(k) !== v) cv.sm.set(k, v); }), 'cvs'); noteChange(3); } return; }
+    const nm = $('#cbN').value.trim() || 'Canvas'; closeModal(); ls.set('cx-cv-set', r); const p = { ...makePage(into || null, nm), icon: '🎨', canvas: 1, style: { width: 'full' } }, par = into && pages.get(into), yd = new Y.Doc(); Object.entries(r).forEach(([k, v]) => yd.getMap('cxcvs').set(k, v));
+    await db.putDoc(p.id, Y.encodeStateAsUpdate(yd)); yd.destroy(); if (par) par.open = true; await savePages(par ? [p, par] : [p]); if (into && canvasDialog.put) await canvasDialog.put(p.id); canvasDialog.put = null; await openPage(p.id); renderTree(); toast('🎨 Your canvas is ready. ⛶ shows it full screen; its text (notes) goes below the board.', 5000);
+  };
+  if (!cur && !isTouch) $('#cbN').focus();
+}
+/* 🎨 inside a page: the canvas becomes a page inside it, and a picture of it goes in the text */
+function canvasHere(){
+  if (!ready() || lockedNow()) return; const pid = currentId, at = editor.state.selection.from;
+  canvasDialog.put = async (id) => { if (currentId === pid && editor) { insertBlockAt(Math.min(at, editor.state.doc.content.size), { type: 'cvEmbed', attrs: { cv: id } }); await flushSave(); } }; canvasDialog(null, pid);
+}
+const CvEmbed = TNode.create({
+  name: 'cvEmbed', group: 'block', atom: true, selectable: true, draggable: true,
+  addAttributes(){ return { cv: { default: null, parseHTML: el => el.getAttribute('data-cv'), renderHTML: a => a.cv ? { 'data-cv': a.cv } : {} } }; },
+  parseHTML(){ return [{ tag: 'div[data-type="cvEmbed"]' }]; },
+  renderHTML({ HTMLAttributes }){ return ['div', { 'data-type': 'cvEmbed', ...HTMLAttributes }]; },
+  renderText({ node }){ const p = pages.get(node.attrs.cv); return '🎨 ' + (p ? titleOf(p) : 'canvas'); },
+  addNodeView(){ return ({ node, editor: ed }) => {
+    const dom = document.createElement('div'), id = node.attrs.cv; dom.className = 'cvEm'; dom.contentEditable = 'false'; const p = pages.get(id);
+    dom.innerHTML = live(p) ? `<div class="dgBar"><span class="dgK">${iconHTML(p)} ${esc(titleOf(p))}</span><button data-go title="Open the canvas to draw on it">↗ Open</button></div><canvas title="Tap to open the canvas"></canvas>` : '<div class="dgBar"><span class="muted">🎨 This canvas is in the 🗑 Trash or was deleted.</span></div>';
+    dom.addEventListener('click', (e) => { if (e.target.closest('[data-go],canvas')) { e.preventDefault(); openPage(id); } });
+    if (live(p) && !ed.options.element?.dataset?.headless) setTimeout(async () => { const c = dom.querySelector('canvas'); if (!c || !c.isConnected) return; const { list, set } = await cvLoad(id), M = new Map(list.map(i => [i.id, i])), get = (i) => M.get(i), W = c.clientWidth || 600, H = 240, d = Math.min(2, devicePixelRatio || 1), go = () => { c.width = W * d; c.height = H * d; cvPaint(c.getContext('2d'), list, get, set, cvFitV(list, get, W, H), W, H, d); }; go(); const im = list.filter(i => i.fid); if (im.length) { await Promise.all(im.map(i => cvPic(i.fid).ready)); go(); } }, 30);
+    return { dom, ignoreMutation: () => true, stopEvent: (e) => !!(e.target && e.target.closest && e.target.closest('button,canvas')) }; }; }
+});
+
 /* W07g (CX-47: C5.5) — ☰ PAGE OUTLINE: a sub-panel at the foot of the side panel (▸ / ▾). It lists every top-level block of the page you have open,
    like a table of contents: headings, text, lists, toggles, DB Tables, tables, pictures… Tap a line to go to that block. It uses the side panel's own room. */
 let olT = 0;
@@ -11919,6 +12495,8 @@ function olItem(n){
     case 'blockquote': return ['❝', tx(n.textContent) || 'Quote'];
     case 'codeBlock': return ['‹›', tx(n.textContent) || 'Code'];
     case 'horizontalRule': return ['―', 'Divider'];
+    case 'diagram': return ['📊', 'Diagram: ' + tx(String(n.attrs.src || '').split('\n')[0])];   /* W10 */
+    case 'cvEmbed': return ['🎨', 'Canvas: ' + titleOf(pages.get(n.attrs.cv))];
     case 'image': return ['🖼', 'Picture'];
     default: { const s = tx(n.textContent); return [ty === 'callout' ? '💡' : '▪', s || ty.replace(/([A-Z])/g, ' $1').toLowerCase()]; }
   }
@@ -12247,6 +12825,10 @@ async function aboutDialog(){
         <li>‹ Back to the menu: a window opened from a menu can go back to it, at the same level.</li>
         <li>Enter saves most windows; Shift+Enter makes a new line in a formula. Esc closes a window.</li></ul></details>
       <details class="abG"><summary>🗃️ Databases</summary><ul>
+        <li>🎙 Audio notes (W10): 🎙 at the top of the side panel (or the APP MENU) records; ⏹ Save files it into that day's note in “Journal”, under “🎙 Audio notes”, sorted by time, with its date, time and length. APP MENU → Add audio recordings from this device… files older recordings into the days they were made.</li>
+        <li>📊 Diagram blocks (W10): Text ▾ → 📊 Diagram…: flowchart, mind map, org chart, timeline, pie chart, who does what, or Mermaid code. Type plain lines and watch the drawing; ✎ Edit changes it. The first diagram on a device needs the internet.</li>
+        <li>🎨 Canvas (W10): APP MENU → New Canvas…, or Text ▾ → 🎨 Canvas… (inside a page). A white board or a grid board (size, thickness, color) with pen, marker, highlighter, eraser, lines, arrows that stay attached, shapes, texts, sticky notes, pictures and page cards. ▦ Board changes the board at any time; ⛶ is full screen. MB: two fingers move and zoom.</li>
+        <li>⚠ Open W10 on every device before you sync: an older version can't show diagrams and canvas pictures, and could take them out of a page you edit there.</li>
         <li>✕ after a page link (W09a): takes the link and the page's name out of your text; the page itself stays (↶ Undo in the message). Words of your own that you linked stay as plain text. For a page inside this one, Cortex asks first: only the link, or the page too.</li>
         <li>🔗 Unlinked mentions (W09a): at the bottom of a page, ▸ Unlinked mentions lists the pages and records that name it without a link. 🔗 Link turns the first mention there into a link.</li>
         <li>🔗 [[ links (W09): type [[ and part of a page's name, then tap the page (DT: ↑ ↓ and Enter). [[Exact name]] links at once (when two pages share the name, you pick). ＋ New page makes a page inside this one and links to it. Esc leaves the text as typed. The links show in the 🕸 Graph.</li>
@@ -12515,7 +13097,7 @@ async function start(){
   if (fresh) await addFirstPage();
   /* W03: the Shopping List sample is made once per device (CX-6: 1.2.3); it can be deleted like any page */
   let sample = null;
-  setTimeout(async () => { for (const p of [...pages.values()]) { if (p.ltext !== undefined || p.tmp) continue; try { const u = await db.doc(p.id); if (u) { const yd = new Y.Doc(); Y.applyUpdate(yd, u); p.ltext = linkText(yd.getXmlFragment('default').toString()); yd.destroy(); } else p.ltext = ''; await db.putPage(p); } catch {} } }, 5000);   /* W06q (CX-28: 13.1) — pages saved before W06q get their links and captions read once, for search */
+  setTimeout(async () => { for (const p of [...pages.values()]) { if (p.ltext !== undefined || p.tmp) continue; try { const u = await db.doc(p.id); if (u) { const yd = new Y.Doc(); Y.applyUpdate(yd, u); p.ltext = linkText(yd.getXmlFragment('default').toString()); cvMeta(p, yd); yd.destroy(); } else p.ltext = ''; await db.putPage(p); } catch {} } }, 5000);   /* W06q (CX-28: 13.1) — pages saved before W06q get their links and captions read once, for search */
   if (!(await db.meta('sampleW03'))) { try { sample = await createSamples(); await db.putMeta('sampleW03', Date.now()); } catch (err) { console.error(err); } }
   if (!fresh) {
     const last = await db.meta('lastPage');
@@ -12529,6 +13111,7 @@ async function start(){
   { const sp = new URLSearchParams(location.search).get('sp'); if (sp) { history.replaceState(null, '', location.pathname); setTimeout(() => sharedPicsDialog(sp), 300); } else { const bc = clipFromBoot(); if (bc) setTimeout(async () => clipDialog(await clipFill(bc)), 200); } }   /* W06s (CX-30: 1.1) — shared pictures */   /* W06m (CX-24: 2.1a–b) */
   /* W06: sync — the button in the side panel; automatic sync starts when Cortex opens */
   $('#syncBtn').onclick = () => syncNow(); syncMark();
+  if (!CLIP_WIN) setTimeout(recRescue, 2500);   /* W10 — a recording cut off by a closed browser */
   if (!CLIP_WIN) { syncAuto(); setInterval(() => { if (!syncBusy) syncMark(); }, 60000); const c = syncCfg(); if (c && c.auto) setTimeout(async () => { try { await syncNow(true); } catch {} inlineSweep().catch(err => console.warn(err)); }, 1500); }
   setSaveState('');
 }
