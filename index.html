@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W09</title>
+<title>Cortex W09a</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -148,6 +148,12 @@ body.booting #toolbar,body.booting #pageHead,body.booting #pathLine,body.booting
 .tiptap a{color:var(--accent);text-decoration:underline;cursor:pointer}
 .tiptap a[href^="#page:"]{text-decoration:none;border-bottom:1px dashed var(--accent)}
 .tiptap a[href^="#page:"]::before{content:"📄 "}
+/* W09a (CX-60: 1.1.1, 1.2.1) — a faint ✕ after every page link takes the link out. It is only drawn, never part of the text; a locked page and a linked block have none */
+#editorHost > .tiptap[contenteditable="true"] a[href^="#page:"]::after{content:"✕";display:inline-block;box-sizing:border-box;width:1.35em;text-align:center;text-indent:0;font-size:.8em;font-weight:400;font-style:normal;line-height:1.2;color:var(--ink);opacity:.4;cursor:pointer}
+#editorHost > .tiptap[contenteditable="true"] a[href^="#page:"]:hover::after{opacity:.75}
+@media (pointer:coarse){#editorHost > .tiptap[contenteditable="true"] a[href^="#page:"]::after{width:2em}}
+#editorHost > .tiptap .lnkBlock a[href^="#page:"]::after{display:none!important}
+#mentions .mnRow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 0;border-top:1px solid var(--line)}#mentions .mnRow a{margin:0}#mentions .mnS{flex:1 1 220px;min-width:0;color:var(--muted);overflow-wrap:anywhere}#mentions .mnS b{color:var(--ink)}#mentions button{min-height:28px;padding:2px 9px}
 .tiptap blockquote{border-left:3px solid var(--line);margin:.5em 0;padding-left:12px;color:var(--muted)}
 .tiptap pre{background:var(--code);border-radius:6px;padding:10px;overflow:auto}
 .tiptap code{background:var(--code);border-radius:4px;padding:1px 4px;font-family:"Source Code Pro",Consolas,monospace}
@@ -1261,7 +1267,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W09</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W09a</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
@@ -1334,6 +1340,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
         <div class="pageFoot">
           <div id="subpages"></div>
           <div id="backlinks"></div>
+          <div id="mentions"></div>
         </div>
       </div>
     </section>
@@ -1409,7 +1416,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W09'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W09a'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -2548,6 +2555,8 @@ const DbEmbed = TNode.create({
    instead of leaving it behind as a hidden page. ↶ Undo (or Ctrl+Z) brings the block and its records back. "Take out of the text" keeps it as a page. */
 const embedKey = new PluginKey('cxEmbedWatch'), embedKeep = new Set();
 const embedIdsIn = (node) => { const s = new Map(); node.descendants((n, pos) => { if (n.type.name === 'dbEmbed') { if (n.attrs.db) s.set(n.attrs.db, pos); return false; } return !n.isTextblock; }); if (node.type && node.type.name === 'dbEmbed' && node.attrs.db) s.set(node.attrs.db, 0); return s; };
+/* W09a (CX-60: AP 3) — what you type right after a link is plain text; it no longer joins the link */
+const LinkEnd = Extension.create({ name: 'linkEnd', onBeforeCreate(){ const m = this.editor.schema.marks.link; if (m) m.spec.inclusive = false; } });
 const EmbedWatch = Extension.create({
   name: 'cxEmbedWatch',
   addProseMirrorPlugins(){
@@ -2809,7 +2818,7 @@ function cxExtensions(mini){
     TextAlign.configure({ types: ['heading', 'paragraph'] }),
     Subscript, Superscript,
     Placeholder.configure({ placeholder: mini ? '' : () => ((pages.get(currentId) || {}).rowOf ? 'Add Folio content here…' : 'Add content here…') }),   /* W06u (CX-34: C1) — a record's Folio says so */
-    RepeatBlock, BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, LinkNote, FileBlock, LinkedBlock, DbEmbed, CxIcon, EmbedWatch, BlkSel, BlockMeta
+    RepeatBlock, BlockSpacing, ListFormats, Breadcrumb, Flash, FocusBlock, AutoContrast, LinkNote, FileBlock, LinkedBlock, DbEmbed, CxIcon, LinkEnd, EmbedWatch, BlkSel, BlockMeta
   ];
 }
 function makeEditor(el, ydoc){
@@ -4276,6 +4285,55 @@ function renderFoot(){
   const bl = $('#backlinks');
   bl.innerHTML = `<span>Linked from: </span>${from.length ? '' : '<span>(no other page links here yet)</span>'}`;
   from.forEach(x => { const a = document.createElement('a'); a.innerHTML = iconHTML(x) + ' ' + esc(titleOf(x)); a.onclick = () => openPage(x.id); bl.appendChild(a); });
+  $('#mentions').innerHTML = ''; clearTimeout(mnT); mnT = setTimeout(renderMentions, 250);
+}
+/* W09a (C5.2, CX-60: AP 2) — unlinked mentions: pages and records whose text holds this page's name as whole words, without a link to it.
+   🔗 Link turns the first mention in that page into a link. Names of 1 or 2 letters are left out. */
+let mnT = 0, mnOpen = false;
+const nameRe = (t) => new RegExp('(?<![\\p{L}\\p{N}_])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}_])', 'iu');
+function mentionsOf(p){
+  const t = (p.title || '').trim(); if (t.length < 3 || p.tmp) return [];
+  const re = nameRe(t), low = t.toLowerCase(), out = [];
+  for (const x of pages.values()) {
+    if (x.id === p.id || x.tmp || !live(x) || !x.text || (x.links || []).includes(p.id) || !x.text.toLowerCase().includes(low)) continue;
+    const m = re.exec(x.text); if (m) out.push({ x, i: m.index, n: m[0].length });
+  }
+  return out.sort((a, b) => b.x.updated - a.x.updated);
+}
+function renderMentions(){
+  const p = pages.get(currentId), h = $('#mentions'); if (!p) return; const L = mentionsOf(p);
+  if (!L.length) { h.innerHTML = ''; return; }
+  const snip = ({ x, i, n }) => { const a = Math.max(0, i - 40), one = (s) => esc(s.replace(/\s+/g, ' ')); return (a ? '…' : '') + one(x.text.slice(a, i)) + '<b>' + one(x.text.slice(i, i + n)) + '</b>' + one(x.text.slice(i + n, i + n + 60)) + (i + n + 60 < x.text.length ? '…' : ''); };
+  h.innerHTML = `<button class="plain" data-mnt title="Pages that name this page without a link to it">${mnOpen ? '▾' : '▸'} Unlinked mentions (${L.length})</button>` + (mnOpen ? L.slice(0, 50).map(o => `<div class="mnRow" data-id="${o.x.id}"><a data-mno title="${esc(pathOf(o.x))}">${iconHTML(o.x)} ${esc(titleOf(o.x))}</a><span class="mnS">${snip(o)}</span>${o.x.locked ? '<span class="muted small">🔒 locked</span>' : '<button data-mnl title="Turn the first mention in that page into a link to this page">🔗 Link</button>'}</div>`).join('') + (L.length > 50 ? `<div class="muted small">… and ${L.length - 50} more</div>` : '') : '');
+  h.onclick = async (e) => {
+    if (e.target.closest('[data-mnt]')) { mnOpen = !mnOpen; renderMentions(); return; }
+    const r = e.target.closest('.mnRow'); if (!r) return; const id = r.dataset.id;
+    if (e.target.closest('[data-mno]')) { openPage(id); return; }
+    const b = e.target.closest('[data-mnl]'); if (b) { h.querySelectorAll('[data-mnl]').forEach(x => { x.disabled = true; }); await linkMention(id, p.id); }
+  };
+}
+/* change a page's text: in the open editor when that page is open, otherwise out of sight */
+const editPage = async (pid, fn) => pid === currentId && editor && !editor.isDestroyed ? fn(editor) : withPageDoc(pid, fn, true);
+async function linkMention(srcId, toId){
+  const src = pages.get(srcId), to = pages.get(toId); if (!src || !to) return; const re = nameRe(to.title.trim()), href = '#page:' + toId;
+  const redraw = () => { if (currentId === toId) renderFoot(); };
+  const done = await withPageDoc(srcId, (ed) => {
+    const lk = ed.schema.marks.link, cd = ed.schema.marks.code; let hit = null;
+    ed.state.doc.descendants((n, pos) => {
+      if (hit) return false; if (!n.isTextblock) return true; if (n.type.spec.code) return false;
+      const s = n.textBetween(0, n.content.size, null, '\ufffc'), g = new RegExp(re.source, 'giu'); let m;
+      while ((m = g.exec(s))) { const a = pos + 1 + m.index, z = a + m[0].length; if (!ed.state.doc.rangeHasMark(a, z, lk) && !(cd && ed.state.doc.rangeHasMark(a, z, cd))) { hit = [a, z]; break; } }
+      return false;
+    });
+    if (!hit) return false;
+    ed.view.dispatch(ed.state.tr.addMark(hit[0], hit[1], lk.create({ href }))); return true;
+  }, true);
+  redraw();
+  if (!done) { toast(`Nothing to link: in “${titleOf(src)}” the name is inside another link or in code.`, 5000); return; }
+  toast(`“${titleOf(src)}” now links to this page.`, 6000, async () => {
+    await editPage(srcId, (ed) => { const lk = ed.schema.marks.link, L = []; ed.state.doc.descendants((n, pos) => { if (n.isText && n.marks.some(m => m.type === lk && m.attrs.href === href)) L.push([pos, pos + n.nodeSize]); }); if (!L.length) return false; const tr = ed.state.tr; L.forEach(([a, z]) => tr.removeMark(a, z, lk)); ed.view.dispatch(tr); return true; });
+    redraw(); toast('↶ The link is taken out again.');
+  });
 }
 
 /* ================= W06i (CX-18 add. 1): wrapped tips; click a flag to keep its tip open ================= */
@@ -6421,6 +6479,39 @@ function openBackground(href){
 }
 let cardLink = null;
 function selectLink(a){ try { const pos = editor.view.posAtDOM(a, 0); editor.chain().focus().setTextSelection(pos + 1).extendMarkRange('link').run(); } catch {} }
+/* W09a (CX-60: 1.1.1, 1.2.1) — ✕ after a page link. The link and the page's name go; words of your own that you linked stay as plain text.
+   A link to a page inside this one asks first: the link only, or the page too */
+const linkXHit = (a, e) => {
+  if (!editor || editor.isDestroyed || !editor.isEditable || a.closest('.tiptap') !== editor.view.dom || a.closest('.lnkBlock')) return false;
+  const r = [...a.getClientRects()].pop(), w = parseFloat(getComputedStyle(a, '::after').width) || 0;
+  return !!(r && w && e.clientX >= r.right - w - 1 && e.clientX <= r.right + 2 && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4);
+};
+function dropLink(a, quiet){   /* gives back its own undo */
+  const ed = editor, pid = currentId; let from, to; try { from = ed.view.posAtDOM(a, 0); to = ed.view.posAtDOM(a, a.childNodes.length); } catch { return null; }
+  if (!(to > from)) return null;
+  const q = pages.get(a.getAttribute('href').slice(6)), text = a.textContent, whole = !q || text.trim() === titleOf(q).trim(), lk = ed.schema.marks.link, doc = ed.state.doc;
+  if (whole) { const $f = doc.resolve(from), pre = $f.parentOffset ? doc.textBetween(from - 1, from) : ' ', post = to < $f.end() ? doc.textBetween(to, to + 1) : ''; if (/\s/.test(pre) && post === ' ') to++; }   /* no double space left behind */
+  const was = doc.slice(from, to).content.toJSON(), tr = ed.state.tr; if (whole) tr.delete(from, to); else tr.removeMark(from, to, lk);
+  ed.view.dispatch(tr);
+  let pos = from, end = whole ? from : to; const track = ({ transaction: t }) => { pos = t.mapping.map(pos, -1); end = t.mapping.map(end, whole ? -1 : 1); }; ed.on('transaction', track);
+  const undo = async () => { const put = (E) => { E.commands.insertContentAt(pos === end ? pos : { from: pos, to: end }, was); return true; }; if (editor === ed && !ed.isDestroyed) { ed.off('transaction', track); put(ed); } else await editPage(pid, put); };
+  if (!quiet) toast(whole ? `Link to “${text.trim()}” removed. The page itself stays.` : 'Link removed. Your words stay.', 6000, undo);
+  return undo;
+}
+function linkXAsk(a){
+  const id = a.getAttribute('href').slice(6), q = pages.get(id);
+  if (!live(q) || q.parentId !== currentId || q.rowOf) { dropLink(a); return; }
+  const n = kids(id).length;
+  modal(`<h3>✕ Remove the link to “${esc(titleOf(q))}”?</h3>
+    <p class="small">That page is inside this one${n ? ` and holds <b>${n}</b> nested page${n > 1 ? 's' : ''}` : ''}.</p>
+    <div class="btns" style="flex-direction:column;align-items:stretch;gap:6px">
+      <button id="lxLink" class="primary">✕ Remove the link only (the page stays inside this page)</button>
+      <button id="lxBoth" class="danger">🗑 Remove the link and trash the page (restorable)</button>
+      <button id="lxNo">Cancel</button></div>`);
+  $('#lxNo').onclick = closeModal;
+  $('#lxLink').onclick = () => { closeModal(); dropLink(a); };
+  $('#lxBoth').onclick = async () => { closeModal(); const undo = dropLink(a, !n); if (n) await trashAsk(id); else await trashPage(id, undo); renderFoot(); };
+}
 function showLinkCard(a, href){
   cardLink = a;
   $('#lcUrl').textContent = '🌐 ' + href;
@@ -6435,6 +6526,7 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('.tiptap a[href]'); if (!a) return;
   e.preventDefault();
   const href = a.getAttribute('href');
+  if (href.startsWith('#page:') && linkXHit(a, e)) { linkXAsk(a); return; }   /* W09a */
   if (href.startsWith('#page:')) { const id = href.slice(6); if (live(pages.get(id))) openPage(id); else toast('That page is in the Trash or was deleted.'); return; }
   if (isAppLink(href) && !(e.ctrlKey || e.metaKey)) { location.hash = new URL(href, location.href).hash; return; }   /* CX-9: 3.4.1 — a Cortex page/block link opens right here */
   if (e.ctrlKey || e.metaKey) { openBackground(href); return; }
@@ -12155,6 +12247,8 @@ async function aboutDialog(){
         <li>‹ Back to the menu: a window opened from a menu can go back to it, at the same level.</li>
         <li>Enter saves most windows; Shift+Enter makes a new line in a formula. Esc closes a window.</li></ul></details>
       <details class="abG"><summary>🗃️ Databases</summary><ul>
+        <li>✕ after a page link (W09a): takes the link and the page's name out of your text; the page itself stays (↶ Undo in the message). Words of your own that you linked stay as plain text. For a page inside this one, Cortex asks first: only the link, or the page too.</li>
+        <li>🔗 Unlinked mentions (W09a): at the bottom of a page, ▸ Unlinked mentions lists the pages and records that name it without a link. 🔗 Link turns the first mention there into a link.</li>
         <li>🔗 [[ links (W09): type [[ and part of a page's name, then tap the page (DT: ↑ ↓ and Enter). [[Exact name]] links at once (when two pages share the name, you pick). ＋ New page makes a page inside this one and links to it. Esc leaves the text as typed. The links show in the 🕸 Graph.</li>
         <li>▥ Board view (W09): ＋ View → New Board view. One column per choice of a field (COLUMNS BY); drag a card to another column to change it (MB: hold the card, then slide). ＋ on a column adds a record there; ▾ folds a column. A field with several choices shows its record in each column.</li>
         <li>📅 Calendar view (W09): ＋ View → New Calendar view. Records sit on their date (DATES FROM picks the field); drag one to another day to change it, or onto “No date” to clear it. Tap a day to list its records below the month.</li>
