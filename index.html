@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W08b</title>
+<title>Cortex W09</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1113,6 +1113,25 @@ details.stG[open]{padding-bottom:8px}
 .gF{font-size:calc(12.5px*var(--ui-k,1));padding:1px 10px;overflow-wrap:anywhere}
 .gF:last-child{padding-bottom:8px}
 .gK{color:var(--muted);margin-right:4px}
+/* W09 — ▥ Board, 📅 Calendar, [[ list */
+.cvTop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 2px 4px}.cvTop label{font-size:calc(12px*var(--ui-k,1));font-weight:700;display:flex;align-items:center;gap:6px}.cvTop button.on{background:var(--green);color:#000;font-weight:700}.cvTop button.dropOn{outline:3px solid var(--green)}
+.cvNav{display:inline-flex;gap:4px}.cvNav [data-calpick]{font-weight:700;min-width:150px}.cvNone{padding:18px 6px;text-align:center}
+.dbBoard{display:flex;gap:10px;align-items:flex-start;overflow:auto;max-height:72vh;padding:2px 2px 10px}.dbEmbed .dbBoard{max-height:60vh}body.dbFull #dbHost .dbBoard{max-height:calc(100dvh - 110px)}
+.bCol{flex:0 0 250px;background:var(--side);border:1px solid var(--line);border-radius:10px;min-height:120px}.bCol.fold{flex-basis:48px;min-height:180px}.bCol.fold .bHead{flex-direction:column;border:0}.bCol.fold .bName{writing-mode:vertical-rl;max-height:220px}
+@media (max-width:700px){.bCol{flex-basis:210px}.bCol.fold{flex-basis:44px}}
+.bHead{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line)}.bCol .bHead{position:sticky;top:0;background:var(--side);border-radius:10px 10px 0 0;z-index:3}.bHead button{min-height:28px;padding:2px 7px}.bName{font-weight:700;overflow:hidden;text-overflow:ellipsis;min-width:0}.bAdd{margin-left:auto}
+.bBody{display:flex;flex-direction:column;gap:8px;padding:8px}
+.bCard{position:relative;padding-bottom:7px;flex:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.bCard .gT{padding-right:34px}.bPar{font-size:calc(12px*var(--ui-k,1));color:var(--muted);padding:0 10px 2px}
+.bMenu{position:absolute;top:4px;right:16px;min-height:24px;padding:0 5px;border:0;background:none;opacity:.65}.bMenu:hover{opacity:1}
+.bCol.dropOn,.cvD.dropOn{outline:3px solid var(--green);outline-offset:-2px}.cdSrc{opacity:.35}.cdGhost{position:fixed!important;z-index:95;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:.95;margin:0}
+.dbCal{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}.cvG{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.cvW>div{text-align:center;font-weight:700;font-size:calc(12px*var(--ui-k,1));color:var(--muted);padding:4px 0;border-bottom:1px solid var(--line)}
+.cvD{min-height:104px;padding:3px 4px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;min-width:0}.cvD:nth-child(7n){border-right:0}.cvD.out{opacity:.5}.cvD.pick{box-shadow:inset 0 0 0 2px var(--green)}
+.cvN{display:flex;align-items:center;gap:4px;min-height:24px;font-size:calc(12.5px*var(--ui-k,1))}.cvD.today .cvN b{background:var(--green);color:#000;border-radius:999px;padding:0 7px}.cvMore{font-size:calc(11px*var(--ui-k,1));color:var(--muted)}.cvAdd{margin-left:auto;min-height:22px;padding:0 5px;opacity:0}.cvD:hover .cvAdd,.cvAdd:focus{opacity:1}
+.cvE{font-size:calc(12px*var(--ui-k,1));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:5px;padding:1px 5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bg);user-select:none;-webkit-user-select:none}
+.dbCal.nar .cvD{min-height:46px;text-align:center;padding:2px}.dbCal.nar .cvN{justify-content:center}.cvC{display:inline-block;min-width:18px;border-radius:999px;background:#ff8c00;color:#000;font-weight:700;font-size:11px;line-height:16px;padding:0 4px}
+.cvDay{border:1px solid var(--line);border-radius:8px;margin-top:8px;background:var(--side)}.cvCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:8px}
+#wlPop{position:fixed;z-index:78;display:none;width:min(360px,calc(100vw - 16px));background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}#wlPop.show{display:block}.wlH{font-size:12px;color:var(--muted);padding:5px 10px;border-bottom:1px solid var(--line)}.wlL{overflow:auto}
+.wlR{padding:7px 10px;cursor:pointer}.wlR:hover{background:var(--hover)}.wlR.on{background:var(--green);color:#000;font-weight:700}.wlR.on .wlP{color:#000}.wlT{display:block;overflow-wrap:anywhere}.wlP{display:block;font-size:12px;color:var(--muted);font-weight:400}.wlN{border-top:1px solid var(--line)}
 /* add. 2.1 — tabs keep their size on hover (the ✕ stays put); the full title shows in a card below */
 .ptab:hover .tt{max-width:120px}
 #tabBar.tm-full .ptab:not(.pin):hover .tt{max-width:none}
@@ -1242,7 +1261,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W08b</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W09</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
@@ -1390,7 +1409,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W08b'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W09'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -2798,6 +2817,7 @@ function makeEditor(el, ydoc){
     element: el,
     extensions: [...cxExtensions(false), Collaboration.configure({ document: ydoc, field: 'default' })],
     editorProps: {
+      handleKeyDown: (view, event) => wlKey(event),   /* W09 — [[ list: ↑ ↓ Enter Tab Esc */
       /* a copied file or image (no text with it) becomes a file block; copied text pastes as usual */
       handlePaste: (view, event) => {
         const cd = event.clipboardData; const fl = cd ? [...cd.files] : [];
@@ -2825,10 +2845,10 @@ function makeEditor(el, ydoc){
       }
     },
     onFocus: () => { syncToolbar(); handleForCursor(); },
-    onBlur: () => setTimeout(() => { hideBubbleIfIdle(); if (isTouch && !popOpen && !(editor && editor.isFocused)) hideHandle(); }, 150),
+    onBlur: () => setTimeout(() => { if (!(editor && editor.isFocused)) wlHide(); hideBubbleIfIdle(); if (isTouch && !popOpen && !(editor && editor.isFocused)) hideHandle(); }, 150),
     onSelectionUpdate: () => { syncToolbar(); placeBubble(); handleForCursor(); },
     onTransaction: ({ transaction: tr }) => {
-      syncToolbar();
+      syncToolbar(); if (el.id === 'editorHost' && (tr.docChanged || tr.selectionSet)) wlCheck(tr);
       if (tr.docChanged) { clearTimeout(cmT); cmT = setTimeout(renderCommentMarks, 300); if (linkedViews.size && el.id === 'editorHost') refreshLinkedHere(); }
       if (tr.docChanged && !tr.getMeta('y-sync$')) {
         if (el.id === 'editorHost') lastEd = Date.now();   /* CX-18 add. 2 — when the page text last changed */
@@ -3878,7 +3898,7 @@ const FL_USE = [['all', 'ANY USE'], ['field', '📎 In a DB field'], ['page', '�
 const FL_SORT = [['name', 'Name'], ['kind', 'Kind'], ['size', 'Size'], ['added', 'Added'], ['uses', 'Uses']];
 const fKind = (m) => /^image\//.test(m) ? 'pic' : /pdf/.test(m) ? 'pdf' : /^audio\//.test(m) ? 'audio' : /^video\//.test(m) ? 'video' : /zip|compressed/.test(m) ? 'zip' : /sheet|excel|csv/.test(m) ? 'sheet' : /word|document|text|rtf|presentation|powerpoint/.test(m) ? 'doc' : 'other';
 const flSt = { q: '', k: 'all', u: 'all', sort: ls.get('cx-files-sort', 'added'), dir: ls.get('cx-files-dir', -1), list: [], uses: new Map() };
-/* W08b — every file id in use: in a page or Folio, or in any 📎 field. Backups, Sync and the 7-day tidy all go by this list (W08–W08a missed the 📎 fields) */
+/* W08b — every file id in use: in a page or Folio, or in any 📎 field. Backups and Sync go by this list (W08–W08a missed the 📎 fields) */
 function usedFiles(){
   const s = new Set();
   for (const p of pages.values()) { (p.files || []).forEach(f => s.add(f)); for (const v of Object.values(p.props || {})) if (Array.isArray(v)) for (const x of v) if (x && x.fid) s.add(x.fid); }
@@ -4100,7 +4120,7 @@ function grArrange(){   /* W08a (CX-57: 4.4.2) — the fixed layouts (a dragged 
   const T = (n) => titleOf(n.p).toLowerCase(), cmpT = (x, y) => T(x).localeCompare(T(y), undefined, { numeric: true });
   const grid = (L) => { const C = Math.max(1, Math.round(Math.sqrt(L.length * 1.4))); L.forEach((n, i) => { n.x = (i % C) * 160; n.y = Math.floor(i / C) * S; }); };
   const sun = (L) => L.forEach((n, i) => { const r = 48 * Math.sqrt(i), t = i * 2.39996; n.x = Math.cos(t) * r; n.y = Math.sin(t) * r; });
-  const time = (k) => { const L = N.sort((x, y) => (+x.p[k] || 0) - (+y.p[k] || 0) || cmpT(x, y)), R = Math.max(1, Math.round(Math.sqrt(L.length / 2.5))); gr.cols = [];
+  const time = (k) => { const L = N.sort((x, y) => (+x.p[k] || 0) - (+y.p[k] || 0) || cmpT(x, y)), cw = $('#grCv').clientWidth, ch = $('#grCv').clientHeight, R = Math.max(1, cw && cw < 600 && ch ? Math.ceil(Math.sqrt(L.length * 2.8 * ch / cw)) : Math.round(Math.sqrt(L.length / 2.5))); gr.cols = [];   /* W09 (CX-59: AP 2) — a narrow screen gets fewer, taller columns */
     L.forEach((n, i) => { const c = Math.floor(i / R); n.x = c * 180; n.y = (i % R) * S; if (i % R === 0) gr.cols.push({ x: n.x, y: -34, t: n.p[k] ? new Date(+n.p[k]).toLocaleDateString() : '—' }); }); };
   if (a === 'az') grid(N.sort(cmpT)); else if (a === 'za') grid(N.sort((x, y) => cmpT(y, x)));
   else if (a === 'created') time('created'); else if (a === 'edited') time('updated');
@@ -4167,8 +4187,9 @@ function grDraw(){
     x.globalAlpha = dim ? .25 : 1; x.fillStyle = n.id === currentId ? green : CC[n.kind]; x.beginPath(); x.arc(X(n.x), Y(n.y), r, 0, 7); x.fill();
     if ((hits && hits.has(n.id)) || n === hv) { x.strokeStyle = green; x.lineWidth = 3; x.stroke(); }
     if (!dim && (few || K > 0.9 || n.deg >= 4 || n === hv || (hits && hits.has(n.id)) || (near && near.has(n.id)) || n.id === currentId)) {
-      const t = (iconText(n.p) + ' ' + titleOf(n.p)).trim(), s = t.length > 32 ? t.slice(0, 31) + '…' : t;
-      x.font = `${n === hv ? 700 : 500} 12px system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'top'; x.lineWidth = 3; x.strokeStyle = bg; x.strokeText(s, X(n.x), Y(n.y) + r + 3); x.fillStyle = ink; x.fillText(s, X(n.x), Y(n.y) + r + 3);
+      const t = (iconText(n.p) + ' ' + titleOf(n.p)).trim(); let s = t.length > 32 ? t.slice(0, 31) + '…' : t;
+      x.font = `${n === hv ? 700 : 500} 12px system-ui,sans-serif`;
+      if (gr.cols && n !== hv && !(hits && hits.has(n.id))) { const mw = Math.max(30, 180 * K - 8); if (x.measureText(s).width > mw) { let a = [...s]; while (a.length > 2 && x.measureText(a.join('') + '…').width > mw) a.pop(); s = a.join('') + '…'; } }   /* W09 — in the date layouts a name keeps to its own column */ x.textAlign = 'center'; x.textBaseline = 'top'; x.lineWidth = 3; x.strokeStyle = bg; x.strokeText(s, X(n.x), Y(n.y) + r + 3); x.fillStyle = ink; x.fillText(s, X(n.x), Y(n.y) + r + 3);
     }
   }
   x.globalAlpha = 1;
@@ -6284,6 +6305,76 @@ function openColorPop(anchor, mode){
   placePop(pop, anchor);
 }
 
+/* ---------- W09 (C5.2) — [[ page links: type [[ and part of a page's name, then pick it (tap, or ↑ ↓ and Enter). [[Exact name]] links at once.
+   ＋ makes a new page inside this one and links to it, and you keep writing. Esc closes the list and leaves the text as typed. ---------- */
+const wl = { on: false, from: 0, to: 0, q: '', items: [], i: 0, skip: -1 };
+const wlBox = () => { let b = $('#wlPop'); if (!b) { b = document.createElement('div'); b.id = 'wlPop'; b.setAttribute('role', 'listbox'); b.setAttribute('aria-label', 'Link to a page'); document.body.appendChild(b);
+  b.addEventListener('mousedown', (e) => e.preventDefault());   /* the text keeps its cursor (and MB its keyboard) */
+  b.addEventListener('click', (e) => { const r = e.target.closest('[data-i]'); if (r) wlPick(+r.dataset.i); }); } return b; };
+function wlHide(){ if (!wl.on) return; wl.on = false; const b = $('#wlPop'); if (b) b.classList.remove('show'); }
+function wlFind(q){
+  const s = q.trim().toLowerCase(), L = [];
+  for (const p of pages.values()) {
+    if (p.tmp || !live(p) || p.id === currentId) continue;
+    const t = titleOf(p).toLowerCase(); let k = 0;
+    if (s) { k = t === s ? 4 : t.startsWith(s) ? 3 : t.includes(' ' + s) ? 2 : t.includes(s) ? 1 : s.split(/\s+/).every(w => t.includes(w)) ? 0.5 : -1; if (k < 0) continue; }
+    L.push({ p, k });
+  }
+  return L.sort((a, b) => b.k - a.k || (a.p.rowOf ? 1 : 0) - (b.p.rowOf ? 1 : 0) || b.p.updated - a.p.updated).slice(0, 30).map(x => x.p);
+}
+function wlCheck(tr){
+  const ed = editor; if (!ed || ed.isDestroyed || opening) { wlHide(); return; }
+  const st = ed.state, sel = st.selection, $f = sel.$from;
+  if (!sel.empty || !$f.parent.isTextblock || $f.parent.type.spec.code || $f.marks().some(m => m.type.name === 'code')) { wlHide(); return; }
+  const before = $f.parent.textBetween(0, $f.parentOffset, null, '\ufffc'), m = /\[\[([^\[\]\ufffc]{0,80})(\]\])?$/.exec(before);
+  if (!m) { wl.skip = -1; wlHide(); return; }
+  const from = sel.from - m[0].length;
+  if (m[2]) {   /* [[Exact name]] */
+    if (!tr.docChanged || tr.getMeta('y-sync$')) { wlHide(); return; }
+    const s = m[1].trim().toLowerCase(), hits = s ? wlFind(s).filter(p => titleOf(p).toLowerCase() === s) : [], hit = hits.length === 1 && hits[0]; wlHide();
+    if (hits.length > 1) { Object.assign(wl, { on: true, from, to: sel.from, q: m[1], i: 0 }); wlDraw(); return; }   /* several pages share the name: you pick */
+    if (hit) setTimeout(() => { if (editor === ed && !ed.isDestroyed && ed.state.doc.textBetween(from, Math.min(ed.state.doc.content.size, from + m[0].length)) === m[0]) wlInsert(from, from + m[0].length, hit); }, 0);
+    return;
+  }
+  if (wl.skip === from) { wlHide(); return; }
+  if (!wl.on && !tr.docChanged) return;   /* only typing opens the list, not a tap next to an old [[ */
+  if (tr.getMeta('y-sync$') && !wl.on) return;
+  if (!wl.on || wl.q !== m[1]) wl.i = 0;
+  Object.assign(wl, { on: true, from, to: sel.from, q: m[1] }); wlDraw();
+}
+function wlDraw(){
+  const b = wlBox(), q = wl.q.trim(); wl.items = wlFind(wl.q);
+  const mk = (t) => { const i = q ? t.toLowerCase().indexOf(q.toLowerCase()) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<b>' + esc(t.slice(i, i + q.length)) + '</b>' + esc(t.slice(i + q.length)); };
+  const n = wl.items.length + (q ? 1 : 0); wl.i = Math.max(0, Math.min(wl.i, n - 1));
+  b.innerHTML = `<div class="wlH">🔗 Link to a page${isTouch ? '' : ' · ↑ ↓ Enter · Esc'}</div><div class="wlL">${wl.items.map((p, i) => { const pa = p.rowOf ? '🗃️ ' + titleOf(pages.get(p.rowOf)) : ancestors(p.id).map(titleOf).join(' / '); return `<div class="wlR${i === wl.i ? ' on' : ''}" data-i="${i}" role="option"><span class="wlT">${iconHTML(p)} ${mk(titleOf(p))}</span>${pa ? `<span class="wlP">${esc(pa)}</span>` : ''}</div>`; }).join('') || (q ? '' : '<div class="wlP" style="padding:6px 10px">No other pages yet</div>')}${q ? `<div class="wlR wlN${wl.i === wl.items.length ? ' on' : ''}" data-i="${wl.items.length}" role="option">＋ New page “${esc(q)}” (inside this page)</div>` : ''}</div>`;
+  b.classList.add('show');
+  let c; try { c = editor.view.coordsAtPos(wl.from); } catch { wlHide(); return; }
+  const vv = window.visualViewport, vt = vv ? vv.offsetTop : 0, vh = vt + (vv ? vv.height : innerHeight), below = vh - c.bottom - 12, above = c.top - vt - 12, up = below < 180 && above > below;
+  b.querySelector('.wlL').style.maxHeight = Math.max(90, Math.min(290, (up ? above : below) - 34)) + 'px';
+  b.style.left = Math.max(8, Math.min(c.left, innerWidth - b.offsetWidth - 8)) + 'px';
+  b.style.top = (up ? Math.max(vt + 4, c.top - b.offsetHeight - 6) : c.bottom + 6) + 'px';
+  const on = b.querySelector('.wlR.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+}
+function wlKey(e){
+  if (!wl.on || e.isComposing) return false; const n = wl.items.length + (wl.q.trim() ? 1 : 0);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!n) return false; e.preventDefault(); wl.i = (wl.i + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; wlDraw(); return true; }
+  if ((e.key === 'Enter' && !e.shiftKey) || e.key === 'Tab') { if (!n) return false; e.preventDefault(); wlPick(wl.i); return true; }
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); wl.skip = wl.from; wlHide(); return true; }
+  return false;
+}
+function wlInsert(from, to, p){
+  editor.chain().focus().insertContentAt({ from, to }, [{ type: 'text', text: titleOf(p), marks: [{ type: 'link', attrs: { href: '#page:' + p.id } }] }, { type: 'text', text: ' ' }]).run();
+}
+async function wlPick(i){
+  if (!wl.on || !editor) return; const { from, to, q } = wl, ed = editor; let p = wl.items[i]; wlHide();
+  if (!p) {
+    const t = q.trim(); if (!t) return; p = makePage(currentId, t); const par = pages.get(currentId), ch = [p]; if (par && !par.rowOf) { par.open = true; ch.push(par); }
+    wlInsert(from, to, p); await savePages(ch); if (editor === ed) { renderTree(); renderFoot(); } toast(`New page “${t}” made inside this page. Tap its link to open it.`, 4000); return;
+  }
+  wlInsert(from, to, p);
+}
+document.addEventListener('scroll', (e) => { if (wl.on && !(e.target.closest && e.target.closest('#wlPop'))) wlDraw(); }, true);
+
 /* ---------- links: dialog, link card, background tabs ---------- */
 function linkDialog(){
   const ed = editor;
@@ -8119,10 +8210,113 @@ function galHTML(d, cols, shown){
   const fields = cols.filter(x => x.p.type !== 'title');
   const list = shown.filter(o => !o.dim), lim = dbState.galN || 200;   /* W07b (P7) — 200 cards at a time; "Show more" adds 200 */
   const cards = list.slice(0, lim).map(({ r }) => {
-    const lines = fields.map(x => { const t = fieldText(x.p, r); return t ? `<div class="gF"${x.p.look ? ` style="${esc(fieldLookCss(x.p))}"` : ''}><span class="gK">${esc(x.p.name)}</span> ${x.p.type === 'select' || x.p.type === 'multi' ? [].concat(rv(x.p, r) || []).map(k => chip(x.p, k)).join(' ') : esc(t.length > 140 ? t.slice(0, 140) + '…' : t)}</div>` : ''; }).join('');
+    const lines = cardLines(fields, r);
     return `<div class="gCard${dbState.sel.has(r.id) ? ' sel' : ''}" data-id="${r.id}" data-act="open" title="Open the record “${esc(titleOf(r))}”"><div class="gCov" data-fids="${esc((r.files || []).join(','))}"><span>${iconHTML(r)}</span></div><div class="gT">${esc(titleOf(r))}</div>${rowHasBody(r) ? '<span class="bodyFlag" title="🏁 Its Folio has content"></span>' : ''}${lines}</div>`;
   }).join('');
   return `<div class="dbGal">${cards || '<p class="muted">No records here yet — tap ＋ New.</p>'}</div>${list.length > lim ? `<button class="galMore" data-act="galMore">⊞ Show ${Math.min(200, list.length - lim)} more (${lim} of ${list.length} shown)</button>` : ''}`;
+}
+/* a card's lines: the fields the view shows that hold a value */
+function cardLines(fields, r){
+  return fields.map(x => { const t = fieldText(x.p, r); return t ? `<div class="gF"${x.p.look ? ` style="${esc(fieldLookCss(x.p))}"` : ''}><span class="gK">${esc(x.p.name)}</span> ${x.p.type === 'select' || x.p.type === 'multi' ? [].concat(rv(x.p, r) || []).map(k => chip(x.p, k)).join(' ') : esc(t.length > 140 ? t.slice(0, 140) + '…' : t)}</div>` : ''; }).join('');
+}
+/* ================= W09 (C5.7) — ▥ Board and 📅 Calendar views. Both list every record the search and filters allow, sub-items folded away (▸) included.
+   ▥ Board: one column per choice of a field (v.board); drag a card to another column to change that field. v.bfold = columns folded to a strip.
+   📅 Calendar: a month by a date field (v.cal); drag a record to another day to change its date. Tap a day to list it below the month.
+   DT: press and move · MB: hold a card, then slide. ================= */
+const LAYI = { table: '▦', gallery: '⊞', board: '▥', cal: '📅' };
+const CARD_LAY = (v) => v.layout === 'board' || v.layout === 'cal';
+const cardList = (d, v) => dbList(d, { ...v, flat: true }).out.filter(o => !o.dim);
+const brdProps = (d) => d.db.props.filter(p => !p.hidden && ['select', 'multi', 'check'].includes(p.type));
+const brdProp = (d, v) => { const L = brdProps(d); return L.find(p => p.id === v.board) || L.find(p => p.type === 'select' && /status|stage/i.test(p.name)) || L.find(p => p.type === 'select') || L[0] || null; };
+const calProps = (d) => d.db.props.filter(p => !p.hidden && p.type === 'date');
+const calProp = (d, v) => { const L = calProps(d); return L.find(p => p.id === v.cal) || L.find(p => !p.sys) || L[0] || null; };
+const cardKeys = (p, r) => { const x = fieldVal(p, r); if (p.type === 'check') return [x ? 'yes' : 'no']; const a = [].concat(isEmpty(x) ? [] : x).map(String); return a.length ? [...new Set(a)] : ['']; };
+const cardPar = (d, r) => r.parentId !== d.id && pages.get(r.parentId) ? `<div class="bPar" title="A sub-item of this record">↰ ${esc(titleOf(pages.get(r.parentId)))}</div>` : '';
+const cardHTML = (d, r, from, lines) => `<div class="gCard bCard" data-id="${r.id}" data-card data-from="${esc(from)}" data-act="open" title="Open “${esc(titleOf(r))}” · ${isTouch ? 'hold, then slide' : 'drag'} to move it"><div class="gT">${iconHTML(r)} ${esc(titleOf(r))}</div>${cardPar(d, r)}${lines}${rowHasBody(r) ? '<span class="bodyFlag" title="🏁 Its Folio has content"></span>' : ''}<button class="bMenu" data-act="rowMenu" title="Record menu">⋯</button></div>`;
+function boardHTML(d, v, cols, list){
+  const L = brdProps(d), p = brdProp(d, v);
+  if (!p) return '<div class="cvNone"><p>A Board needs a field with choices (▾ Select, ☰ Multi-select or ☑ Checkbox), such as “Status”.</p><button data-act="addProp">＋ Add a field</button></div>';
+  const fields = cols.filter(x => x.p.type !== 'title' && x.p.id !== p.id), by = new Map();
+  for (const { r } of list) for (const k of cardKeys(p, r)) { if (!by.has(k)) by.set(k, []); by.get(k).push(r); }
+  const keys = p.type === 'check' ? ['yes', 'no'] : [...(p.opts || []).map(o => o.n), ...[...by.keys()].filter(k => k && !(p.opts || []).some(o => o.n === k)), ''];
+  const fold = new Set(v.bfold || []), more = dbState.brdMore || {};
+  return `<div class="cvTop"><label>COLUMNS BY <select data-brdf title="The field whose choices are the columns">${L.slice().sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${x.id}" ${x.id === p.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label><span class="small muted">${isTouch ? 'Hold a card, then slide it' : 'Drag a card'} to another column to change “${esc(p.name)}”</span></div>
+  <div class="dbBoard">${keys.map(k => { const R = by.get(k) || [], f = fold.has(k), lim = more[k] || 50;
+    return `<section class="bCol${f ? ' fold' : ''}" data-drop="${esc(k)}"><div class="bHead"><button class="plain" data-bfold="${esc(k)}" title="${f ? 'Open this column' : 'Fold this column to a strip'}">${f ? '▸' : '▾'}</button><span class="bName">${groupLabel(p, k)}</span><span class="cntPill">${R.length}</span>${f ? '' : `<button class="plain bAdd" data-badd="${esc(k)}" title="Add a record in this column">＋</button>`}</div>${f ? '' : `<div class="bBody">${R.slice(0, lim).map(r => cardHTML(d, r, k, cardLines(fields, r))).join('')}${R.length > lim ? `<button data-bmore="${esc(k)}">＋ Show ${Math.min(50, R.length - lim)} more (${lim} of ${R.length} shown)</button>` : ''}</div>`}</section>`; }).join('')}</div>`;
+}
+function calHTML(d, v, cols, list, host){
+  const L = calProps(d), p = calProp(d, v);
+  if (!p) return '<div class="cvNone"><p>A Calendar needs a 📅 Date field.</p><button data-act="addProp">＋ Add a field</button></div>';
+  const today = isoDate(new Date()), ym = dbState.calM || (dbState.calM = today.slice(0, 7)), [y, m] = ym.split('-').map(Number), lock = !!p.sys;
+  const by = new Map(), none = []; for (const { r } of list) { const x = String(rv(p, r) || '').slice(0, 10); if (!/^\d{4}-\d\d-\d\d$/.test(x)) { none.push(r); continue; } if (!by.has(x)) by.set(x, []); by.get(x).push(r); }
+  const first = new Date(y, m - 1, 1), start = new Date(y, m - 1, 1 - ((first.getDay() + 6) % 7)), nD = new Date(y, m, 0).getDate(), weeks = Math.ceil((((first.getDay() + 6) % 7) + nD) / 7);
+  const narrow = (host.clientWidth || innerWidth) < 620, max = narrow ? 0 : 3; let inM = 0; by.forEach((R, k) => { if (k.startsWith(ym)) inM += R.length; });
+  const day = dbState.calD === 'none' ? 'none' : dbState.calD && dbState.calD.startsWith(ym) ? dbState.calD : today.startsWith(ym) ? today : ym + '-01';
+  const cells = []; for (let i = 0; i < weeks * 7; i++) {
+    const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), k = isoDate(dt), R = by.get(k) || [];
+    cells.push(`<div class="cvD${k.startsWith(ym) ? '' : ' out'}${k === today ? ' today' : ''}${k === day ? ' pick' : ''}" data-drop="${k}" data-cald="${k}"><div class="cvN"><b>${dt.getDate()}</b>${!narrow && R.length > max ? `<span class="cvMore">+${R.length - max} more</span>` : ''}${lock || narrow ? '' : `<button class="plain cvAdd" data-cadd="${k}" title="Add a record on ${k}">＋</button>`}</div>${narrow ? (R.length ? `<span class="cvC">${R.length}</span>` : '') : R.slice(0, max).map(r => `<div class="cvE" data-id="${r.id}" data-card data-from="${k}" data-act="open" title="Open “${esc(titleOf(r))}”${lock ? '' : ' · drag it to another day'}">${iconHTML(r)} ${esc(titleOf(r))}</div>`).join('')}</div>`);
+  }
+  const fields = cols.filter(x => x.p.type !== 'title' && x.p.id !== p.id), dl = day === 'none' ? none : by.get(day) || [], dlim = dbState.calN || 50;
+  return `<div class="cvTop"><span class="cvNav"><button data-calgo="-1" title="Last month">‹</button><button data-calpick title="Go to a date">${MONTHS[m - 1]} ${y} ▾</button><button data-calgo="1" title="Next month">›</button><button data-calgo="0" title="Back to this month">Today</button></span><label>DATES FROM <select data-calf title="The date field that places the records">${L.slice().sort((a, b) => a.name.localeCompare(b.name)).map(x => `<option value="${x.id}" ${x.id === p.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label><span class="cntPill" title="Records in this month">${inM} this month</span><button data-cald="none" data-drop="" class="${day === 'none' ? 'on' : ''}" title="Records without a date in “${esc(p.name)}”${lock ? '' : ' · drop one here to clear its date'}">No date (${none.length})</button></div>
+  <div class="dbCal${narrow ? ' nar' : ''}"><div class="cvG cvW">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<div>${narrow ? w[0] : w}</div>`).join('')}</div><div class="cvG">${cells.join('')}</div></div>
+  <div class="cvDay"><div class="bHead"><span class="bName">${day === 'none' ? 'No date' : `${WDAYS[new Date(day + 'T00:00:00').getDay()]}, ${MONTHS[+day.slice(5, 7) - 1]} ${+day.slice(8)}`}</span><span class="cntPill">${dl.length}</span>${lock ? '' : `<button data-cadd="${day === 'none' ? '' : day}" title="Add a record here">＋ New</button>`}</div><div class="cvCards">${dl.slice(0, dlim).map(r => cardHTML(d, r, day === 'none' ? '' : day, cardLines(fields, r))).join('') || '<p class="muted small" style="margin:6px 2px">Nothing here.</p>'}</div>${dl.length > dlim ? `<button data-calmore>＋ Show more (${dlim} of ${dl.length} shown)</button>` : ''}</div>`;
+}
+/* ＋ in a Board or Calendar: asks for the name; the record gets the column's choice or the day's date */
+async function addCard(d, preset){
+  const t = prompt('Name of the new record:', ''); if (t === null) return;
+  const r = await addRow(d, null, false); r.title = t.trim(); r.props = { ...(r.props || {}) };
+  for (const [k, x] of Object.entries(preset || {})) if (isEmpty(x) || x === false) delete r.props[k]; else r.props[k] = x;
+  await savePages([r]); renderDb(); toast(`“${titleOf(r)}” added.`, 2000);
+}
+const brdPreset = (p, k) => ({ [p.id]: p.type === 'check' ? k === 'yes' : !k ? null : p.type === 'multi' ? [k] : k });
+async function cardClick(e, d, v){   /* the taps only these two views have; true = done */
+  const t = e.target, b = (s) => t.closest(s); let x;
+  if ((x = b('[data-bfold]'))) { const s = new Set(v.bfold || []), k = x.dataset.bfold; s.has(k) ? s.delete(k) : s.add(k); if (s.size) v.bfold = [...s]; else delete v.bfold; await saveDb(d); renderDb(); return true; }
+  if ((x = b('[data-badd]'))) { await addCard(d, brdPreset(brdProp(d, v), x.dataset.badd)); return true; }
+  if ((x = b('[data-bmore]'))) { const M = dbState.brdMore || (dbState.brdMore = {}); M[x.dataset.bmore] = (M[x.dataset.bmore] || 50) + 50; renderDb(); return true; }
+  if ((x = b('[data-cadd]'))) { await addCard(d, { [calProp(d, v).id]: x.dataset.cadd || null }); return true; }
+  if ((x = b('[data-calgo]'))) { const n = +x.dataset.calgo; if (!n) { dbState.calM = ''; dbState.calD = ''; } else { const [y, m] = dbState.calM.split('-').map(Number); dbState.calM = isoDate(new Date(y, m - 1 + n, 1)).slice(0, 7); if (dbState.calD !== 'none') dbState.calD = ''; } renderDb(); return true; }
+  if ((x = b('[data-calpick]'))) { calPop(x, dbState.calD && dbState.calD !== 'none' ? dbState.calD : dbState.calM + '-01', (iso) => { if (!iso) return; dbState.calM = iso.slice(0, 7); dbState.calD = iso; renderDb(); }); return true; }
+  if (b('[data-calmore]')) { dbState.calN = (dbState.calN || 50) + 50; renderDb(); return true; }
+  if (!b('[data-act]') && (x = b('[data-cald]'))) { const k = x.dataset.cald; dbState.calD = k; if (k !== 'none') dbState.calM = k.slice(0, 7); renderDb(); return true; }
+  return false;
+}
+async function cardDrop(d, v, r, from, to){
+  if (from === to) return; const brd = v.layout === 'board', p = brd ? brdProp(d, v) : calProp(d, v); if (!p) return;
+  if (p.sys) { toast(`“${p.name}” is filled in by Cortex, so it can't be changed here.`, 4000); return; }
+  if (rollOf(p, r)) { toast(`“${p.name}” on this record is worked out from its sub-items. Change the sub-items instead.`, 5000); return; }
+  const cur = (r.props || {})[p.id]; let nv;
+  if (!brd) nv = !to ? null : /^\d{4}-\d\d-\d\dT/.test(String(cur || '')) ? to + String(cur).slice(10) : to;
+  else if (p.type === 'check') nv = to === 'yes';
+  else if (p.type === 'multi') { nv = [].concat(isEmpty(cur) ? [] : cur); const i = nv.indexOf(from); if (to && !nv.includes(to)) { if (i >= 0) nv[i] = to; else nv.push(to); } else if (i >= 0) nv.splice(i, 1); }
+  else nv = to || null;
+  await setVal(p, r, nv); renderDb();
+  toast(`“${titleOf(r)}” → ${brd ? (p.type === 'check' ? (to === 'yes' ? '☑ Ticked' : '☐ Not ticked') : to || '(empty)') : to || 'no date'}`, 2000);
+}
+function cardDragWire(host){   /* once per DB Table on the page */
+  if (host.dataset.cdw) return; host.dataset.cdw = '1'; let st = null;
+  const ctx = () => { const d = pages.get(host.dataset.db); return isDb(d) ? { d, v: curView(d) } : null; };
+  const clear = () => host.querySelectorAll('.dropOn').forEach(x => x.classList.remove('dropOn'));
+  const begin = () => { st.on = true; const g = st.card.cloneNode(true), r = st.card.getBoundingClientRect(); g.classList.add('cdGhost'); g.style.width = Math.min(r.width, 280) + 'px'; document.body.appendChild(g); st.g = g; st.card.classList.add('cdSrc'); document.body.classList.add('cxDragging'); if (st.touch && navigator.vibrate) navigator.vibrate(12); st.iv = setInterval(loop, 16); at(); };
+  const at = () => { st.g.style.left = (st.px + 8) + 'px'; st.g.style.top = (st.py + 8) + 'px'; clear(); const el = document.elementFromPoint(st.px, st.py), z = el && host.contains(el) ? el.closest('[data-drop]') : null; st.to = z; if (z && z.dataset.drop !== st.from) z.classList.add('dropOn'); };
+  const loop = () => { if (!st || !st.on) return; const B = host.querySelector('.dbBoard'), pv = $('#pageView'), E = 44; let mv = false;
+    if (B) { const r = B.getBoundingClientRect(); if (st.px < r.left + E) { B.scrollLeft -= 12; mv = true; } else if (st.px > r.right - E) { B.scrollLeft += 12; mv = true; } if (st.py < r.top + E) { B.scrollTop -= 10; mv = true; } else if (st.py > r.bottom - E) { B.scrollTop += 10; mv = true; } }
+    { const r = pv.getBoundingClientRect(); if (st.py < r.top + 30) { pv.scrollTop -= 12; mv = true; } else if (st.py > r.bottom - 30) { pv.scrollTop += 12; mv = true; } }
+    if (mv) at(); };
+  const end = (ok) => { const s = st; st = null; if (!s) return; clearTimeout(s.tm); if (!s.on) return; clearInterval(s.iv); s.g.remove(); s.card.classList.remove('cdSrc'); clear(); document.body.classList.remove('cxDragging'); host.dataset.eat = '1'; setTimeout(() => { delete host.dataset.eat; }, 350);
+    const c = ok && s.to && ctx(), r = pages.get(s.id); if (c && r) { useDb(c.d.id, host); cardDrop(c.d, c.v, r, s.from, s.to.dataset.drop).catch(err => toast('⚠ ' + err.message)); } };
+  const start = (e, x, y, touch) => { const card = e.target.closest('[data-card]'); if (!card || e.target.closest('button,a,input,select')) return false; const c = ctx(); if (!c || !CARD_LAY(c.v)) return false; st = { card, id: card.dataset.id, from: card.dataset.from || '', x, y, px: x, py: y, touch, on: false, to: null }; return true; };
+  host.addEventListener('mousedown', (e) => { if (e.button !== 0 || st || !start(e, e.clientX, e.clientY, false)) return; e.preventDefault();
+    const mv = (ev) => { if (!st) return; st.px = ev.clientX; st.py = ev.clientY; if (!st.on) { if (Math.hypot(st.px - st.x, st.py - st.y) < 6) return; begin(); } ev.preventDefault(); at(); };
+    const off = () => { removeEventListener('mousemove', mv, true); removeEventListener('mouseup', up, true); removeEventListener('keydown', key, true); };
+    const up = () => { off(); end(true); }, key = (ev) => { if (ev.key === 'Escape' && st && st.on) { ev.preventDefault(); ev.stopPropagation(); off(); end(false); } };
+    addEventListener('mousemove', mv, true); addEventListener('mouseup', up, true); addEventListener('keydown', key, true); });
+  host.addEventListener('touchstart', (e) => { if (e.touches.length > 1) { end(false); return; } const t = e.touches[0]; if (!start(e, t.clientX, t.clientY, true)) return; st.tm = setTimeout(() => { if (st) begin(); }, 300); }, { passive: true });
+  host.addEventListener('touchmove', (e) => { if (!st || !st.touch) return; const t = e.touches[0]; st.px = t.clientX; st.py = t.clientY; if (!st.on) { if (Math.hypot(st.px - st.x, st.py - st.y) > 10) end(false); return; } e.preventDefault(); at(); }, { passive: false });
+  host.addEventListener('touchend', (e) => { if (!st || !st.touch) return; if (st.on) e.preventDefault(); end(true); }, { passive: false });
+  host.addEventListener('touchcancel', () => { if (st && st.touch) end(false); });
+  host.addEventListener('contextmenu', (e) => { if (st && st.touch) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  host.addEventListener('click', (e) => { if (host.dataset.eat) { e.preventDefault(); e.stopImmediatePropagation(); delete host.dataset.eat; } }, true);
 }
 async function galCovers(host){
   for (const c of host.querySelectorAll('.gCov[data-fids]')) {
@@ -8197,13 +8391,14 @@ function renderDb(){
   host.style.display = ''; host.style.setProperty('--ricPx', d.db.icPx ? d.db.icPx + 'px' : '');   /* W06u (CX-34: 8.2.3) — this DB Table's icon size */
   const oldWrap = host.querySelector('.dbWrap'), sl = oldWrap ? oldWrap.scrollLeft : 0, st = oldWrap ? oldWrap.scrollTop : 0;
   const qFocus = document.activeElement && document.activeElement.id === 'dbQ';
+  const oldB = ((b) => b ? [b.scrollLeft, b.scrollTop] : null)(host.querySelector('.dbBoard'));
   const v = curView(d); ensureCols(v, d);
   if (dbState.qf && !propOf(d, dbState.qf)) dbState.qf = '';
   const cols = v.cols.filter(c => !c.hide).map(c => ({ c, p: propOf(d, c.id) })).filter(x => x.p && !x.p.hidden);
   const cw = (x) => x.p.type === 'title' && innerWidth < 600 ? Math.min(x.c.w || 150, 170) : (x.c.w || 150);   /* MB: a narrower title column */
   [...dbState.sel].forEach(id => { if (!live(pages.get(id))) dbState.sel.delete(id); }); if (dbState.onlySel && !dbState.sel.size) dbState.onlySel = false;   /* W07b: 👁 Only ticked ends with the selection */
   const { out, total, matched, filtering, match } = dbList(d, v);
-  const { qres, instL, instN } = dbInstances(d, out, match), instOn = !!qres && dbState.tab === 'inst'; const gal = v.layout === 'gallery' && !instOn;   /* W06q (CX-28 add. 1.8.1) */   /* W06q (CX-28: 5.1.1, 5.1.1.1) */
+  const { qres, instL, instN } = dbInstances(d, out, match), instOn = !!qres && dbState.tab === 'inst'; const brd = v.layout === 'board' && !instOn, cal = v.layout === 'cal' && !instOn, gal = v.layout === 'gallery' && !instOn || brd || cal;   /* W09: gal = drawn as cards, not as a table */   /* W06q (CX-28 add. 1.8.1) */   /* W06q (CX-28: 5.1.1, 5.1.1.1) */
   rollView = viewRolls(d, match);
   histSeed(d.id);   /* CX-18 add. 2 — what each record looks like now, for ↶ Undo */
   const sel = dbState.sel; [...sel].forEach(id => { if (!live(pages.get(id))) sel.delete(id); });
@@ -8240,7 +8435,8 @@ function renderDb(){
   const gfold = new Set(v.gfold || []);
   /* W07b (CX-41: C3.1, P7) — every line of the DB Table is an item (a record, or a group's title line); only the items near the visible part are drawn */
   const items = [];
-  if (G) G.groups.forEach(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); items.push({ k: 'g:' + g.k, g: `<tr class="grp" data-vk="g:${esc(g.k)}"><td colspan="${cols.length + 2}"><span class="gIn"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></span></td></tr>` }); if (!f) g.units.flat().forEach(o => items.push({ k: o.r.id, o })); });
+  if (brd || cal) { /* W09 — no table lines to draw */ }
+  else if (G) G.groups.forEach(g => { const n = g.units.reduce((a, u) => a + u.length, 0), f = gfold.has(g.k); items.push({ k: 'g:' + g.k, g: `<tr class="grp" data-vk="g:${esc(g.k)}"><td colspan="${cols.length + 2}"><span class="gIn"><button data-gfold="${esc(g.k)}" title="${f ? 'Show' : 'Fold'} this group">${f ? '▸' : '▾'}</button> ${G.p.name ? `<span class="muted" style="font-weight:400">${esc(G.p.name)}:</span> ` : ''}${groupLabel(G.p, g.k)} <span class="muted" style="font-weight:400">(${n})</span></span></td></tr>` }); if (!f) g.units.flat().forEach(o => items.push({ k: o.r.id, o })); });
   else out.forEach(o => items.push({ k: o.r.id, o }));
   /* W07c (CX-43: 2.2.1) — ❄ frozen records (Record ⋯ → Freeze up to here): they sit under the column headings and stay there while you scroll */
   let frzN = 0; if (v.frzRow && !G && !gal && !instOn) { const k = items.findIndex(it => it.k === v.frzRow); if (k >= 0 && k < 200) frzN = k + 1; }
@@ -8255,12 +8451,12 @@ function renderDb(){
   const qp = dbState.qf && propOf(d, dbState.qf);
   const qfOpts = d.db.props.filter(p => !p.hidden).sort((a, b) => a.name.localeCompare(b.name));
   host.innerHTML = `${own && !d.db.noHead ? `<div class="deHead ownHead${d.db.tClip ? ' tClip' : ''}"><span class="deIc" data-act="dbIcon" title="Change icon"${d.iconPx ? ` style="font-size:${d.iconPx}px"` : ''}>${iconHTML(d)}</span><span class="deT" data-act="dbRename" title="Tap to rename this DB Table">${esc(titleOf(d))}</span><button class="plain" data-act="dbHeadMenu" ${mTip('dbtitle2')}>⋯</button></div>` : ''}<div class="dbBar">
-    <div class="dbViews">${d.db.views.map(x => `<button data-view="${x.id}" class="${x.id === v.id ? 'on' : ''}" title="${x.layout === 'gallery' ? '⊞ Gallery view' : '▦ DB Table view'}">${x.layout === 'gallery' ? '⊞ ' : ''}${esc(x.name)}</button>`).join('')}<button data-act="newView" class="plain" title="Add a view: its own filters, sort and columns">＋ View</button><button data-act="viewMenu" class="plain" ${mTip('view')}>⋯</button></div>
+    <div class="dbViews">${d.db.views.map(x => `<button data-view="${x.id}" class="${x.id === v.id ? 'on' : ''}" title="${LAYI[x.layout || 'table']} ${LAYN[x.layout || 'table']} view">${x.layout ? LAYI[x.layout] + ' ' : ''}${esc(x.name)}</button>`).join('')}<button data-act="newView" class="plain" title="Add a view: its own filters, sort and columns">＋ View</button><button data-act="viewMenu" class="plain" ${mTip('view')}>⋯</button></div>
     <div class="dbTools">
       <span class="dbQf"><select id="dbQf" class="${qp ? 'on' : ''}" title="Search in one field, or in all of them"><option value="">ALL FIELDS</option>${qfOpts.map(p => `<option value="${p.id}" ${qp && qp.id === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>${qp ? '<button class="x" id="dbQfx" title="Back to ALL FIELDS">✕</button>' : ''}</span>
       <span class="dbSearch"><input type="search" id="dbQ" placeholder="🔍 Search ${qp ? 'in ' + esc(qp.name) : 'this DB Table'}" value="${esc(dbState.q)}" class="${dbState.q ? 'active' : ''}" title="? = one letter · * = any letters · &quot;quotes&quot; = whole word · Ticks: choose a tick field in ALL FIELDS, then type T (ticked) or F (not ticked); or, with ALL FIELDS, type the field’s name, a colon and T or F, e.g. on list:t (capitals don’t matter)"><button id="dbQx" class="${dbState.q ? 'show' : ''}" title="Clear the search">✕</button></span>
       <button data-act="filters" id="dbFiltBtn" class="${nAct ? 'green' : ''}">${dbState.showFilters ? '▾' : '▸'} Filters${nAct ? ' (' + nAct + ')' : ''}${nAct ? '<span class="fx" data-act="clearFilters" title="Clear every filter">✕</span>' : ''}</button>
-      ${parents.length ? `<button data-act="foldAll" title="Show or hide every sub-item">${anyClosed ? '▾▾ Expand all' : '▸▸ Collapse all'}</button>` : ''}
+      ${parents.length && !brd && !cal ? `<button data-act="foldAll" title="Show or hide every sub-item">${anyClosed ? '▾▾ Expand all' : '▸▸ Collapse all'}</button>` : ''}
       <button data-act="newRow" class="newB" title="Add a new record">＋ New</button>
       <button data-act="props" title="DB Fields: add, rename, reorder, show or hide, change type, edit choices">⚙ DB Fields</button>
       <span class="dbUR">${(() => { const u = histLast('undo', d.id), rd = histLast('redo', d.id); return `<button data-act="dbUndo" data-db="${d.id}" ${u ? '' : 'disabled'} title="${esc(u ? 'Undo in this DB Table: ' + u.label : 'Undo in this DB Table (nothing yet)')}">↶</button><button data-act="dbRedo" data-db="${d.id}" ${rd ? '' : 'disabled'} title="${esc(rd ? 'Redo in this DB Table: ' + rd.label : 'Redo in this DB Table (nothing yet)')}">↷</button>`; })()}</span>
@@ -8273,13 +8469,14 @@ function renderDb(){
   ${qres ? `<div class="dbTabs"><button data-act="dbTabRec" class="${instOn ? '' : 'on'}" title="The table, narrowed to the matching records (matches in green)">📋 Records (${matched})</button><button data-act="dbTabInst" class="${instOn ? 'on' : ''}" title="Every field that holds the words, one line each: tap one to go to its record">🔎 Instances (${instN})</button></div>` : ''}
   <div class="dbSelBar${sel.size ? ' show' : ''}">${dbSelBarInner(d)}</div>
   ${instOn ? `<div class="dbInst">${instL.length ? instL.slice(0, 500).map((x, i) => `<div class="hit" data-act="dbInstGo" data-id="${x.r.id}"><div class="path">${iconHTML(x.r)} ${esc(titleOf(x.r))} · <i>${esc(x.nm)}${x.n > 1 ? ` · ${x.n} matches` : ''}</i></div><div>${dbMark(x.t, qres)}</div></div>`).join('') : '<p class="muted">Nothing found.</p>'}</div>` : ''}
-  ${gal ? galHTML(d, cols, shown) : ''}
+  ${brd ? boardHTML(d, v, cols, cardList(d, v)) : cal ? calHTML(d, v, cols, cardList(d, v), host) : gal ? galHTML(d, cols, shown) : ''}
   <div class="dbWrap${virt ? ' vrt' : ''}"${instOn || gal ? ' style="display:none"' : ''}><table class="dbt${v.oneLine ? ' oneLine' : ''}${v.footClip ? ' footClip' : ''}${v.footFree ? ' footFree' : ''}" style="width:${tw}px${d.db.look ? ';' + esc(fieldLookCss(d.db)) : ''}"><colgroup><col style="width:${CKW}px">${cols.map(x => `<col style="width:${cw(x)}px">`).join('')}<col style="width:44px"></colgroup>
   <thead><tr><th class="ck"><input type="checkbox" id="dbAll" title="Select every record shown · tap again to clear"></th>${th}<th class="addCol"><button data-act="addProp" title="Add a field (column)">＋</button></th></tr>${frzItems.map(itemHTML).join('')}</thead>
   <tbody>${rowsHtml || `<tr><td></td><td colspan="${cols.length + 1}" class="muted">${filtering ? 'No records match the search or filters.' : 'No records yet — tap ＋ New.'}</td></tr>`}</tbody>
   <tfoot><tr><td class="ftCtl"><button data-act="footWrap" title="${v.footClip ? 'Footer: Clipped (one line). Tap to Wrap (show all)' : 'Footer: Wrapped (show all). Tap to Clip (one line)'}">${v.footClip ? '⇥' : '↵'}</button><button data-act="footPin" class="${v.footFree ? '' : 'on'}" title="${v.footFree ? 'Footer: Scrolls with the records. Tap to make it Sticky (always at the bottom of the screen)' : 'Footer: Sticky (always at the bottom of the screen). Tap to let it scroll with the records'}">📌</button></td>${foot}<td></td></tr></tfoot></table></div>
   <button class="newRowLine" data-act="newRow">＋ New record</button>`;
   const wrapEl = host.querySelector('.dbWrap'); wrapEl.scrollLeft = sl; wrapEl.scrollTop = st;
+  { const nb = host.querySelector('.dbBoard'); if (nb && oldB) { nb.scrollLeft = oldB[0]; nb.scrollTop = oldB[1]; } if (brd || cal) cardDragWire(host); }   /* W09 */
   dbHitMarks(host, qres); if (gal) galCovers(host);
   const all = dbEl('#dbAll'); all.checked = sel.size > 0 && shown.length > 0 && shown.every(o => sel.has(o.r.id)); all.indeterminate = sel.size > 0 && !all.checked;
   /* freeze (CX-8: 4.1.2.1): the tick column and every column up to the chosen one stay put while the table scrolls sideways */
@@ -8309,6 +8506,7 @@ function renderDb(){
   host.onchange = async (e) => {
     if (e.target.id === 'dbQf') { dbState.qf = e.target.value; renderDb(); dbEl('#dbQ').focus(); return; }
     if (e.target.matches('[data-lvl]')) { if (e.target.value) v.lvl = e.target.value; else delete v.lvl; await saveDb(d); renderDb(); return; }
+    if (e.target.matches('[data-brdf],[data-calf]')) { const k = e.target.matches('[data-brdf]') ? 'board' : 'cal'; v[k] = e.target.value; if (k === 'board') { delete v.bfold; dbState.brdMore = {}; } await saveDb(d); renderDb(); return; }   /* W09 */
     if (e.target.matches('[data-has]')) { const k = e.target.dataset.has; if (e.target.value) v[k] = e.target.value; else delete v[k]; await saveDb(d); renderDb(); return; }   /* W08b */
     const f = e.target.closest('[data-filter]'); if (!f) return;
     if (f.value === '__pick') { renderDb(); filterDialog(d, v, propOf(d, f.dataset.filter)); return; }   /* W07c (CX-43 add. 1.3.1.1) */
@@ -8416,11 +8614,12 @@ function fsBig(){   /* the big search: a large box, the field to search in, and 
 }
 async function dbClick(e, d, v, cols, out){
   const t = e.target;
-  const tr = t.closest('tr[data-id], .gCard[data-id]'), r = tr ? pages.get(tr.dataset.id) : null;
+  const tr = t.closest('tr[data-id], .gCard[data-id], .cvE[data-id]'), r = tr ? pages.get(tr.dataset.id) : null;
   const actEl = t.closest('[data-act]'), act = actEl && actEl.dataset.act;
   if (t.closest('[data-open]')) { e.preventDefault(); openPage(t.closest('[data-open]').dataset.open); return; }
   if (t.closest('a.cellLink') || t.closest('select')) return;
   if (t.closest('[data-rowh]')) return;   /* the record handle works on its own (rowDragStart) */
+  if (CARD_LAY(v) && t.closest('.cvTop,.dbBoard,.dbCal,.cvDay') && await cardClick(e, d, v)) return;   /* W09 */
   if (t.id === 'dbQx') { dbState.q = ''; renderDb(); return; }
   if (t.id === 'dbQfx') { dbState.qf = ''; renderDb(); return; }
   if (t.matches('input[data-ck]') && r) { t.checked ? dbState.sel.add(r.id) : dbState.sel.delete(r.id); dbSelSync(); return; }   /* W07b — instant: only this row and the bar change */
@@ -8445,7 +8644,7 @@ async function dbClick(e, d, v, cols, out){
     case 'clearFilters': v.filters = {}; delete v.lvl; delete v.hasF; delete v.hasB; await saveDb(d); renderDb(); return;
     case 'addFilter': openMenu(actEl, d.db.props.filter(p => !p.hidden).map(p => [`${PICON[p.type]} ${p.name}`, () => filterDialog(d, v, p)]), 'Filter which field?'); return;
     case 'foldAll': foldAll(d, v); return;
-    case 'newRow': dbState.q = ''; addRow(d, null); return;
+    case 'newRow': dbState.q = ''; if (CARD_LAY(v)) { const cp = v.layout === 'cal' && calProp(d, v), k = dbState.calD; await addCard(d, cp && !cp.sys && k !== 'none' ? { [cp.id]: k && k.startsWith(dbState.calM || '') ? k : (isoDate(new Date()).startsWith(dbState.calM || '') ? isoDate(new Date()) : dbState.calM + '-01') } : null); return; }   /* W09 */ addRow(d, null); return;
     case 'props': fieldsDialog(d); return;
     case 'addProp': fieldsDialog(d, { addNew: true }); return;
     case 'more': dbMoreMenu(actEl, d, v, cols, out); return;
@@ -8882,6 +9081,7 @@ async function addRow(d, parentId, startEdit = true, at = null){   /* at = { id,
     renderDb();
     const td = (dbRowEl(r.id) || dbHostEl()).querySelector(`tr[data-id="${r.id}"] td.cell.t`);
     if (startEdit && td) { td.scrollIntoView({ block: 'nearest' }); editValue(d, titleProp(d), r, td, renderDb); }
+    else if (startEdit && CARD_LAY(v)) { const t = prompt('Name of the new record:', ''); if (t && t.trim()) { r.title = t.trim(); await savePages([r]); renderDb(); } }   /* W09 — a card has no cell to type in */
   } else renderProps();
   return r;
 }
@@ -8959,7 +9159,7 @@ function rowMenu(anchor, d, r, out){
     { t: 'Move to…', ic: '↪', fn: () => moveRowDialog(r.id) },
     null,
     { t: 'Duplicate', ic: '⧉', sub: () => [{ t: 'Duplicate with content', ic: '⧉', fn: () => dupRow(d, r) }, { t: 'Duplicate without content (fields only)', ic: '⬚', fn: () => dupRow(d, r, true) }] },
-    ...((() => { const v = curView(d); if (v.layout === 'gallery') return []; const on = v.frzRow === r.id;   /* W07c (CX-43: 2.2.1) — like ❄ Freeze for columns */
+    ...((() => { const v = curView(d); if (v.layout) return []; const on = v.frzRow === r.id;   /* W07c (CX-43: 2.2.1) — like ❄ Freeze for columns */
       return [{ t: on ? 'Unfreeze records' : v.frzRow ? 'Freeze up to here instead (this record and those above it stay on top)' : 'Freeze up to here (this record and those above it stay on top)', ic: '❄', k: 'frzRow', fn: async () => { if (on) delete v.frzRow; else v.frzRow = r.id; await saveDb(d); renderDb(); if (!on && v.group) toast('Frozen records show when the view is not grouped.', 5000); } },
         ...(v.frzRow && !on ? [{ t: 'Unfreeze records', ic: '❄', k: 'unfrzRow', fn: async () => { delete v.frzRow; await saveDb(d); renderDb(); } }] : [])]; })()),
     { t: 'Change icon…', ic: '🙂', fn: () => openIconPicker(r.id) },
@@ -9038,19 +9238,23 @@ function selSetMenu(anchor, d){
 /* ---------- views, columns, properties ---------- */
 /* W06t (CX-31: 2.3.1, CX-33: 3.2.1) — a view's layout: ▦ DB Table or ⊞ Gallery. ＋ View asks which; a view's ⋯ switches it. A view still named after
    its layout ("Gallery", "DB Table 2"…) is renamed with it; a name you gave it stays. Gallery views show ⊞ on their button. */
-const LAYN = { gallery: 'Gallery', table: 'DB Table' };
+const LAYN = { gallery: 'Gallery', table: 'DB Table', board: 'Board', cal: 'Calendar' };
+/* a new Board or Calendar starts with short cards: the name and the first 3 fields (Edit this view… ticks more) */
+const shortCards = (d, nv) => { const g = nv.layout === 'board' ? brdProp(d, nv) : calProp(d, nv); let n = 0; nv.cols.forEach(c => { const p = propOf(d, c.id); if (!p || p.type === 'title' || p.hidden || c.hide || (g && p.id === g.id)) return; if (++n > 3) c.hide = true; }); };
 const freeViewName = (d, base, self) => { const names = new Set(d.db.views.filter(x => x !== self).map(x => x.name)); let n = base, k = 2; while (names.has(n)) n = base + ' ' + k++; return n; };
 function relayoutView(d, v, to){
-  const from = v.layout === 'gallery' ? 'gallery' : 'table'; if (from === to) return;
+  const from = v.layout || 'table'; if (from === to) return;
   if (new RegExp('^(' + LAYN[from] + '|Table)( \\d+)?$').test(v.name)) v.name = freeViewName(d, LAYN[to], v);
-  if (to === 'gallery') v.layout = 'gallery'; else delete v.layout;
+  if (to !== 'table') v.layout = to; else delete v.layout;
 }
 function newViewMenu(anchor, d, v){
   openMenu(anchor, [
     ['💾 Save current settings as a New View…', () => saveAsNewView(d, v)],   /* W07b (CX-41 add. 1.2.3) */
     null,
     ['▦ New DB Table view…', () => newView(d, v, 'table')],
-    ['⊞ New Gallery view… (one card per record)', () => newView(d, v, 'gallery')]
+    ['⊞ New Gallery view… (one card per record)', () => newView(d, v, 'gallery')],
+    ['▥ New Board view… (cards in columns, by a choice field)', () => newView(d, v, 'board')],   /* W09 */
+    ['📅 New Calendar view… (a month, by a date field)', () => newView(d, v, 'cal')]
   ], 'New view', 'view');
 }
 /* W07b (CX-41 add. 1.2.3) — 💾 Save current settings as a New View: a copy of everything this view shows now (layout, sorts, filters, LEVEL,
@@ -9063,8 +9267,8 @@ async function saveAsNewView(d, v){
   viewDialog(d, nv);
 }
 async function newView(d, v, layout = 'table'){
-  const name = (prompt('Name of the new view:', layout === 'gallery' ? freeViewName(d, 'Gallery') : 'View ' + (d.db.views.length + 1)) || '').trim(); if (!name) return;
-  const nv = { id: newId(), name, filters: {}, sort: [], cols: v.cols.map(c => ({ ...c })) }; if (layout === 'gallery') nv.layout = 'gallery';
+  const name = (prompt('Name of the new view:', layout !== 'table' ? freeViewName(d, LAYN[layout]) : 'View ' + (d.db.views.length + 1)) || '').trim(); if (!name) return;
+  const nv = { id: newId(), name, filters: {}, sort: [], cols: v.cols.map(c => ({ ...c })) }; if (layout !== 'table') nv.layout = layout; if (CARD_LAY(nv)) { ensureCols(nv, d); shortCards(d, nv); }
   d.db.views.push(nv); d.db.view = nv.id; await saveDb(d); renderDb();
 }
 function viewMenuItems(d, v){   /* W06w (CX-36: 5.6.1) — one list for the view's ⋯ menu and its Edit view window */
@@ -9074,9 +9278,11 @@ function viewMenuItems(d, v){   /* W06w (CX-36: 5.6.1) — one list for the view
   return [
     ['👁 Edit this view… (fields, order, sort, group, freeze)', () => viewDialog(d, v)],
     ['✎ Rename this view…', async () => { const n = (prompt('View name:', v.name) || '').trim(); if (!n) return; v.name = n; await saveDb(d); renderDb(); }],
-    v.layout === 'gallery' ? ['▦ Switch this view to a DB Table', async () => { const was = v.name; relayoutView(d, v, 'table'); await saveDb(d); renderAllDbs(); toast(`“${was}” is now a DB Table${was !== v.name ? ` named “${v.name}”` : ''}.`); }]
+    v.layout ? ['▦ Switch this view to a DB Table', async () => { const was = v.name; relayoutView(d, v, 'table'); await saveDb(d); renderAllDbs(); toast(`“${was}” is now a DB Table${was !== v.name ? ` named “${v.name}”` : ''}.`); }]
       : ['⊞ Switch this view to a Gallery', async () => { const was = v.name; relayoutView(d, v, 'gallery'); await saveDb(d); renderAllDbs(); toast(`“${was}” is now a Gallery${was !== v.name ? ` named “${v.name}”` : ''}.`); }],   /* W06t (CX-31: 2.3.1) */
-    ...(v.layout === 'gallery' ? [] : [['⊞ New Gallery view (this view stays a DB Table)', async () => { const n = freeViewName(d, 'Gallery'); const nv = JSON.parse(JSON.stringify(v)); nv.id = newId(); nv.name = n; nv.layout = 'gallery'; d.db.views.splice(i + 1, 0, nv); d.db.view = nv.id; await saveDb(d); renderDb(); toast(`New view “${n}”: one card per record. Its ⋯ edits, renames or deletes it like any view.`, 5000); }]]),   /* W06s (CX-30: 3.2a) */
+    ...(v.layout === 'board' || v.layout === 'cal' ? [['⊞ Switch this view to a Gallery', async () => { const was = v.name; relayoutView(d, v, 'gallery'); await saveDb(d); renderAllDbs(); toast(`“${was}” is now a Gallery${was !== v.name ? ` named “${v.name}”` : ''}.`); }]] : []),
+    ...(v.layout ? [] : [['⊞ New Gallery view (this view stays a DB Table)', async () => { const n = freeViewName(d, 'Gallery'); const nv = JSON.parse(JSON.stringify(v)); nv.id = newId(); nv.name = n; nv.layout = 'gallery'; d.db.views.splice(i + 1, 0, nv); d.db.view = nv.id; await saveDb(d); renderDb(); toast(`New view “${n}”: one card per record. Its ⋯ edits, renames or deletes it like any view.`, 5000); }]]),   /* W06s (CX-30: 3.2a) */
+    ...['board', 'cal'].filter(k => v.layout !== k).map(k => [`${LAYI[k]} Switch this view to a ${LAYN[k]}`, async () => { const was = v.name; relayoutView(d, v, k); await saveDb(d); renderAllDbs(); toast(`“${was}” is now a ${LAYN[k]}${was !== v.name ? ` named “${v.name}”` : ''}.`); }]),   /* W09 */
     ['⧉ Duplicate this view', async () => { const nv = JSON.parse(JSON.stringify(v)); nv.id = newId(); nv.name = v.name + ' (copy)'; d.db.views.splice(i + 1, 0, nv); d.db.view = nv.id; await saveDb(d); renderDb(); }],
     ...(i > 0 ? [[fsV ? '↑ Move it up' : '← Move it left', () => move(-1)]] : []),   /* W07g (CX-47 add. 1.2.1–1.2.2) — full screen lists the views top to bottom */
     ...(i < d.db.views.length - 1 ? [[fsV ? '↓ Move it down' : '→ Move it right', () => move(1)]] : []),
@@ -11949,7 +12155,11 @@ async function aboutDialog(){
         <li>‹ Back to the menu: a window opened from a menu can go back to it, at the same level.</li>
         <li>Enter saves most windows; Shift+Enter makes a new line in a formula. Esc closes a window.</li></ul></details>
       <details class="abG"><summary>🗃️ Databases</summary><ul>
-        <li>📎 Files in fields (W08b): files kept in a 📎 Files &amp; media field now travel in backups and in 🔄 Sync, and the 7-day tidy of unused files leaves them alone. Use W08b on every device before you sync.</li>
+        <li>🔗 [[ links (W09): type [[ and part of a page's name, then tap the page (DT: ↑ ↓ and Enter). [[Exact name]] links at once (when two pages share the name, you pick). ＋ New page makes a page inside this one and links to it. Esc leaves the text as typed. The links show in the 🕸 Graph.</li>
+        <li>▥ Board view (W09): ＋ View → New Board view. One column per choice of a field (COLUMNS BY); drag a card to another column to change it (MB: hold the card, then slide). ＋ on a column adds a record there; ▾ folds a column. A field with several choices shows its record in each column.</li>
+        <li>📅 Calendar view (W09): ＋ View → New Calendar view. Records sit on their date (DATES FROM picks the field); drag one to another day to change it, or onto “No date” to clear it. Tap a day to list its records below the month.</li>
+        <li>📎 Unused files (W09): Cortex no longer deletes them by itself. 📎 Files → Not used anywhere lists them; you decide.</li>
+        <li>📎 Files in fields (W08b): files kept in a 📎 Files &amp; media field now travel in backups and in 🔄 Sync. Use W08b or newer on every device before you sync.</li>
         <li>▸ Filters of a DB Table (W08b): ANY FILES (with or without files, in a 📎 field or the Folio) and ANY FOLIO (has content or is empty), alone or together.</li>
         <li>← → (W08b): always two buttons on the Main Bar. 🕸 Graph by date: the dates stay at the top while you move and zoom.</li>
         <li>🕸 Graph (W08a): ▸ Options holds Around this page (1–4 steps), Arrange (Free, A → Z, Z → A, by Created or Edited date, Most linked or Longest text in the middle, Rings around this page, Tree) and Dot size. ＋ − ⊙ on the map zoom and fit. ⛶ = full screen (Esc leaves it). 📌 = pin: the Graph stays beside your pages (MB: the lower part of the screen; DT: drag its left edge for its width) and follows the page you are on. After a dot opens a page, ← Back returns to the Graph, and so does the orange "🕸 Back to the Graph" button (✕ hides it). ⟲ Re-arrange lays the map out again from the start.</li>
@@ -12226,8 +12436,6 @@ async function start(){
   /* W06: sync — the button in the side panel; automatic sync starts when Cortex opens */
   $('#syncBtn').onclick = () => syncNow(); syncMark();
   if (!CLIP_WIN) { syncAuto(); setInterval(() => { if (!syncBusy) syncMark(); }, 60000); const c = syncCfg(); if (c && c.auto) setTimeout(async () => { try { await syncNow(true); } catch {} inlineSweep().catch(err => console.warn(err)); }, 1500); }
-  /* tidy up: files no page or 📎 field uses any more (and older than 7 days) are removed from this device */
-  setTimeout(async () => { try { const used = usedFiles(); for (const f of await db.files()) if (!used.has(f.id) && Date.now() - (f.added || 0) > 7 * 864e5) await db.delFile(f.id); } catch {} }, 20000);
   setSaveState('');
 }
 start().catch(err => { console.error(err); document.body.classList.remove('booting'); $('#editorHost').innerHTML = `<div id="boot">⚠ Cortex could not start: ${esc(err.message)}<br>The first start needs internet. Check the connection and reload.</div>`; });
