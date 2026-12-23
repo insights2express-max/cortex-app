@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com https://api.github.com; img-src data: blob: https:; font-src data:; frame-src 'self' blob: data:; form-action 'none'; base-uri 'none'">
+<title>Shared page</title>
+<style>
+:root{--bg:#f6f5f2;--ink:#1f2328;--mut:#646b73;--line:#dedbd4}
+@media (prefers-color-scheme:dark){:root:not([data-m=light]){--bg:#1a1d20;--ink:#e7e9ec;--mut:#9aa2ab;--line:#353a41}}
+:root[data-m=dark]{--bg:#1a1d20;--ink:#e7e9ec;--mut:#9aa2ab;--line:#353a41}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px "Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:8px;padding:5px 12px;border-bottom:1px solid var(--line);flex:none}
+header span{flex:1;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button{font:inherit;min-height:32px;min-width:38px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+iframe{flex:1;width:100%;border:0;display:block}
+#m{margin:12vh auto;max-width:460px;padding:0 20px;text-align:center;font-size:16px;line-height:1.5}
+</style>
+</head>
+<body>
+<header><span>🌐 Shared page · view only</span><button id="t" title="Screen: automatic, light, dark">◐</button></header>
+<div id="m">Opening the page…</div>
+<script>
+/* Shows a page shared from Cortex. The page arrives locked; the key is in this address after the #, and it never leaves this browser.
+   The page itself runs in a closed frame: no scripts, no forms, no access to this site. */
+(async function () {
+  var $ = function (s) { return document.querySelector(s); }, say = function (t) { $('#m').textContent = t; }, modes = ['auto', 'light', 'dark'], signs = { auto: '◐', light: '☀', dark: '☾' }, mode = 'auto', html = '', fr = null;
+  var un64 = function (s) { return Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); }); };
+  var unzip = async function (u) { return new TextDecoder().decode(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); };
+  function show() { document.documentElement.dataset.m = mode; $('#t').textContent = signs[mode]; if (!html) return; if (fr) fr.remove(); fr = document.createElement('iframe'); fr.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox'); fr.title = document.title; fr.srcdoc = html.replace(/data-theme="[a-z]+"/, 'data-theme="' + mode + '"'); document.body.appendChild(fr); }
+  $('#t').onclick = function () { mode = modes[(modes.indexOf(mode) + 1) % 3]; show(); };
+  addEventListener('hashchange', function () { location.reload(); });
+  try {
+    if (!('DecompressionStream' in window) || !crypto.subtle) { say('This browser is too old to open the page. Please update it.'); return; }
+    var h = location.hash.slice(1), m, u;
+    if ((m = /^z\/([\w-]+)$/.exec(h))) u = un64(m[1]);
+    else if ((m = /^g\/([\w.-]+\/[\w.-]+)\/([a-z0-9]+)\/([\w-]{43})$/.exec(h))) {
+      var r = await fetch('https://raw.githubusercontent.com/' + m[1] + '/HEAD/p/' + m[2] + '.bin', { cache: 'no-store' });
+      if (r.status === 404) { r = await fetch('https://api.github.com/repos/' + m[1] + '/contents/p/' + m[2] + '.bin', { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } }); }
+      if (r.status === 404) { say('This page is no longer shared.'); return; }
+      if (!r.ok) { say('The page could not be fetched right now (' + r.status + '). Please try again in a few minutes.'); return; }
+      var b = new Uint8Array(await r.arrayBuffer()), k = await crypto.subtle.importKey('raw', un64(m[3]), 'AES-GCM', false, ['decrypt']);
+      u = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, k, b.subarray(12)));
+    } else { say('This link is not complete. Ask for it again, and copy all of it.'); return; }
+    html = await unzip(u); var t = /<title>([^<]*)<\/title>/.exec(html), d = document.createElement('textarea'); if (t) { d.innerHTML = t[1]; document.title = d.value; } $('#m').remove(); show();
+  } catch (e) { say(e instanceof TypeError ? 'The page could not be reached. Is this device online?' : 'This link is damaged or not complete. Ask for it again, and copy all of it.'); }
+})();
+</script>
+</body>
+</html>
