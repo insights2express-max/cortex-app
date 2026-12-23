@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W08a</title>
+<title>Cortex W08b</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1242,7 +1242,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W08a</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W08b</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
       <button id="newRootBtn" class="plain" title="New page at the top level">＋</button>
@@ -1390,7 +1390,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W08a'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W08b'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -3878,6 +3878,12 @@ const FL_USE = [['all', 'ANY USE'], ['field', '📎 In a DB field'], ['page', '�
 const FL_SORT = [['name', 'Name'], ['kind', 'Kind'], ['size', 'Size'], ['added', 'Added'], ['uses', 'Uses']];
 const fKind = (m) => /^image\//.test(m) ? 'pic' : /pdf/.test(m) ? 'pdf' : /^audio\//.test(m) ? 'audio' : /^video\//.test(m) ? 'video' : /zip|compressed/.test(m) ? 'zip' : /sheet|excel|csv/.test(m) ? 'sheet' : /word|document|text|rtf|presentation|powerpoint/.test(m) ? 'doc' : 'other';
 const flSt = { q: '', k: 'all', u: 'all', sort: ls.get('cx-files-sort', 'added'), dir: ls.get('cx-files-dir', -1), list: [], uses: new Map() };
+/* W08b — every file id in use: in a page or Folio, or in any 📎 field. Backups, Sync and the 7-day tidy all go by this list (W08–W08a missed the 📎 fields) */
+function usedFiles(){
+  const s = new Set();
+  for (const p of pages.values()) { (p.files || []).forEach(f => s.add(f)); for (const v of Object.values(p.props || {})) if (Array.isArray(v)) for (const x of v) if (x && x.fid) s.add(x.fid); }
+  return s;
+}
 function fileUses(){   /* file id → where it is used: [{ p, how: 'page' | 'field', f: the field's name }] */
   const m = new Map(), add = (fid, o) => { if (!m.has(fid)) m.set(fid, []); m.get(fid).push(o); };
   for (const p of pages.values()) {
@@ -4154,7 +4160,7 @@ function grDraw(){
   const EC = { s: 'rgba(138,144,153,', l: 'rgba(57,211,83,', r: 'rgba(197,138,249,' };
   for (const e of gr.edges) { const on = !near || near.has(e.a) && near.has(e.b) && (e.A === hv || e.B === hv); x.strokeStyle = EC[e.t] + (on ? (near ? .95 : .55) : .12) + ')'; x.lineWidth = (e.t === 's' ? 1 : 1.4) * (near && on ? 1.8 : 1); x.setLineDash(e.t === 'r' ? [5, 4] : []); x.beginPath(); x.moveTo(X(e.A.x), Y(e.A.y)); x.lineTo(X(e.B.x), Y(e.B.y)); x.stroke(); }
   x.setLineDash([]);
-  if (gr.cols) { x.fillStyle = cs.getPropertyValue('--muted').trim() || '#9aa2ab'; x.font = '700 11px system-ui,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'bottom'; gr.cols.forEach(c2 => x.fillText(c2.t, X(c2.x) - 10, Y(c2.y))); }   /* the date of each column */
+
   const CC = { page: '#5b9cf5', db: '#ff8c00', rec: '#9aa0a6' }, few = gr.nodes.length <= 60;
   for (const n of gr.nodes) {
     const dim = (hits && !hits.has(n.id)) || (near && !near.has(n.id)), r = Math.max(2.5, n.r * Math.min(1.4, Math.max(.6, K)));
@@ -4166,6 +4172,13 @@ function grDraw(){
     }
   }
   x.globalAlpha = 1;
+  if (gr.cols) {   /* W08b (CX-58: 3.7.1) — the date of each column, in a strip that stays at the top; the column you are inside keeps its date at the left edge; dates that would overlap are left out */
+    const W = c.clientWidth, H = 24; x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    x.fillStyle = 'rgba(138,144,153,.5)'; x.fillRect(0, H, W, 1); x.font = '700 12px system-ui,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = ink;
+    const L = gr.cols.map(c2 => ({ t: c2.t, x: X(c2.x) - 10, w: x.measureText(c2.t).width })), cur = L.filter(o => o.x < 8).pop(), nxt = L.find(o => o.x >= 8);
+    let end = -Infinity; if (cur && (cur.x + 180 * K > 8)) { const cx = nxt ? Math.min(8, nxt.x - cur.w - 10) : 8; x.fillText(cur.t, cx, H / 2); end = cx + cur.w; }
+    for (const o of L) { if (o.x < 8 || o.x < end + 10 || o.x > W) continue; x.fillText(o.t, o.x, H / 2); end = o.x + o.w; }
+  }
 }
 function grAt(ev){ const c = $('#grCv'), b = c.getBoundingClientRect(), px = ev.clientX - b.left, py = ev.clientY - b.top, wx = (px - gr.ox) / gr.k, wy = (py - gr.oy) / gr.k;
   let best = null, bd = Infinity; for (const n of gr.nodes) { const d = Math.hypot(n.x - wx, n.y - wy), lim = (Math.max(2.5, n.r * Math.min(1.4, Math.max(.6, gr.k))) + (isTouch ? 12 : 5)) / gr.k; if (d < lim && d < bd) { bd = d; best = n; } }
@@ -6813,8 +6826,8 @@ async function backupText(){
   if (saveTimer) await flushSave();
   const out = { app: 'Cortex', kind: 'backup', format: 3, build: BUILD, made: new Date().toISOString(), dev: devId(), devKind: isTouch ? 'phone or tablet' : 'computer', pages: [], docs: {}, icons: [...customIcons.values()], iconGroups: await db.meta('iconGroups') || null, iconNicks: await db.meta('iconNicks') || null, files: [] };
   for (const p of pages.values()) { if (p.tmp) continue; out.pages.push(p); const u = await db.doc(p.id); if (u) out.docs[p.id] = b64(u); }
-  /* files and images in pages travel inside the backup */
-  const used = new Set([...pages.values()].flatMap(p => p.files || []));
+  /* files and images in pages and 📎 fields travel inside the backup */
+  const used = usedFiles();
   for (const f of await db.files()) if (used.has(f.id)) out.files.push({ id: f.id, name: f.name, mime: f.mime, size: f.size, added: f.added, data: b64(new Uint8Array(await f.blob.arrayBuffer())) });
   return { text: JSON.stringify(out), count: out.pages.length, files: out.files.length };
 }
@@ -7910,7 +7923,10 @@ const rowLevel = (r) => { let n = 1, q = r; const seen = new Set(); while (q && 
 const lvlMatch = (r, want) => want === 'par' ? lvlPar().has(r.id) : want === 'leaf' ? !lvlPar().has(r.id) : want === 'subs' ? rowLevel(r) >= 2 : want === 'fam' ? (rowLevel(r) >= 2 || lvlPar().has(r.id)) : rowLevel(r) === +want;
 const LVL_MORE = [['subs', 'All sub-items (every level)'], ['fam', 'Parents with all their sub-items (every level)'], ['par', 'With sub-items'], ['leaf', 'Without sub-items']];
 const LVL_NAME = (n) => n === 1 ? '1 · Top-level records' : n === 2 ? '2 · Sub-items' : `${n} · Sub-items of level ${n - 1}`;
-const activeFilters = (d, v) => [...Object.entries(v.filters || {}).filter(([pid, f]) => !isEmpty(f) && propOf(d, pid)), ...(v.lvl ? [['__lvl', v.lvl]] : [])];
+/* W08b (CX-58 add. 2.1) — FILES (v.hasF) and FOLIO (v.hasB): 'y' with, 'n' without; both on = both must match. Files = in a 📎 field or in the Folio (pictures too) */
+const HAS_F = [['hasF', 'ANY FILES', 'With files', 'Without files', 'Files or pictures attached in a 📎 field or in the Folio, or none'], ['hasB', 'ANY FOLIO', 'Folio has content 🏁', 'Folio is empty', 'Something in the Folio, or nothing']];
+const rowHasFiles = (d, r) => !!((r.files || []).length || d.db.props.some(p => p.type === 'files' && Array.isArray((r.props || {})[p.id]) && r.props[p.id].some(x => x && x.fid)));
+const activeFilters = (d, v) => [...Object.entries(v.filters || {}).filter(([pid, f]) => !isEmpty(f) && propOf(d, pid)), ...(v.lvl ? [['__lvl', v.lvl]] : []), ...HAS_F.filter(h => v[h[0]]).map(h => ['__' + h[0], v[h[0]]])];
 function choiceHit(prop, val, want){
   if (want === '__empty') return isEmpty(val) || (prop.type === 'check' && !val);
   if (prop.type === 'check') return (want === 'yes') === !!val;
@@ -7920,6 +7936,8 @@ function choiceHit(prop, val, want){
 const fChoices = (f) => Array.isArray(f) ? f : typeof f === 'string' && f ? [f] : [];   /* W07c — a choice filter: one value or several */
 function rowMatch(d, v, r, res){
   if (v.lvl && !lvlMatch(r, v.lvl)) return false;
+  if (v.hasF && rowHasFiles(d, r) !== (v.hasF === 'y')) return false;
+  if (v.hasB && rowHasBody(r) !== (v.hasB === 'y')) return false;
   for (const [pid, want] of Object.entries(v.filters || {})) {
     if (isEmpty(want)) continue;
     const prop = propOf(d, pid); if (!prop) continue;
@@ -8198,7 +8216,8 @@ function renderDb(){
   const anyClosed = parents.some(r => !rowOpen(r, filtering));
   const maxLvl = parents.length ? Math.max(2, ...allRows.map(rowLevel)) : 0;   /* W07a (CX-40: 3.2.1) — LEVEL, when the DB Table has sub-items */
   const lvlF = maxLvl || v.lvl ? `<span class="ff"><select data-lvl class="${v.lvl ? 'on' : ''}" title="Filter by level: top-level records, sub-items, their sub-items…"><option value="">ANY LEVEL</option>${[...Array.from({ length: Math.max(maxLvl, 2) }, (_, i) => [String(i + 1), LVL_NAME(i + 1)]), ...LVL_MORE].map(([k, l]) => `<option value="${k}" ${k === v.lvl ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${v.lvl ? '<button class="x" data-unlvl title="Back to ANY LEVEL">✕</button>' : ''}</span>` : '';
-  const ff = lvlF + fprops.map(p => {
+  const hasH = HAS_F.map(([k, any, yes, no, tip]) => `<span class="ff"><select data-has="${k}" class="${v[k] ? 'on' : ''}" title="${tip}"><option value="">${any}</option><option value="y" ${v[k] === 'y' ? 'selected' : ''}>${yes}</option><option value="n" ${v[k] === 'n' ? 'selected' : ''}>${no}</option></select>${v[k] ? `<button class="x" data-unhas="${k}" title="Back to ${any}">✕</button>` : ''}</span>`).join('');   /* W08b */
+  const ff = lvlF + hasH + fprops.map(p => {
     const fa = Array.isArray(v.filters[p.id]) && v.filters[p.id].length > 1 ? v.filters[p.id] : null;   /* W07c (CX-43 add. 1.3.1.1) */
     const val = typeof v.filters[p.id] === 'string' ? v.filters[p.id] : Array.isArray(v.filters[p.id]) && v.filters[p.id].length === 1 ? v.filters[p.id][0] : fa ? '__multi' : '';
     let opts = p.type === 'check' ? [['yes', '☑ Ticked'], ['no', '☐ Not ticked']]
@@ -8290,6 +8309,7 @@ function renderDb(){
   host.onchange = async (e) => {
     if (e.target.id === 'dbQf') { dbState.qf = e.target.value; renderDb(); dbEl('#dbQ').focus(); return; }
     if (e.target.matches('[data-lvl]')) { if (e.target.value) v.lvl = e.target.value; else delete v.lvl; await saveDb(d); renderDb(); return; }
+    if (e.target.matches('[data-has]')) { const k = e.target.dataset.has; if (e.target.value) v[k] = e.target.value; else delete v[k]; await saveDb(d); renderDb(); return; }   /* W08b */
     const f = e.target.closest('[data-filter]'); if (!f) return;
     if (f.value === '__pick') { renderDb(); filterDialog(d, v, propOf(d, f.dataset.filter)); return; }   /* W07c (CX-43 add. 1.3.1.1) */
     if (f.value === '__multi') return;
@@ -8414,6 +8434,7 @@ async function dbClick(e, d, v, cols, out){
   const vb = t.closest('[data-view]'); if (vb) { if (vb.dataset.view === v.id) { viewDialog(d, v); return; } d.db.view = vb.dataset.view; dbState.sel.clear(); await saveDb(d); renderDb(); return; }
   const wb = t.closest('[data-wrap]'); if (wb) { const c = v.cols.find(c => c.id === wb.dataset.wrap); c.wrap = !c.wrap; const ol = c.wrap && v.oneLine; if (ol) delete v.oneLine; await saveDb(d); renderDb(); if (ol) toast('↵ Wrap: One line per row is now off, so this column shows its whole text.', 5000); return; }   /* W07h (CX-48 add. 1.2.1) */
   if (t.closest('[data-unlvl]')) { delete v.lvl; await saveDb(d); renderDb(); return; }
+  { const uh = t.closest('[data-unhas]'); if (uh) { delete v[uh.dataset.unhas]; await saveDb(d); renderDb(); return; } }
   const uf = t.closest('[data-unfilter]'); if (uf) { delete v.filters[uf.dataset.unfilter]; await saveDb(d); renderDb(); return; }
   const fe = t.closest('[data-fedit]'); if (fe) { filterDialog(d, v, propOf(d, fe.dataset.fedit)); return; }
   const cm = t.closest('[data-colmenu]'); if (cm) { colMenu(cm, d, v, cols, +cm.dataset.colmenu); return; }
@@ -8421,7 +8442,7 @@ async function dbClick(e, d, v, cols, out){
   const cc = t.closest('[data-calc]'); if (cc) { const p = propOf(d, cc.dataset.calc); openMenu(cc, calcOpts(p).map(k => [CALCS[k], async () => { v.calc = { ...(v.calc || {}), [p.id]: k }; await saveDb(d); renderDb(); }, calcOf(v, p) === k]), 'Calculate · ' + p.name, 'calc'); return; }
   switch (act) {
     case 'filters': dbState.showFilters = !dbState.showFilters; renderDb(); return;
-    case 'clearFilters': v.filters = {}; delete v.lvl; await saveDb(d); renderDb(); return;
+    case 'clearFilters': v.filters = {}; delete v.lvl; delete v.hasF; delete v.hasB; await saveDb(d); renderDb(); return;
     case 'addFilter': openMenu(actEl, d.db.props.filter(p => !p.hidden).map(p => [`${PICON[p.type]} ${p.name}`, () => filterDialog(d, v, p)]), 'Filter which field?'); return;
     case 'foldAll': foldAll(d, v); return;
     case 'newRow': dbState.q = ''; addRow(d, null); return;
@@ -11346,7 +11367,7 @@ async function syncLocal(){
     await put(`cx/p/${p.id}.json`, pageOut(p));
     const u = await db.doc(p.id); if (u) await put(`cx/d/${p.id}.json`, { y: b64(u) });
   }
-  const used = new Set([...pages.values()].flatMap(p => p.files || []));
+  const used = usedFiles();
   for (const f of await db.files()) if (used.has(f.id)) await put(`cx/f/${f.id}.json`, { id: f.id, name: f.name, mime: f.mime, size: f.size, added: f.added, data: b64(new Uint8Array(await f.blob.arrayBuffer())) });
   for (const ic of customIcons.values()) await put(`cx/i/${ic.id}.json`, ic);
   for (const k of SYNC_META) { const v = await db.meta(k); if (v) await put(`cx/m/${k}.json`, { v, t: (await db.meta(k + 'T')) || 0 }); }   /* W06k (CX-20: 10.1) — nicknames and icon groups */
@@ -11391,7 +11412,7 @@ async function syncOnce(cfg){
   }
   const blob = async (sha) => dec.decode(unb64((await gh(cfg, `/{repo}/git/blobs/${sha}`)).content.replace(/\n/g, '')));
   /* 3 · bring GitHub's changes here */
-  const gotPages = [], openTextChanged = { v: false }; let nDown = 0;
+  const gotPages = [], goneFiles = [], openTextChanged = { v: false }; let nDown = 0;
   const applyDoc = async (id, remoteU) => {
     if (id === currentId && ydoc) { Y.applyUpdate(ydoc, remoteU); openTextChanged.v = true; return; }   /* the open page merges live */
     const mine = await db.doc(id); await db.putDoc(id, mine ? Y.mergeUpdates([mine, remoteU]) : remoteU);
@@ -11399,7 +11420,7 @@ async function syncOnce(cfg){
   for (const path of [...down, ...merge]) {
     const R = remote.get(path), id = path.slice(5, -5), kind = path[3];
     if (!R) {   /* deleted on another device */
-      if (kind === 'p') { pages.delete(id); await idb('pages', 'readwrite', s => s.delete(id)); } else if (kind === 'd') await db.delDoc(id); else if (kind === 'f') await db.delFile(id); else if (kind === 'i') { customIcons.delete(id); await db.delIcon(id); }
+      if (kind === 'p') { pages.delete(id); await idb('pages', 'readwrite', s => s.delete(id)); } else if (kind === 'd') await db.delDoc(id); else if (kind === 'f') goneFiles.push([path, id]); else if (kind === 'i') { customIcons.delete(id); await db.delIcon(id); }
       nDown++; continue;
     }
     const obj = JSON.parse(await blob(R));
@@ -11427,6 +11448,7 @@ async function syncOnce(cfg){
   }
   if (gotPages.length) { await idb('pages', 'readwrite', s => { gotPages.forEach(p => s.put(p)); }); gotPages.forEach(p => pages.set(p.id, p)); }
   if (openTextChanged.v) await flushSave();
+  if (goneFiles.length) { const used = usedFiles(); for (const [path, id] of goneFiles) if (used.has(id)) up.push(path); else await db.delFile(id); }   /* W08b — a file still in use here is never deleted by another device (one still on W08–W08a drops the files of 📎 fields): it goes back up */
   /* 4 · send this device's changes (one commit) */
   const now = (up.length || drop.length) ? await syncLocal() : local;
   const entries = [];
@@ -11640,7 +11662,8 @@ const TB_DEF = ['nav', '|', 'type', 'style', 'marks', '|', 'font', 'colors', 'al
 function tbCfg(){
   const S = settings.tb || {}, items = Array.isArray(S.items) ? S.items.filter(k => k === '|' || TB_CL.some(x => x[0] === k)) : [...TB_DEF];
   TB_CL.forEach(([k]) => { if (items.includes(k)) return; const prev = TB_DEF[TB_DEF.indexOf(k) - 1], i = items.indexOf(prev); if (i >= 0) items.splice(i + 1, 0, k); else items.push(k); });   /* W07d — a new group lands where it sits in the default order */
-  return { items, fold: { ...(S.fold || {}) }, off: { ...(S.off || {}) }, wrap: S.wrap || 'auto' };
+  const fold = { ...(S.fold || {}) }; delete fold.nav;   /* W08b (CX-58 add. 1.1) — ← → always sit on the bar as two buttons, never behind ▾ */
+  return { items, fold, off: { ...(S.off || {}) }, wrap: S.wrap || 'auto' };
 }
 function tbBuild(){
   const tb = $('#toolbar'); if (!tb) return;
@@ -11683,7 +11706,7 @@ function tbConfigDialog(){
     const allOn = TB_CL.every(([k]) => !off[k]); const b = $('#tbShowAll'); b.textContent = allOn ? '☐ Hide all' : '☑ Show all'; b.classList.toggle('on', allOn);
   };
   const list = () => items.map((k, i) => k === '|' ? `<div class="dr" data-i="${i}"><span class="hd" title="Drag to move">⠿</span><span class="muted" style="flex:1;text-align:center">──── separator ────</span><button data-delsep="${i}" title="Remove this separator">🗑</button></div>`
-    : `<div class="dr${off[k] ? ' off' : ''}" data-i="${i}"><span class="hd" title="Drag to move">⠿</span><label style="flex:1;display:flex;gap:8px;align-items:center;min-width:0"><input type="checkbox" data-on="${k}" ${off[k] ? '' : 'checked'}> <span>${esc(cl(k)[1])}</span></label><select data-fold="${k}" title="Full: every button shows · Folded: one ▾ button opens them"><option value="">Full</option><option value="1" ${fold[k] ? 'selected' : ''}>Folded ▾</option></select></div>`).join('');
+    : `<div class="dr${off[k] ? ' off' : ''}" data-i="${i}"><span class="hd" title="Drag to move">⠿</span><label style="flex:1;display:flex;gap:8px;align-items:center;min-width:0"><input type="checkbox" data-on="${k}" ${off[k] ? '' : 'checked'}> <span>${esc(cl(k)[1])}</span></label>${k === 'nav' ? '<span class="small muted" title="Back and Forward are always two buttons on the bar">Always in full</span>' : `<select data-fold="${k}" title="Full: every button shows · Folded: one ▾ button opens them"><option value="">Full</option><option value="1" ${fold[k] ? 'selected' : ''}>Folded ▾</option></select>`}</div>`).join('');
   const draw = () => { $('#tbList').innerHTML = list(); prev(); };
   modal(`<h3>⚙ Configure this menu · Toolbar</h3>
     <p class="small muted" style="margin:0 0 6px">Tick to show · drag ⠿ to change the order · <b>Folded ▾</b> puts a cluster's buttons behind one ▾ button. The preview changes as you go; the toolbar changes only when you Save.</p>
@@ -11698,7 +11721,7 @@ function tbConfigDialog(){
   $('#tbList').onclick = (e) => { const b = e.target.closest('[data-delsep]'); if (b) { items.splice(+b.dataset.delsep, 1); draw(); } };
   $('#tbWrapSel').onchange = (e) => { wrap = e.target.value; prev(); };
   $('#tbShowAll').onclick = () => { const allOn = TB_CL.every(([k]) => !off[k]); off = {}; if (allOn) TB_CL.forEach(([k]) => { off[k] = true; }); draw(); };
-  $('#tbFoldAll').onclick = () => { TB_CL.forEach(([k]) => { fold[k] = true; }); draw(); };
+  $('#tbFoldAll').onclick = () => { TB_CL.forEach(([k]) => { if (k !== 'nav') fold[k] = true; }); draw(); };
   $('#tbFullAll').onclick = () => { fold = {}; draw(); };
   $('#tbAddSep').onclick = () => { items.push('|'); draw(); };
   $('#tbReset').onclick = () => { items = [...TB_DEF]; fold = {}; off = {}; wrap = 'auto'; $('#tbWrapSel').value = 'auto'; draw(); };
@@ -11926,6 +11949,9 @@ async function aboutDialog(){
         <li>‹ Back to the menu: a window opened from a menu can go back to it, at the same level.</li>
         <li>Enter saves most windows; Shift+Enter makes a new line in a formula. Esc closes a window.</li></ul></details>
       <details class="abG"><summary>🗃️ Databases</summary><ul>
+        <li>📎 Files in fields (W08b): files kept in a 📎 Files &amp; media field now travel in backups and in 🔄 Sync, and the 7-day tidy of unused files leaves them alone. Use W08b on every device before you sync.</li>
+        <li>▸ Filters of a DB Table (W08b): ANY FILES (with or without files, in a 📎 field or the Folio) and ANY FOLIO (has content or is empty), alone or together.</li>
+        <li>← → (W08b): always two buttons on the Main Bar. 🕸 Graph by date: the dates stay at the top while you move and zoom.</li>
         <li>🕸 Graph (W08a): ▸ Options holds Around this page (1–4 steps), Arrange (Free, A → Z, Z → A, by Created or Edited date, Most linked or Longest text in the middle, Rings around this page, Tree) and Dot size. ＋ − ⊙ on the map zoom and fit. ⛶ = full screen (Esc leaves it). 📌 = pin: the Graph stays beside your pages (MB: the lower part of the screen; DT: drag its left edge for its width) and follows the page you are on. After a dot opens a page, ← Back returns to the Graph, and so does the orange "🕸 Back to the Graph" button (✕ hides it). ⟲ Re-arrange lays the map out again from the start.</li>
         <li>📎 Files (W08a): 🗑 Delete… on every file (a used file: you see where it is used first; 📎 fields lose it). "Delete the N unused files permanently…". Fields divider: the full height of each field.</li>
         <li>📎 Files (W08): side panel → 📎 Files (or the App Menu): every file and picture kept in Cortex, in one list. Search (? * "quotes"), Kind and Use filters (green while on; ✕ puts them back), sort by Name, Kind, Size, Added or Uses. "Used in" shows each page, Folio or field that has it (tap to open). ↗ Open, ⤓ Save; a file used nowhere (⚠) can be deleted for good.</li>
@@ -12200,8 +12226,8 @@ async function start(){
   /* W06: sync — the button in the side panel; automatic sync starts when Cortex opens */
   $('#syncBtn').onclick = () => syncNow(); syncMark();
   if (!CLIP_WIN) { syncAuto(); setInterval(() => { if (!syncBusy) syncMark(); }, 60000); const c = syncCfg(); if (c && c.auto) setTimeout(async () => { try { await syncNow(true); } catch {} inlineSweep().catch(err => console.warn(err)); }, 1500); }
-  /* tidy up: files no page uses any more (and older than 7 days) are removed from this device */
-  setTimeout(async () => { try { const used = new Set([...pages.values()].flatMap(p => p.files || [])); for (const f of await db.files()) if (!used.has(f.id) && Date.now() - (f.added || 0) > 7 * 864e5) await db.delFile(f.id); } catch {} }, 20000);
+  /* tidy up: files no page or 📎 field uses any more (and older than 7 days) are removed from this device */
+  setTimeout(async () => { try { const used = usedFiles(); for (const f of await db.files()) if (!used.has(f.id) && Date.now() - (f.added || 0) > 7 * 864e5) await db.delFile(f.id); } catch {} }, 20000);
   setSaveState('');
 }
 start().catch(err => { console.error(err); document.body.classList.remove('booting'); $('#editorHost').innerHTML = `<div id="boot">⚠ Cortex could not start: ${esc(err.message)}<br>The first start needs internet. Check the connection and reload.</div>`; });
