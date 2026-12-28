@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<title>Cortex W11b</title>
+<title>Cortex W12</title>
 <meta name="description" content="A personal, offline-first second brain.">
 <meta name="theme-color" content="#2f6fde">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,19 +14,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat&family=Dancing+Script&family=EB+Garamond:ital@0;1&family=Inter:wght@400;700&family=JetBrains+Mono&family=Lato:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Merriweather:wght@400;700&family=Montserrat:wght@400;700&family=Nunito:wght@400;700&family=Open+Sans:wght@400;700&family=Oswald&family=Pacifico&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;700&family=Raleway:wght@400;700&family=Roboto:wght@400;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f5f2; --panel:#ffffff; --side:#fbfaf8; --ink:#1f2328; --muted:#646b73; --line:#dedbd4;
+  --sep-def:#000; --bg:#f6f5f2; --panel:#ffffff; --side:#fbfaf8; --ink:#1f2328; --muted:#646b73; --line:#dedbd4;
   --accent:#2f6fde; --accent-ink:#ffffff; --hover:#eceae4; --code:#f0eee9; --ok:#1f8a4c; --warn:#b5651d; --bad:#c0392b;
   --sel:#d7e5ff; --green:#39d353; --green-ink:#000; --shadow:0 6px 24px rgba(0,0,0,.18);
   --page-font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; --app-font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; --ui-k:1; --page-size:16px; --page-width:860px; --side-w:270px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#16181b; --panel:#1e2125; --side:#1a1d20; --ink:#e7e9ec; --muted:#9aa2ab; --line:#353a41;
+    --sep-def:#fff; --bg:#16181b; --panel:#1e2125; --side:#1a1d20; --ink:#e7e9ec; --muted:#9aa2ab; --line:#353a41;
     --accent:#6b9cff; --accent-ink:#0b1020; --hover:#2a2f35; --code:#262a30; --ok:#4cc184; --warn:#e3a15c; --bad:#ff7b6b; --sel:#2b3e63; --shadow:0 6px 24px rgba(0,0,0,.5);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#16181b; --panel:#1e2125; --side:#1a1d20; --ink:#e7e9ec; --muted:#9aa2ab; --line:#353a41;
+  --sep-def:#fff; --bg:#16181b; --panel:#1e2125; --side:#1a1d20; --ink:#e7e9ec; --muted:#9aa2ab; --line:#353a41;
   --accent:#6b9cff; --accent-ink:#0b1020; --hover:#2a2f35; --code:#262a30; --ok:#4cc184; --warn:#e3a15c; --bad:#ff7b6b; --sel:#2b3e63; --shadow:0 6px 24px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box}
@@ -102,7 +102,12 @@ input:not([type]),input[type=password],textarea{background:var(--panel);color:va
 #main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 /* toolbar */
 #toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
-#toolbar .sep{width:1px;height:24px;background:var(--line);margin:0 2px;flex:none}
+/* W12 (CX-65 add. 3.1.1) — separators: one look for every toolbar, set in ⚙ Configure the toolbar… */
+[data-bar] .sep,#toolbar .sep,.tbPrev .sep{display:inline-flex;align-items:center;justify-content:center;width:auto;height:var(--sep-h,24px);background:none;border-left:var(--sep-b,2px solid var(--sep-def));margin:0 4px;flex:none;color:var(--sep-c,var(--sep-def));font-size:var(--sep-f,18px);line-height:1}[data-bar] .sep::before,.tbPrev .sep::before{content:var(--sep-t,none)}
+.barOff{display:none!important}.barDrag,.barDrag.tbC>.tbFold,.barDrag.tbC>.tbCIn>*{outline:3px solid var(--green)!important;outline-offset:-1px;opacity:.75}
+.sepBx{border:1px solid var(--line);border-radius:8px;padding:8px;margin:0 0 8px}.sepBx summary{cursor:pointer;font-weight:700;font-size:13px}.sepBx[open] summary{margin-bottom:6px;color:var(--green)}#tbPrev,#mcPrev{position:sticky;top:36px;z-index:3;max-height:38vh;overflow:hidden}.spK{display:flex;flex-wrap:wrap;gap:5px}.spK button{display:inline-flex;align-items:center;gap:6px}.spK i{display:inline-block;height:18px}.sepBx .fr label{display:inline-flex;align-items:center;gap:6px;min-width:0}.sepBx .fr input[type=range]{width:120px}.sepBx .spR{width:auto!important}
+.pwG{position:sticky;top:-8px;z-index:1;margin:-6px 0 2px;height:15px;line-height:15px;text-align:center;font-size:13px;color:var(--muted);cursor:move;touch-action:none;user-select:none;border-radius:6px;background:var(--panel)}.pwG:hover{background:var(--green);color:#000}.pop.pwSz,#typoPanel.pwSz{overflow:auto;box-sizing:border-box}.pwSz .omBody,.pwSz .rmBody,.pwSz .flL,.pwSz #fontList{max-height:none}#icBox.pwSz{box-sizing:border-box}#icBox .pwG{flex:none;margin:-8px 0 -6px;top:0}
+@media (pointer:coarse){.pwG{height:24px;line-height:24px;font-size:18px}.pwRz{width:26px;height:26px}}
 /* W07c (CX-40 P1) — toolbar clusters: in full the buttons flow as before; folded, one ▾ button opens them below it */
 #toolbar .tbC,#toolbar .tbCIn{display:contents}#toolbar .tbC:not(.fold)>.tbFold{display:none}#toolbar .tbC.fold>.tbCIn{display:none}
 #toolbar .tbC.fold.open>.tbCIn{display:flex;flex-wrap:wrap;gap:4px;position:fixed;z-index:65;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:min(320px,92vw)}
@@ -110,7 +115,7 @@ input:not([type]),input[type=password],textarea{background:var(--panel);color:va
 #tbMore{margin-left:auto;font-weight:900}
 #toolbar.tbWrap{flex-wrap:wrap!important;overflow-x:visible!important}#toolbar.tbClip{flex-wrap:nowrap!important;overflow-x:auto!important}
 .tbPrev{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px;margin:2px 0 8px;border:2px dashed var(--line);border-radius:8px;background:var(--panel);pointer-events:none}.tbPrev.tbClip{flex-wrap:nowrap;overflow:hidden}
-.tbPrev button{min-width:32px;padding:2px 7px;flex:none;white-space:nowrap}.tbPrev .sep{width:1px;height:24px;background:var(--line);margin:0 2px;flex:none}.tbPrev #tableTools,.tbPrev span[style*="none"]{display:none}
+.tbPrev button{min-width:32px;padding:2px 7px;flex:none;white-space:nowrap}.tbPrev #tableTools,.tbPrev span[style*="none"]{display:none}
 #tbList .dr.off{opacity:.55}
 #toolbar button{min-width:32px;padding:2px 7px;flex:none;white-space:nowrap}
 #fontBtn{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
@@ -1133,11 +1138,11 @@ body:has(#recBar.show) #toast{bottom:84px}
 .cvEm canvas{display:block;width:100%;height:240px;cursor:pointer}
 #cvHost{outline:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);margin:8px 0 14px;display:flex;flex-direction:column}
 #cbP{display:block;margin-top:8px}
-.cvTb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);flex:none}.cvTb button{min-width:34px;min-height:34px;padding:2px 7px}.cvTb button.on{background:var(--green);color:#000;font-weight:700}.cvTb .sep{width:1px;height:22px;background:var(--line);margin:0 3px}.cvOp{min-height:46px;box-sizing:border-box}.cvTb button:disabled{opacity:.35;cursor:default}
+.cvTb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line);flex:none}.cvTb button{min-width:34px;min-height:34px;padding:2px 7px}.cvTb button.on{background:var(--green);color:#000;font-weight:700}.cvOp{min-height:46px;box-sizing:border-box}.cvTb button:disabled{opacity:.35;cursor:default}
 #cbG{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 12px}#cbG .cbSn{align-self:center}#cbG .f select{width:100%}
 .cvSw{display:inline-flex;align-items:center;gap:6px}.cvSw i{width:20px;height:20px;border-radius:5px;border:1px solid var(--muted);display:inline-block}.cvSw i.none{background:linear-gradient(135deg,transparent 46%,#d93025 46% 54%,transparent 54%)!important}.cvRg{display:inline-flex;align-items:center;gap:6px;font-size:calc(13px*var(--ui-k,1))}.cvRg input{width:110px}.cvRg b{min-width:22px}
 .cvStage{position:relative;height:68vh;min-height:320px;overflow:hidden;background:#fff}.cvStage canvas{position:absolute;inset:0;touch-action:none;display:block}.cvTa{position:absolute;box-sizing:border-box;border:2px dashed #1a9e3f;border-radius:4px;resize:none;overflow:hidden;outline:none;margin:0;min-height:0;white-space:pre-wrap;overflow-wrap:break-word}
-@media (max-width:820px){.cvTb{gap:3px;padding:4px 5px}.cvTb .sep{display:none}.cvTb button{min-width:33px;padding:2px 5px}.cvStage{height:60vh}#cvHost{margin:8px -16px 14px -26px}.cvRg input{width:90px}}
+@media (max-width:820px){.cvTb{gap:3px;padding:4px 5px}.cvTb button{min-width:33px;padding:2px 5px}.cvStage{height:60vh}#cvHost{margin:8px -16px 14px -26px}.cvRg input{width:90px}}
 body.cvFull #cvHost{position:fixed;inset:0;z-index:65;margin:0;border:0;border-radius:0;height:100dvh}body.cvFull .cvStage{flex:1;height:auto;min-height:0}
 .cbK{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.cbK label{flex:1 1 180px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}.cbK label:has(:checked){background:var(--green);color:#000}.cbK label:has(:checked) .muted{color:#000}.cbK span{display:block}.cbR{display:flex;gap:6px}.cbSn{display:block;margin:6px 0}
 /* W11 — microphone help, canvas and spreadsheet in a page, Gantt, tags, spreadsheet, sharing */
@@ -1177,6 +1182,7 @@ body.shFull #shHost{position:fixed;inset:0;z-index:65;margin:0;border:0;border-r
 .shPop{width:min(330px,calc(100vw - 16px));box-sizing:border-box;max-height:min(620px,calc(100vh - 16px));overflow:auto}.shPop .shPt{padding:0 0 4px;margin:0 0 6px}.shPop select{width:100%;min-height:34px}.shPop select.on,.shPop input.active{background:#39d353;color:#000;font-weight:700}.shP2{display:flex;gap:6px;margin:6px 0}.shP2>*{flex:1;min-width:0;min-height:34px;box-sizing:border-box}.shP2 #flQ{flex:2}.shP2 [data-all],.shP2 [data-none]{flex:none;padding:0 8px}.flL{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:3px}.flL label{display:flex;gap:7px;align-items:center;padding:4px 5px;cursor:pointer;min-height:26px}.flL label span{flex:1;overflow-wrap:anywhere}.flL small{color:var(--muted)}.flL input{accent-color:#39d353;width:17px;height:17px}.shFn{background:#39d353;color:#000!important;padding:1px 7px;border-radius:7px}
 .shRl{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto}.shRr{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--panel)}.shRr.dragging{outline:2px solid var(--green)}.shRr .hd{cursor:grab;touch-action:none;color:var(--muted);padding:6px;font-weight:700}.shRr .shRt{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}.shLk{display:inline-block;min-width:44px;text-align:center;padding:3px 8px;border:1px solid var(--line);border-radius:5px;box-sizing:border-box}.shLks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}.shLks button{min-height:34px;padding:3px 6px}.shLks button.on{outline:3px solid #39d353;font-weight:700}.shLks button i:only-child{display:block;width:64px;height:20px;border-radius:4px}.shLks button[data-t] i{width:auto;height:auto;display:inline}.shLks button[data-t]{min-width:34px}.shLks button[data-t].on{background:#39d353;color:#000;outline:0}.cfCl{display:inline-flex;align-items:center;gap:5px;font-size:13px}.cfCl input{width:38px;height:30px;padding:1px}.pfBox{border:3px dashed #39d353;border-radius:10px;padding:26px 14px;text-align:center;font-size:18px;font-weight:700;cursor:text}
 #shBdP p{margin:6px 0 0}.bdT{font-weight:700;font-size:12px;color:var(--muted);margin:4px 0}.bdG{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.bdG button{padding:4px;min-height:38px;line-height:0}.bdL{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.bdL button{min-height:38px;padding:3px 6px;font-size:13px}.bdL i{display:block;margin:3px 4px 5px}.bdC{display:flex;flex-wrap:wrap;gap:5px}.bdC button,.bdC label{min-width:32px;height:32px;min-height:32px;padding:0 5px;border:1px solid var(--line);border-radius:8px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-size:12px;position:relative;cursor:pointer}.bdC input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.bdP{padding:12px 16px;border:1px dashed var(--line);border-radius:8px;background:var(--bg)}.bdP>div{position:relative;height:84px}.bdP i{position:absolute;width:33.4%;height:33.4%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:var(--muted)}.bdP u{position:absolute;text-decoration:none}.bdPn{margin:3px 0 2px;text-align:center;min-height:1.4em}
 .bdG button.on,.bdL button.on{background:var(--green);color:#000;font-weight:700}.bdC .on{outline:3px solid var(--green);outline-offset:1px}.shTb button.pf1{outline:3px solid var(--green);outline-offset:-2px;font-weight:700}
 .shW{display:flex;flex-direction:column;gap:8px;margin:10px 0}.shW button{text-align:left;padding:9px 12px}.shW button b,.shW button span{display:block}.shW button:disabled{opacity:.55}
 @media (max-width:820px){#shHost{margin:8px -16px 14px -26px}.shS{height:56vh}.shTb button{min-width:32px;padding:2px 6px}.shFx #shAd{min-width:40px}}
@@ -1328,7 +1334,7 @@ body.cxDragging,body.cxDragging *{user-select:none!important;-webkit-user-select
 <div id="app">
   <aside id="sidebar">
     <div id="sideHead">
-      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W11b</button><span class="grow"></span>
+      <b>🧠 Cortex</b><button class="pill" id="verPill" title="About this version">W12</button><span class="grow"></span>
       <button id="treeWrapBtn" class="plain" title="Page names: wrap or clip">↵</button>
       <button id="dailyBtn" class="plain" title="📅 Today's daily note (in the page “Journal”)">📅</button>
       <button id="recBtn" class="plain" title="🎙 Record an audio note (it goes into today's daily note)">🎙</button>
@@ -1479,7 +1485,7 @@ import { Superscript } from 'https://esm.sh/@tiptap/extension-superscript@3.34.0
 import { Collaboration } from 'https://esm.sh/@tiptap/extension-collaboration@3.34.0';
 import * as Y from 'https://esm.sh/yjs@13.6.33';
 
-const BUILD = 'W11b'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
+const BUILD = 'W12'; document.title = 'Cortex ' + BUILD;   /* W06m (CX-24 add. 1) — the version shows in the browser tab, right of the app name */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ls = {
@@ -1567,11 +1573,11 @@ const isDarkNow = () => { const k = THEMES[themeIdx][0]; return k === 'dark' || 
 
 /* ================= toast ================= */
 let toastT;
-function toast(m, ms = 3500, undo){
+function toast(m, ms = 3500, undo, label){   /* label: W12 — another button than ↶ Undo */
   const t = $('#toast'); t.textContent = m;
   if (undo) {   /* CX-14: 3.5.1 — every Move to Trash / Delete offers ↶ Undo for a few seconds */
-    const b = document.createElement('button'); b.className = 'tUndo'; b.textContent = '↶ Undo';
-    b.onclick = async () => { t.classList.remove('show'); clearTimeout(toastT); try { await undo(); } catch (err) { toast('⚠ Could not undo: ' + err.message, 6000); } };
+    const b = document.createElement('button'); b.className = 'tUndo'; b.textContent = label || '↶ Undo';
+    b.onclick = async () => { t.classList.remove('show'); clearTimeout(toastT); try { await undo(); } catch (err) { toast((label ? '⚠ ' : '⚠ Could not undo: ') + err.message, 6000); } };
     t.append(' ', b); ms = Math.max(ms, 9000);
   }
   t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms);
@@ -1648,7 +1654,7 @@ function makePage(parentId, title = ''){
   const sib = kids(parentId);
   return { id: newId(), parentId: parentId || null, order: sib.length ? sib[sib.length - 1].order + 1 : 0, title, icon: '📄', icons: null, created: Date.now(), updated: Date.now(), cby: me(), eby: me(), trashed: 0, open: false, links: [], text: '', style: {} };
 }
-async function savePages(list, change = 10){ list = list.filter(p => p && !p.tmp); histNote(list); list.forEach(p => pages.set(p.id, p)); await db.putPages(list); noteChange(change); }
+async function savePages(list, change = 10){ list = list.filter(p => p && !p.tmp); histNote(list); list.forEach(p => pages.set(p.id, p)); await db.putPages(list); noteChange(change); lnkNote(list); }
 /* W06i (CX-18 add. 2) — ↶ Undo / ↷ Redo for database records: every saved change to a row (a cell, a tick, a name, an icon, a new record, a move, the Trash)
    is one step. The toolbar's ↶ ↷ and Ctrl+Z / Ctrl+Y undo whichever you changed last: the table or the page text. A pop-up says what was undone. */
 const dbHist = { undo: [], redo: [], t: 0 }; let histMute = 0, lastEd = 0; const rowShadow = new Map();
@@ -2031,7 +2037,11 @@ function lum(c){
 /* W06p (CX-27 add. 3) — a web link can carry a note: it shows when you point at the link, in the link's bubble, and as 🗒 after it */
 const LinkNote = Extension.create({
   name: 'linkNote',
-  addGlobalAttributes(){ return [{ types: ['link'], attributes: { note: { default: null, parseHTML: (el) => el.getAttribute('data-note') || null, renderHTML: (a) => a.note ? { 'data-note': a.note } : {} } } }]; }
+  addGlobalAttributes(){ return [{ types: ['link'], attributes: { own: { default: null, parseHTML: (el) => el.getAttribute('data-lown') || null, renderHTML: (a) => a.own ? { 'data-lown': '1' } : {} }, note: { default: null, parseHTML: (el) => el.getAttribute('data-note') || null, renderHTML: (a) => a.note ? { 'data-note': a.note } : {} } } }]; },
+  addProseMirrorPlugins(){ return [new Plugin({ key: new PluginKey('ownLinkName'), appendTransaction(trs, o, n){   /* W12 — you type inside a page link's name: from then on the name is yours and stays */
+    if (!trs.some(t => t.docChanged) || trs.some(t => t.getMeta('addToHistory') === false || Object.keys(t.meta || {}).some(k => /^y-sync/.test(k)))) return null; const $b = n.selection.$from, $a = o.doc.resolve(Math.max(0, Math.min(o.doc.content.size, [...trs].reverse().reduce((q, t) => t.mapping.invert().map(q), $b.pos)))); if (!$a.parent.isTextblock || !$b.parent.isTextblock) return null;
+    const runs = ($p) => { const L = []; pgRuns({ descendants: (f) => f($p.parent, $p.depth ? $p.before() : -1) }, r => L.push(r)); return L; }, A = runs($a), B = runs($b); if (!B.length || A.length !== B.length) return null;
+    const i = B.findIndex((r, j) => r.text !== A[j].text), r = B[i]; if (!r || r.own || r.id !== A[i].id || !live(pages.get(r.id)) || lnkOne(r.text) === lnkOne(titleOf(pages.get(r.id)))) return null; const m = r.marks.find(x => x.type.name === 'link'); return n.tr.addMark(r.from, r.to, m.type.create({ ...m.attrs, own: 1 })); } })]; }
 });
 /* Text on a background color gets dark or light ink automatically (display only). */
 const AutoContrast = Extension.create({
@@ -2904,6 +2914,7 @@ function makeEditor(el, ydoc){
         const cd = event.clipboardData; const fl = cd ? [...cd.files] : [];
         const lk = blockLinkOf(cd ? cd.getData('text/plain') : '');   /* CX-10: 2.1.1 — a pasted link to a block becomes a linked block */
         if (lk && el.id === 'editorHost') { event.preventDefault(); pasteLinkedBlock(lk); return true; }
+        const pl = el.id === 'editorHost' ? pageLinkOf(cd ? cd.getData('text/plain') : '') : null; if (pl) { event.preventDefault(); pastePageLink(pl); return true; }   /* W12 */
         if (!fl.length || (cd.getData('text/plain') || '').trim()) return false;
         event.preventDefault(); addFiles(fl); return true;
       },
@@ -3000,7 +3011,7 @@ async function openPage(id, seedHtml, o = {}){
     renderTree(); renderCrumbs(); renderFoot(); syncToolbar();
     renderProps(); renderAllDbs(); renderPageBar(); applyLock(); cvOpen(p); shOpen(p);
     setTimeout(renderCommentMarks, 120);
-    fitTitle(); fixNames();
+    fitTitle(); fixNames(); jrnOnce();
     db.putMeta('lastPage', id);
     if (seedHtml) await flushSave();
     if (isNarrow() && !settings.sidePin) closeSidebar();   /* W06u (CX-34 add. 2.1) — 📌 keeps it open */
@@ -3066,12 +3077,73 @@ $('#pageTitle').addEventListener('input', (e) => {
    Now: a page remembers its earlier names (p.was); a link that still shows one of them, or “Untitled”, gets the name of today. Words of your own stay. */
 const oldName = (p, t) => { t = (t || '').trim(); if (p && t && t !== (p.title || '').trim()) p.was = [t, ...(p.was || []).filter(x => x !== t)].slice(0, 12); };
 { const T = $('#pageTitle'); let t0 = null, id0 = null; T.addEventListener('focus', () => { id0 = currentId; const p = pages.get(id0); t0 = p ? p.title || '' : null; }); T.addEventListener('blur', () => { const p = pages.get(id0); if (p && t0 != null && t0.trim() && t0 !== p.title) { oldName(p, t0); scheduleSave(); } t0 = null; }); }
-function fixNames(){
-  const ed = editor; if (!ed || ed.isDestroyed || !ed.isEditable || lockedNow()) return 0; const L = [], me0 = pages.get(currentId), once = me0 && !me0.lk1; if (me0) me0.lk1 = 1;   /* once per page: also a link alone on its line that shows only the beginning of the name of a page inside this one (a name from before W11b) */
-  ed.state.doc.descendants((n, pos, par, i) => { if (!n.isText) return; const lk = (x) => x && (x.marks || []).find(m => m.type.name === 'link' && /^#page:/.test(m.attrs.href || '')), m = lk(n); if (!m) return; const p = pages.get(m.attrs.href.slice(6)); if (!live(p) || !(p.title || '').trim()) return; const near = [i ? par.child(i - 1) : null, i + 1 < par.childCount ? par.child(i + 1) : null].some(x => { const q = lk(x); return q && q.attrs.href === m.attrs.href; }); if (near) return;
-    const now = titleOf(p).trim(), t = n.text.trim(); if (t !== now && (t === 'Untitled' || (p.was || []).includes(t) || t === now + now || t === 'Untitled' + now || t === now + 'Untitled' || (once && p.parentId === currentId && t.length > 2 && now.startsWith(t) && par.textContent.trim() === t))) L.push([pos, n, now]); });
-  if (!L.length) return 0; const tr = ed.state.tr; for (const [pos, n, now] of L.reverse()) { const a = n.text.length - n.text.trimStart().length, b = n.text.length - n.text.trimEnd().length; tr.replaceWith(pos + a, pos + n.nodeSize - b, ed.schema.text(now, n.marks)); } tr.setMeta('addToHistory', false); ed.view.dispatch(tr); return L.length;
+/* W12 (CX-65: 1.2.1) — W11b mended the short names of older links only once per page, and only when a link was the only thing in its paragraph. Links in one paragraph with
+   line breaks, or in two pieces, were missed and never tried again. Now every opening of a page checks each link as a whole. Names you chose yourself (mark: own) always stay */
+const lnkOne = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+const pgLk = (n) => n && n.isText && (n.marks || []).find(m => m.type.name === 'link' && /^#page:/.test(m.attrs.href || ''));
+function pgRuns(doc, fn){   /* every page link: fn({ from, to, id, own, text, alone, marks }) */
+  doc.descendants((par, pos) => {
+    if (!par.isTextblock) return; const K = []; par.forEach((n, off) => K.push([n, pos + 1 + off]));
+    const free = (i, d) => { for (i += d; K[i]; i += d) { const n = K[i][0]; if (n.type.name === 'hardBreak') return true; if (!n.isText || n.text.trim()) return false; } return true; };
+    for (let i = 0; i < K.length;) { const m = pgLk(K[i][0]); if (!m) { i++; continue; } let j = i, t = ''; for (; j < K.length; j++) { const q = pgLk(K[j][0]); if (!q || q.attrs.href !== m.attrs.href) break; t += K[j][0].text; } fn({ from: K[i][1], to: K[j - 1][1] + K[j - 1][0].nodeSize, id: m.attrs.href.slice(6), own: !!m.attrs.own, text: t, alone: free(i, -1) && free(j - 1, 1), marks: K[i][0].marks, par }); i = j; }
+    return false;
+  });
 }
+function fixNames(){
+  const ed = editor; if (!ed || ed.isDestroyed || !ed.isEditable || lockedNow()) return 0; const L = [];
+  pgRuns(ed.state.doc, (r) => { const p = pages.get(r.id); if (r.own || !live(p) || !(p.title || '').trim()) return; const now = titleOf(p).trim(), n1 = lnkOne(now), t = lnkOne(r.text); if (t === n1) return;
+    if (t === 'Untitled' || (p.was || []).some(x => lnkOne(x) === t) || t === n1 + n1 || t === 'Untitled' + n1 || t === n1 + 'Untitled' || (r.alone && t.length > 2 && n1.startsWith(t))) L.push([r, now]); });
+  if (!L.length) return 0; const tr = ed.state.tr; for (const [r, now] of L.reverse()) { const a = r.text.length - r.text.trimStart().length, b = r.text.length - r.text.trimEnd().length; tr.replaceWith(r.from + a, r.to - b, ed.schema.text(now, r.marks)); } tr.setMeta('addToHistory', false); ed.view.dispatch(tr); return L.length;
+}
+/* W12 (CX-65: 1.2.2) — a pasted Cortex page link shows the page's title; a small menu offers the full address or a name of your own */
+const pageLinkOf = (t) => { t = String(t || '').trim(); if (!/^\S+$/.test(t) || !isAppLink(t)) return null; const m = /#p=([a-z0-9]+)$/i.exec(t); return m && live(pages.get(m[1])) && !pages.get(m[1]).tmp ? m[1] : null; };
+function lkRunAt(pos, id){   /* the link at this place, as a page link or as a full address */
+  const ed = editor; if (!ed || ed.isDestroyed) return null; const size = ed.state.doc.content.size, is = (n) => n && n.isText && (n.marks || []).find(m => m.type.name === 'link' && (m.attrs.href === '#page:' + id || (isAppLink(m.attrs.href || '') && (m.attrs.href || '').endsWith('#p=' + id)))), L = [];
+  ed.state.doc.descendants((n, p) => { const m = is(n); if (!m) return; const z = L[L.length - 1]; if (z && z.to === p) z.to = p + n.nodeSize; else L.push({ from: p, to: p + n.nodeSize, m, marks: n.marks }); });
+  return L.sort((a, b) => Math.abs(a.from - Math.min(pos, size)) - Math.abs(b.from - Math.min(pos, size)))[0] || null;
+}
+function lkShow(pos, id, k){
+  const p = pages.get(id), r = lkRunAt(pos, id), ed = editor; if (!r || !p) { toast('That link is no longer there.'); return; } let text = titleOf(p), href = '#page:' + id, own = null;
+  if (k === 'url') text = href = appLink(id); if (k === 'own') { const cur = ed.state.doc.textBetween(r.from, r.to), s = prompt('Name shown for this link (the page keeps its own title):', cur.startsWith('http') ? titleOf(p) : cur); if (s === null || !s.trim()) return; text = s.trim(); own = text === titleOf(p) ? null : 1; }
+  const lk = ed.schema.marks.link, rest = r.marks.filter(m => m.type !== lk); ed.view.dispatch(ed.state.tr.replaceWith(r.from, r.to, ed.schema.text(text, lk.create({ ...r.m.attrs, href, own }).addToSet(rest))));
+}
+const lkShowItems = (pos, id, cur) => [['title', '📄 Page title: ' + titleOf(pages.get(id)).slice(0, 60)], ['url', '🔗 Full web address (long form)'], ['own', '✎ Your own name…']].map(([k, l]) => [l, () => lkShow(pos, id, k), cur === k]);
+function pastePageLink(id){
+  const ed = editor, { from, to, empty } = ed.state.selection, href = '#page:' + id, p = pages.get(id);
+  if (!empty) { const w = ed.state.doc.textBetween(from, to).trim(); ed.chain().focus().setLink({ href, own: w && w !== titleOf(p) ? 1 : null }).run(); toast(`Your words now link to “${titleOf(p)}”.`, 2500); return; }
+  ed.chain().focus().insertContent([{ type: 'text', text: titleOf(p), marks: [{ type: 'link', attrs: { href } }] }, { type: 'text', text: ' ' }]).run();
+  setTimeout(() => { if (editor !== ed || ed.isDestroyed) return; const c = ed.view.coordsAtPos(Math.min(from + 1, ed.state.doc.content.size)), at = { id: '', getBoundingClientRect: () => ({ left: c.left, right: c.left, top: c.top, bottom: c.bottom, width: 0, height: c.bottom - c.top, x: c.left, y: c.top }) };
+    openMenu(at, lkShowItems(from, id, 'title'), 'Show this link as'); const off = (e) => { if (e.target.closest && e.target.closest('#menuPop')) return; document.removeEventListener('keydown', off, true); closePops(); }; document.addEventListener('keydown', off, true); $('#menuPop')._onClose = () => document.removeEventListener('keydown', off, true); }, 30);
+}
+/* W12 (CX-65 add. 1.1.1) — a page added inside another one, in whatever way, also gets its link in the text of that page */
+const canLinkIn = (h) => live(h) && !h.tmp && !h.locked && !(isDb(h) && !h.rowOf) && !h.canvas && !h.sheet;
+function idsIn(doc){ const S = new Set(); doc.descendants((n) => { const a = n.attrs || {}; for (const k of ['db', 'cv', 'lp', 'page', 'pid']) if (typeof a[k] === 'string') S.add(a[k]); if (n.isText) for (const m of n.marks) if (m.type.name === 'link') { const q = /^#page:([a-z0-9]+)/.exec(m.attrs.href || '') || (isAppLink(m.attrs.href || '') && /#p=([a-z0-9]+)/i.exec(m.attrs.href)); if (q) S.add(q[1]); } }); return S; }
+const kidsNoLink = (h, doc) => { const S = idsIn(doc); return kids(h.id).filter(k => !S.has(k.id) && k.inHost !== h.id && !(h.hostPend && h.hostPend.db === k.id)); };
+async function linkIn(hostId, ids){
+  const h = pages.get(hostId); if (!canLinkIn(h)) return 0; let n = 0; const top = journals().some(j => j.id === hostId);
+  const put = (ed) => {
+    const doc = ed.state.doc, S = idsIn(doc), sib = new Set(kids(hostId).map(p => p.id)), L = [].concat(ids).filter(x => !S.has(x) && live(pages.get(x)) && pages.get(x).parentId === hostId); n = L.length; if (!n) return false;
+    const N = L.map(x => ({ type: 'paragraph', content: [{ type: 'text', text: titleOf(pages.get(x)), marks: [{ type: 'link', attrs: { href: '#page:' + x } }] }] })), empty = (b) => b && b.type.name === 'paragraph' && !b.content.size;
+    let at = null, fixd = false; doc.forEach((b, off) => { if (b.type.name !== 'paragraph' || !b.content.size) return; let on = true, any = false, first = null; b.forEach(q => { const m = pgLk(q); if (m && sib.has(m.attrs.href.slice(6))) { any = true; first ??= m.attrs.href.slice(6); } else if (!(q.isText && !q.text.trim()) && q.type.name !== 'hardBreak') on = false; }); if (!on || !any || (top && fixd)) return; const old = top && titleOf(pages.get(first)) < titleOf(pages.get(L[0])); fixd = old; const x = old ? off : off + b.nodeSize; at = [x, x]; });   /* right under the links that are there; a Journal: the newest day first */
+    if (!at) { const f = doc.firstChild, z = doc.lastChild, e = doc.content.size; at = top ? [0, empty(f) && doc.childCount > 1 ? f.nodeSize : 0] : empty(z) ? [e - z.nodeSize, doc.childCount > 1 || e > z.nodeSize ? e : e - z.nodeSize] : [e, e]; }
+    return ed.chain().command(({ tr }) => { tr.replaceWith(at[0], at[1], N.map(x => ed.schema.nodeFromJSON(x))); return true; }).run();
+  };
+  await editPage(hostId, put); if (currentId === hostId && editor && !editor.isDestroyed && editor.isEditable && L0(hostId, ids)) put(editor); if (currentId === hostId) renderFoot(); return n;
+}
+/* two devices that each made the same day's note (same address) join to two links after a Sync: the first one stays. Both devices take out the same one */
+function jrnOnce(){
+  const ed = editor; if (!ed || ed.isDestroyed || !ed.isEditable || lockedNow() || !journals().some(j => j.id === currentId)) return; const seen = new Set(), cut = [];
+  ed.state.doc.forEach((b, off) => { if (b.type.name !== 'paragraph' || b.childCount !== 1) return; const m = pgLk(b.firstChild), id = m && m.attrs.href.slice(6); if (!id || !/^cxday/.test(id)) return; if (seen.has(id)) cut.push([off, off + b.nodeSize]); seen.add(id); });
+  if (!cut.length) return; const tr = ed.state.tr; cut.reverse().forEach(([a, z]) => tr.delete(a, z)); tr.setMeta('addToHistory', false); ed.view.dispatch(tr);
+}
+const L0 = (hostId, ids) => { const S = idsIn(editor.state.doc); return [].concat(ids).some(x => !S.has(x)); };   /* the page was opened while its text was being changed */
+const parOf = new Map(), lnkQ = new Map(); let lnkQT = 0;
+function lnkNote(list){
+  for (const p of list) { if (p.rowOf || p.tmp) continue; const was = parOf.get(p.id), now = p.parentId || null; parOf.set(p.id, now); if (!now || !live(p) || p.inHost === now || was === now || (was === undefined && Date.now() - (p.created || 0) > 60000)) continue; if (!lnkQ.has(now)) lnkQ.set(now, new Set()); lnkQ.get(now).add(p.id); }
+  if (lnkQ.size) { clearTimeout(lnkQT); lnkQT = setTimeout(lnkRun, 900); }
+}
+let lnkBusy = false;
+async function lnkRun(){ if (lnkBusy || $('#modal').classList.contains('show')) { clearTimeout(lnkQT); lnkQT = setTimeout(lnkRun, 900); return; } lnkBusy = true; const Q = [...lnkQ]; lnkQ.clear(); try { for (const [h, s] of Q) await linkIn(h, [...s]); } catch (e) { console.warn(e); } lnkBusy = false; }
 $('#pageTitle').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); editor && editor.commands.focus('start'); } });
 window.addEventListener('resize', fitTitle);
 
@@ -3364,7 +3436,7 @@ function moveCopyDialog(id){   /* W07k (CX-51: 3.8.2) — Move (leaves its group
     closeModal(); gDone(`📂 “${titleOf(pages.get(id))}” ${mv ? 'moved' : 'copied'} to ${to.map(g => '“' + g.name + '”').join(', ')}.`);
   };
 }
-function groupFly(anchor, g){ richMenu(anchor, gItems(g), { title: `${g.pin ? '📌 ' : ''}📂 ${g.name} · ${gPages(g.id).length} pages`, titleBig: true, name: 'tabgroup' }); }
+function groupFly(anchor, g){ richMenu(anchor, gItems(g), { title: `${g.pin ? '📌 ' : ''}📂 ${g.name} · ${gPages(g.id).length} pages`, titleBig: true, name: 'tabgroup', cfg: 'tabGroup', cfgTitle: 'Tab Group Menu' }); }
 const azCmp = (a, b) => { const k = (s) => String(s || '').replace(/^[^\p{L}\p{N}]+/u, ''); return k(a).localeCompare(k(b), undefined, { sensitivity: 'base', numeric: true }) || String(a).localeCompare(String(b)); };   /* W07l (CX-52: 3.2.1) — A → Z by the first letter or digit: a leading [ or emoji does not count */
 function pinGroup(g, on){   /* W07l (CX-52: 2.1.2) — a pinned group sits with the pinned tabs, first in the bar, and stays in view while the rest scrolls */
   if (on) g.pin = true; else delete g.pin;
@@ -3517,7 +3589,7 @@ function tabMenu(anchor, i){
     ...(others.length ? [{ t: 'Close other tabs (pinned tabs stay)', ic: '⊠', fn: () => closeTabs(others, id) }] : []),
     ...(left.length ? [{ t: 'Close tabs to the left', ic: '⇤', fn: () => closeTabs(left, id) }] : []),
     ...(right.length ? [{ t: 'Close tabs to the right', ic: '⇥', fn: () => closeTabs(right, id) }] : [])
-  ], { title: (pinned ? '📌 ' : '') + titleOf(p), name: 'tab' });
+  ], { title: (pinned ? '📌 ' : '') + titleOf(p), name: 'tab', cfg: 'tabMenu', cfgTitle: 'Tab Menu' });
 }
 let tabDrag = null;
 function cleanTabs(){
@@ -3660,7 +3732,7 @@ async function addPage(parentId){
   const p = makePage(parentId);
   const changed = [p];
   if (parentId) { const par = pages.get(parentId); if (!par.open) { par.open = true; changed.push(par); } }
-  await savePages(changed);
+  await savePages(changed); if (parentId) await linkIn(parentId, p.id);
   await openPage(p.id);
   $('#pageTitle').focus();
 }
@@ -3691,6 +3763,7 @@ function pageMenu(id, anchor, fromFav){
     null,
     { t: 'Add a page inside', ic: '＋', fn: () => addPage(id) },
     { t: 'Add a database inside', ic: '🗃️', fn: () => addDatabase(id) },
+    { t: 'New Gantt Chart… (inside this page)', ic: '📶', k: 'gantt', fn: () => ganttDialog({ host: id }) },
     { t: 'Move to…', ic: '↪', fn: () => moveDialog(id) },
     { t: 'Duplicate', ic: '⧉', sub: () => dupEntries(id) },
     null,
@@ -4365,6 +4438,7 @@ function renderFoot(){
   sp.innerHTML = `<span>${p.rowOf ? 'Folio pages' : 'Pages inside'}: </span>`;   /* W06v (CX-35: C8 = 8a) */
   sub.forEach(k => { const a = document.createElement('a'); a.innerHTML = iconHTML(k) + ' ' + esc(titleOf(k)); a.onclick = () => openPage(k.id); sp.appendChild(a); });
   const add = document.createElement('a'); add.textContent = p.rowOf ? '＋ Add a Folio page' : '＋ Add a page inside'; add.onclick = () => addPage(p.id); sp.appendChild(add);
+  if (canLinkIn(p) && editor && !editor.isDestroyed && editor.isEditable && sub.length) { const M = kidsNoLink(p, editor.state.doc); if (M.length) { const b = document.createElement('button'); b.id = 'fnAll'; b.className = 'small'; b.textContent = `↥ Put ${M.length === 1 ? 'the missing link' : `the ${M.length} missing links`} in the text`; b.title = 'Not in the text yet: ' + M.map(titleOf).join(', ').slice(0, 300); b.onclick = async () => { const n = await linkIn(p.id, kidsNoLink(p, editor.state.doc).map(k => k.id)); renderFoot(); toast(`${n} link${n === 1 ? '' : 's'} added to the text. ↶ takes ${n === 1 ? 'it' : 'them'} out again.`, 3500); }; sp.appendChild(b); } }   /* W12 (CX-65 add. 1.1) */
   const from = [...pages.values()].filter(x => live(x) && x.id !== p.id && (x.links || []).includes(p.id));
   const bl = $('#backlinks');
   bl.innerHTML = `<span>Linked from: </span>${from.length ? '' : '<span>(no other page links here yet)</span>'}`;
@@ -4630,10 +4704,10 @@ function placePop(pop, anchor){
   let x = Math.min(Math.max(8, r.left), innerWidth - w - 8), y = r.bottom + 6;
   if (y + h > vh - 8) y = Math.max(8, r.top - h - 6);
   pop.style.left = x + 'px'; pop.style.top = y + 'px';
-  popOpen = pop;
+  popOpen = pop; pwArm(pop);   /* W12 */
 }
-function closePops(){ document.querySelectorAll('.pop.show').forEach(p => { p.classList.remove('show'); if (p._onClose) { const f = p._onClose; p._onClose = null; f(); } p.style.width = p.style.height = p.style.maxHeight = ''; }); popOpen = null; }   /* W07e — a pop may put things back when it closes (🎨 Tint preview); a resized pop opens at its normal size next time */
-document.addEventListener('mousedown', (e) => { if (popOpen && !e.target.closest('.pop') && !e.target.closest('[data-pop]') && !e.target.closest('[data-menu]') && !e.target.closest('#moreBtn') && !e.target.closest('.tact') && !e.target.closest('.tiptap a[href]')) closePops(); });
+function closePops(){ document.querySelectorAll('.pop.show').forEach(p => { p.classList.remove('show'); if (p._onClose) { const f = p._onClose; p._onClose = null; f(); } pwReset(p); }); popOpen = null; }   /* W07e — a pop may put things back when it closes (🎨 Tint preview); a resized pop opens at its normal size next time */
+document.addEventListener('mousedown', (e) => { if (popOpen && !e.target.closest('.pop,.pwRz') && !e.target.closest('[data-pop]') && !e.target.closest('[data-menu]') && !e.target.closest('#moreBtn') && !e.target.closest('.tact') && !e.target.closest('.tiptap a[href]')) closePops(); });
 /* CX-9 additional 1.4 — DT: Delete or Backspace deletes the ticked rows (after a confirmation) */
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Delete' && e.key !== 'Backspace') return;
@@ -4676,13 +4750,15 @@ function menuLayout(id, items, keepHidden){
 function menuConfigDialog(id, title, items, after){   /* after: W06y — opens again what came before (⚙ Settings) */
   const c0 = (settings.menus || {})[id] || {}, off = new Set(c0.off || []);
   let list = menuLayout(id, items, true).map(it => it ? { k: mItemKey(it), l: mItemLabel(it), h: !!it.h } : { sep: true }).filter(x => x.sep || x.k);
+  let spO = false; const bar = id.startsWith('bar:'), SP = bar ? sepDef() : null, prev = () => { if (!bar) return; barPrev($('#mcPrev'), list.map(x => x.sep ? '|' : x.k), off, items); sepApply(SP, $('#modalBox')); };   /* W12 — the same window arranges a toolbar */
   const draw = () => {
-    modal(`<h3>⚙ Configure this menu: ${esc(title)}</h3><p class="small muted" style="margin-top:0">Tick what the menu shows; drag ⠿ to change the order. <b>＋ Add a line</b> puts a dividing line at the top: drag it between any two items to group them. The same layout is used wherever this menu opens. This device only. Hidden items can still be found with 🔍 Search actions, where the menu has it.</p>
-      <div class="dragList" id="mcList">${list.map((x, i) => x.sep ? `<div class="dr mcSep" data-i="${i}"><span class="hd">⠿</span><span class="mcLine"></span><span class="small muted">line</span><button class="plain" data-rm="${i}" title="Take this line out">✕</button></div>`
+    modal(`<h3>⚙ Configure ${bar ? 'the toolbar' : 'this menu'}: ${esc(title)}</h3>${bar ? `<p class="small muted" style="margin-top:0">Tick what the toolbar shows; drag ⠿ to change the order. You can also drag a button on the toolbar itself (MB: touch and hold it, then slide). This device only.</p><div class="small muted">Live preview</div><div id="mcPrev" class="tbPrev"></div><details class="sepBx"${spO ? ' open' : ''}><summary>SEPARATORS: line, thickness, color, or a sign or emoji</summary><div id="mcSep"></div></details>` : `<p class="small muted" style="margin-top:0">Tick what the menu shows; drag ⠿ to change the order. <b>＋ Add a line</b> puts a dividing line at the top: drag it between any two items to group them. The same layout is used wherever this menu opens. This device only. Hidden items can still be found with 🔍 Search actions, where the menu has it.</p>`}
+      <div class="dragList" id="mcList">${list.map((x, i) => x.sep ? `<div class="dr mcSep" data-i="${i}"><span class="hd">⠿</span><span class="mcLine"></span><span class="small muted">${bar ? 'separator' : 'line'}</span><button class="plain" data-rm="${i}" title="Take this ${bar ? 'separator' : 'line'} out">✕</button></div>`
         : `<div class="dr${off.has(x.k) ? ' off' : ''}" data-i="${i}"><span class="hd">⠿</span><label class="tmRow" style="flex:1"><input type="checkbox" data-k="${esc(x.k)}" ${off.has(x.k) ? '' : 'checked'}> <span${x.h ? ' class="mcHead"' : ''}>${x.h ? 'Heading: ' : ''}${esc(x.l)}</span></label></div>`).join('')}</div>
-      <div class="btns"><button id="mcLineAdd">＋ Add a line</button>${(() => { const allOn = list.every(x => x.sep || !off.has(x.k)); return `<button id="mcAll" class="${allOn ? 'on' : ''}" title="${allOn ? 'Everything is shown: tap to hide every item' : 'Tick every item'}">${allOn ? 'Hide all' : 'Show all'}</button>`; })()}<button id="mcReset" title="The menu as it came: everything shown, first order and lines">⟲ Reset</button><span style="flex:1"></span><button id="mcCancel">Cancel</button><button id="mcOk" class="on">Save</button></div>`);
+      <div class="btns"><button id="mcLineAdd">＋ Add a ${bar ? 'separator' : 'line'}</button>${(() => { const allOn = list.every(x => x.sep || !off.has(x.k)); return `<button id="mcAll" class="${allOn ? 'on' : ''}" title="${allOn ? 'Everything is shown: tap to hide every item' : 'Tick every item'}">${allOn ? 'Hide all' : 'Show all'}</button>`; })()}<button id="mcReset" title="The ${bar ? 'toolbar' : 'menu'} as it came: everything shown, first order and lines">⟲ Reset</button><span style="flex:1"></span><button id="mcCancel">Cancel</button><button id="mcOk" class="on">Save</button></div>`);
+    if (bar) { sepOpts($('#mcSep'), SP, prev); prev(); $('#modalBox details.sepBx').ontoggle = (e) => { spO = e.target.open; }; }
     enableDragList($('#mcList'), (f, to) => { const [m] = list.splice(f, 1); list.splice(to, 0, m); draw(); });
-    $('#mcList').onchange = (e) => { const k = e.target.dataset.k; if (!k) return; e.target.checked ? off.delete(k) : off.add(k); e.target.closest('.dr').classList.toggle('off', !e.target.checked); const ab = $('#mcAll'), allOn = list.every(x => x.sep || !off.has(x.k)); ab.classList.toggle('on', allOn); ab.textContent = allOn ? 'Hide all' : 'Show all'; };
+    $('#mcList').onchange = (e) => { const k = e.target.dataset.k; if (!k) return; e.target.checked ? off.delete(k) : off.add(k); e.target.closest('.dr').classList.toggle('off', !e.target.checked); const ab = $('#mcAll'), allOn = list.every(x => x.sep || !off.has(x.k)); ab.classList.toggle('on', allOn); ab.textContent = allOn ? 'Hide all' : 'Show all'; prev(); };
     $('#mcList').onclick = (e) => { const b = e.target.closest('[data-rm]'); if (!b) return; list.splice(+b.dataset.rm, 1); draw(); };
     $('#mcLineAdd').onclick = () => { list.unshift({ sep: true }); draw(); };
     $('#mcAll').onclick = () => { if (list.every(x => x.sep || !off.has(x.k))) list.forEach(x => { if (!x.sep) off.add(x.k); }); else off.clear(); draw(); };   /* W07a (CX-40: 4.2.1) — Show all ⇄ Hide all (green while everything is shown) */
@@ -4690,8 +4766,10 @@ function menuConfigDialog(id, title, items, after){   /* after: W06y — opens a
     $('#mcCancel').onclick = () => { closeModal(); if (after) after(); };
     $('#mcOk').onclick = () => {
       if (!list.some(x => !x.sep && !x.h && !off.has(x.k))) { toast('Keep at least one item.'); return; }
-      settings.menus = settings.menus || {}; settings.menus[id] = { seq: list.map(x => x.sep ? '|' : x.k), off: [...off].filter(k => list.some(x => x.k === k)) };
-      saveSettings(); closeModal(); toast(`“${title}” menu saved.`); if (after) after();
+      settings.menus = settings.menus || {}; const seq = list.map(x => x.sep ? '|' : x.k), first = items.map(it => it ? mItemKey(it) : '|').filter(Boolean);
+      if (!off.size && JSON.stringify(seq) === JSON.stringify(first)) delete settings.menus[id]; else settings.menus[id] = { seq: seqMerge(c0.seq, seq), off: [...off] };   /* W12 — items that are not in the menu just now keep their place and stay hidden */
+      if (bar) sepSave(SP);
+      saveSettings(); closeModal(); toast(bar ? `${title}: saved.` : `“${title}” menu saved.`); if (bar) { const f = BAR_DO[id.slice(4)]; if (f) f(); } if (after) after();
     };
     enterSaves('#mcOk');
   };
@@ -4701,9 +4779,10 @@ const MENU_CFG_T = '⚙ Configure this menu…';
 /* W07e (CX-45: 1.4) — DB menus: ☆ Add to Favorites (★ Remove…) right under the menu's search box */
 const menuFavHTML = (id) => { const p = id && pages.get(id); return p ? `<button class="mFav${p.fav ? ' on' : ''}" title="${p.fav ? 'Take this DB Table off ★ Favorites' : 'Put this DB Table in ★ Favorites (top of the side panel)'}"><span class="mFavS">${p.fav ? '★' : '☆'}</span> ${p.fav ? 'Remove from Favorites' : 'Add to Favorites'}</button>` : ''; };
 function menuFavWire(m, id){ const b = m.querySelector('.mFav'); if (!b) return; b.onmousedown = (e) => e.preventDefault(); b.onclick = async () => { closePops(); await toggleFav(id); renderPageBar(); }; }
+const CFG_N = { shMenu: 'Spreadsheet ⋯ menu', shTabM: 'Spreadsheet tab menu', shFrz: 'Freeze', shFlt: 'Filter', cvMore: 'Canvas ⋯ menu', fileMenu: 'File menu' };
 function openMenu(anchor, items, heading, cfg, fav, name){
   const items0 = items;
-  if (cfg) { const all = items; items = [...menuLayout(cfg, all), null, [MENU_CFG_T, () => menuConfigDialog(cfg, heading || 'Menu', all)]]; }
+  if (cfg) { const all = items; items = [...menuLayout(cfg, all), null, [MENU_CFG_T, () => menuConfigDialog(cfg, CFG_N[cfg] || heading || 'Menu', all)]]; }
   const m = $('#menuPop'); const fns = [];
   const btn = (it, cls = '') => { fns.push(it[1]); return `<button data-i="${fns.length - 1}" class="${it[2] ? 'cur' : ''} ${cls}">${esc(it[0])}</button>`; };
   m.innerHTML = mNameHTML(name) + (heading ? `<div class="muted" style="padding:4px 10px;font-size:12px;max-width:300px;overflow-wrap:anywhere">${esc(heading)}</div>` : '') +
@@ -4965,6 +5044,7 @@ function renderPageBar(){
   if (!live(p)) { bar.innerHTML = ''; return; }
   document.body.classList.toggle('recOpen', !!p.rowOf);   /* W07j (CX-50: C4.1.1) — an open record keeps 🔗 ★ ⋯ in view while scrolling */
   bar.innerHTML = `${p.locked ? '<button data-pb="lock" class="on" title="This page is locked (read only) · tap to unlock">🔒</button>' : ''}<span class="pbGrp"><button data-pb="link" title="Copy the link to this ${p.rowOf ? 'record' : 'page'}">🔗</button><button data-pb="fav" class="pbStar${p.fav ? ' fav' : ''}" title="${p.fav ? 'Remove from ★ Favorites' : 'Add to ★ Favorites (top of the side panel)'}">${p.fav ? '★' : '☆'}</button><button data-pb="menu" ${mTip(p.rowOf ? 'record' : 'page')}>⋯</button></span>`;   /* W07e (CX-45: 1.3) — the three page icons in one framed group; the star 50 % larger */
+  barFix(bar.querySelector('.pbGrp'), 'page');
 }
 $('#pageBar').onclick = async (e) => {
   const b = e.target.closest('[data-pb]'); if (!b) return; const id = currentId, p = pages.get(id); if (!live(p)) return;
@@ -4995,6 +5075,7 @@ function pageFullMenu(anchor){
     { t: 'Add pictures from this device…', ic: '🖼', k: 'pics', fn: pickPics },
     { t: p.rowOf ? 'Add a Folio page (a new page inside this record)…' : 'Add a page inside this page…', ic: '📄', k: 'pgPage', fn: () => addPage(id) },
     ...(p.rowOf ? [] : [{ t: 'Add a DB Table to this page… (at the cursor, or the top or bottom)', ic: '🗃️', k: 'pgDb', fn: () => dbInThisPage() }]),   /* W07i (CX-49: 2.6.1) — easy to find */
+    { t: 'New Gantt Chart… (in this ' + N + ')', ic: '📶', k: 'gantt', fn: () => ganttDialog({ host: id }) },   /* W12 */
     null,
     { t: 'Appearance & layout', ic: 'Aa', sub: () => [{ t: 'Page style… (font, size, width, title look)', ic: 'Aa', fn: pageStyleDialog }, { t: 'Edit icon', ic: '🙂', fn: () => openIconPicker(id) }, { t: 'Color tag', ic: '🏷', sub: () => tagEntries(id) }] },
     null,
@@ -5412,6 +5493,7 @@ $('#moreBtn').onclick = (e) => {
     { h: 'New' },   /* CX-12: 4.4.1 — moved up: it was below the fold */
     { t: 'New Page', ic: '📄', k: 'newPage', fn: () => addPage(null) },   /* W11b (CX-64 add. 1.1) */
     { t: 'New database from a table (paste)…', ic: '📋', fn: () => { const c = pages.get(currentId), par = c && live(c) && !c.rowOf ? c.id : null; pasteGridDialog('🗃️ New database from a table', (g) => mapGridDialog(g, null, (res) => newDbFromGrid(res, par), par ? { id: par } : null)); } },
+    { t: 'New Gantt Chart… (a timeline with bars, arrows and milestones)', ic: '📶', k: 'gantt', fn: () => ganttDialog() },   /* W12 (CX-65 add. 5.1) */
     { t: 'New Canvas… (white board or grid board)', ic: '🎨', k: 'canvas', fn: () => canvasDialog(null) },   /* W10 */
     { t: 'New Spreadsheet… (formulas, charts, pivot tables, Excel files)', ic: '🧮', k: 'sheet', fn: () => sheetDialog(null) },   /* W11 */
     { t: 'Tags… (every #tag and where it is used)', ic: '#', k: 'tags', fn: () => tagView() },
@@ -5436,6 +5518,7 @@ $('#moreBtn').onclick = (e) => {
     { t: 'Save a web page as a database record…', ic: '🔗', k: 'clip', fn: () => clipDialog({}) },
     { t: 'Get the “Save to Cortex” button…', ic: '🔖', k: 'clipHelp', fn: () => clipHelpDialog() },
     { t: 'Settings', ic: '⚙', fn: settingsDialog },
+    { t: 'Configure a toolbar…', ic: '⚙', k: 'barCfg', sub: () => [{ t: 'Main toolbar', ic: '⚙', k: 'bar_main', fn: tbConfigDialog }, ...Object.keys(BAR_N).map(k => ({ t: BAR_N[k] + (document.querySelector(`[data-bar="${k}"]`) ? '' : ' (not on this page)'), ic: '⚙', k: 'bar_' + k, fn: () => barConfig(k) }))] },   /* W12 */
     { t: 'About Cortex ' + BUILD, ic: 'ℹ', fn: aboutDialog }
   ], { cfg: 'more', cfgTitle: 'App Menu', name: 'app' });
 };
@@ -5607,7 +5690,7 @@ const PAGE_TYPES = [['page', '📄 Page (inside this page)', () => turnIntoPage(
 /* every Turn into item, in the order chosen in ⚙ Settings → Turn into menu (CX-12 add. 2.1); hidden ones left out */
 const TURN_ALL = () => [...TYPES.map(([k, l]) => ({ k, l, g: 'text', fn: () => setBlock(k) })), ...PAGE_TYPES.map(([k, l, fn]) => ({ k, l, g: 'page', fn })),
   { k: 'table', l: '▦ Table', g: 'other', fn: insertTableHere },   /* CX-12 add. 2.3 */
-  { k: 'diagram', l: '📊 Diagram… (flowchart, mind map, org chart…)', g: 'other', fn: () => diagramHere() }, { k: 'canvas', l: '🎨 Canvas… (white board or grid board)', g: 'other', fn: () => canvasHere() }, { k: 'sheet', l: '🧮 Spreadsheet… (formulas, charts, pivot tables)', g: 'other', fn: () => sheetHere() }, { k: 'audio', l: '🎙 Audio note (into today\'s daily note)', g: 'other', fn: () => recStart() },   /* W10 */
+  { k: 'diagram', l: '📊 Diagram… (flowchart, mind map, org chart…)', g: 'other', fn: () => diagramHere() }, { k: 'gantt', l: '📶 New Gantt Chart… (a timeline with bars and arrows)', g: 'other', fn: () => { if (ready() && !lockedNow()) ganttDialog({ at: editor.state.selection.from }); } }, { k: 'canvas', l: '🎨 Canvas… (white board or grid board)', g: 'other', fn: () => canvasHere() }, { k: 'sheet', l: '🧮 Spreadsheet… (formulas, charts, pivot tables)', g: 'other', fn: () => sheetHere() }, { k: 'audio', l: '🎙 Audio note (into today\'s daily note)', g: 'other', fn: () => recStart() },   /* W10 */
   { k: 'crumb', l: '⤷ Breadcrumb (page path)', g: 'other', fn: () => setBlock('crumb') }, { k: 'file', l: '📎 File or image…', g: 'other', fn: pickFiles }, { k: 'icon', l: '☺ Icon at the cursor… (several, 🎨 tints, ⇲ size)', g: 'other', fn: () => blockIcons(null, false, true) },   /* W06w (CX-36: P2) */ { k: 'photo', l: '📷 Take a photo', g: 'other', fn: () => takePhoto() }, { k: 'pics', l: '🖼 Pictures from this device…', g: 'other', fn: () => pickPics() }];
 /* an empty line becomes the table; a line with text keeps it and gets the table below */
 function insertTableHere(){
@@ -6010,6 +6093,7 @@ function blockMenu(){
   }
   if (node.type.name === 'fileBlock') entries.push({ t: 'Turn into', ic: '⟳', k: 'turnFile', sub: () => fileTurnItems(P()) });
   if (node.type.name === 'fileBlock') entries.push({ t: 'Caption… (shown under it; found by 🔍 search)', ic: '🏷', k: 'fileCap', fn: () => capEdit(editor.view.nodeDOM(P())) });   /* W06p (CX-27: 6.1.3) */
+  { const u = !atom && el.querySelector && [...el.querySelectorAll('a[href]')].find(a => /^#page:/.test(a.getAttribute('href')) || pageLinkOf(a.getAttribute('href'))), h = u && u.getAttribute('href'), uid = h && (/^#page:/.test(h) ? h.slice(6) : pageLinkOf(h)); if (uid && live(pages.get(uid))) entries.push({ t: 'Show the page link as… (title, full address, your own name)', ic: '🔗', k: 'lkShow', sub: () => { let at = P(); try { at = editor.view.posAtDOM(u, 0); } catch {} return lkShowItems(at, uid, !/^#page:/.test(h) && u.textContent.startsWith('http') ? 'url' : u.dataset.lown ? 'own' : 'title').map(([t, fn, cur]) => ({ t: t.replace(/^\S+ /, ''), ic: t.split(' ')[0], fn, cur })); } }); }   /* W12 (CX-65: 1.2.2) */
   if (lpid && live(pages.get(lpid))) entries.push({ h: 'Page: ' + titleOf(pages.get(lpid)) }, ...pageActions(lpid, true));
   if (node.type.name === 'table') entries.push({ t: 'Turn into a database…', ic: '🗃️', fn: () => tableToDb(P()) });   /* CX-11 add. 3.2 */
   entries.push(null,
@@ -6023,6 +6107,7 @@ function blockMenu(){
     { t: 'Add a line below', ic: '＋', fn: () => addBlockNear(false) },
     { t: 'Add a line above', ic: '＋', fn: () => addBlockNear(true) },
     { t: 'Add content… (files from this device or the cloud, below this block)', ic: '📎', k: 'addContent', fn: () => { const at = P() + N().nodeSize; hideHandle(); pickFilesFor((fl) => addFiles(fl, at)); } },   /* W06u (CX-34 add. 1.6) */
+    ...(pages.get(currentId) && !pages.get(currentId).tmp ? [{ t: 'New Gantt Chart… (below this block)', ic: '📶', k: 'gantt', fn: () => { const at = P() + N().nodeSize; hideHandle(); ganttDialog({ at }); } }] : []),   /* W12 */
     { t: 'Move up', ic: '↑', fn: () => moveBlock(-1) },
     { t: 'Move down', ic: '↓', fn: () => moveBlock(1) },
     null,
@@ -6561,10 +6646,10 @@ function linkDialog(){
     if (kind === 'page') { if (!pick) { toast('Pick a page in the list.'); return; } href = '#page:' + pick; label = titleOf(pages.get(pick)); }
     else { href = $('#lkUrl').value.trim(); if (!href) return; if (!/^[a-z][a-z0-9+.-]*:/i.test(href)) href = 'https://' + href; label = href; }
     closeModal();
-    const note = $('#lkNote').value.trim() || null, txt = $('#lkTxt').value.trim();   /* W06p (CX-27 add. 3) — text, address and note */
-    if (ed.state.selection.empty && !ed.isActive('link')) ed.chain().focus().insertContent({ type: 'text', text: txt || label, marks: [{ type: 'link', attrs: { href, note, title: note } }] }).insertContent(' ').run();
-    else if (txt && txt !== txt0) { const { from, to } = ed.state.selection; ed.chain().focus().insertContentAt({ from, to }, { type: 'text', text: txt, marks: [{ type: 'link', attrs: { href, note, title: note } }] }).run(); }
-    else ed.chain().focus().extendMarkRange('link').setLink({ href, note, title: note }).run();
+    const note = $('#lkNote').value.trim() || null, txt = $('#lkTxt').value.trim(), own = kind === 'page' && txt && txt !== label && (!isL || txt !== txt0 || la.own) ? 1 : null;   /* W06p (CX-27 add. 3) — text, address and note · W12: own = a name of your own, it stays */
+    if (ed.state.selection.empty && !ed.isActive('link')) ed.chain().focus().insertContent({ type: 'text', text: txt || label, marks: [{ type: 'link', attrs: { href, note, title: note, own } }] }).insertContent(' ').run();
+    else if (txt && txt !== txt0) { const { from, to } = ed.state.selection; ed.chain().focus().insertContentAt({ from, to }, { type: 'text', text: txt, marks: [{ type: 'link', attrs: { href, note, title: note, own } }] }).run(); }
+    else ed.chain().focus().extendMarkRange('link').setLink({ href, note, title: note, own }).run();
     if (isL) toast('Link saved.');
   };
 }
@@ -6759,7 +6844,7 @@ async function openIconPicker(pid, onPick, label, opt = {}){
     <div class="foot"><span id="icCount"></span><span class="grow"></span>
       <input type="text" id="icType" placeholder="or type/paste an emoji" style="width:150px"><button id="icUseTyped">Use typed</button>
       ${p.blk ? '' : '<button id="icNone" title="Back to the plain page icon">Reset to 📄</button>'}<button id="icUse" class="on" style="display:none">Use selected</button></div>`;
-  $('#icModal').classList.add('show'); if (!onPick) wireIcSize(p);   /* W06v (CX-35: 3.3.2) */
+  pwReset($('#icBox')); $('#icBox').style.left = $('#icBox').style.top = ''; $('#icModal').classList.add('show'); pwArm($('#icBox')); if (!onPick) wireIcSize(p);   /* W06v (CX-35: 3.3.2) */
   fillGroupSelect();
   $('#icClose').onclick = closeIconPicker;
   if ($('#icTint')) $('#icTint').onclick = (e) => tintEditor(e.currentTarget, p.iconTint || '', (c) => setIconTint(pid, c), '🎨 Icon tint', tintPrevPage(pid));   /* W06t (CX-33 add. 1.5) · W07e — Color + Glow + 3D, ✓ Apply */
@@ -8185,6 +8270,33 @@ function newDbDef(pick, px, pad){
   v.cols.forEach(c => { if (c.id === 'rowid') c.w = 80; else if (c.id === 'created' || c.id === 'edited') c.w = 160; });
   return def;
 }
+/* W12 (CX-65 add. 5.1) — a new DB Table that opens as a 📶 Gantt chart, with its fields ready. at = a place in the text of the open page; host = the page it goes inside (null = top level) */
+function ganttDb(d, tx){
+  d.db = newDbDef(['status']); const P = (name, type, x) => ({ id: newId(), name, type, ...x }), F = { s: P('Start', 'date'), e: P('End', 'date'), p: P('Progress', 'number'), w: P('Waits for', 'relation', { target: d.id }), m: P('Milestone', 'check') }, st = d.db.props.find(p => p.name === 'Status');
+  d.db.props.splice(1, 0, F.s, F.e, F.p, F.w, F.m); d.db.props.splice(d.db.props.indexOf(st) + 1, 0, P('Notes', 'text'));
+  const v0 = d.db.views[0]; v0.cols = []; ensureCols(v0, d); v0.cols.forEach(c => { if (c.id === 'rowid') c.w = 80; else if (c.id === 'created' || c.id === 'edited') c.w = 160; }); v0.name = 'DB Table';
+  const v = { id: newId(), name: 'Gantt', layout: 'gantt', filters: {}, sort: [], cols: v0.cols.map(c => ({ ...c })), g: { s: F.s.id, e: F.e.id, p: F.p.id, w: F.w.id, m: F.m.id, c: st.id } }; d.db.views = [v, v0]; d.db.view = v.id; d.style = { ...(d.style || {}), width: 'wide' }; d.icon = '📶';
+  if (!tx) return []; const day = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return isoDate(x); }, L = [['Plan', 0, 2, 100, 'Done'], ['Make', 3, 7, 40, 'In progress'], ['Check', 8, 9, 0, 'Not started'], ['Finished', 10, 10, null, null]], R = [];
+  L.forEach(([t, a, b, pr, s], i) => { const r = rowIconInit(d, { ...makePage(null, ''), parentId: d.id, rowOf: d.id, order: i, props: {}, title: t }); r.props[F.s.id] = day(a); r.props[F.e.id] = day(b); if (pr != null) r.props[F.p.id] = pr; if (s) r.props[st.id] = s; else r.props[F.m.id] = true; if (i) r.props[F.w.id] = [R[i - 1].id]; R.push(r); }); return R;
+}
+function ganttDialog({ at = null, host } = {}){
+  const cur = pages.get(currentId), can = live(cur) && !cur.tmp && !cur.rowOf && !cur.locked && !cur.canvas && !cur.sheet && editor && !editor.isDestroyed && editor.isEditable && (host === undefined || host === currentId), pid = currentId, here = at != null ? at : can ? editor.state.selection.from : 0, inn = host ? pages.get(host) : null;
+  modal(`<h3>📶 New Gantt Chart</h3><div class="f"><label>Name</label><input type="text" id="gnN" placeholder="Gantt Chart" autocomplete="off"></div>
+    <div class="f"><label>Place</label><select id="gnP" style="width:100%">${can ? `<option value="text" ${at != null || host === currentId ? 'selected' : ''}>In the text of “${esc(titleOf(cur).slice(0, 50))}”${at != null ? '' : ', at the cursor'}</option>` : ''}${inn ? `<option value="in">In a new page inside “${esc(titleOf(inn).slice(0, 50))}”</option>` : ''}${can && !inn ? `<option value="cur">In a new page inside “${esc(titleOf(cur).slice(0, 50))}”</option>` : ''}<option value="top" ${at == null && host === undefined ? 'selected' : ''}>In a new page at the top level</option></select></div>
+    <label class="tmRow"><input type="checkbox" id="gnT"> <span>Start with four sample records (Plan → Make → Check → Finished)</span></label>
+    <p class="small muted">It is a DB Table with a Gantt view first and a DB Table view second. Fields: Start, End, Progress, Waits for, Milestone, Status, Notes. Change them any time with ⚙ DB Fields and ⚙ Gantt fields.</p><div class="btns"><button id="gnX">Cancel</button><button id="gnO" class="primary">Make the chart</button></div>`);
+  $('#gnX').onclick = closeModal; enterSaves('#gnO'); if (!isTouch) setTimeout(() => $('#gnN') && $('#gnN').focus(), 0);
+  $('#gnO').onclick = async () => {
+    const name = $('#gnN').value.trim() || 'Gantt Chart', pl = $('#gnP').value, tx = $('#gnT').checked; closeModal();
+    if (pl === 'text' && currentId === pid && editor && !editor.isDestroyed) {
+      const d = makePage(pid, name), R = ganttDb(d, tx); cur.open = true; await savePages([d, cur, ...R]); if (currentId !== pid || !editor) return; insertBlockAt(Math.min(here, editor.state.doc.content.size), { type: 'dbEmbed', attrs: { db: d.id } }); await flushSave(); renderTree(); renderAllDbs();
+    } else {
+      const par = pl === 'in' ? host : pl === 'cur' ? pid : null, h = makePage(par, name), d = { ...makePage(h.id, name), inHost: h.id }, R = ganttDb(d, tx); h.hostPend = { db: d.id }; h.open = true; h.style = { width: 'wide' }; const ch = [h, d, ...R]; if (par) { const q = pages.get(par); q.open = true; ch.push(q); }
+      await savePages(ch); if (par) await linkIn(par, h.id); await openPage(h.id, null, { goDb: d.id });
+    }
+    toast('📶 New Gantt chart: ＋ New adds a record. Drag a bar to move it, its ends to stretch it.', 6000);
+  };
+}
 async function addDatabase(parentId){   /* W07h (CX-48: C1.2) — a new DB Table gets a new page of the same name (rename either one later) */
   const nm = prompt('Name of the new DB Table (its new page gets the same name; you can rename either one later):', 'New database'); if (nm === null) return;
   const name = nm.trim() || 'New database', h = makePage(parentId, name), d = { ...makePage(h.id, name), icon: '🗃️', db: newDbDef(), style: { width: 'wide' }, inHost: h.id };
@@ -8626,6 +8738,7 @@ function renderDb(){
       : p.type === 'relation' ? relRows(p.target).map(r => [r.id, titleOf(r)]).sort((a, b) => a[1].localeCompare(b[1]))
       : (p.opts || []).map(o => [o.n, o.n]).sort((a, b) => a[1].localeCompare(b[1]));
     if (p.type !== 'check') opts.push(['__empty', '(empty)']);
+    if (val && val !== '__multi' && !opts.some(o => o[0] === val)) opts.push([val, `⚠ ${val} (no longer a choice)`]);   /* W12 */
     if (fa) { const lb = (k) => (opts.find(o => o[0] === k) || [0, k])[1]; opts.unshift(['__multi', `${fa.length} chosen: ${fa.map(lb).join(', ')}`]); }
     if (p.type !== 'check') opts.push(['__pick', '☰ Choose several…']);
     return `<span class="ff"><select data-filter="${p.id}" class="${val ? 'on' : ''}" title="Filter: ${esc(p.name)}${fa ? ' · ' + esc(fa.join(', ')) : ''}"><option value="">${esc(('Any ' + p.name).toUpperCase())}</option>${opts.map(([k, l]) => `<option value="${esc(k)}" ${k === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${val ? `<button class="x" data-unfilter="${p.id}" title="Back to ${esc(('Any ' + p.name).toUpperCase())}">✕</button>` : ''}</span>`;
@@ -8682,6 +8795,7 @@ function renderDb(){
   <tbody>${rowsHtml || `<tr><td></td><td colspan="${cols.length + 1}" class="muted">${filtering ? 'No records match the search or filters.' : 'No records yet — tap ＋ New.'}</td></tr>`}</tbody>
   <tfoot><tr><td class="ftCtl"><button data-act="footWrap" title="${v.footClip ? 'Footer: Clipped (one line). Tap to Wrap (show all)' : 'Footer: Wrapped (show all). Tap to Clip (one line)'}">${v.footClip ? '⇥' : '↵'}</button><button data-act="footPin" class="${v.footFree ? '' : 'on'}" title="${v.footFree ? 'Footer: Scrolls with the records. Tap to make it Sticky (always at the bottom of the screen)' : 'Footer: Sticky (always at the bottom of the screen). Tap to let it scroll with the records'}">📌</button></td>${foot}<td></td></tr></tfoot></table></div>
   <button class="newRowLine" data-act="newRow">＋ New record</button>`;
+  barFix(host.querySelector('.dbTools'), 'db'); host.querySelectorAll('.cvTop').forEach(x => barFix(x, gan ? 'gantt' : cal ? 'cal' : 'board'));   /* W12 */
   const wrapEl = host.querySelector('.dbWrap'); wrapEl.scrollLeft = sl; wrapEl.scrollTop = st;
   { const nb = host.querySelector('.dbBoard'); if (nb && oldB) { nb.scrollLeft = oldB[0]; nb.scrollTop = oldB[1]; } if (brd || cal) cardDragWire(host); if (gan) ganttWire(host, v); }   /* W09 */
   dbHitMarks(host, qres); if (gal) galCovers(host);
@@ -8918,7 +9032,7 @@ function typoPanel(anchor, d, p, after){   /* after: W07a — called after each 
   let pn = $('#typoPanel');
   if (!pn) {
     pn = document.createElement('div'); pn.id = 'typoPanel'; document.body.appendChild(pn);
-    document.addEventListener('pointerdown', (e) => { if (pn.classList.contains('show') && !pn.contains(e.target) && !(e.target.closest && e.target.closest('#fontPop,#colorPop'))) pn.classList.remove('show'); }, true);
+    document.addEventListener('pointerdown', (e) => { if (pn.classList.contains('show') && !pn.contains(e.target) && !(e.target.closest && e.target.closest('#fontPop,#colorPop,.pwRz'))) pn.classList.remove('show'); }, true);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pn.classList.contains('show') && !$('#fontPop').classList.contains('show')) pn.classList.remove('show'); });
   }
   /* W07f (CX-46: 3.1.2) — ↶ ↷ step back and forward through this panel's changes (each step is saved at once, like every change here) */
@@ -8959,7 +9073,7 @@ function typoPanel(anchor, d, p, after){   /* after: W07a — called after each 
     const f = t.closest('[data-font]'); if (f) { fontFieldCb = (nm) => set('font', nm); fontFieldCur = (p.look || {}).font || ''; openFontPop(f, 'field'); }
   };
   pn.onchange = (e) => { const t = e.target; if (t.matches('[data-hd]')) set('noHead', t.checked ? null : true); else if (t.matches('[data-sz]')) set('size', t.value ? +t.value : null); else if (t.matches('[data-cc]')) set(t.dataset.cc, t.value); };
-  draw(); pn.classList.add('show');
+  pwReset(pn); draw(); pn.classList.add('show'); pwArm(pn);
   const r = anchor.getBoundingClientRect(), w = pn.offsetWidth, h = pn.offsetHeight;
   pn.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
   pn.style.top = Math.max(8, Math.min(r.bottom + 6, innerHeight - h - 8)) + 'px';
@@ -9464,7 +9578,7 @@ function newViewMenu(anchor, d, v){
     ['▥ New Board view… (cards in columns, by a choice field)', () => newView(d, v, 'board')],   /* W09 */
     ['📅 New Calendar view… (a month, by a date field)', () => newView(d, v, 'cal')],
     ['📶 New Gantt view… (a timeline: bars, “waits for” arrows, milestones)', () => newView(d, v, 'gantt')]   /* W11 */
-  ], 'New view', 'view');
+  ], 'New view', 'newView');
 }
 /* W07b (CX-41 add. 1.2.3) — 💾 Save current settings as a New View: a copy of everything this view shows now (layout, sorts, filters, LEVEL,
    columns and their order, widths, Wrap / Clip, freeze, group, footer, row heights), then the Edit view window opens on it to check or change */
@@ -9499,7 +9613,7 @@ function viewMenuItems(d, v){   /* W06w (CX-36: 5.6.1) — one list for the view
     ...(d.db.views.length > 1 ? [null, ['🗑 Delete this view', async () => { if (!confirm(`Delete the view “${v.name}”? (Records are not deleted.)`)) return; d.db.views.splice(i, 1); d.db.view = d.db.views[0].id; await saveDb(d); renderDb(); toast(`View “${v.name}” deleted.`, 9000, async () => { d.db.views.splice(i, 0, v); d.db.view = v.id; await saveDb(d); renderDb(); }); }]] : [])
   ];
 }
-function viewMenu(anchor, d, v){ openMenu(anchor, viewMenuItems(d, v), 'View: ' + v.name, 'view', d.id, 'view'); }
+function viewMenu(anchor, d, v){ openMenu(anchor, [...viewMenuItems(d, v), ...(['gantt', 'cal', 'board'].includes(v.layout) ? [null, [`⚙ Configure the ${BAR_N[v.layout]}…`, () => barConfig(v.layout)]] : [])], 'View: ' + v.name, 'view', d.id, 'view'); }
 /* W07g (CX-47: 8.1.1) — ▭ One line per row is in the DB TABLE MENU, both DB TITLE MENUS and every COLUMN MENU (below Wrap / Clip): one switch for every row */
 const oneLineEntry = (d, v) => ({ t: v.oneLine ? 'One line per row: on (tap to turn off)' : 'One line per row (compact: every record on a single line)', ic: '▭', k: 'oneLine', cur: !!v.oneLine,
   fn: async () => { if (v.oneLine) delete v.oneLine; else v.oneLine = true; await saveDb(d); renderAllDbs(); toast(v.oneLine ? '▭ One line per row: every record is one line high (row heights and Wrap wait until you turn it off).' : 'Rows are back to their own heights.', 5000); } });
@@ -9529,6 +9643,7 @@ function dbMoreMenu(anchor, d, v, cols, out){
     { t: 'Import a CSV as a new database…', ic: '⤒', fn: () => { csvParent = d.parentId || null; csvInto = null; $('#csvFile').click(); } },
     ...(d.db.noHead ? [null, { t: 'Show the title line (name and ⋯)', ic: '🗃️', k: 'showHead', fn: async () => { delete d.db.noHead; await saveDb(d); renderAllDbs(); } }] : []),
     ...(d.id === currentId && dbHostEl().id === 'dbHost' ? [null, { t: d.dbPos === 'bottom' ? 'Move to the top of the page (above the text)' : 'Move to the bottom of the page (below the text)', ic: '↕', k: 'dbPos', fn: async () => { d.dbPos = d.dbPos === 'bottom' ? undefined : 'bottom'; await saveDb(d); renderDb(); toast(`The database is now at the ${d.dbPos === 'bottom' ? 'bottom of the page, below' : 'top of the page, above'} the text.`); } }] : [])
+    , null, { t: 'Configure the toolbar… (search, Filters, ＋ New, ⚙ DB Fields…)', ic: '⚙', k: 'barCfg', fn: () => barConfig('db') }
   ], { title: titleOf(d), cfg: "dbMore", cfgTitle: "DB Table Menu", fav: d.id, name: 'dbtable' });
 }
 /* CX-14: 3.2.1 — the page's own database gets the same title line as an Inline one: its own name and ⋯ */
@@ -9706,7 +9821,7 @@ function viewDialog(d, v, focus){
   let name = v.name, group = v.group || '', freeze = v.freeze || '', flat = !!v.flat;
   let filters = JSON.parse(JSON.stringify(v.filters || {}));   /* CX-9: 5.7.3 — this view's own filters */
   const props = d.db.props;
-  const fOpts = (p) => { const o = p.type === 'check' ? [['yes', '☑ Ticked'], ['no', '☐ Not ticked']] : p.type === 'relation' ? relRows(p.target).map(r => [r.id, titleOf(r)]).sort((a, b) => a[1].localeCompare(b[1])) : (p.opts || []).map(x => [x.n, x.n]).sort((a, b) => a[1].localeCompare(b[1])); if (p.type !== 'check') o.push(['__empty', '(empty)']); return o; };
+  const fOpts = (p) => { const o = p.type === 'check' ? [['yes', '☑ Ticked'], ['no', '☐ Not ticked']] : p.type === 'relation' ? relRows(p.target).map(r => [r.id, titleOf(r)]).sort((a, b) => a[1].localeCompare(b[1])) : (p.opts || []).map(x => [x.n, x.n]).sort((a, b) => a[1].localeCompare(b[1])); if (p.type !== 'check') o.push(['__empty', '(empty)']); if (p.type === 'select' || p.type === 'multi') for (const k of fChoices(filters[p.id])) if (!o.some(x => x[0] === k)) o.push([k, `⚠ ${k} (this choice no longer exists: untick it)`]); return o; };
   const fRows = () => Object.entries(filters).map(([pid, f]) => {
     const p = propOf(d, pid); if (!p) return '';
     const ed = isChoiceType(p) ? `<div class="fdChk vdChk" style="flex-basis:100%">${fOpts(p).map(([k, l]) => `<label class="${fChoices(f).includes(k) ? 'cur' : ''}"><input type="checkbox" data-fv="${esc(k)}" ${fChoices(f).includes(k) ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>`   /* W07c (CX-43 add. 1.3.1.1) — tick one or several */
@@ -10548,6 +10663,13 @@ async function saveProps(d, work, vw){
   d.db.props = work.map(p => { const { _o, _new, _vhide, _rt, _swap, ...q } = p; q.name = q.name.trim(); if (q.opts) q.opts = q.opts.map(({ _o: x, ...o }) => o); if (q.type !== 'number') delete q.fmt; if (q.type !== 'formula') delete q.formula; if (q.type !== 'formula' && q.type !== 'number') delete q.nf; if (q.type !== 'relation') delete q.target; if (q.type !== 'date' || !q.df) delete q.df; if (!q.align) delete q.align; if (!q.roll || (q.type !== 'number' && q.type !== 'formula')) delete q.roll; if (!q.roll || !q.rollShown) delete q.rollShown; if (!q.roll || !q.rollIf || !work.some(w => w.id === q.rollIf)) delete q.rollIf; if (q.type !== 'select' && q.type !== 'multi') delete q.opts; if (!q.hidden || q.type === 'title') delete q.hidden; return q; });
   const ren = d.db.props.filter(p => !sw || (p.id !== sw.id && p.type !== 'title')).map(p => [old.get(p.id)?.name, p.name]).filter(([a, b]) => a && a !== b);   /* a primary swap moves names with their values: formulas stay right */   /* CX-11: 4.1.4.1 — formulas follow renamed fields */
   if (ren.length) for (const p of d.db.props) if (p.type === 'formula' && p.formula) p.formula = fxRename(p.formula, ren);
+  /* W12 (CX-65 add. 2.1.1) — a renamed choice keeps its place in every view: filters, folded groups and Board columns, buttons that set it, and formulas that compare with it. A deleted choice leaves the filters */
+  let nRen = 0; for (const p of work) {
+    const op = old.get(p.id); if (!op || !p.opts || !(op.type === 'select' || op.type === 'multi')) continue; const m = new Map(p.opts.filter(o => o._o != null && o._o !== o.n).map(o => [o._o, o.n])), now = new Set(p.opts.map(o => o.n)), gone = new Set((op.opts || []).map(o => o.n).filter(n => !m.has(n) && !now.has(n))); if (!m.size && !gone.size) continue; nRen += m.size;
+    const one = (x) => m.has(x) ? m.get(x) : x, many = (L) => [...new Set(L.filter(x => !gone.has(x)).map(one))];
+    for (const v of d.db.views) { const f = (v.filters || {})[p.id]; if (Array.isArray(f)) { const L = many(f); if (L.length) v.filters[p.id] = L.length === 1 ? L[0] : L; else delete v.filters[p.id]; } else if (typeof f === 'string') { if (gone.has(f)) delete v.filters[p.id]; else v.filters[p.id] = one(f); } else if (f && m.has(f.v)) v.filters[p.id] = { ...f, v: one(f.v) }; if (v.group === p.id && v.gfold) v.gfold = many(v.gfold); if (v.bfold && (v.board === p.id || !v.board)) v.bfold = many(v.bfold); }
+    for (const q of d.db.props) { if (q.btn && q.btn.act === 'set' && q.btn.f === p.id && m.has(q.btn.v)) q.btn = { ...q.btn, v: one(q.btn.v) }; if (q.type === 'formula' && q.formula && m.size) { const nm = [p.name, op.name].map(s => String(s).trim().toLowerCase()), F = String(q.formula); if ([...F.matchAll(/\[\s*@?([^\]]*?)\s*\]/g)].some(x => nm.includes(x[1].toLowerCase()))) q.formula = F.replace(/"([^"]*)"/g, (s, x) => m.has(x) ? '"' + m.get(x) + '"' : s); } }
+  }
   for (const p of d.db.props) if (p.type === 'select' || p.type === 'multi') for (const r of rows) { const v = (r.props || {})[p.id]; [].concat(v ?? []).forEach(n => addOpt(p, String(n))); }
   d.db.views.forEach(v => { ensureCols(v, d); for (const k of Object.keys(v.filters)) if (!keep.has(k)) delete v.filters[k]; if (v.group && !keep.has(v.group)) v.group = null; if (v.freeze && !keep.has(v.freeze)) v.freeze = null; v.sort = (v.sort || []).filter(s => keep.has(s.p)); });
   if (vw) {   /* DB Fields: top-to-bottom order and the View ticks go to this view (CX-8 additional 1) */
@@ -10556,7 +10678,7 @@ async function saveProps(d, work, vw){
   }
   await savePages([d, ...changed], 5); renderDb(); renderProps();
   if (lost || lostOpts || sw) toast(`DB Fields saved: ${sw ? `🔑 “${swT ? swT.name : ''}” is now the primary field` : ''}${sw && (lost || lostOpts) ? '; ' : ''}${lost ? `${lost} field(s) deleted` : lostOpts ? 'choice(s) deleted' : ''}.`, 9000, async () => { d.db = JSON.parse(snap.db); snap.rows.forEach(([r, s, t, ic]) => { r.props = JSON.parse(s); r.title = t; [...ICON_K, 'iconAside'].forEach(k => delete r[k]); Object.assign(r, JSON.parse(ic)); }); await savePages([d, ...snap.rows.map(x => x[0])], 5); renderDb(); renderProps(); toast('↶ DB Fields are back as they were.'); });
-  else toast('DB Fields saved.');
+  else toast(nRen ? `DB Fields saved. ${nRen === 1 ? 'The renamed choice is' : nRen + ' renamed choices are'} kept in every view, filter and record.` : 'DB Fields saved.', nRen ? 5000 : 3500);
 }
 
 /* ---------- a record opened as a page: its properties above the text ---------- */
@@ -11862,7 +11984,7 @@ async function syncOnce(cfg){
       nDown++;
     }
   }
-  if (gotPages.length) { await idb('pages', 'readwrite', s => { gotPages.forEach(p => s.put(p)); }); gotPages.forEach(p => pages.set(p.id, p)); }
+  if (gotPages.length) { await idb('pages', 'readwrite', s => { gotPages.forEach(p => s.put(p)); }); gotPages.forEach(p => { pages.set(p.id, p); if (!p.rowOf) parOf.set(p.id, p.parentId || null); }); }
   for (const path of merge) if (path.startsWith('cx/d/')) await docFiles(path.slice(5, -5)).catch(err => console.warn(err));
   if (openTextChanged.v) await flushSave();
   if (goneFiles.length) { const used = usedFiles(); for (const [path, id] of goneFiles) if (used.has(id)) up.push(path); else await db.delFile(id); }   /* W08b — a file still in use here is never deleted by another device (one still on W08–W08a drops the files of 📎 fields): it goes back up */
@@ -12402,7 +12524,7 @@ function cvUndo(r){ cvEditEnd(); cv.sel.clear(); r ? cv.um.redo() : cv.um.undo()
 function cvBar(){
   if (!cv || !$('#cvTb')) return; const lock = cvLock(), full = document.body.classList.contains('cvFull'), tb = $('#cvTb'), sl = tb.scrollLeft;
   tb.innerHTML = (lock ? '<span class="small muted">🔒 Locked: look around only.</span>' : CV_T.map(([k, i, t]) => `<button data-ct="${k}" class="${cv.tool === k ? 'on' : ''}" title="${esc(t)}">${i}</button>`).join('') + `<span class="sep"></span><button data-ca="undo" title="Undo on this board (Ctrl+Z)" ${cv.um.undoStack.length ? '' : 'disabled'}>↶</button><button data-ca="redo" title="Redo (Ctrl+Y)" ${cv.um.redoStack.length ? '' : 'disabled'}>↷</button>`)
-    + `<span class="sep"></span><button data-ca="out" title="Zoom out">−</button><button data-ca="one" id="cvZm" title="Zoom to 100%"></button><button data-ca="in" title="Zoom in">＋</button><button data-ca="fit" title="Show everything">⊙</button><span class="sep"></span>${lock ? '' : '<button data-ca="set" title="White board or grid board; grid size, thickness, color; background">▦ Board</button>'}<button data-ca="png" title="Save the whole board as a picture (PNG)">⤓</button><button data-ca="full" class="${full ? 'on' : ''}" title="${full ? 'Leave full screen (Esc)' : 'Full screen'}">⛶</button>`;
+    + `<span class="sep"></span><button data-ca="out" title="Zoom out">−</button><button data-ca="one" id="cvZm" title="Zoom to 100%"></button><button data-ca="in" title="Zoom in">＋</button><button data-ca="fit" title="Show everything">⊙</button><span class="sep"></span>${lock ? '' : '<button data-ca="set" title="White board or grid board; grid size, thickness, color; background">▦ Board</button>'}<button data-ca="png" title="Save the whole board as a picture (PNG)">⤓</button><button data-ca="full" class="${full ? 'on' : ''}" title="${full ? 'Leave full screen (Esc)' : 'Full screen'}">⛶</button><button data-ca="more" title="Board settings, save as a picture, Configure the toolbar">⋯</button>`; if (!lock) barFix(tb, 'canvas');
   tb.scrollLeft = sl; const z = $('#cvZm'); if (cv.V) z.textContent = Math.round(cv.V.k * 100) + '%';
   const L = [...cv.sel].map(cvGet).filter(Boolean), one = L.length === 1 ? L[0] : null, T = L.length ? L : cv.opt[cv.tool] ? [{ t: cv.tool, ...cv.opt[cv.tool] }] : [], has = (f) => T.some(i => f(i.t)), v = (k) => (T.find(i => i[k] != null) || {})[k];
   const sw = (k, l, t) => `<button class="cvSw" data-co="${k}" title="${t}">${l}<i style="background:${esc(v(k) || 'transparent')}" class="${v(k) ? '' : 'none'}"></i></button>`, out = [];
@@ -12430,6 +12552,7 @@ $('#cvHost').addEventListener('click', (e) => {
   switch (b.dataset.ca) {
     case 'undo': cvUndo(); break; case 'redo': cvUndo(1); break; case 'in': cvZoom(1.25); break; case 'out': cvZoom(.8); break; case 'one': cvZoom(1 / cv.V.k); break; case 'fit': cvFit(); break;
     case 'set': { const m = Object.fromEntries(cv.sm.entries()); canvasDialog({ ...CV_SET, ...m }); break; }
+    case 'more': openMenu(b, [...(cvLock() ? [] : [['▦ Board: white or grid, size, colors…', () => canvasDialog({ ...CV_SET, ...Object.fromEntries(cv.sm.entries()) })]]), ['⊙ Show everything', () => cvFit()], ['⤓ Save the board as a picture (PNG)', () => $('#cvTb [data-ca="png"]').click()], ...(cvLock() ? [] : [null, ['⚙ Configure the toolbar…', () => barConfig('canvas')]])], 'Canvas', 'cvMore'); break;
     case 'full': cvFullT(); break; case 'dash': cvApply('d', b.classList.contains('on') ? 0 : 1); break; case 'part': cv.opt.er.part = cv.opt.er.part ? 0 : 1; ls.set('cx-cv-opt', cv.opt); cvBar(); break;
     case 'png': cvPicture(cv.pid).then(c => { if (!c) { toast('This board is empty.'); return; } c.toBlob(bl => { const u = URL.createObjectURL(bl), l = document.createElement('a'); l.href = u; l.download = titleOf(pages.get(cv.pid)).replace(/[\\/:*?"<>|]+/g, '-') + '.png'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('⤓ The board was saved as a picture (Downloads).'); }); }); break;
     case 'edit': cvEdit(L[0]); break; case 'go': openPage(L[0].pid); break; case 'dup': cvDup(); break;
@@ -13180,7 +13303,7 @@ function shText(yd){ const b = shRead(yd), o = []; for (const t of b.tabs) { con
 function shExtF(b, t){ const E = [...(b.ext.get(t.id) || [0, 0])]; for (const [k, q] of b.cells.get(t.id) || []) if (q.f && (shHasB(q.f) || q.f.bg)) { E[0] = Math.max(E[0], Math.floor(k / SH_K)); E[1] = Math.max(E[1], k % SH_K); } return E; }   /* W11a — cells with only a border or a color count too, in previews and in Excel files */
 function shHTML(b, t, maxR = 1e9, maxC = 1e9, heads = false){
   const E = shExtF(b, t), FL = shFl(b, t), MG = shMgs(t); MG.L.forEach(q => { if (q.r <= E[0] && q.c <= E[1]) { E[0] = Math.max(E[0], q.r2); E[1] = Math.max(E[1], q.c2); } }); const R = Math.min(E[0] + 1, maxR), C = Math.min(E[1] + 1, maxC), wch = t.cw || {}; let h = `<table class="shT"><colgroup>${heads ? '<col style="width:34px">' : ''}${Array.from({ length: C }, (_, c) => `<col style="width:${wch[c] || 100}px">`).join('')}</colgroup>` + (heads ? `<tr><th></th>${Array.from({ length: C }, (_, c) => `<th>${shCol(c)}</th>`).join('')}</tr>` : '');
-  for (let r = 0; r < R; r++) { if (FL && FL.hid.has(r)) continue; h += '<tr>' + (heads ? `<th>${r + 1}</th>` : ''); for (let c = 0; c < C; c++) { const mq = MG.at.get(r * SH_K + c); if (mq && (mq.r !== r || mq.c !== c)) continue; const z0 = shAt(b, t.id, r, c), v = z0.v, f = shCf(b, t, r, c, v, z0.f), st = [], dv = t.dv && shDvAt(t, r, c); if (f.ff) st.push(`font-family:'${esc(shFtName(f.ff))}',sans-serif`); if (f.va) st.push('vertical-align:' + { t: 'top', m: 'middle', b: 'bottom' }[f.va]); if (shWrp(t, f, c) === 2) st.push('white-space:nowrap;overflow:hidden;max-width:0'); const al = f.al || (typeof v === 'number' ? 'right' : typeof v === 'boolean' || v instanceof ShErr ? 'center' : ''); if (al) st.push('text-align:' + al); if (f.b) st.push('font-weight:700'); if (f.i) st.push('font-style:italic'); if (f.u || f.s) st.push(`text-decoration:${[f.u && 'underline', f.s && 'line-through'].filter(Boolean).join(' ')}`); if (f.bg === 'head') st.push('background:rgba(128,128,128,.2)'); else if (f.bg) st.push('background:' + esc(f.bg), 'color:' + esc(f.c || shInk(f.bg))); if (f.c) st.push('color:' + esc(f.c)); if (shHasB(f)) { const E = shEdges(f); [['bt', 'top'], ['br', 'right'], ['bb', 'bottom'], ['bl', 'left']].forEach(([k, n]) => { const e = shEd1(E[k]); if (e) st.push(`border-${n}:${e.s === 'u' ? 3 : e.w}px ${{ s: 'solid', d: 'dashed', o: 'dotted', u: 'double' }[e.s]} ${e.c || 'var(--ink)'}`); }); } if (mq) { const p = Math.min(mq.r2, R - 1), rs = FL ? Array.from({ length: p - r + 1 }, (_, i) => r + i).filter(i => !FL.hid.has(i)).length : p - r + 1; h += `<td rowspan="${rs}" colspan="${Math.min(mq.c2, C - 1) - c + 1}"`; } else h += '<td'; h += `${st.length ? ` style="${st.join(';')}"` : ''}>${dv && dv.k === 'cb' && (v == null || typeof v === 'boolean') ? (v ? '☑' : '☐') : esc(shFmt(v, f)).replace(/\n/g, '<br>')}</td>`; } h += '</tr>'; } return h + '</table>';
+  for (let r = 0; r < R; r++) { if (FL && FL.hid.has(r)) continue; h += '<tr>' + (heads ? `<th>${r + 1}</th>` : ''); for (let c = 0; c < C; c++) { const mq = MG.at.get(r * SH_K + c); if (mq && (mq.r !== r || mq.c !== c)) continue; const z0 = shAt(b, t.id, r, c), v = z0.v, f = shCf(b, t, r, c, v, z0.f), st = [], dv = t.dv && shDvAt(t, r, c); if (f.ff) st.push(`font-family:'${esc(shFtName(f.ff))}',sans-serif`); if (f.fz) st.push(`font-size:${Math.round(f.fz / SH_PT * 100)}%`); if (f.va) st.push('vertical-align:' + { t: 'top', m: 'middle', b: 'bottom' }[f.va]); if (shWrp(t, f, c) === 2) st.push('white-space:nowrap;overflow:hidden;max-width:0'); const al = f.al || (typeof v === 'number' ? 'right' : typeof v === 'boolean' || v instanceof ShErr ? 'center' : ''); if (al) st.push('text-align:' + al); if (f.b) st.push('font-weight:700'); if (f.i) st.push('font-style:italic'); if (f.u || f.s) st.push(`text-decoration:${[f.u && 'underline', f.s && 'line-through'].filter(Boolean).join(' ')}`); if (f.bg === 'head') st.push('background:rgba(128,128,128,.2)'); else if (f.bg) st.push('background:' + esc(f.bg), 'color:' + esc(f.c || shInk(f.bg))); if (f.c) st.push('color:' + esc(f.c)); if (shHasB(f)) { const E = shEdges(f); [['bt', 'top'], ['br', 'right'], ['bb', 'bottom'], ['bl', 'left']].forEach(([k, n]) => { const e = shEd1(E[k]); if (e) st.push(`border-${n}:${e.s === 'u' ? 3 : e.w}px ${{ s: 'solid', d: 'dashed', o: 'dotted', u: 'double' }[e.s]} ${e.c || 'var(--ink)'}`); }); } if (mq) { const p = Math.min(mq.r2, R - 1), rs = FL ? Array.from({ length: p - r + 1 }, (_, i) => r + i).filter(i => !FL.hid.has(i)).length : p - r + 1; h += `<td rowspan="${rs}" colspan="${Math.min(mq.c2, C - 1) - c + 1}"`; } else h += '<td'; h += `${st.length ? ` style="${st.join(';')}"` : ''}>${dv && dv.k === 'cb' && (v == null || typeof v === 'boolean') ? (v ? '☑' : '☐') : esc(shFmt(v, f)).replace(/\n/g, '<br>')}</td>`; } h += '</tr>'; } return h + '</table>';
 }
 const shInk = (bg) => { const m = /^#(..)(..)(..)$/.exec(bg || ''); if (!m) return ''; const [r, g, b] = m.slice(1).map(x => { const v = parseInt(x, 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b > .3 ? '#111111' : '#ffffff'; };
 async function shBook(pid){ if (sh && sh.pid === pid) return sh.b; const u = await db.doc(pid), d = new Y.Doc(); if (u) Y.applyUpdate(d, u); const b = shCalc(shRead(d)); d.destroy(); return b; }
@@ -13247,11 +13370,13 @@ const shPv = () => { if (!shTab().pv) return false; toast('This tab is a pivot t
 
 /* --- size and place of everything --- */
 const shMx = document.createElement('canvas').getContext('2d');
-const shFontOf = (f) => `${f.i ? 'italic ' : ''}${f.b ? '700 ' : ''}${SH_FONT}px ${f.ff ? `"${shFtName(f.ff)}", ` : ''}"Segoe UI", system-ui, sans-serif`;
+/* W12 (CX-65: AP3) — f.fz = text size in points (11 = the standard one, like Excel); shLh = the height of one line */
+const SH_PT = 11, shPx = (f) => f && f.fz ? Math.round(f.fz * SH_FONT / SH_PT * 10) / 10 : SH_FONT, shLh = (f) => Math.round(shPx(f) * 18 / SH_FONT), SH_FZ = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48, 72];
+const shFontOf = (f) => `${f.i ? 'italic ' : ''}${f.b ? '700 ' : ''}${shPx(f)}px ${f.ff ? `"${shFtName(f.ff)}", ` : ''}"Segoe UI", system-ui, sans-serif`;
 function shLines(s, w, f){ shMx.font = shFontOf(f); const o = []; for (const L of String(s).split('\n')) { let cur = ''; for (const wd of L.split(/(?<=\s)/)) { if (cur && shMx.measureText((cur + wd).trimEnd()).width > w) { o.push(cur); cur = wd; } else cur += wd; while (shMx.measureText(cur).width > w && cur.length > 1) { let n = cur.length - 1; while (n > 1 && shMx.measureText(cur.slice(0, n)).width > w) n--; o.push(cur.slice(0, n)); cur = cur.slice(n); } } o.push(cur); } return o; }
 function shLay(){
   const t = shTab(), E = sh.b.ext.get(t.id), rows = Math.min(SH_MR, Math.max(t.rows || 200, E[0] + 21)), cols = Math.min(SH_MC, Math.max(t.cols || 26, E[1] + 3)), cx = new Float64Array(cols + 1), ry = new Float64Array(rows + 1), cw = t.cw || {}, rh = t.rh || {}, auto = {}, FL = shFl(sh.b, t), MG = shMgs(t); sh.flt = FL; sh.hid = FL && FL.hid.size ? FL.hid : null;
-  for (let c = 0; c < cols; c++) cx[c + 1] = cx[c] + (cw[c] || SH_CW); for (const [k, q] of sh.b.cells.get(t.id)) { const f = q.f || {}, r = Math.floor(k / SH_K), c = k % SH_K; if (f.ff) shFtLoad(f.ff); if ((shWrp(t, f, c) === 1 || (typeof q.v === 'string' && q.v[0] !== '=' && q.v.includes('\n'))) && !rh[r] && r < rows && c < cols) { const mq = MG.at.get(k); if (mq && (mq.r !== r || mq.c !== c || mq.r2 > r)) continue; const a = shAt(sh.b, t.id, r, c); auto[r] = Math.max(auto[r] || 0, shLines(shFmt(a.v, a.f), cx[Math.min(cols, (mq ? mq.c2 : c) + 1)] - cx[c] - 10, a.f).length * 18 + 8); } }
+  for (let c = 0; c < cols; c++) cx[c + 1] = cx[c] + (cw[c] || SH_CW); for (const [k, q] of sh.b.cells.get(t.id)) { const f = q.f || {}, r = Math.floor(k / SH_K), c = k % SH_K; if (f.ff) shFtLoad(f.ff); if ((f.fz > SH_PT || shWrp(t, f, c) === 1 || (typeof q.v === 'string' && q.v[0] !== '=' && q.v.includes('\n'))) && !rh[r] && r < rows && c < cols) { const mq = MG.at.get(k); if (mq && (mq.r !== r || mq.c !== c || mq.r2 > r)) continue; const a = shAt(sh.b, t.id, r, c), one = !(shWrp(t, f, c) === 1 || (typeof q.v === 'string' && q.v[0] !== '=' && q.v.includes('\n'))); auto[r] = Math.max(auto[r] || 0, (one ? 1 : shLines(shFmt(a.v, a.f), cx[Math.min(cols, (mq ? mq.c2 : c) + 1)] - cx[c] - 10, a.f).length) * shLh(a.f) + 8); } }
   for (let r = 0; r < rows; r++) ry[r + 1] = ry[r] + (sh.hid && sh.hid.has(r) ? 0 : rh[r] || Math.max(SH_RH, auto[r] || 0)); Object.assign(sh, { rows, cols, cx, ry, fr: Math.min(t.fr || 0, rows - 1), fc: Math.min(t.fc || 0, cols - 1) });
   const sp = $('#shSp'); sp.style.width = SH_HX + cx[cols] + 'px'; sp.style.height = SH_HY + ry[rows] + 'px'; sh.sel.r = Math.min(sh.sel.r, rows - 1); sh.sel.r2 = Math.min(sh.sel.r2, rows - 1); sh.sel.c = Math.min(sh.sel.c, cols - 1); sh.sel.c2 = Math.min(sh.sel.c2, cols - 1);
 }
@@ -13288,8 +13413,8 @@ function shPaint(){
         if (bad) { g.fillStyle = '#e5484d'; g.beginPath(); g.moveTo(x + w - 9, y); g.lineTo(x + w - 1, y); g.lineTo(x + w - 1, y + 8); g.fill(); } }
       if (R1 && R1.k === 'cb' && (v == null || v === '' || typeof v === 'boolean')) { if (c < C[0]) return; const X = Math.round((f.al === 'left' ? x + 14 : f.al === 'right' ? x + w - 14 : x + w / 2) - 7.5) + .5, Y = Math.round((f.va === 't' ? y + 13 : f.va === 'b' ? y + h - 13 : y + h / 2) - 7.5) + .5; g.lineWidth = 1.5; g.strokeStyle = v ? '#000' : mut; g.beginPath(); g.rect(X, Y, 15, 15); if (v) { g.fillStyle = '#39d353'; g.fill(); } g.stroke(); if (v) { g.strokeStyle = '#000'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(X + 3.5, Y + 8); g.lineTo(X + 6.5, Y + 11.2); g.lineTo(X + 12, Y + 4.2); g.stroke(); } return; }
       if (v == null || v === '') return; if (ed && ed.r === r && ed.c === c) return; if (pr && w > 44) w -= pr; let s = shFmt(v, f); const n = typeof v === 'number', al = f.al || (n ? 'right' : typeof v === 'boolean' || v instanceof ShErr ? 'center' : 'left'); g.font = shFontOf(f); g.fillStyle = v instanceof ShErr ? (dk ? '#ff7b6b' : '#c0392b') : f.c || (f.bg && f.bg !== 'head' ? shInk(f.bg) : ink);
-      const wm = shWrp(t, f, c), wrap = wm === 1 || (s.includes('\n') && wm !== 2); if (wm === 2) s = s.replace(/\n/g, ' '); let tw = wrap ? 0 : g.measureText(s).width; g.save(); let cx1 = x, cw = w; if (!wrap && tw > w - 9) { if (n) { s = '#'.repeat(Math.max(1, Math.floor((w - 9) / 8.5))); tw = g.measureText(s).width; } else if (al === 'left' && wm !== 2 && !pr) { let e = c2; while (e + 1 < sh.cols && x + tw + 9 > SH_HX + cx[e + 1] && e - c2 < 7) { const q = at(r, e + 1); if ((q.v != null && q.v !== '') || r2 > r || MA.has(r * SH_K + e + 1) || flb(r, e + 1)) break; e++; } cw = SH_HX + cx[e + 1] - x; } }
-      if (c2 < C[0] && cw <= w) { g.restore(); return; } g.beginPath(); g.rect(cx1 + 1, y, cw - 2, h - 1); g.clip(); const L = wrap ? shLines(s, w - 10, f) : [s]; L.forEach((q, i) => { const z = L.length > 1 || wrap ? g.measureText(q.trimEnd()).width : tw, px = al === 'right' ? x + w - 5 - z : al === 'center' ? x + (w - z) / 2 : x + 5, va = f.va || (wrap ? 't' : 'm'), H = L.length * 18, py = Math.max(y + 13, va === 't' ? y + 13 : va === 'b' ? y + h - H + 5 : y + h / 2 - H / 2 + 9.5) + i * 18; g.fillText(q, px, py); if (f.u) g.fillRect(px, py + 7, z, 1); if (f.s) g.fillRect(px, py, z, 1); }); g.restore();
+      const wm = shWrp(t, f, c), wrap = wm === 1 || (s.includes('\n') && wm !== 2); if (wm === 2) s = s.replace(/\n/g, ' '); let tw = wrap ? 0 : g.measureText(s).width; g.save(); let cx1 = x, cw = w; if (!wrap && tw > w - 9) { if (n) { s = '#'.repeat(Math.max(1, Math.floor((w - 9) / (8.5 * shPx(f) / SH_FONT)))); tw = g.measureText(s).width; } else if (al === 'left' && wm !== 2 && !pr) { let e = c2; while (e + 1 < sh.cols && x + tw + 9 > SH_HX + cx[e + 1] && e - c2 < 7) { const q = at(r, e + 1); if ((q.v != null && q.v !== '') || r2 > r || MA.has(r * SH_K + e + 1) || flb(r, e + 1)) break; e++; } cw = SH_HX + cx[e + 1] - x; } }
+      if (c2 < C[0] && cw <= w) { g.restore(); return; } g.beginPath(); g.rect(cx1 + 1, y, cw - 2, h - 1); g.clip(); const L = wrap ? shLines(s, w - 10, f) : [s]; L.forEach((q, i) => { const z = L.length > 1 || wrap ? g.measureText(q.trimEnd()).width : tw, px = al === 'right' ? x + w - 5 - z : al === 'center' ? x + (w - z) / 2 : x + 5, va = f.va || (wrap ? 't' : 'm'), lh = shLh(f), H = L.length * lh, y0 = y + lh / 2 + 4, py = Math.max(L.length > 1 ? y0 : Math.min(y0, y + h / 2 + .5), va === 't' ? y0 : va === 'b' ? y + h - H + lh / 2 - 4 : y + h / 2 - H / 2 + lh / 2 + .5) + i * lh; g.fillText(q, px, py); if (f.u) g.fillRect(px, py + Math.round(shPx(f) / 2), z, 1); if (f.s) g.fillRect(px, py, z, 1); }); g.restore();
     }; for (let r = R[0]; r <= R[1]; r++) if (!off(r)) for (let c = Math.max(0, C[0] - 6); c <= C[1]; c++) if (!MA.has(r * SH_K + c)) put(r, c, r, c); for (const q of ms) put(q.r, q.c, Math.min(q.r2, sh.rows - 1), Math.min(q.c2, sh.cols - 1));
     if (sel.r2 > sel.r1 || sel.c2 > sel.c1) { const [x, y, w, h] = box(sel.r1, sel.c1, sel.r2, sel.c2), aq = MA.get(sh.sel.r * SH_K + sh.sel.c) || { r: sh.sel.r, c: sh.sel.c, r2: sh.sel.r, c2: sh.sel.c }, A = box(aq.r, aq.c, aq.r2, aq.c2); g.fillStyle = dk ? 'rgba(57,211,83,.17)' : 'rgba(57,211,83,.2)'; g.beginPath(); g.rect(x, y, w, h); g.rect(A[0] + A[2], A[1], -A[2], A[3]); g.fill('evenodd'); }
     { const [x, y, w, h] = box(sel.r1, sel.c1, sel.r2, sel.c2); g.strokeStyle = grn; g.lineWidth = 2; g.strokeRect(x, y, w - 1, h - 1); if (!isTouch && !shLock()) { g.fillStyle = grn; g.fillRect(x + w - 5, y + h - 5, 8, 8); g.strokeStyle = bg; g.lineWidth = 1; g.strokeRect(x + w - 5.5, y + h - 5.5, 8, 8); } } if (sh.fill) { const q = sh.fill, [x, y, w, h] = box(q.r1, q.c1, q.r2, q.c2); g.setLineDash([5, 4]); g.strokeStyle = grn; g.lineWidth = 2; g.strokeRect(x, y, w - 1, h - 1); g.setLineDash([]); }
@@ -13325,13 +13450,18 @@ function shBorder(where, spec){   /* an edge lies between two cells: the neighbo
 const SH_BW = [['all', 'All edges', 'M2 2H18V18H2ZM10 2V18M2 10H18'], ['in', 'Inside only', 'M10 2V18M2 10H18'], ['h', 'Inside: horizontal', 'M2 10H18'], ['v', 'Inside: vertical', 'M10 2V18'], ['out', 'Outside only', 'M2 2H18V18H2Z'], ['l', 'Left', 'M2 2V18'], ['t', 'Top', 'M2 2H18'], ['r', 'Right', 'M18 2V18'], ['b', 'Bottom', 'M2 18H18'], ['none', 'No borders', '']];
 const SH_BL = [['1s', 'Thin'], ['2s', 'Medium'], ['3s', 'Thick'], ['1d', 'Dashed'], ['1o', 'Dotted'], ['1u', 'Double']], SH_BC = ['', '#000000', '#7f7f7f', '#cc0000', '#ff8c00', '#f1c232', '#38a169', '#3c78d8', '#8e44ad', '#ffffff'];
 function shBdPick(a){
-  let P = $('#shBdP'); if (!P) { P = document.createElement('div'); P.id = 'shBdP'; document.body.appendChild(P); P.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); }); } if (P.classList.contains('show')) { P.classList.remove('show'); return; } const BX = shWin(P, 'bd', 'Borders');   /* W11b (CX-64: 5.4) — stays open while you pick other cells */
-  const S = { l: '1s', c: '', ...ls.get('cx-sh-bd', {}) }; let last = null; const put = (w) => { if (!sh) return; last = w; shBorder(w, S.l + S.c); }, keep = () => { ls.set('cx-sh-bd', S); last = null; draw(); };
-  const draw = () => { BX.innerHTML = `<div class="bdT">EDGES</div><div class="bdG">${SH_BW.map(([k, l, d]) => `<button data-w="${k}" title="${l}" aria-label="${l}" class="${last === k ? 'on' : ''}"><svg viewBox="0 0 20 20" width="24" height="24"><path d="M2 2H18V18H2ZM10 2V18M2 10H18" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 2.5" opacity=".55"/>${d ? `<path d="${d}" fill="none" stroke="currentColor" stroke-width="2.6"/>` : '<path d="M4 4L16 16M16 4L4 16" stroke="#e5484d" stroke-width="2.4"/>'}</svg></button>`).join('')}</div>
+  let P = $('#shBdP'); if (!P) { P = document.createElement('div'); P.id = 'shBdP'; document.body.appendChild(P); P.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); }); } if (P.classList.contains('show')) { P.classList.remove('show'); return; } const BX = shWin(P, 'bd2', 'Borders');   /* W11b (CX-64: 5.4) — stays open while you pick other cells */
+  const S = { l: '1s', c: '', ...ls.get('cx-sh-bd', {}) }; let last = null, pick = 'all'; const put = (w) => { if (!sh) return; last = pick = w; shBorder(w, S.l + S.c); }, keep = () => { ls.set('cx-sh-bd', S); last = null; draw(); };
+  /* W12 (CX-65: 1.5.1) — a live preview: nine sample cells with the edges, line and color chosen now; pointing at an edge button shows that one */
+  const prev = (w, say) => { const P = BX.querySelector('.bdP'); if (!P) return; const e = shEd1(S.l + S.c), dk = getComputedStyle(BX).color, st = `${e.s === 'u' ? 3 : e.w}px ${{ s: 'solid', d: 'dashed', o: 'dotted', u: 'double' }[e.s]} ${S.c || dk}`, has = (hz, i, j) => { const o = hz ? i === 0 || i === 3 : j === 0 || j === 3; return w === 'all' || (w === 'out' && o) || (w === 'in' && !o) || (w === 'h' && hz && !o) || (w === 'v' && !hz && !o) || (w === 't' && hz && i === 0) || (w === 'b' && hz && i === 3) || (w === 'l' && !hz && j === 0) || (w === 'r' && !hz && j === 3); };
+    let h = ''; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) h += `<i style="left:${j * 33.33}%;top:${i * 33.33}%">${'ABC'[j]}${i + 1}</i>`; for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) if (has(true, i, j)) h += `<u style="left:${j * 33.33}%;top:${i * 33.33}%;width:33.4%;border-top:${st};transform:translateY(-50%)"></u>`; for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) if (has(false, i, j)) h += `<u style="left:${j * 33.33}%;top:${i * 33.33}%;height:33.4%;border-left:${st};transform:translateX(-50%)"></u>`;
+    P.innerHTML = `<div>${h}</div>`; BX.querySelector('.bdPn').textContent = `${(SH_BW.find(x => x[0] === w) || ['', ''])[1]} · ${(SH_BL.find(x => x[0] === S.l) || ['', ''])[1]} · ${S.c || 'Automatic color'}${say || ''}`; };
+  const draw = () => { BX.innerHTML = `<div class="bdT">PREVIEW</div><div class="bdP"></div><div class="bdPn small muted"></div><div class="bdT">EDGES</div><div class="bdG">${SH_BW.map(([k, l, d]) => `<button data-w="${k}" title="${l}" aria-label="${l}" class="${last === k ? 'on' : ''}"><svg viewBox="0 0 20 20" width="24" height="24"><path d="M2 2H18V18H2ZM10 2V18M2 10H18" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 2.5" opacity=".55"/>${d ? `<path d="${d}" fill="none" stroke="currentColor" stroke-width="2.6"/>` : '<path d="M4 4L16 16M16 4L4 16" stroke="#e5484d" stroke-width="2.4"/>'}</svg></button>`).join('')}</div>
     <div class="bdT">LINE</div><div class="bdL">${SH_BL.map(([k, l]) => { const e = shEd1(k); return `<button data-l="${k}" class="${S.l === k ? 'on' : ''}" title="${l}"><i style="border-top:${e.s === 'u' ? 3 : e.w}px ${{ s: 'solid', d: 'dashed', o: 'dotted', u: 'double' }[e.s]} currentColor"></i>${l}</button>`; }).join('')}</div>
     <div class="bdT">COLOR</div><div class="bdC">${SH_BC.map(c => `<button data-c="${c}" class="${S.c === c ? 'on' : ''}" title="${c || 'Automatic: black on light, white on dark'}" style="${c ? 'background:' + c : ''}">${c ? '' : 'Auto'}</button>`).join('')}<label title="Any other color" class="${S.c && !SH_BC.includes(S.c) ? 'on' : ''}">🎨<input type="color" value="${S.c || '#cc0000'}"></label></div><p class="small muted">First the line and color, then tap the edges. Example: Thin → All edges, then Thick → Outside only.</p>`;
-    BX.querySelector('input').onchange = (e) => { S.c = e.target.value.toLowerCase(); keep(); }; };
-  BX.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.w) { put(b.dataset.w); draw(); } else if (b.dataset.l) { S.l = b.dataset.l; keep(); } else if (b.dataset.c != null) { S.c = b.dataset.c; keep(); } }; draw(); shWinShow(P, 'bd', a);
+    BX.querySelector('input').onchange = (e) => { S.c = e.target.value.toLowerCase(); keep(); }; BX.querySelector('input').oninput = (e) => { S.c = e.target.value.toLowerCase(); prev(pick); }; prev(pick); };
+  BX.onmouseover = (e) => { const b = e.target.closest('[data-w]'); prev(b ? b.dataset.w : pick); }; BX.onmouseleave = () => prev(pick);
+  BX.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.w) { put(b.dataset.w); draw(); } else if (b.dataset.l) { S.l = b.dataset.l; keep(); } else if (b.dataset.c != null) { S.c = b.dataset.c; keep(); } }; draw(); shWinShow(P, 'bd2', a);
 }
 
 /* --- W11a (CX-63: 3.2.3) 🖌 paint format: one tap = for one place (green edge); two taps = stays on (all green) until the next tap or Esc --- */
@@ -13432,7 +13562,7 @@ fDef('Math', [['SUBTOTAL', '(9 = sum, 1 = average, 2 = count numbers, 3 = count 
 /* --- what follows when rows or columns are added, taken out or moved. ln(i) = the new place of line i (null = gone), rf('=B2:B9', own) = the same reference afterwards --- */
 function shFollow(t, ax, ln, rf){
   const o = {}, R1 = (s) => { const v = rf('=' + s, true); return /#REF!/.test(v) ? null : v.slice(1); }, F = (s, own = true) => typeof s === 'string' && s[0] === '=' ? rf(s, own) : s, keys = (m) => { const n = {}; for (const [k, v] of Object.entries(m || {})) { const i = ln(+k); if (i != null) n[i] = v; } return n; };
-  if (ax === 'c' && t.wr) o.wr = keys(t.wr); if (t.mg) { const m = {}; for (const q of shMgs(t).L) { let a = Infinity, z = -1; for (let i = ax === 'r' ? q.r : q.c; i <= (ax === 'r' ? q.r2 : q.c2); i++) { const j = ln(i); if (j != null) { a = Math.min(a, j); z = Math.max(z, j); } } if (z < 0) continue; const h = ax === 'r' ? z - a + 1 : q.r2 - q.r + 1, w = ax === 'c' ? z - a + 1 : q.c2 - q.c + 1; if (h * w > 1) m[ax === 'r' ? a + ',' + q.c : q.r + ',' + a] = [h, w]; } o.mg = m; }
+  if (ax === 'c' && t.wr) o.wr = keys(t.wr); if (ax === 'r' && t.hd) { const i = ln(t.hd[0]); o.hd = i == null ? null : [i, t.hd[1]]; } if (t.mg) { const m = {}; for (const q of shMgs(t).L) { let a = Infinity, z = -1; for (let i = ax === 'r' ? q.r : q.c; i <= (ax === 'r' ? q.r2 : q.c2); i++) { const j = ln(i); if (j != null) { a = Math.min(a, j); z = Math.max(z, j); } } if (z < 0) continue; const h = ax === 'r' ? z - a + 1 : q.r2 - q.r + 1, w = ax === 'c' ? z - a + 1 : q.c2 - q.c + 1; if (h * w > 1) m[ax === 'r' ? a + ',' + q.c : q.r + ',' + a] = [h, w]; } o.mg = m; }
   for (const k of ['cf', 'dv']) if (t[k]) o[k] = t[k].map(R => ({ ...R, rg: R1(R.rg), ...(R.a != null ? { a: F(R.a) } : {}), ...(R.b != null ? { b: F(R.b) } : {}) })).filter(R => R.rg);
   if (t.fl) { const g = shRgP(t.fl.rg), rg = R1(t.fl.rg); o.fl = !rg || (g && ax === 'r' && ln(g.r1) == null) ? null : { ...t.fl, rg, x: ax === 'c' ? keys(t.fl.x) : t.fl.x || {} }; } if (t.so) { const c = ax === 'c' ? ln(t.so.c) : null; o.so = c == null ? null : { ...t.so, c, o: null }; } return o;
 }
@@ -13461,17 +13591,39 @@ function shPerm(g, r0, order, patch){   /* order = the rows (counted from r0) in
   const n = order.length; if (shMgs(shTab()).L.some(q => shHitsG(q, { r1: r0, r2: r0 + n - 1, c1: g.c1, c2: g.c2 }))) { toast('There are merged cells in these rows. Unmerge them first, then sort.', 5000); return false; }
   const L = order.map(i => Array.from({ length: g.c2 - g.c1 + 1 }, (_, j) => shOf(r0 + i, g.c1 + j))); shDo(() => { L.forEach((x, i) => { if (order[i] !== i) x.forEach((q, j) => shPut(r0 + i, g.c1 + j, q ? { v: shShift(q.v, i - order[i], 0), f: q.f } : null)); }); shTabSet(shTab(), { so: null, ...(patch || {}) }); }); return true;
 }
-function shOrder(r0, r9, K){ const R = []; for (let r = r0; r <= r9; r++) R.push({ i: r - r0, k: K.map(([c]) => shAt(sh.b, sh.tab, r, c).v) }); return R.sort((a, b) => { for (let i = 0; i < K.length; i++) { const d = shSortCmp(a.k[i], b.k[i]); if (d) return Math.abs(d) === 2 && [a.k[i], b.k[i]].some(v => v == null || v === '') ? d : d * K[i][1]; } return a.i - b.i; }).map(x => x.i); }
+/* W12 (CX-65: 3.1.2.1) — empty cells: settings.shEm = undefined (first in A → Z, last in Z → A), 'last' (always, like Excel and Google Sheets) or 'first'. Rows with nothing at all always go to the bottom */
+const SH_EM = [['', 'First in A → Z, last in Z → A (default)'], ['last', 'Always at the bottom (like Excel and Google Sheets)'], ['first', 'Always at the top']];
+function shOrder(r0, r9, K, g){ const R = [], em = settings.shEm, no = (v) => v == null || (typeof v === 'string' && !v.trim()), tr = (v) => typeof v === 'string' ? v.trim() : v; for (let r = r0; r <= r9; r++) R.push({ i: r - r0, z: g ? shRowN(r, g.c1, g.c2) === 0 : false, k: K.map(([c]) => tr(shAt(sh.b, sh.tab, r, c).v)) }); return R.sort((a, b) => { if (a.z !== b.z) return a.z ? 1 : -1; for (let i = 0; i < K.length; i++) { const p = a.k[i], q = b.k[i], A = no(p), B = no(q); if (A || B) { if (A && B) continue; const s = em === 'last' ? 1 : em === 'first' ? -1 : -K[i][1]; return A ? s : -s; } const d = shSortCmp(p, q); if (d) return d * K[i][1]; } return a.i - b.i; }).map(x => x.i); }
+/* W12 (CX-65: 3.1.1, 4.3.1) — is the first row of a table a row of headings? true / false when the cells show it, null when they don't: then Cortex asks once and keeps the answer (t.hd = [row, 1 or 0]) */
+function shHdr(g, t = shTab()){
+  if (t.hd && t.hd[0] === g.r1) return !!t.hd[1]; if (g.r2 <= g.r1) return false; if (t.fl && shRgP(t.fl.rg) && shRgP(t.fl.rg).r1 === g.r1) return true;
+  let s = 0, n = 0, look = 0, kind = 0, dup = 0; const at = (r, c) => shAt(sh.b, sh.tab, r, c), last = Math.min(g.r2, g.r1 + 300);
+  for (let c = g.c1; c <= g.c2; c++) { const a = at(g.r1, c), v = a.v; if (v == null || v === '') continue; if (typeof v === 'string') s++; else { n++; continue; } let r = g.r1 + 1; while (r <= last && [null, undefined, ''].includes(at(r, c).v)) r++; const b = r <= last ? at(r, c) : null, F = a.f || {}, B = (b && b.f) || {}; if (b && ((F.b && !B.b) || (F.bg && F.bg !== B.bg))) look++; let q = 0, x = 0; for (; r <= last; r++) { const w = at(r, c).v; if (w == null || w === '') continue; if (typeof w === 'string') { x++; if (w.trim().toLowerCase() === v.trim().toLowerCase()) dup++; } else q++; } if (q && q >= x * 3) kind++; }
+  if (!s) return false; if (look && look * 2 >= s + n) return true; if (n || dup) return false; if (kind || t.fr === g.r1 + 1) return true; return null;
+}
+const shWait = () => new Promise(r => setTimeout(r, 0)), shHdSet = (r, y) => { shDo(() => shTabSet(shTab(), { hd: [r, y ? 1 : 0] })); return shWait(); };   /* a change can be read again only after the redraw */
+function shHdAsk(g, done, flt){
+  const L = []; for (let c = g.c1; c <= g.c2 && L.length < 5; c++) { const q = shAt(sh.b, sh.tab, g.r1, c); if (q.v != null && q.v !== '') L.push(shFmt(q.v, q.f).slice(0, 40)); } const me = sh, go = (y) => { closeModal(); if (sh !== me) return; done(y); };
+  modal(`<h3>Is row ${g.r1 + 1} a row of headings?</h3><p>Row ${g.r1 + 1} says: <b>${L.map(esc).join(' · ')}</b></p><p class="small muted">${flt ? 'The ▾ buttons sit in the heading row, and that row always stays in view.' : 'A heading row stays on top and is not sorted.'} Cortex keeps your answer for this tab. To change it: ⋯ → Row ${g.r1 + 1} holds headings.</p><div class="btns" style="flex-direction:column;align-items:stretch"><button id="hdY" class="primary">Yes: they are headings, keep them on top</button><button id="hdN">${flt ? `No: it is data. Put a new heading row above it` : 'No: it is data, sort it too'}</button><button id="hdX">Cancel</button></div>`);
+  $('#hdY').onclick = () => go(true); $('#hdN').onclick = () => go(false); $('#hdX').onclick = closeModal;
+}
+/* the whole table: empty rows in between belong to it; another table below, with its own headings, does not */
+function shWhole(g){
+  const E = sh.b.ext.get(sh.tab); g = shGrow(g); const t = shTab();
+  for (let k = 0; k < 400; k++) { let r = g.r2 + 1; while (r <= E[0] && !shRowN(r, g.c1, g.c2)) r++; if (r > E[0]) break; const n = shGrow({ r1: r, r2: r, c1: g.c1, c2: g.c1 }), b = { r1: r, r2: Math.max(r, n.r2), c1: g.c1, c2: g.c2 }; if (shTotR(g) || (b.r2 === b.r1 && g.c2 > g.c1 && shRowN(b.r1, g.c1, g.c2) < 2) || (b.r2 > b.r1 && shHdr(b, { ...t, fl: null, fr: 0 }) === true)) break;   /* a totals row ends the table; a single note under it, or a table with its own headings, stays out */ g = { ...g, r2: b.r2 }; }
+  for (let k = 0; k < 400; k++) { let r = g.r1 - 1; while (r >= 0 && !shRowN(r, g.c1, g.c2)) r--; if (r < 0 || shHdr(g) === true) break; const n = shGrow({ r1: r, r2: r, c1: g.c1, c2: g.c1 }); if ((shRowN(r, g.c1, g.c2) < 2 && g.c2 > g.c1) || shTotR({ ...g, r1: Math.min(r, n.r1), r2: r })) break; g = { ...g, r1: Math.min(r, n.r1) }; }
+  return g;
+}
 const shRowN = (r, c1, c2) => { let n = 0; for (let c = c1; c <= c2; c++) { const v = shAt(sh.b, sh.tab, r, c).v; if (v != null && v !== '') n++; } return n; };
 function shTable(g){   /* the table in a block of cells: without a title above it, with its heading row and its totals known */
-  g = { ...g }; const M = shMgs(shTab()).L; while (g.r1 < g.r2 && g.c2 > g.c1) { const n = shRowN(g.r1, g.c1, g.c2), m = shRowN(g.r1 + 1, g.c1, g.c2); if ((n < 2 && m > 1) || (m > n && M.some(q => q.r === g.r1 && q.r2 === g.r1 && q.c2 > q.c && q.c <= g.c2 && q.c2 >= g.c1))) g.r1++; else break; } return { g, hd: shHead(g), tot: shTotR(g) };
+  g = { ...g }; const M = shMgs(shTab()).L, hd = shTab().hd; while (g.r1 < g.r2 && g.c2 > g.c1 && !(hd && hd[0] === g.r1)) { const n = shRowN(g.r1, g.c1, g.c2), m = shRowN(g.r1 + 1, g.c1, g.c2); if ((n < 2 && m > 1 && (!n || shHdr({ ...g, r1: g.r1 + 1 }) === true)) /* W12: a title only when headings follow it; else it is a record with empty cells */ || (m > n && M.some(q => q.r === g.r1 && q.r2 === g.r1 && q.c2 > q.c && q.c <= g.c2 && q.c2 >= g.c1))) g.r1++; else break; } return { g, hd: shHdr(g), tot: shTotR(g) };
 }
 function shSortCol(c, want){   /* a heading tapped: A → Z, Z → A, the order it had before */
-  if (shLock() || shPv()) return; const t = shTab(), E = sh.b.ext.get(t.id), F = sh.flt; let g, r0, r9; if (F && c >= F.g.c1 && c <= F.g.c2) { g = F.g; r0 = g.r1 + 1; r9 = g.r2; }
-  else { let r = Math.min(t.fr || 0, E[0]); const e = (i) => { const v = shAt(sh.b, sh.tab, i, c).v; return v == null || v === ''; }; while (r <= E[0] && e(r)) r++; if (r > E[0]) { toast(`Column ${shCol(c)} is empty: nothing to sort.`); return; } const T = shTable(shGrow({ r1: r, r2: r, c1: c, c2: c })); g = T.g; r0 = g.r1 < (t.fr || 0) ? t.fr : g.r1 + (T.hd ? 1 : 0); r9 = g.r2 - (T.tot ? 1 : 0); }
-  const n = r9 - r0 + 1, s = t.so, same = s && s.c === c, base = s && s.o && s.r0 === r0 && s.o.length === n && s.c1 === g.c1 ? s.o : null; if (n < 2) { toast('A table needs two or more rows to sort.'); return; } let d = want ?? (same ? (s.d === 1 ? -1 : base ? 0 : 1) : 1);
+  if (shLock() || shPv()) return; const t = shTab(), E = sh.b.ext.get(t.id), F = sh.flt; let g, r0, r9, hd = true; if (F && c >= F.g.c1 && c <= F.g.c2) { g = F.g; r0 = g.r1 + 1; r9 = g.r2; }
+  else { let r = Math.min(t.fr || 0, E[0]); const e = (i) => { const v = shAt(sh.b, sh.tab, i, c).v; return v == null || v === ''; }; while (r <= E[0] && e(r)) r++; if (r > E[0]) { toast(`Column ${shCol(c)} is empty: nothing to sort.`); return; } const T = shTable(shWhole({ r1: r, r2: r, c1: c, c2: c })); g = T.g; if (T.hd === null) { shHdAsk(g, async (y) => { await shHdSet(g.r1, y); shSortCol(c, want); }); return; } hd = T.hd; r0 = g.r1 + (hd ? 1 : 0); r9 = g.r2 - (T.tot ? 1 : 0); }
+  const n = r9 - r0 + 1, s = t.so, same = s && s.c === c, base = s && s.o && s.r0 === r0 && s.o.length === n && s.c1 === g.c1 ? s.o : null; if (n < 2) { toast(`There is only one row${hd ? ' under the headings' : ''} here, so it is in order already.`, 3500); return; } let d = want ?? (same ? (s.d === 1 ? -1 : base ? 0 : 1) : 1);
   if (d === 0) { if (!base) return; if (shPerm(g, r0, base.map((o, i) => [o, i]).sort((p, q) => p[0] - q[0]).map(q => q[1]))) toast('⇅ Back in the order from before the sorting.', 2500); return; }
-  const o = shOrder(r0, r9, [[c, d]]); if (shPerm(g, r0, o, { so: { c, d, r0, c1: g.c1, o: n <= 20000 ? o.map(i => base ? base[i] : i) : null } })) toast(`⇅ Column ${shCol(c)}: ${d > 0 ? 'A → Z, 1 → 9' : 'Z → A, 9 → 1'} (${n} rows). Tap the heading again: ${d > 0 ? 'the other way round' : 'the order from before'}.`, 3500);
+  const o = shOrder(r0, r9, [[c, d]], g); if (shPerm(g, r0, o, { so: { c, d, r0, c1: g.c1, o: n <= 20000 ? o.map(i => base ? base[i] : i) : null } })) { const me = sh, m = `⇅ Column ${shCol(c)}: ${d > 0 ? 'A → Z, 1 → 9' : 'Z → A, 9 → 1'} (${n} rows). Tap the heading again: ${d > 0 ? 'the other way round' : 'the order from before'}.`; if (hd && !F) toast(m + ` Row ${g.r1 + 1} stayed on top: it holds the headings.`, 6000, async () => { if (sh !== me) return; await shHdSet(g.r1, 0); shSortCol(c, d); }, `Row ${g.r1 + 1} is data: sort it too`); else toast(m, 3500); }
 }
 /* --- ↵ wrap or clip whole columns: t.wr = { column: 1 = wrap, 2 = clip } --- */
 const shWrp = (t, f, c) => f.w === 1 ? 1 : f.w === 0 ? 2 : (t.wr && t.wr[c]) || 0;
@@ -13491,7 +13643,7 @@ function shSpotDo(p){
 }
 function shTick(){ const g = shRg(), t = shTab(); const v = shAt(sh.b, sh.tab, sh.sel.r, sh.sel.c).v === true; shEachSel((r, c, q) => { const R = shDvAt(t, r, c); if (R && R.k === 'cb' && !shCov(r, c)) shPut(r, c, { v: !v, f: (q && q.f) || {} }); }, g); }
 /* --- ❄ freeze: the thick bars at the corner cell --- */
-function shFzMenu(a, all){ const t = shTab(), s = sh.sel, S = (r, c) => () => shDo(() => shTabSet(t, { fr: r || null, fc: c || null })), R = s.r2 >= sh.rows - 1 ? 0 : Math.max(s.r, s.r2) + 1, C = s.c2 >= sh.cols - 1 ? 0 : Math.max(s.c, s.c2) + 1; openMenu(a, [...(all ? [['▦ Everything is picked (Ctrl+A)', () => {}, true], null] : []), { h: 'Always keep in view' }, ['❄ The top row', S(1, t.fc), t.fr === 1], ['❄ The top 2 rows', S(2, t.fc), t.fr === 2], ['❄ The first column', S(t.fr, 1), t.fc === 1], ['❄ The first 2 columns', S(t.fr, 2), t.fc === 2], ...(!all && R > 2 && R < 60 ? [[`❄ Rows 1 to ${R}`, S(R, t.fc), t.fr === R]] : []), ...(!all && C > 2 && C < 40 ? [[`❄ Columns A to ${shCol(C - 1)}`, S(t.fr, C), t.fc === C]] : []), ...(!all && (s.r || s.c) ? [[`❄ Everything above and left of ${shA1(s.r, s.c)}`, S(s.r, s.c)]] : []), ['No rows', S(0, t.fc), !t.fr], ['No columns', S(t.fr, 0), !t.fc], null, { h: 'Or drag the thick bars at the corner of the sheet' }], '❄ Freeze rows and columns'); }
+function shFzMenu(a, all){ const t = shTab(), s = sh.sel, S = (r, c) => () => shDo(() => shTabSet(t, { fr: r || null, fc: c || null })), R = s.r2 >= sh.rows - 1 ? 0 : Math.max(s.r, s.r2) + 1, C = s.c2 >= sh.cols - 1 ? 0 : Math.max(s.c, s.c2) + 1; openMenu(a, [...(all ? [['▦ Everything is picked (Ctrl+A)', () => {}, true], null] : []), { h: 'Always keep in view' }, ['❄ The top row', S(1, t.fc), t.fr === 1], ['❄ The top 2 rows', S(2, t.fc), t.fr === 2], ['❄ The first column', S(t.fr, 1), t.fc === 1], ['❄ The first 2 columns', S(t.fr, 2), t.fc === 2], ...(!all && R > 2 && R < 60 ? [[`❄ Rows 1 to ${R}`, S(R, t.fc), t.fr === R]] : []), ...(!all && C > 2 && C < 40 ? [[`❄ Columns A to ${shCol(C - 1)}`, S(t.fr, C), t.fc === C]] : []), ...(!all && (s.r || s.c) ? [[`❄ Everything above and left of ${shA1(s.r, s.c)}`, S(s.r, s.c), false, 'here']] : []), ['No rows', S(0, t.fc), !t.fr], ['No columns', S(t.fr, 0), !t.fc], null, { h: 'Or drag the thick bars at the corner of the sheet' }], '❄ Freeze rows and columns', 'shFrz'); }
 function shFzDrag(e, ax){
   const me = sh, S = sh.S; if (ax === 'c') S.scrollLeft = 0; else S.scrollTop = 0; const t = shTab(); let n = ax === 'c' ? t.fc || 0 : t.fr || 0; const n0 = n, M = (ev) => { const b = sh.cn.getBoundingClientRect(), p = ax === 'c' ? ev.clientX - b.left - SH_HX : ev.clientY - b.top - SH_HY, A = ax === 'c' ? sh.cx : sh.ry, lim = (ax === 'c' ? sh.W - SH_HX : sh.H - SH_HY) * .85; let i = shFind(A, Math.max(0, p)); if (p > (A[i] + A[i + 1]) / 2) i++; while (i > 0 && A[i] > lim) i--; n = p < 4 ? 0 : i; me.fzl = { ax, p: (ax === 'c' ? SH_HX : SH_HY) + A[n] }; shDraw(); };
   me.noAuto = true; me.fzl = { ax, p: (ax === 'c' ? SH_HX + sh.cx[n] : SH_HY + sh.ry[n]) }; shDraw(); shDrag(e, M, (ok) => { me.noAuto = false; me.fzl = null; if (ok && n !== n0) { shDo(() => shTabSet(shTab(), ax === 'c' ? { fc: n || null } : { fr: n || null })); toast(n ? `❄ ${ax === 'c' ? (n > 1 ? `Columns A to ${shCol(n - 1)} stay` : 'Column A stays') : (n > 1 ? `Rows 1 to ${n} stay` : 'Row 1 stays')} in view.` : `${ax === 'c' ? 'No columns are' : 'No rows are'} frozen now.`, 2500); } else shDraw(); });
@@ -13513,9 +13665,13 @@ function shGrab(e, h){
 }
 /* --- ▽ the filter's button, menu and window --- */
 function shFltBtn(a){
-  const t = shTab(); if (t.fl) { const n = Object.keys(t.fl.x || {}).length; openMenu(a, [...(n ? [['✕ Show all rows (clear the choices)', () => shDo(() => shTabSet(t, { fl: { ...t.fl, x: {} } }))]] : []), ['▽ Take the filter off', () => shDo(() => shTabSet(t, { fl: null }))], ['▽ New filter for the picked cells', () => shFltNew()]], '▽ Filter: ' + t.fl.rg); return; } shFltNew();
+  const t = shTab(); if (t.fl) { const n = Object.keys(t.fl.x || {}).length; openMenu(a, [...(n ? [['✕ Show all rows (clear the choices)', () => shDo(() => shTabSet(t, { fl: { ...t.fl, x: {} } }))]] : []), ['▽ Take the filter off', () => shDo(() => shTabSet(t, { fl: null }))], ['▽ New filter for the picked cells', () => shFltNew()], [`⬆ Row ${(shRgP(t.fl.rg) || { r1: 0 }).r1 + 1} is data: put a heading row above it`, () => shFltUp()]], '▽ Filter: ' + t.fl.rg, 'shFlt'); return; } shFltNew();
 }
-function shFltNew(){ if (shLock() || shPv()) return; const T = shTable(shRegion()), g = T.g; if (g.r2 <= g.r1) { toast('Pick a cell inside a table with headings first.', 4000); return; } if (T.tot) g.r2--; if (!shHead(g) && !confirm('The first row of this table does not look like headings. The filter buttons go in that row, and it always stays in view. Go on?')) return; shDo(() => shTabSet(shTab(), { fl: { rg: shA1(g.r1, g.c1) + ':' + shA1(g.r2, g.c2), x: {}, ...(T.tot ? { fx: 1 } : {}) } })); toast('▽ Filter on. Tap ▾ in a heading to choose what stays in view.', 4000); }
+/* W12 (CX-65: 4.3.1) — a table without headings: a new heading row goes above it, so its first row can be filtered and sorted like the others */
+async function shHdRow(g){ shRC('r', g.r1, 1); await shWait(); shDo(() => { for (let c = g.c1; c <= g.c2; c++) shPut(g.r1, c, { v: 'Column ' + shCol(c), f: { b: 1 } }); }, true); await shWait(); return { ...g, r2: g.r2 + 1 }; }
+async function shFltUp(){ const t = shTab(), g = shRgP(t.fl.rg), fl = t.fl; if (!g || shLock()) return; const n = await shHdRow(g); shDo(() => shTabSet(shTab(), { fl: { ...fl, rg: shA1(n.r1, n.c1) + ':' + shA1(n.r2, n.c2) } }), true); await shWait(); shHdSet(n.r1, 1); toast(`Row ${n.r1 + 1} holds the headings now. Type your own names over “Column ${shCol(n.c1)}”…`, 5000); }
+function shFltNew(){ if (shLock() || shPv()) return; const s0 = shRegion(), T = shTable(s0.r2 > s0.r1 && !shSing() ? s0 : shWhole(s0)); let g = T.g; if (g.r2 <= g.r1 && T.hd !== false) { toast('Pick a cell inside a table first.', 4000); return; } if (T.tot) g.r2--; const h = shHdr(g, { ...shTab(), fl: null }); if (h !== true) { shHdAsk(g, async (y) => { if (y) await shHdSet(g.r1, 1); else { const n = await shHdRow(g); await shHdSet(n.r1, 1); g = n; toast('A heading row was added. Type your own names over “Column A”…', 5000); } shSel(g.r1, g.c1); shFltPut(g, T.tot); }, true); return; } shFltPut(g, T.tot); }
+function shFltPut(g, tot){ const T = { tot }; shDo(() => shTabSet(shTab(), { fl: { rg: shA1(g.r1, g.c1) + ':' + shA1(g.r2, g.c2), x: {}, ...(T.tot ? { fx: 1 } : {}) } })); toast('▽ Filter on. Tap ▾ in a heading to choose what stays in view.', 4000); }
 function shPopBox(id){ let P = $('#' + id); if (!P) { P = document.createElement('div'); P.id = id; P.className = 'pop shPop'; document.body.appendChild(P); P.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); }); } return P; }
 const shCkOpts = (cur, K, none) => (none ? `<option value="">${none}</option>` : '') + K.map(([k, l]) => `<option value="${k}" ${cur === k ? 'selected' : ''}>${esc(Array.isArray(l) ? l[0] : l)}</option>`).join('');
 function shFltPop(c){
@@ -13574,8 +13730,8 @@ function shWinShow(P, key, a){ P.classList.add('show'); const L = ls.get('cx-w-'
 /* --- toolbar, tabs, info line --- */
 function shBar(){
   if (!sh || !$('#shTb')) return; const lock = shLock(), t = shTab(), f = (shOf(sh.sel.r, sh.sel.c) || {}).f || {}, full = document.body.classList.contains('shFull'), B = (a, i, tt, on, dis) => `<button data-sa="${a}" class="${on ? 'on' : ''}" title="${esc(tt)}" ${dis ? 'disabled' : ''}>${i}</button>`, sep = '<span class="sep"></span>';
-  $('#shTb').innerHTML = (lock ? '<span class="small muted">🔒 Locked: look around only.</span>' : B('undo', '↶', 'Undo (Ctrl+Z)', 0, !sh.um.undoStack.length) + B('redo', '↷', 'Redo (Ctrl+Y)', 0, !sh.um.redoStack.length) + sep + (t.pv ? B('pvE', '▦ Pivot fields…', 'Change this pivot table') + sep : B('b', '<b>B</b>', 'Bold (Ctrl+B)', f.b) + B('i', '<i>I</i>', 'Italic (Ctrl+I)', f.i) + B('u', '<u>U</u>', 'Underline (Ctrl+U)', f.u) + B('s', '<s>S</s>', 'Strikethrough', f.s) + `<button data-sa="c" class="cvSw" title="Text color">A<i style="background:${esc(f.c || 'transparent')}" class="${f.c ? '' : 'none'}"></i></button><button data-sa="bg" class="cvSw" title="Cell color">▧<i style="background:${esc(f.bg || 'transparent')}" class="${f.bg ? '' : 'none'}"></i></button>` + B('ff', `<span style="font-family:'${esc(shFtName(f.ff || 'Segoe UI'))}'">${esc((f.ff || 'Font').slice(0, 14))}</span> ▾`, 'Font: ' + (f.ff || 'Segoe UI (the standard one)'), f.ff) + B('al', { left: '⇤', center: '↔', right: '⇥' }[f.al] || '☰', 'Horiz. Align: ' + ({ left: 'left', center: 'center', right: 'right' }[f.al] || 'automatic'), f.al) + B('va', { t: '⤒', m: '⇳', b: '⤓' }[f.va] || '⇕', 'Vert. Align: ' + ({ t: 'top', m: 'middle', b: 'bottom' }[f.va] || 'automatic'), f.va) + B('mg', '⧉ ▾', 'Merge cells', shMgOf(sh.sel.r, sh.sel.c)) + B('w', '↵', 'Wrap long text in the cell (a whole column: ↵ in its heading)', shWrp(t, f, sh.sel.c) === 1) + B('bd', '⊞ ▾', 'Borders: which edges, how thick, which color', shHasB(f)) + `<button data-sa="pf" class="${sh.pf ? (sh.pf.st ? 'on' : 'pf1') : ''}" title="Paint format: copies the look of the picked cells. Tap once: for one place. Tap twice: stays on until you tap it again (or Esc)">🖌</button>` + sep + B('nf', ({ num: '1,234', int: '1234', cur: f.cs || '$', pct: '%', date: '📅', long: '📅', dtm: '📅', time: '🕒', txt: 'abc', sci: '1E3' }[f.n] || '123') + ' ▾', 'Number format', f.n) + B('d-', '.0←', 'Fewer decimals') + B('d+', '.00→', 'More decimals') + sep)
-    + B('sum', '∑ ▾', 'Add up, average, count…') + B('sort', '⇅ Sort', 'Sort a table (or tap a picked column heading)') + B('flt', '▽ Filter', t.fl ? 'The filter is on: show all rows, or take it off' : 'Filter: ▾ buttons in the headings choose what stays in view', t.fl) + B('rul', '🎨 Rules ▾', 'Conditional formatting (colors by themselves) and data validation (lists, checkboxes)', t.cf || t.dv) + B('ch', '📊 Chart', 'A chart of the picked cells') + B('pv', '▦ Pivot', 'A pivot table of the picked cells') + B('fz', '❄', 'Freeze: keep the top rows or left columns in view (or drag the thick bars at the corner of the sheet)', t.fr || t.fc) + sep) + B('find', '🔍', 'Find and replace (Ctrl+F)') + B('more', '⋯', 'Cut, copy, paste; rows and columns; Excel and CSV files; more') + B('full', '⛶', full ? 'Leave full screen (Esc)' : 'Full screen', full);
+  $('#shTb').innerHTML = (lock ? '<span class="small muted">🔒 Locked: look around only.</span>' : B('undo', '↶', 'Undo (Ctrl+Z)', 0, !sh.um.undoStack.length) + B('redo', '↷', 'Redo (Ctrl+Y)', 0, !sh.um.redoStack.length) + sep + (t.pv ? B('pvE', '▦ Pivot fields…', 'Change this pivot table') + sep : B('b', '<b>B</b>', 'Bold (Ctrl+B)', f.b) + B('i', '<i>I</i>', 'Italic (Ctrl+I)', f.i) + B('u', '<u>U</u>', 'Underline (Ctrl+U)', f.u) + B('s', '<s>S</s>', 'Strikethrough', f.s) + `<button data-sa="c" class="cvSw" title="Text color">A<i style="background:${esc(f.c || 'transparent')}" class="${f.c ? '' : 'none'}"></i></button><button data-sa="bg" class="cvSw" title="Cell color">▧<i style="background:${esc(f.bg || 'transparent')}" class="${f.bg ? '' : 'none'}"></i></button>` + B('ff', `<span style="font-family:'${esc(shFtName(f.ff || 'Segoe UI'))}'">${esc((f.ff || 'Font').slice(0, 14))}</span> ▾`, 'Font: ' + (f.ff || 'Segoe UI (the standard one)'), f.ff) + B('ts', (f.fz || SH_PT) + ' ▾', 'Text size: ' + (f.fz || SH_PT + ' (the standard one)'), f.fz) + B('al', { left: '⇤', center: '↔', right: '⇥' }[f.al] || '☰', 'Horiz. Align: ' + ({ left: 'left', center: 'center', right: 'right' }[f.al] || 'automatic'), f.al) + B('va', { t: '⤒', m: '⇳', b: '⤓' }[f.va] || '⇕', 'Vert. Align: ' + ({ t: 'top', m: 'middle', b: 'bottom' }[f.va] || 'automatic'), f.va) + B('mg', '⧉ ▾', 'Merge cells', shMgOf(sh.sel.r, sh.sel.c)) + B('w', '↵', 'Wrap long text in the cell (a whole column: ↵ in its heading)', shWrp(t, f, sh.sel.c) === 1) + B('bd', '⊞ ▾', 'Borders: which edges, how thick, which color', shHasB(f)) + `<button data-sa="pf" class="${sh.pf ? (sh.pf.st ? 'on' : 'pf1') : ''}" title="Paint format: copies the look of the picked cells. Tap once: for one place. Tap twice: stays on until you tap it again (or Esc)">🖌</button>` + sep + B('nf', ({ num: '1,234', int: '1234', cur: f.cs || '$', pct: '%', date: '📅', long: '📅', dtm: '📅', time: '🕒', txt: 'abc', sci: '1E3' }[f.n] || '123') + ' ▾', 'Number format', f.n) + B('d-', '.0←', 'Fewer decimals') + B('d+', '.00→', 'More decimals') + sep)
+    + B('sum', '∑ ▾', 'Add up, average, count…') + B('sort', '⇅ Sort', 'Sort a table (or tap a picked column heading)') + B('flt', '▽ Filter', t.fl ? 'The filter is on: show all rows, or take it off' : 'Filter: ▾ buttons in the headings choose what stays in view', t.fl) + B('rul', '🎨 Rules ▾', 'Conditional formatting (colors by themselves) and data validation (lists, checkboxes)', t.cf || t.dv) + B('ch', '📊 Chart', 'A chart of the picked cells') + B('pv', '▦ Pivot', 'A pivot table of the picked cells') + B('fz', '❄', 'Freeze: keep the top rows or left columns in view (or drag the thick bars at the corner of the sheet)', t.fr || t.fc) + sep) + B('find', '🔍', 'Find and replace (Ctrl+F)') + B('more', '⋯', 'Cut, copy, paste; rows and columns; Excel and CSV files; Configure the toolbar; more') + B('full', '⛶', full ? 'Leave full screen (Esc)' : 'Full screen', full); if (!lock) barFix($('#shTb'), 'sheet');
 }
 function shTabs(){ if (!sh) return; const L = shLock(); $('#shTabs').innerHTML = sh.b.tabs.map(t => `<button data-st="${t.id}" class="${t.id === sh.tab ? 'on' : ''}" title="${t.id === sh.tab ? 'Tap again: rename, copy, move, delete' : 'Go to this tab'}">${t.pv ? '▦ ' : ''}${esc(t.n)}${t.id === sh.tab && !L ? ' ▾' : ''}</button>`).join('') + (L ? '' : '<button data-sa="tab" title="New tab">＋</button>'); }
 function shInfo(){
@@ -13651,11 +13807,11 @@ function shGrow(g){ const E = sh.b.ext.get(sh.tab), has = (r, c) => { if (r < 0 
 const shHead = (g) => { let t = 0, n = 0, m = 0; for (let c = g.c1; c <= g.c2; c++) { const a = shAt(sh.b, sh.tab, g.r1, c).v, b = shAt(sh.b, sh.tab, g.r1 + 1, c).v; if (typeof a === 'string' && a) t++; else if (a != null) n++; if (typeof b === 'number') m++; } return g.r2 > g.r1 && !n && t > 0 && (m > 0 || !!((shOf(g.r1, g.c1) || {}).f || {}).b || t > 1); };
 const shTotR = (g) => g.r2 - g.r1 > 1 && (Array.from({ length: g.c2 - g.c1 + 1 }, (_, i) => (shOf(g.r2, g.c1 + i) || {}).v).some(v => typeof v === 'string' && /^=.*\b(SUM|AVERAGE|COUNTA?|MIN|MAX|MEDIAN|SUBTOTAL)\(\$?[A-Z]+\$?\d+:/i.test(v)) || /^(grand )?totals?\b/i.test(shFmt(shAt(sh.b, sh.tab, g.r2, g.c1).v)));   /* a row of totals under the table */
 function shSortDlg(){
-  if (shPv()) return; const g = shSing() ? shTable(shRegion()).g : shRegion(); if (g.r2 <= g.r1) { toast('Pick a cell inside a table with several rows first.'); return; } const h = shHead(g), nm = (c, hd) => { const v = hd ? shFmt(shAt(sh.b, sh.tab, g.r1, c).v) : ''; return `Column ${shCol(c)}${v ? ': ' + v : ''}`; }, opts = (hd, cur) => Array.from({ length: g.c2 - g.c1 + 1 }, (_, i) => `<option value="${g.c1 + i}" ${cur === g.c1 + i ? 'selected' : ''}>${esc(nm(g.c1 + i, hd))}</option>`).join('');
+  if (shPv()) return; const g = shSing() ? shTable(shWhole(shRegion())).g : shRegion(); if (g.r2 <= g.r1) { toast('Pick a cell inside a table with several rows first.'); return; } const h = shHdr(g) === true, nm = (c, hd) => { const v = hd ? shFmt(shAt(sh.b, sh.tab, g.r1, c).v) : ''; return `Column ${shCol(c)}${v ? ': ' + v : ''}`; }, opts = (hd, cur) => Array.from({ length: g.c2 - g.c1 + 1 }, (_, i) => `<option value="${g.c1 + i}" ${cur === g.c1 + i ? 'selected' : ''}>${esc(nm(g.c1 + i, hd))}</option>`).join('');
   const tot = shTotR(g);
   const ln = (i) => `<div class="fr"><label style="min-width:70px">${i ? 'then by' : 'Sort by'}</label><select data-k="${i}" style="flex:1">${i ? '<option value="">NONE</option>' : ''}${opts(h, i ? -1 : sh.sel.c)}</select><select data-o="${i}"><option value="1">A → Z, 1 → 9</option><option value="-1">Z → A, 9 → 1</option></select></div>`;
-  modal(`<h3>⇅ Sort ${shRgTx(g)}</h3>${ln(0)}${ln(1)}<label class="tog"><input type="checkbox" id="soH" ${h ? 'checked' : ''}> The first row holds the headings (it stays on top)</label><br><label class="tog"><input type="checkbox" id="soT" ${tot ? 'checked' : ''}> The last row holds totals (it stays at the bottom)</label><div class="btns"><button id="soX">Cancel</button><button id="soO" class="primary">Sort</button></div>`); $('#soX').onclick = closeModal; enterSaves('#soO');
-  $('#soO').onclick = () => { const K = [0, 1].map(i => [$(`#modalBox [data-k="${i}"]`).value, +$(`#modalBox [data-o="${i}"]`).value]).filter(k => k[0] !== '').map(k => [+k[0], k[1]]), r0 = g.r1 + ($('#soH').checked ? 1 : 0), r9 = g.r2 - ($('#soT').checked ? 1 : 0); closeModal(); if (!sh) return; const o = shOrder(r0, r9, K); if (shPerm(g, r0, o)) toast(`⇅ Sorted ${o.length} rows. ↶ puts them back.`, 3000); };
+  modal(`<h3>⇅ Sort ${shRgTx(g)}</h3>${ln(0)}${ln(1)}<label class="tog"><input type="checkbox" id="soH" ${h ? 'checked' : ''}> The first row holds the headings (it stays on top)</label><br><label class="tog"><input type="checkbox" id="soT" ${tot ? 'checked' : ''}> The last row holds totals (it stays at the bottom)</label><div class="fr" style="margin-top:8px"><label for="soE">Empty cells</label><select id="soE" style="flex:1">${SH_EM.map(([k, l]) => `<option value="${k}" ${(settings.shEm || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div class="btns"><button id="soX">Cancel</button><button id="soO" class="primary">Sort</button></div>`); $('#soX').onclick = closeModal; enterSaves('#soO');
+  $('#soO').onclick = async () => { const K = [0, 1].map(i => [$(`#modalBox [data-k="${i}"]`).value, +$(`#modalBox [data-o="${i}"]`).value]).filter(k => k[0] !== '').map(k => [+k[0], k[1]]), r0 = g.r1 + ($('#soH').checked ? 1 : 0), r9 = g.r2 - ($('#soT').checked ? 1 : 0); if ($('#soE').value) settings.shEm = $('#soE').value; else delete settings.shEm; saveSettings(); const y = $('#soH').checked; closeModal(); if (!sh) return; if (y !== h || (shTab().hd || [])[0] === g.r1) await shHdSet(g.r1, y); const o = shOrder(r0, r9, K, g); if (shPerm(g, r0, o)) toast(`⇅ Sorted ${o.length} rows. ↶ puts them back.`, 3000); };
 }
 function shRC(ax, at, n, t = shTab()){   /* n > 0: add n rows / columns before `at`; n < 0: take them out. Formulas, sizes, charts and pivots follow */
   if (shPv()) return; if (n < 0 && ax === 'r' && t === shTab()) { const k = shHidN({ r1: at, r2: at - n - 1 }); if (k && !confirm(`${k} of these ${-n} rows ${k === 1 ? 'is' : 'are'} hidden by the filter and will be deleted too. Go on?`)) return; } const E = sh.b.ext.get(t.id), end = (ax === 'r' ? E[0] : E[1]) + n; if (n > 0 && end >= (ax === 'r' ? SH_MR : SH_MC)) { toast('The sheet is full: there is no room for more.'); return; }
@@ -13698,18 +13854,18 @@ function shGo(id){ if (!sh.b.tabs.some(t => t.id === id)) return; sh.sels[sh.tab
 function shNewTab(src){ const names = new Set(sh.b.tabs.map(t => t.n.toLowerCase())), id = newId(), o = Math.max(...sh.b.tabs.map(t => t.o || 0)) + 1; let i = sh.b.tabs.length + 1, n = src ? src.n + ' (copy)' : 'Sheet ' + i; while (names.has(n.toLowerCase())) n = src ? `${src.n} (copy ${i++})` : 'Sheet ' + ++i; shDo(() => { shKeepTabs(); const { id: _i, no: _n, ...z } = src || {}; sh.M.set('t:' + id, { ...z, n, o }); if (src) { for (const [k, q] of sh.b.cells.get(src.id)) sh.C.set(`${id}:${Math.floor(k / SH_K)},${k % SH_K}`, q); for (const c of sh.b.charts) if (c.t === rid(src)) { const { id: _c, ...q } = c; sh.M.set('h:' + newId(), { ...q, t: id }); } } }); setTimeout(() => sh && shGo(id + '#'), 0); }
 function shTabMenu(a){
   const t = shTab(), L = sh.b.tabs, i = L.indexOf(t), mv = (d) => () => { const u = [...L]; u.splice(i, 1); u.splice(i + d, 0, t); shDo(() => u.forEach((x, k) => shTabSet(x, { o: k + 1 }))); };
-  openMenu(a, [['✎ Rename…', () => { const n = (prompt('Name of this tab:', t.n) || '').trim().slice(0, 60); if (!n || n === t.n) return; if (L.some(x => x !== t && x.n.toLowerCase() === n.toLowerCase())) { toast('Another tab already has that name.'); return; } const f = (s) => shMapRefs(s, R => { if (R.sh && R.sh.toLowerCase() === t.n.toLowerCase()) R.sh = n; return R; }); shDo(() => { shKeepTabs(); shTabSet(t, { n }); sh.C.forEach((q, k) => { if (q && typeof q.v === 'string' && q.v[0] === '=') { const v = f(q.v); if (v !== q.v) sh.C.set(k, { ...q, v }); } }); for (const u of L) if (u.pv) shTabSet(u === t ? { ...u, n } : u, { pv: { ...u.pv, src: f('=' + u.pv.src).slice(1) } }); }); }], ['⧉ Duplicate', () => shNewTab(t)], ...(i ? [['← Move left', mv(-1)]] : []), ...(i < L.length - 1 ? [['→ Move right', mv(1)]] : []), [t.ng ? '▦ Show the gridlines' : '▢ Hide the gridlines', () => shDo(() => shTabSet(t, { ng: t.ng ? null : 1 }))],
-    ...(L.length > 1 ? [null, ['🗑 Delete this tab…', () => { if (!confirm(`Delete the tab “${t.n}” and everything in it? (↶ brings it back while this page stays open.)`)) return; shDo(() => { shKeepTabs(); for (const k of [...sh.C.keys()]) if (k.startsWith(rid(t) + ':')) sh.C.delete(k); for (const c of sh.b.charts) if (c.t === rid(t)) sh.M.delete('h:' + c.id); sh.M.delete('t:' + rid(t)); }); }]] : [])], 'Tab: ' + t.n);
+  openMenu(a, [['✎ Rename…', () => { const n = (prompt('Name of this tab:', t.n) || '').trim().slice(0, 60); if (!n || n === t.n) return; if (L.some(x => x !== t && x.n.toLowerCase() === n.toLowerCase())) { toast('Another tab already has that name.'); return; } const f = (s) => shMapRefs(s, R => { if (R.sh && R.sh.toLowerCase() === t.n.toLowerCase()) R.sh = n; return R; }); shDo(() => { shKeepTabs(); shTabSet(t, { n }); sh.C.forEach((q, k) => { if (q && typeof q.v === 'string' && q.v[0] === '=') { const v = f(q.v); if (v !== q.v) sh.C.set(k, { ...q, v }); } }); for (const u of L) if (u.pv) shTabSet(u === t ? { ...u, n } : u, { pv: { ...u.pv, src: f('=' + u.pv.src).slice(1) } }); }); }], ['⧉ Duplicate', () => shNewTab(t)], ...(i ? [['← Move left', mv(-1)]] : []), ...(i < L.length - 1 ? [['→ Move right', mv(1)]] : []), [t.ng ? '▦ Show the gridlines' : '▢ Hide the gridlines', () => shDo(() => shTabSet(t, { ng: t.ng ? null : 1 })), false, 'grid'],
+    ...(L.length > 1 ? [null, ['🗑 Delete this tab…', () => { if (!confirm(`Delete the tab “${t.n}” and everything in it? (↶ brings it back while this page stays open.)`)) return; shDo(() => { shKeepTabs(); for (const k of [...sh.C.keys()]) if (k.startsWith(rid(t) + ':')) sh.C.delete(k); for (const c of sh.b.charts) if (c.t === rid(t)) sh.M.delete('h:' + c.id); sh.M.delete('t:' + rid(t)); }); }]] : [])], 'Tab: ' + t.n, 'shTabM');
 }
 
 /* --- menus and buttons --- */
 function shMenu(a){
   const g = shRg(), nr = g.r2 - g.r1 + 1, nc = g.c2 - g.c1 + 1, L = shLock(), s = (n) => n > 1 ? 's' : '', full = (nr === sh.rows), fullR = nc === sh.cols; if (L) { openMenu(a, [['📋 Copy', () => shClipDo('copy')], ...shFiles(true)], shRgTx(g)); return; }
   openMenu(a, [['✂ Cut (Ctrl+X)', () => shClipDo('cut')], ['📋 Copy (Ctrl+C)', () => shClipDo('copy')], ['📥 Paste (Ctrl+V)', () => shClipDo('paste')], ['📥 Paste the values only (no formulas)', () => shClipDo('pasteV')], ['ƒ Paste with formulas (from Google Sheets or Excel)', () => shClipDo('pasteF')], ['🖌 Paint format (copy the look of these cells)', () => shPfArm()], null,
-    ...(full ? [] : [[`⬆ Insert ${nr > 1 ? nr + ' ' : 'a '}row${s(nr)} above`, () => shRC('r', g.r1, nr)], [`⬇ Insert ${nr > 1 ? nr + ' ' : 'a '}row${s(nr)} below`, () => shRC('r', g.r2 + 1, nr)], [`✕ Delete row${s(nr)} ${g.r1 + 1}${nr > 1 ? '–' + (g.r2 + 1) : ''}`, () => shRC('r', g.r1, -nr)]]), ...(fullR ? [] : [[`⬅ Insert ${nc > 1 ? nc + ' ' : 'a '}column${s(nc)} to the left`, () => shRC('c', g.c1, nc)], [`➡ Insert ${nc > 1 ? nc + ' ' : 'a '}column${s(nc)} to the right`, () => shRC('c', g.c2 + 1, nc)], [`✕ Delete column${s(nc)} ${shCol(g.c1)}${nc > 1 ? '–' + shCol(g.c2) : ''}`, () => shRC('c', g.c1, -nc)]]), null,
+    ...(full ? [] : [[`⬆ Insert ${nr > 1 ? nr + ' ' : 'a '}row${s(nr)} above`, () => shRC('r', g.r1, nr), false, 'insRowA'], [`⬇ Insert ${nr > 1 ? nr + ' ' : 'a '}row${s(nr)} below`, () => shRC('r', g.r2 + 1, nr), false, 'insRowB'], [`✕ Delete row${s(nr)} ${g.r1 + 1}${nr > 1 ? '–' + (g.r2 + 1) : ''}`, () => shRC('r', g.r1, -nr), false, 'delRow']]), ...(fullR ? [] : [[`⬅ Insert ${nc > 1 ? nc + ' ' : 'a '}column${s(nc)} to the left`, () => shRC('c', g.c1, nc), false, 'insColL'], [`➡ Insert ${nc > 1 ? nc + ' ' : 'a '}column${s(nc)} to the right`, () => shRC('c', g.c2 + 1, nc), false, 'insColR'], [`✕ Delete column${s(nc)} ${shCol(g.c1)}${nc > 1 ? '–' + shCol(g.c2) : ''}`, () => shRC('c', g.c1, -nc), false, 'delCol']]), null,
     ...(full && !fullR ? [['▲ Sort A → Z, 1 → 9', () => shSortCol(g.c1, 1)], ['▼ Sort Z → A, 9 → 1', () => shSortCol(g.c1, -1)], ['↵ Wrap', () => shWrapCol(shColsPk(g.c1), 1), (shTab().wr || {})[g.c1] === 1], ['⇥ Clip (one line, cut off)', () => shWrapCol(shColsPk(g.c1), 2), (shTab().wr || {})[g.c1] === 2], ['Automatic: runs on over empty cells', () => shWrapCol(shColsPk(g.c1), 0), !(shTab().wr || {})[g.c1]], null] : []),
-    ...((nr > 1 || nc > 1) && !full && !fullR ? [['⧉ Merge all', () => shMerge('all')]] : []), ...(shMgOf(sh.sel.r, sh.sel.c) || shMgs(shTab()).L.some(q => shHitsG(q, g)) ? [['⧉ Unmerge', () => shMerge('un')]] : []), ['🎨 Conditional formatting…', () => shCfDlg()], ['☑ Data validation… (lists, checkboxes)', () => shDvDlg()], [shTab().fl ? '▽ Filter…' : '▽ Filter this table', () => shFltBtn(a)], null,
-    ...(nr > 1 ? [['⤓ Fill down (copy the top row, or go on with its series)', () => shFillSel('r')]] : []), ...(nc > 1 ? [['→ Fill right', () => shFillSel('c')]] : []), ['⌫ Clear the contents (Del)', () => shClear()], ['⌫ Clear the format', () => shClear('f')], ['⇅ Sort…', () => shSortDlg()], null, ['↔ Column width…', () => shSizeDlg('c')], ['↕ Row height…', () => shSizeDlg('r')], ['＋ Add 100 rows at the bottom', () => shDo(() => shTabSet(shTab(), { rows: Math.min(SH_MR, sh.rows + 100) }))], ['＋ Add 10 columns at the right', () => shDo(() => shTabSet(shTab(), { cols: Math.min(SH_MC, sh.cols + 10) }))], null, ...shFiles(false)], shRgTx(g));
+    ...((nr > 1 || nc > 1) && !full && !fullR ? [['⧉ Merge all', () => shMerge('all')]] : []), ...(shMgOf(sh.sel.r, sh.sel.c) || shMgs(shTab()).L.some(q => shHitsG(q, g)) ? [['⧉ Unmerge', () => shMerge('un')]] : []), ['🎨 Conditional formatting…', () => shCfDlg()], ['☑ Data validation… (lists, checkboxes)', () => shDvDlg()], [shTab().fl ? '▽ Filter…' : '▽ Filter this table', () => shFltBtn(a), false, 'filter'], null,
+    ...(nr > 1 ? [['⤓ Fill down (copy the top row, or go on with its series)', () => shFillSel('r')]] : []), ...(nc > 1 ? [['→ Fill right', () => shFillSel('c')]] : []), ['⌫ Clear the contents (Del)', () => shClear()], ['⌫ Clear the format', () => shClear('f')], ['⇅ Sort… (two levels, empty cells first or last)', () => shSortDlg()], ...(() => { const T = shTable(shWhole(shRg0())), r = T.g.r1; return T.g.r2 > r ? [[`Row ${r + 1} holds headings (stays on top)`, () => shHdSet(r, T.hd !== true), T.hd === true, 'hdRow']] : []; })(), null, ['↔ Column width…', () => shSizeDlg('c')], ['↕ Row height…', () => shSizeDlg('r')], ['＋ Add 100 rows at the bottom', () => shDo(() => shTabSet(shTab(), { rows: Math.min(SH_MR, sh.rows + 100) }))], ['＋ Add 10 columns at the right', () => shDo(() => shTabSet(shTab(), { cols: Math.min(SH_MC, sh.cols + 10) }))], null, ...shFiles(false), null, ['⚙ Configure the toolbar…', () => barConfig('sheet')]], shRgTx(g), 'shMenu');
 }
 const shFiles = (lock) => [...(lock ? [] : [['📂 Open an Excel or CSV file… (added as new tabs)', () => shPickFile()]]), ['⤓ Save as an Excel file (.xlsx)', () => shSaveXlsx()], ['⤓ Save this tab as CSV', () => shSaveCsv()]];
 function shFillSel(ax){ const g = shRg(); let n = 1; const E = (i) => { for (let j = ax === 'r' ? g.c1 : g.r1; j <= (ax === 'r' ? g.c2 : g.r2); j++) { const q = ax === 'r' ? shOf(i, j) : shOf(j, i); if (q && q.v != null) return true; } return false; }; const a = ax === 'r' ? g.r1 : g.c1, b = ax === 'r' ? g.r2 : g.c2; while (a + n <= b && E(a + n)) n++; if (a + n > b) n = 1; shFill(ax === 'r' ? { ...g, r2: a + n - 1 } : { ...g, c2: a + n - 1 }, g); }
@@ -13717,13 +13873,13 @@ function shAct(k, a){
   const f = (shOf(sh.sel.r, sh.sel.c) || {}).f || {}, tg1 = (x) => shFmtSel({ [x]: f[x] ? null : 1 }); if (k === 'ok') return shEditEnd(true, isTouch ? 0 : 1); if (k === 'no') return shEditEnd(false); if (k === 'fx') return shFnMenu(a); if (sh.ed) shEditEnd(true); const g = shRg();
   switch (k) {
     case 'undo': sh.um.undo(); noteChange(1); shBar(); break; case 'redo': sh.um.redo(); noteChange(1); shBar(); break; case 'b': case 'i': case 'u': case 's': tg1(k); break; case 'w': shFmtSel({ w: shWrp(shTab(), f, sh.sel.c) === 1 ? ((shTab().wr || {})[sh.sel.c] === 1 ? 0 : null) : 1 }); break;
-    case 'ff': fontFieldCb = (n) => { if (!sh) return; shFtLoad(n); shFmtSel({ ff: n || null }); }; fontFieldCur = f.ff || ''; openFontPop(a, 'field'); break; case 'va': openMenu(a, [['⤒ Top', 't'], ['⇳ Middle', 'm'], ['⤓ Bottom', 'b'], ['⇕ Automatic (middle; wrapped text: top)', null]].map(([l, v]) => [l, () => shFmtSel({ va: v }), (f.va || null) === v]), 'Vert. Align'); break;
-    case 'mg': { const M = shMgOf(sh.sel.r, sh.sel.c); openMenu(a, [['⧉ Merge all', () => shMerge('all')], ['⧉ Merge all and center', () => shMerge('allc')], ['⇔ Merge horizontally = Merge across (each row by itself)', () => shMerge('h')], ['⇳ Merge vertically (each column by itself)', () => shMerge('v')], null, ['✕ Unmerge', () => shMerge('un'), !!M]], 'Merge cells'); break; }
-    case 'flt': shFltBtn(a); break; case 'rul': openMenu(a, [['🎨 Conditional formatting… (colors that follow the values)', () => shCfDlg(), !!shTab().cf], ['☑ Data validation… (lists, checkboxes, limits)', () => shDvDlg(), !!shDvAt(shTab(), sh.sel.r, sh.sel.c)]], 'Rules'); break; case 'bd': shBdPick(a); break; case 'pf': shPfArm(); break;
-    case 'c': colorPick(a, f.c || '', (c) => { shFmtSel({ c: c || null }); }, 'A · Text color', 'fg'); break; case 'bg': colorPick(a, f.bg || '', (c) => { shFmtSel({ bg: c || null }); }, '▧ · Cell color', 'bg'); break; case 'al': openMenu(a, [['⇤ Left', 'left'], ['↔ Center', 'center'], ['⇥ Right', 'right'], ['☰ Automatic (text left, numbers right)', null]].map(([l, v]) => [l, () => shFmtSel({ al: v }), (f.al || null) === v]), 'Horiz. Align'); break;
+    case 'ff': fontFieldCb = (n) => { if (!sh) return; shFtLoad(n); shFmtSel({ ff: n || null }); }; fontFieldCur = f.ff || ''; openFontPop(a, 'field'); break; case 'ts': openMenu(a, [{ chips: SH_FZ.map(n => [String(n), () => shFmtSel({ fz: n === SH_PT ? null : n }), (f.fz || SH_PT) === n]) }, null, ['＋ One step bigger', () => shFmtSel({ fz: ((n) => n === SH_PT ? null : n)(SH_FZ.find(n => n > (f.fz || SH_PT)) || 72) })], ['− One step smaller', () => shFmtSel({ fz: ((n) => n === SH_PT ? null : n)([...SH_FZ].reverse().find(n => n < (f.fz || SH_PT)) || 8) })], ['✎ Any size…', () => { const n = Math.round(parseFloat(prompt('Text size (5 to 200):', f.fz || SH_PT)) * 2) / 2; if (n >= 5 && n <= 200) shFmtSel({ fz: n === SH_PT ? null : n }); }], [`⟲ Standard (${SH_PT})`, () => shFmtSel({ fz: null }), !f.fz]], 'Text size of the picked cells'); break; case 'va': openMenu(a, [['⤒ Top', 't'], ['⇳ Middle', 'm'], ['⤓ Bottom', 'b'], ['⇕ Automatic (middle; wrapped text: top)', null]].map(([l, v]) => [l, () => shFmtSel({ va: v }), (f.va || null) === v]), 'Vert. Align', 'shVa'); break;
+    case 'mg': { const M = shMgOf(sh.sel.r, sh.sel.c); openMenu(a, [['⧉ Merge all', () => shMerge('all')], ['⧉ Merge all and center', () => shMerge('allc')], ['⇔ Merge horizontally = Merge across (each row by itself)', () => shMerge('h')], ['⇳ Merge vertically (each column by itself)', () => shMerge('v')], null, ['✕ Unmerge', () => shMerge('un'), !!M]], 'Merge cells', 'shMg'); break; }
+    case 'flt': shFltBtn(a); break; case 'rul': openMenu(a, [['🎨 Conditional formatting… (colors that follow the values)', () => shCfDlg(), !!shTab().cf], ['☑ Data validation… (lists, checkboxes, limits)', () => shDvDlg(), !!shDvAt(shTab(), sh.sel.r, sh.sel.c)]], 'Rules', 'shRul'); break; case 'bd': shBdPick(a); break; case 'pf': shPfArm(); break;
+    case 'c': colorPick(a, f.c || '', (c) => { shFmtSel({ c: c || null }); }, 'A · Text color', 'fg'); break; case 'bg': colorPick(a, f.bg || '', (c) => { shFmtSel({ bg: c || null }); }, '▧ · Cell color', 'bg'); break; case 'al': openMenu(a, [['⇤ Left', 'left'], ['↔ Center', 'center'], ['⇥ Right', 'right'], ['☰ Automatic (text left, numbers right)', null]].map(([l, v]) => [l, () => shFmtSel({ al: v }), (f.al || null) === v]), 'Horiz. Align', 'shAl'); break;
     case 'd-': case 'd+': { const v = shAt(sh.b, sh.tab, sh.sel.r, sh.sel.c).v, cur = f.d ?? (f.n === 'cur' || f.n === 'num' ? 2 : f.n === 'pct' ? 0 : (/\.(\d+)$/.exec(shFmt(v, f)) || ['', ''])[1].length); shFmtSel({ d: Math.max(0, Math.min(10, cur + (k === 'd+' ? 1 : -1))) }); break; }
-    case 'nf': { const n = (o) => () => shFmtSel({ n: null, d: null, cs: null, ...o }), C = (o) => f.n === o.n && (!o.cs || o.cs === f.cs); openMenu(a, [['123 Automatic', n({}), !f.n], ['1,234.50 Number', n({ n: 'num', d: 2 }), C({ n: 'num' })], ['1235 Whole number', n({ n: 'int', d: 0 }), C({ n: 'int' })], ...['$', '€', '£', '¥'].map(c => [`${c}1,234.50 Currency (${c})`, n({ n: 'cur', cs: c, d: c === '¥' ? 0 : 2 }), C({ n: 'cur', cs: c })]), ['12% Percent', n({ n: 'pct', d: 0 }), C({ n: 'pct' })], ['1.23E+3 Scientific', n({ n: 'sci', d: 2 }), C({ n: 'sci' })], null, ['2026-12-31 Date', n({ n: 'date' }), C({ n: 'date' })], ['Dec 31, 2026 Date', n({ n: 'long' }), C({ n: 'long' })], ['2026-12-31 14:30 Date and time', n({ n: 'dtm' }), C({ n: 'dtm' })], ['14:30 Time', n({ n: 'time' }), C({ n: 'time' })], null, ['abc Plain text (kept exactly as typed)', n({ n: 'txt' }), C({ n: 'txt' })]], 'Number format'); break; }
-    case 'sum': openMenu(a, [['SUM', 'Add up'], ['AVERAGE', 'Average'], ['COUNT', 'Count the numbers'], ['COUNTA', 'Count the filled cells'], ['MIN', 'Smallest'], ['MAX', 'Largest']].map(([n, l]) => [`${l} (${n})`, () => shQuick(n)]).concat([null, ['ƒ All functions…', () => setTimeout(() => shFnMenu($('#shTb [data-sa="sum"]') || a), 0)]])); break; case 'sort': shSortDlg(); break; case 'ch': shChartDlg(); break; case 'pv': shPivotDlg(); break; case 'pvE': shPivotDlg(shTab()); break; case 'find': shFindDlg(); break; case 'more': shMenu(a); break; case 'tab': shNewTab(); break;
+    case 'nf': { const n = (o) => () => shFmtSel({ n: null, d: null, cs: null, ...o }), C = (o) => f.n === o.n && (!o.cs || o.cs === f.cs); openMenu(a, [['123 Automatic', n({}), !f.n], ['1,234.50 Number', n({ n: 'num', d: 2 }), C({ n: 'num' })], ['1235 Whole number', n({ n: 'int', d: 0 }), C({ n: 'int' })], ...['$', '€', '£', '¥'].map(c => [`${c}1,234.50 Currency (${c})`, n({ n: 'cur', cs: c, d: c === '¥' ? 0 : 2 }), C({ n: 'cur', cs: c })]), ['12% Percent', n({ n: 'pct', d: 0 }), C({ n: 'pct' })], ['1.23E+3 Scientific', n({ n: 'sci', d: 2 }), C({ n: 'sci' })], null, ['2026-12-31 Date', n({ n: 'date' }), C({ n: 'date' })], ['Dec 31, 2026 Date', n({ n: 'long' }), C({ n: 'long' })], ['2026-12-31 14:30 Date and time', n({ n: 'dtm' }), C({ n: 'dtm' })], ['14:30 Time', n({ n: 'time' }), C({ n: 'time' })], null, ['abc Plain text (kept exactly as typed)', n({ n: 'txt' }), C({ n: 'txt' })]].map(x => x && (x[3] = x[0].replace(/^\S+ (?=[A-Z])/, ''), x)), 'Number format', 'shNf'); break; }
+    case 'sum': openMenu(a, [['SUM', 'Add up'], ['AVERAGE', 'Average'], ['COUNT', 'Count the numbers'], ['COUNTA', 'Count the filled cells'], ['MIN', 'Smallest'], ['MAX', 'Largest']].map(([n, l]) => [`${l} (${n})`, () => shQuick(n)]).concat([null, ['ƒ All functions…', () => setTimeout(() => shFnMenu($('#shTb [data-sa="sum"]') || a), 0)]]), 'Add up, average, count', 'shSum'); break; case 'sort': shSortDlg(); break; case 'ch': shChartDlg(); break; case 'pv': shPivotDlg(); break; case 'pvE': shPivotDlg(shTab()); break; case 'find': shFindDlg(); break; case 'more': shMenu(a); break; case 'tab': shNewTab(); break;
     case 'fz': shFzMenu(a); break;
     case 'full': document.body.classList.toggle('shFull'); shBar(); setTimeout(() => { if (sh) { shSize(); shDraw(); } }, 30); break;
   }
@@ -13787,7 +13943,7 @@ const nfOut = (f) => { const d = (n) => n ? '.' + '0'.repeat(n) : ''; switch (f.
 async function shFileTabs(file){   /* a file → [{ n, cw, fr, fc, cells: Map("r,c" → {v, f}) }] */
   const nm = file.name.replace(/\.\w+$/, '').slice(0, 60) || 'Sheet'; if (/\.xls$/i.test(file.name)) throw new Error('This is an old .xls file. Open it in Excel and save it as .xlsx first.'); if (!/\.xls[xm]$/i.test(file.name)) { const tx = await file.text(), first = tx.split(/\r?\n/)[0] || '', rows = /\.tsv$/i.test(file.name) || (first.split('\t').length > first.split(',').length) ? shTSV(tx.replace(/\r\n?/g, '\n').replace(/\n$/, '')) : first.split(';').length > first.split(',').length ? parseCSV(tx, ';', true).map(r => r.map(x => /^\s*-?\d{1,3}(\.?\d{3})*,\d+\s*$/.test(x) ? x.replace(/\./g, '').replace(',', '.') : x)) : parseCSV(tx, ',', true), cells   /* European files: ; between cells, 1,5 = 1.5 */ = new Map(); rows.slice(0, SH_MR).forEach((r, i) => r.slice(0, SH_MC).forEach((s, j) => { const p = shParse(s); if (p.v != null) cells.set(i + ',' + j, { v: typeof p.v === 'string' && p.v[0] === '=' ? "'" + p.v : p.v, ...(p.f ? { f: p.f } : {}) }); })); return [{ n: nm, cells }]; }
   const X = await excelLib(), wb = new X.Workbook(); await wb.xlsx.load(await file.arrayBuffer()); const out = [], hex = (c) => c && typeof c.argb === 'string' && /^[0-9a-f]{8}$/i.test(c.argb) ? '#' + c.argb.slice(2).toLowerCase() : null; wb.eachSheet(ws => { if (ws.state === 'veryHidden') return; const t = { n: ws.name, cw: {}, cells: new Map() }, V = (ws.views || [])[0]; if (V && V.state === 'frozen') { t.fr = V.ySplit || 0; t.fc = V.xSplit || 0; } (ws.columns || []).forEach((c, i) => { if (c && c.width && i < SH_MC) t.cw[i] = Math.max(24, Math.min(600, Math.round(c.width * 7 + 5))); });
-    let nE = 0; (ws._rows || []).forEach((row) => { if (!row || row.number > SH_MR) return; const rn = row.number; (row._cells || []).forEach((c) => { if (!c) return; const cn = c.col; if (cn > SH_MC || (c.isMerged && c.master !== c)) return; let v = c.value, f = {}; if (c.formula) v = '=' + String(c.formula).replace(/_xlfn\.|_xlws\./g, ''); else if (v instanceof Date) v = v.getTime() / 864e5 + 25569; else if (v && typeof v === 'object') v = v.richText ? v.richText.map(q => q.text).join('') : v.text != null ? (typeof v.text === 'object' ? (v.text.richText || []).map(q => q.text).join('') : v.text) : v.error ? '=' + v.error : v.result ?? null; if (typeof v === 'string' && v && !c.formula && !(v[0] === '=' && v[1] === '#') && typeof shParse(v).v !== 'string' || (typeof v === 'string' && !c.formula && /^=(?!#)/.test(v))) v = "'" + v; const n = nfIn(c.numFmt); if (n) Object.assign(f, n); else if (c.value instanceof Date) f.n = 'date'; const F = c.font || {}; if (F.bold) f.b = 1; if (F.italic) f.i = 1; if (F.underline) f.u = 1; if (F.strike) f.s = 1; const col = hex(F.color), bg = c.fill && c.fill.type === 'pattern' && c.fill.pattern === 'solid' ? hex(c.fill.fgColor) : null; if (bg && bg !== '#ffffff') f.bg = bg; if (col && col !== '#000000') f.c = col; const A = c.alignment || {}; if (['left', 'center', 'right'].includes(A.horizontal)) f.al = A.horizontal; if (A.wrapText) f.w = 1; if (['top', 'middle', 'bottom'].includes(A.vertical) && !(f.w && A.vertical === 'top')) f.va = A.vertical[0]; if (F.name && !/^(calibri|aptos|arial$|segoe ui$|helvetica neue$)/i.test(F.name)) f.ff = String(F.name).slice(0, 60); const BD = c.border || {}; [['top', 'bt'], ['right', 'br'], ['bottom', 'bb'], ['left', 'bl']].forEach(([n, k]) => { const e = BD[n]; if (!e || !e.style) return; const s = e.style, bc = hex(e.color); f[k] = (s === 'double' ? '1u' : /dotted/i.test(s) ? '1o' : (/^medium/.test(s) ? '2' : s === 'thick' ? '3' : '1') + (/dash/i.test(s) ? 'd' : 's')) + (bc && bc !== '#000000' ? bc : ''); }); if (f.n === 'txt' && typeof v === 'string' && v[0] === "'") f.n = 'txt'; if (v == null && !((f.bg || shHasB(f)) && nE++ < 40000)) return;   /* W11a — an empty cell counts when its border or color shows */ if (v != null || Object.keys(f).length) t.cells.set((rn - 1) + ',' + (cn - 1), { v: v ?? null, ...(Object.keys(f).length ? { f } : {}) }); }); }); try { shXlIn(ws, t, hex); } catch (e) { console.warn('rules of the sheet', e); } out.push(t); }); if (!out.length) throw new Error('No sheets were found in that file.'); return out;
+    let nE = 0; (ws._rows || []).forEach((row) => { if (!row || row.number > SH_MR) return; const rn = row.number; (row._cells || []).forEach((c) => { if (!c) return; const cn = c.col; if (cn > SH_MC || (c.isMerged && c.master !== c)) return; let v = c.value, f = {}; if (c.formula) v = '=' + String(c.formula).replace(/_xlfn\.|_xlws\./g, ''); else if (v instanceof Date) v = v.getTime() / 864e5 + 25569; else if (v && typeof v === 'object') v = v.richText ? v.richText.map(q => q.text).join('') : v.text != null ? (typeof v.text === 'object' ? (v.text.richText || []).map(q => q.text).join('') : v.text) : v.error ? '=' + v.error : v.result ?? null; if (typeof v === 'string' && v && !c.formula && !(v[0] === '=' && v[1] === '#') && typeof shParse(v).v !== 'string' || (typeof v === 'string' && !c.formula && /^=(?!#)/.test(v))) v = "'" + v; const n = nfIn(c.numFmt); if (n) Object.assign(f, n); else if (c.value instanceof Date) f.n = 'date'; const F = c.font || {}; if (F.bold) f.b = 1; if (F.italic) f.i = 1; if (F.underline) f.u = 1; if (F.strike) f.s = 1; const col = hex(F.color), bg = c.fill && c.fill.type === 'pattern' && c.fill.pattern === 'solid' ? hex(c.fill.fgColor) : null; if (bg && bg !== '#ffffff') f.bg = bg; if (col && col !== '#000000') f.c = col; const A = c.alignment || {}; if (['left', 'center', 'right'].includes(A.horizontal)) f.al = A.horizontal; if (A.wrapText) f.w = 1; if (['top', 'middle', 'bottom'].includes(A.vertical) && !(f.w && A.vertical === 'top')) f.va = A.vertical[0]; if (F.name && !/^(calibri|aptos|arial$|segoe ui$|helvetica neue$)/i.test(F.name)) f.ff = String(F.name).slice(0, 60); if (F.size && +F.size !== SH_PT && +F.size >= 5 && +F.size <= 200) f.fz = +F.size; const BD = c.border || {}; [['top', 'bt'], ['right', 'br'], ['bottom', 'bb'], ['left', 'bl']].forEach(([n, k]) => { const e = BD[n]; if (!e || !e.style) return; const s = e.style, bc = hex(e.color); f[k] = (s === 'double' ? '1u' : /dotted/i.test(s) ? '1o' : (/^medium/.test(s) ? '2' : s === 'thick' ? '3' : '1') + (/dash/i.test(s) ? 'd' : 's')) + (bc && bc !== '#000000' ? bc : ''); }); if (f.n === 'txt' && typeof v === 'string' && v[0] === "'") f.n = 'txt'; if (v == null && !((f.bg || shHasB(f)) && nE++ < 40000)) return;   /* W11a — an empty cell counts when its border or color shows */ if (v != null || Object.keys(f).length) t.cells.set((rn - 1) + ',' + (cn - 1), { v: v ?? null, ...(Object.keys(f).length ? { f } : {}) }); }); }); try { shXlIn(ws, t, hex); } catch (e) { console.warn('rules of the sheet', e); } out.push(t); }); if (!out.length) throw new Error('No sheets were found in that file.'); return out;
 }
 /* W11b — merged cells, filter, color rules and data validation from an Excel sheet */
 const SH_XOP = { greaterThan: 'gt', greaterThanOrEqual: 'ge', lessThan: 'lt', lessThanOrEqual: 'le', equal: 'eq', notEqual: 'ne', between: 'bt', notBetween: 'nb' };
@@ -13817,7 +13973,7 @@ async function shXlsx(b){
   const fX = (s) => { try { const T = shLex(s.slice(1)); if (T.some(k => k.t === 'name' && SH_NOX.includes(k.v))) return null; return T.map(k => k.t === 'name' && SH_XN.includes(k.v) ? '_xlfn.' + k.v : k.t === 'ref' ? shRefTx({ ...k.v, sh: k.v.sh ? nm.get(k.v.sh.toLowerCase()) || k.v.sh : null, b: k.v.b && k.v.a[3] != null && k.v.b[3] == null ? [k.v.b[0], k.v.b[1], true, 1048575] : k.v.b }) : s.slice(1 + k.i, 1 + k.i + k.n)).join(''); } catch { return null; } };
   for (const t of b.tabs) { const ws = wb.addWorksheet(nm.get(t.n.toLowerCase()), { views: t.fr || t.fc ? [{ state: 'frozen', xSplit: t.fc || 0, ySplit: t.fr || 0 }] : [] }), E = shExtF(b, t); for (const [c, w] of Object.entries(t.cw || {})) ws.getColumn(+c + 1).width = Math.max(2, (w - 5) / 7); for (const [r, h] of Object.entries(t.rh || {})) ws.getRow(+r + 1).height = h * .75;
     for (let r = 0; r <= E[0]; r++) for (let c = 0; c <= E[1]; c++) { const q = shAt(b, t.id, r, c), o = b.cells.get(t.id).get(r * SH_K + c), f = q.f || {}; if (q.v == null && !Object.keys(f).length) continue; const x = ws.getCell(r + 1, c + 1), v = q.v instanceof ShErr ? { error: ['#REF!', '#N/A', '#VALUE!', '#DIV/0!', '#NAME?', '#NUM!'].includes(q.v.e) ? q.v.e : '#VALUE!' } : q.v; let fm = null; if (o && typeof o.v === 'string' && o.v[0] === '=' && !b.spr.has(t.id + (r * SH_K + c)) && !(q.v instanceof ShErr)) fm = fX(o.v);
-      x.value = fm ? { formula: fm, result: v } : v; const z = nfOut(f); if (z) x.numFmt = z; if (f.b || f.i || f.u || f.s || f.c || f.ff) x.font = { ...(f.ff ? { name: f.ff, size: 11 } : {}), ...(f.b ? { bold: true } : {}), ...(f.i ? { italic: true } : {}), ...(f.u ? { underline: true } : {}), ...(f.s ? { strike: true } : {}), ...(/^#[0-9a-f]{6}$/i.test(f.c || '') ? { color: { argb: 'FF' + f.c.slice(1).toUpperCase() } } : {}) }; const bg = f.bg === 'head' ? '#e8e8e8' : f.bg; if (/^#[0-9a-f]{6}$/i.test(bg || '')) x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + bg.slice(1).toUpperCase() } }; const wm = shWrp(t, f, c); if (f.al || wm === 1 || f.va) x.alignment = { ...(f.al ? { horizontal: f.al } : {}), ...(wm === 1 ? { wrapText: true, vertical: 'top' } : {}), ...(f.va ? { vertical: { t: 'top', m: 'middle', b: 'bottom' }[f.va] } : {}) }; if (shHasB(f)) { const E = shEdges(f), B = {}; [['bt', 'top'], ['br', 'right'], ['bb', 'bottom'], ['bl', 'left']].forEach(([k, n]) => { const e = shEd1(E[k]); if (e) B[n] = { style: e.s === 'u' ? 'double' : e.s === 'o' ? 'dotted' : e.s === 'd' ? (e.w > 1 ? 'mediumDashed' : 'dashed') : ['thin', 'medium', 'thick'][Math.min(3, e.w) - 1], ...(e.c ? { color: { argb: 'FF' + e.c.slice(1).toUpperCase() } } : {}) }; }); x.border = B; } } shXlOut(ws, b, t, fX); }
+      x.value = fm ? { formula: fm, result: v } : v; const z = nfOut(f); if (z) x.numFmt = z; if (f.b || f.i || f.u || f.s || f.c || f.ff || f.fz) x.font = { ...(f.ff || f.fz ? { name: f.ff || 'Calibri', size: f.fz || SH_PT } : {}), ...(f.b ? { bold: true } : {}), ...(f.i ? { italic: true } : {}), ...(f.u ? { underline: true } : {}), ...(f.s ? { strike: true } : {}), ...(/^#[0-9a-f]{6}$/i.test(f.c || '') ? { color: { argb: 'FF' + f.c.slice(1).toUpperCase() } } : {}) }; const bg = f.bg === 'head' ? '#e8e8e8' : f.bg; if (/^#[0-9a-f]{6}$/i.test(bg || '')) x.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + bg.slice(1).toUpperCase() } }; const wm = shWrp(t, f, c); if (f.al || wm === 1 || f.va) x.alignment = { ...(f.al ? { horizontal: f.al } : {}), ...(wm === 1 ? { wrapText: true, vertical: 'top' } : {}), ...(f.va ? { vertical: { t: 'top', m: 'middle', b: 'bottom' }[f.va] } : {}) }; if (shHasB(f)) { const E = shEdges(f), B = {}; [['bt', 'top'], ['br', 'right'], ['bb', 'bottom'], ['bl', 'left']].forEach(([k, n]) => { const e = shEd1(E[k]); if (e) B[n] = { style: e.s === 'u' ? 'double' : e.s === 'o' ? 'dotted' : e.s === 'd' ? (e.w > 1 ? 'mediumDashed' : 'dashed') : ['thin', 'medium', 'thick'][Math.min(3, e.w) - 1], ...(e.c ? { color: { argb: 'FF' + e.c.slice(1).toUpperCase() } } : {}) }; }); x.border = B; } } shXlOut(ws, b, t, fX); }
   return new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 }
 async function shSaveBook(pid){ toast('Making the Excel file…', 1500); download(safeName(titleOf(pages.get(pid)) + '.xlsx'), await shXlsx(await shBook(pid)), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); toast('⤓ Saved as an Excel file (Downloads).'); }   /* W11a — from the bar of a spreadsheet in a page */
@@ -13966,21 +14122,23 @@ function tbBuild(){
   let prevSep = true;
   C.items.forEach(k => { if (k === '|') { if (prevSep) return; const s = document.createElement('span'); s.className = 'sep'; tb.appendChild(s); prevSep = true; return; } const s = tb._cl[k]; if (!s) return; s.classList.toggle('fold', !!C.fold[k]); s.style.display = C.off[k] ? 'none' : ''; tb.appendChild(s); if (!C.off[k]) prevSep = false; });
   left.forEach(x => tb.appendChild(x)); tb.appendChild(tb._more);
-  tb.classList.toggle('tbWrap', C.wrap === 'wrap'); tb.classList.toggle('tbClip', C.wrap === 'clip');
+  tb.dataset.bar = 'main'; tb.classList.toggle('tbWrap', C.wrap === 'wrap'); tb.classList.toggle('tbClip', C.wrap === 'clip');
 }
 function tbFoldClose(){ document.querySelectorAll('#toolbar .tbC.open').forEach(s => s.classList.remove('open')); }
 function tbMoreMenu(anchor){
   const C = tbCfg(), set = (w) => { settings.tb = { ...C, wrap: w }; saveSettings(); tbBuild(); };
   richMenu(anchor, [
-    { t: 'Configure this menu… (clusters, order, folded ▾, live preview)', ic: '⚙', fn: tbConfigDialog },
+    { t: 'Configure the toolbar… (clusters, order, folded ▾, separators, live preview)', ic: '⚙', k: 'barCfg', fn: tbConfigDialog },
+    { t: 'Configure the small toolbar over picked text…', ic: '⚙', k: 'barCfgB', fn: () => barConfig('bubble') },
+    { t: 'Other toolbars…', ic: '⚙', k: 'barCfgO', sub: () => Object.keys(BAR_N).filter(k => k !== 'bubble').map(k => ({ t: BAR_N[k] + (document.querySelector(`[data-bar="${k}"]`) ? '' : ' (not on this page)'), ic: '⚙', k: 'bar_' + k, fn: () => barConfig(k) })) },
     null,
     { t: 'AUTO: wrap on DT, one line on MB' + (C.wrap === 'auto' ? ' ✓' : ''), ic: '◐', fn: () => set('auto') },
     { t: '↵ Wrap onto more lines' + (C.wrap === 'wrap' ? ' ✓' : ''), ic: '↵', fn: () => set('wrap') },
     { t: '⇥ One line (scroll sideways)' + (C.wrap === 'clip' ? ' ✓' : ''), ic: '⇥', fn: () => set('clip') }
-  ], { title: 'Toolbar' });
+  ], { title: 'Toolbar', cfg: 'tbMore', cfgTitle: 'Toolbar ⋯ menu' });
 }
 function tbConfigDialog(){
-  const C0 = tbCfg(); let items = [...C0.items], fold = { ...C0.fold }, off = { ...C0.off }, wrap = C0.wrap;
+  const SP = sepDef(), C0 = tbCfg(); let items = [...C0.items], fold = { ...C0.fold }, off = { ...C0.off }, wrap = C0.wrap;
   const tb = $('#toolbar'), cl = (k) => TB_CL.find(x => x[0] === k) || [k, k, k, []];
   const prev = () => {
     let h = '', ps = true;
@@ -13989,20 +14147,21 @@ function tbConfigDialog(){
       const inr = tb._cl && tb._cl[k] && tb._cl[k].querySelector('.tbCIn'); if (!inr) return;
       [...inr.children].forEach(el => { if (el.id === 'tableTools') return; const c = el.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); c.disabled = false; h += c.outerHTML; }); });
     $('#tbPrev').innerHTML = h + '<button tabindex="-1">⋯</button>';
-    $('#tbPrev').classList.toggle('tbClip', wrap === 'clip');
+    $('#tbPrev').classList.toggle('tbClip', wrap === 'clip'); sepApply(SP, $('#modalBox'));
     const allOn = TB_CL.every(([k]) => !off[k]); const b = $('#tbShowAll'); b.textContent = allOn ? '☐ Hide all' : '☑ Show all'; b.classList.toggle('on', allOn);
   };
-  const list = () => items.map((k, i) => k === '|' ? `<div class="dr" data-i="${i}"><span class="hd" title="Drag to move">⠿</span><span class="muted" style="flex:1;text-align:center">──── separator ────</span><button data-delsep="${i}" title="Remove this separator">🗑</button></div>`
+  const list = () => items.map((k, i) => k === '|' ? `<div class="dr mcSep" data-i="${i}"><span class="hd" title="Drag to move">⠿</span><span class="mcLine"></span><span class="small muted">separator</span><button data-delsep="${i}" title="Remove this separator">🗑</button></div>`
     : `<div class="dr${off[k] ? ' off' : ''}" data-i="${i}"><span class="hd" title="Drag to move">⠿</span><label style="flex:1;display:flex;gap:8px;align-items:center;min-width:0"><input type="checkbox" data-on="${k}" ${off[k] ? '' : 'checked'}> <span>${esc(cl(k)[1])}</span></label>${k === 'nav' ? '<span class="small muted" title="Back and Forward are always two buttons on the bar">Always in full</span>' : `<select data-fold="${k}" title="Full: every button shows · Folded: one ▾ button opens them"><option value="">Full</option><option value="1" ${fold[k] ? 'selected' : ''}>Folded ▾</option></select>`}</div>`).join('');
   const draw = () => { $('#tbList').innerHTML = list(); prev(); };
-  modal(`<h3>⚙ Configure this menu · Toolbar</h3>
+  modal(`<h3>⚙ Configure the toolbar</h3>
     <p class="small muted" style="margin:0 0 6px">Tick to show · drag ⠿ to change the order · <b>Folded ▾</b> puts a cluster's buttons behind one ▾ button. The preview changes as you go; the toolbar changes only when you Save.</p>
     <div class="small muted">Live preview</div><div id="tbPrev" class="tbPrev"></div>
     <div class="fr"><label>Toolbar lines</label><select id="tbWrapSel"><option value="auto" ${wrap === 'auto' ? 'selected' : ''}>AUTO: wrap on DT, one line on MB (default)</option><option value="wrap" ${wrap === 'wrap' ? 'selected' : ''}>↵ Wrap onto more lines</option><option value="clip" ${wrap === 'clip' ? 'selected' : ''}>⇥ One line (scroll sideways)</option></select></div>
     <div class="fr"><button id="tbShowAll"></button><button id="tbFoldAll">▾ Fold all</button><button id="tbFullAll">▭ All in full</button><button id="tbAddSep">＋ Add a separator</button></div>
+    <details class="sepBx"><summary>SEPARATORS: line, thickness, color, or a sign or emoji</summary><div id="tbSepO"></div></details>
     <div class="dragList" id="tbList"></div>
     <div class="btns"><button id="tbReset" title="The first toolbar: every cluster in full, the first order">⟲ Reset</button><span style="flex:1"></span><button id="tbCancel">Cancel</button><button id="tbOk" class="on">Save</button></div>`, true);
-  draw();
+  draw(); sepOpts($('#tbSepO'), SP, prev);
   enableDragList($('#tbList'), (from, to) => { const [m] = items.splice(from, 1); items.splice(to, 0, m); draw(); });
   $('#tbList').onchange = (e) => { const t = e.target; if (t.dataset.on) { if (t.checked) delete off[t.dataset.on]; else off[t.dataset.on] = true; t.closest('.dr').classList.toggle('off', !t.checked); } else if (t.dataset.fold) { if (t.value) fold[t.dataset.fold] = true; else delete fold[t.dataset.fold]; } prev(); };
   $('#tbList').onclick = (e) => { const b = e.target.closest('[data-delsep]'); if (b) { items.splice(+b.dataset.delsep, 1); draw(); } };
@@ -14013,9 +14172,99 @@ function tbConfigDialog(){
   $('#tbAddSep').onclick = () => { items.push('|'); draw(); };
   $('#tbReset').onclick = () => { items = [...TB_DEF]; fold = {}; off = {}; wrap = 'auto'; $('#tbWrapSel').value = 'auto'; draw(); };
   $('#tbCancel').onclick = closeModal;
-  $('#tbOk').onclick = () => { settings.tb = { items, fold, off, wrap }; saveSettings(); closeModal(); tbBuild(); toast('Toolbar saved.'); };
+  $('#tbOk').onclick = () => { settings.tb = { items, fold, off, wrap }; sepSave(SP); saveSettings(); closeModal(); tbBuild(); toast('Toolbar saved.'); };
 }
 setTimeout(tbBuild, 0);
+
+/* ================= W12 (CX-65 add. 3.1, 4.1) — every toolbar: drag a button to a new place (MB: hold it, then slide); ⚙ Configure the toolbar… shows, hides and orders its buttons;
+   separators in your own look (all toolbars). A layout is kept with the menu layouts: settings.menus['bar:…'] ================= */
+const SEP_K = [['solid', 'Solid line'], ['dashed', 'Dashed line'], ['dotted', 'Dotted line'], ['double', 'Double line'], ['•', 'Bullet'], ['-', 'Hyphen'], ['|', 'Pipe'], ['/', 'Slash'], ['⋮', 'Dots'], ['◆', 'Diamond'], ['★', 'Star'], ['➤', 'Arrow'], ['own', 'Emoji or own sign']], SEP_LN = ['solid', 'dashed', 'dotted', 'double'];
+const SEP_C = ['', '#ffffff', '#000000', '#7f7f7f', '#39d353', '#3c78d8', '#ff8c00', '#cc0000', '#f1c232', '#8e44ad'];
+const sepDef = () => ({ k: 'solid', w: 2, h: 24, f: 18, c: '', s: '🔹', ...(settings.sepSt || {}) });
+function sepApply(S = sepDef(), el = document.documentElement){
+  const line = SEP_LN.includes(S.k), c = S.c || 'var(--sep-def)', set = (k, v) => el.style.setProperty(k, v);
+  set('--sep-b', line ? `${S.k === 'double' ? Math.max(3, S.w) : S.w}px ${S.k} ${c}` : '0'); set('--sep-h', (line ? S.h : 0) + 'px'); set('--sep-t', line ? 'none' : JSON.stringify(S.k === 'own' ? S.s || '•' : S.k)); set('--sep-f', S.f + 'px'); set('--sep-c', c);
+}
+/* the choices for the look of the separators, inside a Configure the toolbar window. S changes in place; done() after each change */
+function sepOpts(host, S, done){
+  const draw = () => {
+    const line = SEP_LN.includes(S.k);
+    host.innerHTML = `<div class="small muted" style="margin-bottom:5px">The look is the same on every toolbar.</div><div class="spK">${SEP_K.map(([k, l]) => `<button data-sk="${k}" class="${S.k === k ? 'on' : ''}" title="${l}">${SEP_LN.includes(k) ? `<i style="border-left:3px ${k} currentColor"></i>` : `<b>${k === 'own' ? esc(S.s || '🔹') : k}</b>`} ${l}</button>`).join('')}</div>
+      <div class="fr">${S.k === 'own' ? `<label>Sign or emoji <input type="text" id="spS" value="${esc(S.s || '')}" maxlength="12" style="width:90px"></label>` : ''}${line ? `<label>Thickness <input type="range" data-sr="w" min="1" max="10" value="${S.w}"> <b>${S.w} px</b></label><label>Height <input type="range" data-sr="h" min="10" max="40" value="${S.h}"> <b>${S.h} px</b></label>` : `<label>Size <input type="range" data-sr="f" min="8" max="40" value="${S.f}"> <b>${S.f} px</b></label>`}</div>
+      <div class="bdC">${SEP_C.map(c => `<button data-sc="${c}" class="${S.c === c ? 'on' : ''}" title="${c || 'Automatic: white on dark, black on light'}" style="${c ? 'background:' + c : ''}">${c ? '' : 'Auto'}</button>`).join('')}<label title="Any other color" class="${S.c && !SEP_C.includes(S.c) ? 'on' : ''}">🎨<input type="color" value="${S.c || '#ffffff'}"></label><button data-s0 class="spR" title="Back to the standard look">⟲ Standard</button></div>`;
+  };
+  draw();
+  host.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.sk) S.k = b.dataset.sk; else if (b.dataset.sc != null) S.c = b.dataset.sc; else if (b.dataset.s0 != null) Object.assign(S, { k: 'solid', w: 2, h: 24, f: 18, c: '', s: '🔹' }); else return; draw(); done(); };
+  host.oninput = (e) => { const t = e.target; if (t.dataset.sr) { S[t.dataset.sr] = +t.value; t.parentElement.querySelector('b').textContent = t.value + ' px'; } else if (t.id === 'spS') S.s = [...t.value.trim()].slice(0, 6).join(''); else if (t.type === 'color') S.c = t.value.toLowerCase(); done(); };
+  host.onchange = (e) => { if (e.target.type === 'color') draw(); };
+}
+const sepSame = (S) => { const D = { k: 'solid', w: 2, h: 24, f: 18, c: '', s: '🔹' }; return Object.keys(D).every(k => S[k] === D[k]); };
+const sepSave = (S) => { if (sepSame(S)) delete settings.sepSt; else settings.sepSt = { ...S }; sepApply(); };
+/* --- a layout keeps the places of items that are not on the bar just now (another kind of sheet, a table without sub-items…) --- */
+function seqMerge(old, now){ const L = [...now], have = new Set(now); (old || []).forEach((k, i) => { if (k === '|' || have.has(k)) return; let j = i - 1; while (j >= 0 && (old[j] === '|' || !L.includes(old[j]))) j--; L.splice(j < 0 ? 0 : L.indexOf(old[j]) + 1, 0, k); }); return L; }
+const BAR_N = { sheet: 'Spreadsheet toolbar', canvas: 'Canvas toolbar', db: 'DB Table toolbar', gantt: 'Gantt toolbar', bubble: 'Small toolbar over picked text', cal: 'Calendar toolbar', board: 'Board toolbar', top: 'Top bar', side: 'Side panel buttons', page: 'Page buttons (🔗 ☆ ⋯)' };
+const BAR_FIX = new Set(['sa=more', 'act=more', 'ca=more', 'pb=menu', '#moreBtn', '#menuBtn', '#sideHide']);   /* ⋯ is always there: it holds Configure the toolbar… */
+const BAR_DO = { sheet: () => { if (sh) shBar(); }, canvas: () => { if (cv) cvBar(); }, db: () => renderAllDbs(), gantt: () => renderAllDbs(), cal: () => renderAllDbs(), board: () => renderAllDbs(), page: () => renderPageBar(), bubble: () => barFix($('#bubble'), 'bubble'), top: () => barFix($('#topbar'), 'top'), side: () => barFix($('#sideHead'), 'side') };
+const barStatic = () => { ['bubble', 'top', 'side'].forEach(k => BAR_DO[k]()); };
+const BAR_L = { '.dbQf': 'Search in: ALL FIELDS or one field', '.dbSearch': '🔍 Search box', '.dbUR': '↶ ↷ Undo and Redo', '.dbCount': 'How many records', '.cntPill': 'Records without dates', '.gtBad': '⚠ Starts too early', '.small': 'Hint text', '.grow': 'Empty space', '#crumbs': 'Page path', '#saveState': 'Saved / Saving…', '.searchBox': '🔍 Search all of Cortex', '#avatarBtn': 'You (picture or initials)', '#topUndo': '↶ Undo', '#topRedo': '↷ Redo', '#fsV': 'Views', '.ff': 'What moves along', '.pbStar': '☆ Favorite' };
+const barKey = (el) => { const a = [...el.attributes].find(x => /^data-(sa|ct|ca|act|cmd|pop|menu|pb|cal\w+|gt\w+)$/.test(x.name)); if (a) return a.name.slice(5) + (a.value ? '=' + a.value : ''); if (el.id) return '#' + el.id; return '.' + (el.classList[0] || 'x'); };
+const barLabel = (el, k) => { if (BAR_L[k]) return BAR_L[k]; if (k === '.cvNav') return [...el.children].map(x => x.textContent.trim()).join(' '); if (el.tagName === 'LABEL') return el.firstChild.textContent.trim(); const t = el.textContent.replace(/\s+/g, ' ').trim().slice(0, 18), l = (el.title || el.dataset.tipn || '').replace(/\s*\(.*$/, '').split(/[:.;]/)[0].slice(0, 60); return l && l !== t && !(t.length > 3 && l.startsWith(t.replace(/^\S+ /, ''))) ? `${t} · ${l}` : t || k; };
+const barKids = (bar) => [...bar.children].filter(x => !x.classList.contains('barOff'));
+function barItems(bar){ const L = [...bar.children].map(el => { if (el.classList.contains('sep')) return null; const k = barKey(el); return { k: 'b:' + k, t: barLabel(el, k), el }; }), seen = new Map(); L.forEach(x => { if (!x) return; const n = (seen.get(x.k) || 0) + 1; seen.set(x.k, n); if (n > 1) x.k += '~' + n; x.el._bk = x.k; }); return L; }
+function barFix(bar, id){   /* puts the buttons in your order. Hidden ones stay in the page, out of sight, so nothing that uses them breaks */
+  if (!bar) return; const stat = id === 'bubble' || id === 'top' || id === 'side', L0 = (stat && bar._all) || barItems(bar), c = (settings.menus || {})['bar:' + id]; if (stat) bar._all = L0; bar.dataset.bar = id; bar._items = L0; const mk = (x) => { if (x) return x.el; const s = document.createElement('span'); s.className = 'sep'; return s; };
+  L0.forEach(x => { if (x) x.el.classList.remove('barOff'); }); if (!c || !c.seq) { if (stat && bar._moved) { bar._moved = false; bar.replaceChildren(...L0.map(mk)); } return; }
+  const L = menuLayout('bar:' + id, L0); L0.forEach(x => { if (x && BAR_FIX.has(x.k.slice(2)) && !L.includes(x)) L.push(x); }); const no = L0.filter(x => x && !L.includes(x)); no.forEach(x => x.el.classList.add('barOff')); bar._moved = true; const now = [...L.map(mk), ...no.map(x => x.el)]; if (now.length !== bar.children.length || now.some((x, i) => x !== bar.children[i])) bar.replaceChildren(...now);
+}
+const barConfig = (id) => { const bar = document.querySelector(`[data-bar="${id}"]`); if (!bar || !bar._items) { toast('Open one first, then configure its toolbar.'); return; } menuConfigDialog('bar:' + id, BAR_N[id], bar._items); };
+function barPrev(P, seq, off, items){   /* the live preview in the window */
+  const M = new Map(items.filter(Boolean).map(x => [x.k, x])); let ps = true; P.replaceChildren(...seq.flatMap(k => { if (k === '|') { if (ps) return []; ps = true; const s = document.createElement('span'); s.className = 'sep'; return [s]; } const x = M.get(k); if (!x || off.has(k)) return []; ps = false; const c = x.el.cloneNode(true); c.removeAttribute('id'); c.classList.remove('barOff'); c.style.display = ''; c.querySelectorAll('[id]').forEach(q => q.removeAttribute('id')); [c, ...c.querySelectorAll('*')].forEach(q => { [...q.attributes].forEach(a => { if (/^data-/.test(a.name)) q.removeAttribute(a.name); }); q.tabIndex = -1; if (q.disabled) q.disabled = false; }); return [c]; }));
+}
+function barSeqSave(id, seq){ settings.menus = settings.menus || {}; const c = settings.menus['bar:' + id] || {}; settings.menus['bar:' + id] = { seq: seqMerge(c.seq, seq), off: c.off || [] }; saveSettings(); }
+/* dragging on the bar itself. DT: press and move. MB: hold for a moment, then slide */
+let barD = null, barEat = 0, barEatIn = null;
+document.addEventListener('pointerdown', (e) => {
+  if (e.button || barD || !e.target.closest) return; const bar = e.target.closest('[data-bar]'); if (!bar || e.target.closest('input,select,textarea,.tbC.open .tbCIn')) return;
+  let it = e.target; while (it && it.parentElement !== bar) { it = it.parentElement; if (it && it.classList && it.classList.contains('tbC') && it.parentElement === bar) break; } if (!it || it === bar || it.classList.contains('barOff') || it.id === 'tbMore' || it.id === 'crumbs') return;
+  const touch = e.pointerType !== 'mouse', D = barD = { bar, it, x: e.clientX, y: e.clientY, live: false, pid: e.pointerId, was: [...bar.children] };
+  const begin = () => { D.live = true; it.classList.add('barDrag'); document.body.classList.add('cxDragging'); if (touch && navigator.vibrate) try { navigator.vibrate(15); } catch {} };
+  if (touch) D.t = setTimeout(begin, 420);
+  const box = (el) => { if (!el.classList.contains('tbC')) return el.getBoundingClientRect(); const R = [...el.querySelectorAll('.tbFold,.tbCIn>*')].map(x => x.getBoundingClientRect()).filter(r => r.width); if (!R.length) return null; const t = Math.min(...R.map(r => r.top)), F = R.filter(r => Math.abs(r.top - t) < 12); return { left: Math.min(...F.map(r => r.left)), right: Math.max(...F.map(r => r.right)), top: t, bottom: Math.max(...F.map(r => r.bottom)), width: 1 }; };
+  const mv = (ev) => {
+    if (ev.pointerId !== D.pid) return; if (!D.live) { if (Math.hypot(ev.clientX - D.x, ev.clientY - D.y) < 7) return; if (touch) { end(); return; } begin(); } ev.preventDefault();
+    const b = bar.getBoundingClientRect(); if (bar.scrollWidth > bar.clientWidth + 2) { if (ev.clientX > b.right - 30) bar.scrollLeft += 9; else if (ev.clientX < b.left + 30) bar.scrollLeft -= 9; }
+    for (const o of bar.children) { if (o === it || o.classList.contains('barOff') || o.id === 'tbMore') continue; const r = box(o); if (!r || !r.width) continue; const pad = o.classList.contains('sep') ? 6 : 0; if (ev.clientX < r.left - pad || ev.clientX > r.right + pad || ev.clientY < r.top - 4 || ev.clientY > r.bottom + 4) continue; const left = ev.clientX < (r.left + r.right) / 2; if (left && o.previousElementSibling !== it) o.before(it); else if (!left && o.nextElementSibling !== it) o.after(it); break; }
+  };
+  const end = (ev) => {
+    if (ev && ev.pointerId !== D.pid) return; clearTimeout(D.t); removeEventListener('pointermove', mv, true); removeEventListener('pointerup', end, true); removeEventListener('pointercancel', end, true); barD = null; if (!D.live) return; it.classList.remove('barDrag'); document.body.classList.remove('cxDragging'); barEat = Date.now(); barEatIn = bar;
+    const now = [...bar.children]; if (now.every((x, i) => x === D.was[i])) return; const id = bar.dataset.bar;
+    if (id === 'main') { const C = tbCfg(), old = JSON.stringify(settings.tb || null), L = now.filter(x => x.id !== 'tbMore').map(x => x.classList.contains('sep') ? '|' : x.dataset.c).filter(Boolean); settings.tb = { ...C, items: L }; saveSettings(); tbBuild(); toast('Toolbar order saved.', 3000, async () => { const o = JSON.parse(old); if (o) settings.tb = o; else delete settings.tb; saveSettings(); tbBuild(); }); return; }
+    const old = JSON.stringify((settings.menus || {})['bar:' + id] || null); barSeqSave(id, barKids(bar).map(x => x.classList.contains('sep') ? '|' : x._bk || 'b:' + barKey(x))); toast(`${BAR_N[id]}: order saved.`, 3000, async () => { const o = JSON.parse(old); if (o) settings.menus['bar:' + id] = o; else delete settings.menus['bar:' + id]; saveSettings(); BAR_DO[id](); }); BAR_DO[id]();
+  };
+  addEventListener('pointermove', mv, { capture: true, passive: false }); addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true);
+}, true);
+document.addEventListener('touchmove', (e) => { if (barD && barD.live) e.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', (e) => { if (barD || Date.now() - barEat < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
+document.addEventListener('click', (e) => { if (barEatIn && Date.now() - barEat < 250 && e.target.closest && (e.target.closest('[data-bar]') === barEatIn || !barEatIn.isConnected)) { barEatIn = null; e.preventDefault(); e.stopPropagation(); } }, true);
+setTimeout(() => { sepApply(); barStatic(); }, 0);
+
+/* ================= W12 (CX-65 add. 4.2) — every pop-up window moves by its ⠿ line and resizes by its corners, like the big windows ================= */
+let pwL = []; const PW_H = [], pwVis = (el) => el.isConnected && el.getClientRects().length > 0 && el.offsetWidth > 0;
+function pwPlace(){ pwL = pwL.filter(pwVis); const el = pwL[pwL.length - 1], r = el && el.getBoundingClientRect(); PW_H.forEach(h => { if (!r) { if (h.style.display !== 'none') h.style.display = 'none'; return; } h.style.display = 'block'; h.style.zIndex = (+getComputedStyle(el).zIndex || 90) + 1; const c = h.dataset.c, z = h.offsetWidth || 16; h.style.left = Math.max(-z / 3, Math.min(innerWidth - z * .7, (c[1] === 'w' ? r.left : r.right) - z / 2)) + 'px'; h.style.top = Math.max(-z / 3, Math.min(innerHeight - z * .7, (c[0] === 'n' ? r.top : r.bottom) - z / 2)) + 'px'; }); }
+function pwDown(e, el, c){
+  if (e.button) return; e.preventDefault(); e.stopPropagation(); const r = el.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY;
+  const mv = (ev) => { const dx = ev.clientX - x0, dy = ev.clientY - y0; let l = r.left, t = r.top, w = r.width, h = r.height; if (!c) { l += dx; t += dy; } else { w = Math.max(180, Math.min(innerWidth - 8, r.width + (c[1] === 'e' ? dx : -dx))); h = Math.max(110, Math.min(innerHeight - 8, r.height + (c[0] === 's' ? dy : -dy))); if (c[1] === 'w') l = r.right - w; if (c[0] === 'n') t = r.bottom - h; }
+    l = Math.max(60 - w, Math.min(l, innerWidth - 60)); t = Math.max(0, Math.min(t, innerHeight - 36)); Object.assign(el.style, { position: 'fixed', margin: '0', left: l + 'px', top: t + 'px', right: 'auto', bottom: 'auto' }); if (!c) Object.assign(el.style, { width: w + 'px' }); if (c) { el.classList.add('pwSz'); Object.assign(el.style, { width: w + 'px', height: h + 'px', maxWidth: 'none', maxHeight: 'none' }); } pwPlace(); };
+  const up = () => { removeEventListener('pointermove', mv, true); removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true); }; addEventListener('pointermove', mv, true); addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
+}
+const pwReset = (el) => { el.classList.remove('pwSz'); ['width', 'height', 'maxWidth', 'maxHeight', 'right', 'bottom', 'margin', 'position'].forEach(k => { el.style[k] = ''; }); };
+function pwArm(el){   /* call it each time the window is shown (its contents are often made anew) */
+  if (!el || el.querySelector('.pGrip')) return;
+  if (!PW_H.length) { ['nw', 'ne', 'sw', 'se'].forEach(c => { const h = document.createElement('div'); h.className = 'mRz pwRz'; h.dataset.c = c; h.title = 'Drag to resize'; h.addEventListener('pointerdown', (e) => { const w = pwL[pwL.length - 1]; if (w) pwDown(e, w, c); }); document.body.appendChild(h); PW_H.push(h); }); addEventListener('resize', pwPlace); }
+  const grip = () => { if (el.querySelector(':scope>.pwG')) return; const g = document.createElement('div'); g.className = 'pwG'; g.textContent = '⠿'; g.title = 'Drag to move this window · corners: resize'; g.addEventListener('pointerdown', (e) => pwDown(e, el, '')); el.prepend(g); };
+  if (!el._pw) { el._pw = true; new ResizeObserver(pwPlace).observe(el); new MutationObserver(() => { if (pwVis(el)) grip(); pwPlace(); }).observe(el, { attributes: true, attributeFilter: ['class', 'style'], childList: true }); }
+  grip(); pwL = pwL.filter(x => x !== el); pwL.push(el); pwPlace();
+}
 
 let stKeepOpen = false;
 async function settingsDialog(section){
@@ -14246,6 +14495,11 @@ async function aboutDialog(){
         <li>🧮 Spreadsheet, tools (W11b): ⧉ merges cells, Font ▾ has the fonts, ⇕ is the vertical align, ▽ Filter puts a ▾ in each heading, 🎨 Rules ▾ has conditional formatting and data validation (lists, checkboxes, limits). ⋯ → Paste with formulas… asks for one Ctrl+V. The ⊞ Borders window can be dragged and sized, and stays open until ✕.</li>
         <li>📶 Gantt, days shown (W11b): 📆 opens a calendar. Untick the days of the week you do not use, tap a single date for a holiday. Moves, followers and the critical path then count only the days in use.</li>
         <li>🎙 Audio notes (W11b): the newest is at the top. ⚙ Settings → Recordings changes that. Links to pages follow the page's name; a link you worded yourself stays as it is.</li>
+        <li>🔗 Page links (W12): a page you add inside another one, in any way, gets its link in the text of that page too (right under the links that are there; in the Journal, the newest day on top). Take a link out and it stays out; ↥ at the bottom of the page puts missing ones back. Paste a Cortex page link: it shows the page's title; a small menu offers the full web address or your own name (later: ⠿ → Show the page link as…). A link follows its page's title unless you gave it your own name.</li>
+        <li>⚙ Toolbars (W12): drag a button to a new place on any toolbar (MB: touch and hold it, then slide); ↶ puts it back. ⚙ Configure the toolbar… (in each toolbar's ⋯, or APP MENU → Configure a toolbar…) shows, hides and orders the buttons with a live preview. SEPARATORS there: solid, dashed, dotted or double lines, bullets, signs or an emoji; thickness, height, color.</li>
+        <li>⠿ Windows (W12): menus and small windows move by the ⠿ line at their top and resize by their corners.</li>
+        <li>🧮 Spreadsheet (W12): Sort and Filter treat row 1 as data or as headings. When it is not clear, Cortex asks once and keeps your answer (⋯ → Row 1 holds headings). Empty cells come first in A → Z; ⇅ Sort → Empty cells changes that. The number next to Font ▾ is the text size. ⊞ Borders shows a live preview.</li>
+        <li>📶 New Gantt Chart… (W12): in Text ▾, the APP MENU, the page menus and the block menu ⠿. It is a DB Table with its Gantt fields ready. DB Fields: when you rename a choice, views, filters, folded groups and formulas follow the new name.</li>
         <li>🎵 All recordings… (APP MENU, W11a): every recording on this device, when, how long and in which note. 📅 File it puts one that is in no note into its day's note.</li>
         <li>🧮 Spreadsheets (W11): APP MENU → New Spreadsheet…, or Text ▾ → 🧮 Spreadsheet… inside a page (you type right there). Tap a cell, tap it again to type; a formula starts with =. ƒ lists every function with its parts (RANK and QUERY too); while a formula is open, tap cells to put them in it. ⇅ Sort, 📊 Chart, ▦ Pivot, ❄ keep rows or columns in view, ⋯ rows, columns, Excel and CSV files. MB: hold a cell for the menu; drag the green knobs to pick more cells.</li>
         <li>📶 Gantt view (W11): DB Table → ＋ (next to the views) → New Gantt view…. Cortex offers to add Start, End, Progress, Waits for and Milestone fields. Drag a bar to move it, its ends to stretch it; drag its ● to the record that waits for it (or fill in the Waits for field). Red arrow = it starts too early. MB: hold a bar, then slide.</li>
@@ -14519,7 +14773,7 @@ async function start(){
   try { for (const ic of await db.icons()) customIcons.set(ic.id, ic); } catch {}
   loadFluent();
   const all = await db.pages();
-  pages = new Map(all.map(p => [p.id, p])); histSeedAll();   /* W06t — what every page looks like now, for ↶ Undo */
+  pages = new Map(all.map(p => [p.id, p])); all.forEach(p => { if (!p.rowOf) parOf.set(p.id, p.parentId || null); }); histSeedAll();   /* W06t — what every page looks like now, for ↶ Undo */
   renderBackupAge();
   const fresh = ![...pages.values()].some(live);
   if (fresh) await addFirstPage();
